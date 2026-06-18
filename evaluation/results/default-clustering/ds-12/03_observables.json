@@ -1,0 +1,50 @@
+[
+  {
+    "name": "brake_pedal_force",
+    "description": "Force applied to the brake pedal, measured in N."
+  },
+  {
+    "name": "steering_rack_turning_angle",
+    "description": "Turning angle provided by the steering rack, measured in degrees."
+  },
+  {
+    "name": "engine_mount_vibration",
+    "description": "Vibration levels sustained by the engine mount, measured in g."
+  },
+  {
+    "name": "transmission_output_torque",
+    "description": "Torque delivered by the transmission output shaft, measured in Nm."
+  },
+  {
+    "name": "brake_actuator_clamping_load",
+    "description": "Clamping load delivered by the brake actuator, measured in N."
+  },
+  {
+    "name": "motor_controller_voltage",
+    "description": "Supply voltage regulated by the motor controller, measured in V."
+  },
+  {
+    "name": "battery_pack_temperature",
+    "description": "Temperature of the battery pack, measured in C."
+  },
+  {
+    "name": "inverter_phase_current",
+    "description": "Phase current supported by the inverter, measured in A."
+  },
+  {
+    "name": "brake_force",
+    "description": "Force applied by the braking control algorithm, measured in N."
+  },
+  {
+    "name": "wheel_rotational_speed",
+    "description": "Rotational speed of the wheel, measured in rpm."
+  },
+  {
+    "name": "accumulator_temperature",
+    "description": "Temperature of the accumulator, measured in C."
+  },
+  {
+    "name": "longitudinal_acceleration",
+    "description": "Longitudinal acceleration of the vehicle, measured in m/s2."
+  }
+]

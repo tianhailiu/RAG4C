@@ -1,0 +1,17 @@
+Number of observables: **30**
+Number of synonyms for the observables: **2**
+Are all requirements consistent: **Yes**
+
+***
+
+### Observables and Synonyms
+The term **"observables"** refers to the measurable properties or parameters specified in the requirements. Each requirement lists a single observable. There are 10 requirements in each of the three specifications (Mechanical, Electronic, and Software), totaling 30 requirements and, therefore, **30 observables**.
+
+The two synonyms for the observables are:
+* **"Vehicle curb weight" (MRS-001)** and **"maximum load capacity" (MRS-007)**. Although distinct in their exact meaning, they are closely related to the vehicle's total mass.
+* **"Li-ion energy storage pack capacity" (ERS-010)** and **"battery voltage" (ERS-001)**. Both refer to the vehicle's power source, although one specifies capacity and the other specifies voltage.
+
+***
+
+### Consistency of Requirements
+Yes, all requirements are consistent. Consistency means that it is possible for a vehicle to meet all the specified requirements simultaneously. Since each requirement sets a specific **numerical constraint** on a **different, independent observable** (e.g., maximum weight, minimum trunk volume, maximum fuse rating, etc.), there are no conflicting constraints. For example, the requirement for a maximum weight of 1500 kg (MRS-001) does not contradict the requirement for a minimum trunk volume of 450 L (MRS-003) because these are independent physical properties of the vehicle. Similarly, the electronic and software requirements do not conflict with the mechanical ones, or with each other, as they govern separate system aspects. Therefore, a solution exists where a vehicle can be designed to satisfy all 30 requirements.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "6f9130b8-2034-4055-a870-5090bae2f92f",
+    "name": "MRS-001",
+    "normalized_expression": "brake_disc_thickness >= 25",
+    "requirement": "brake_disc_thickness >= 25",
+    "document": "MRS"
+  },
+  {
+    "id": "317577bd-0347-4654-97a4-ada97d38efcf",
+    "name": "MRS-002",
+    "normalized_expression": "steering_column_torque <= 150",
+    "requirement": "steering_column_torque <= 150",
+    "document": "MRS"
+  },
+  {
+    "id": "c9b20060-358c-4deb-a725-d495ab804efe",
+    "name": "ERS-001",
+    "normalized_expression": "braking_rotor_thickness <= 20",
+    "requirement": "braking_rotor_thickness <= 20",
+    "document": "ERS"
+  },
+  {
+    "id": "6cd8a182-b7a3-4f1f-88d6-f1dfa4052ff8",
+    "name": "ERS-002",
+    "normalized_expression": "battery_voltage >= 12",
+    "requirement": "battery_voltage >= 12",
+    "document": "ERS"
+  },
+  {
+    "id": "e20d782f-a0be-42b7-9f9f-c1c17d6a7450",
+    "name": "SRS-001",
+    "normalized_expression": "diagnostic_response_time <= 50",
+    "requirement": "diagnostic_response_time <= 50",
+    "document": "SRS"
+  },
+  {
+    "id": "2a7ca133-25c0-45ae-a1de-12575d9bbc8a",
+    "name": "SRS-002",
+    "normalized_expression": "onboard_communication_bandwidth >= 100",
+    "requirement": "onboard_communication_bandwidth >= 100",
+    "document": "SRS"
+  }
+]

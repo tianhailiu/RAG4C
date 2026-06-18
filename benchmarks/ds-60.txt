@@ -1,0 +1,125 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The maximum vehicle mass shall not exceed 1800 kg.
+MRS-002
+Description: The door closing force shall not exceed 40 N.
+MRS-003
+Description: The trunk opening angle shall be at least 60 deg.
+MRS-004
+Description: The brake pedal travel shall not exceed 120 mm.
+MRS-005
+Description: The steering wheel rotation shall be at least 540 deg.
+MRS-006
+Description: The tire pressure shall not fall below 220 kPa.
+MRS-007
+Description: The roof load capacity shall be at least 75 kg.
+MRS-008
+Description: The seat recline angle shall not exceed 150 deg.
+MRS-009
+Description: The fuel tank capacity shall not exceed 60 L.
+MRS-010
+Description: The hood opening angle shall be at least 50 deg.
+MRS-011
+Description: The ground clearance shall not fall below 150 mm.
+MRS-012
+Description: The wheel diameter shall not exceed 19 in.
+MRS-013
+Description: The luggage compartment volume shall be at least 400 L.
+MRS-014
+Description: The windshield wiper sweep area shall not be less than 70 percent.
+MRS-015
+Description: The suspension travel shall not exceed 200 mm.
+MRS-016
+Description: The headrest adjustment range shall be at least 50 mm.
+MRS-017
+Description: The towing capacity shall not exceed 1600 kg.
+MRS-018
+Description: The exhaust noise level shall not exceed 72 dB.
+MRS-019
+Description: The roof height shall not be greater than 1650 mm.
+MRS-020
+Description: The cargo load floor height shall not exceed 800 mm.
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The battery voltage shall be at least 12 V.
+ERS-002
+Description: The alternator output current shall not exceed 150 A.
+ERS-003
+Description: The headlamp luminous flux shall be at least 1000 lm.
+ERS-004
+Description: The in-car temperature sensor accuracy shall not deviate more than 2 degC.
+ERS-005
+Description: The display brightness shall be at least 500 cd/m2.
+ERS-006
+Description: The rear camera frame rate shall not be less than 25 fps.
+ERS-007
+Description: The audio amplifier power shall not exceed 400 W.
+ERS-008
+Description: The motor control PWM frequency shall not exceed 20 kHz.
+ERS-009
+Description: The CAN bus bitrate shall be exactly 500000 bit/s.
+ERS-010
+Description: The fuel gauge resolution shall be at least 1 percent.
+ERS-011
+Description: The navigation GPS accuracy shall be better than 5 m.
+ERS-012
+Description: The radar detection range shall not be less than 120 m.
+ERS-013
+Description: The ultrasonic sensor range shall not exceed 5 m.
+ERS-014
+Description: The instrument cluster refresh rate shall not be less than 60 Hz.
+ERS-015
+Description: The ECU operating temperature shall not exceed 105 degC.
+ERS-016
+Description: The key fob RF power shall not exceed 10 mW.
+ERS-017
+Description: The LED daytime running light power shall be at least 5 W.
+ERS-018
+Description: The wireless charging pad output shall not exceed 15 W.
+ERS-019
+Description: The rear defogger power consumption shall not exceed 150 W.
+ERS-020
+Description: The horn sound level shall not fall below 85 dB.
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The infotainment system boot time shall not exceed 15 s.
+SRS-002
+Description: The adaptive cruise control response time shall not exceed 200 ms.
+SRS-003
+Description: The lane keeping algorithm shall detect road curvature above 300 m radius.
+SRS-004
+Description: The over-the-air update package size shall not exceed 500 MB.
+SRS-005
+Description: The human machine interface latency shall not exceed 100 ms.
+SRS-006
+Description: The driver drowsiness detection accuracy shall be at least 90 percent.
+SRS-007
+Description: The path planning horizon shall be at least 5 s.
+SRS-008
+Description: The speech recognition accuracy shall not be less than 95 percent.
+SRS-009
+Description: The battery pack capacity parameter shall not exceed 55 kWh.
+SRS-010
+Description: The diagnostic trouble code logging rate shall not exceed 1 per s.
+SRS-011
+Description: The braking assistance algorithm shall activate if stopping distance is less than 35 m.
+SRS-012
+Description: The speed limiter software shall not allow speed above 210 km/h.
+SRS-013
+Description: The camera image buffer size shall not exceed 200 MB.
+SRS-014
+Description: The predictive maintenance engine shall schedule service intervals at least every 15000 km.
+SRS-015
+Description: The emergency call setup time shall not exceed 5 s.
+SRS-016
+Description: The driver profile storage size shall not exceed 500 MB.
+SRS-017
+Description: The map data refresh interval shall not exceed 7 d.
+SRS-018
+Description: The autonomous mode disengagement rate shall not exceed 2 per 1000 km.
+SRS-019
+Description: The accelerator pedal response delay shall not exceed 50 ms.
+SRS-020
+Description: The charging time estimation accuracy shall be at least 95 percent.

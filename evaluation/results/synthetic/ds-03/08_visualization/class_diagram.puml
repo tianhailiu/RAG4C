@@ -1,0 +1,9 @@
+@startuml
+skinparam classAttributeIconSize 0
+' Auto-generated class diagram: Systems as classes; produced Observables as attributes
+class BRAKE_ACTUATOR {
+}
+class BRAKING_CONTROL_ALGORITHM {
+}
+BRAKE_ACTUATOR *-- BRAKING_CONTROL_ALGORITHM : contains
+@enduml

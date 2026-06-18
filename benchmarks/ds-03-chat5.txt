@@ -1,0 +1,9 @@
+
+=== Ground Truth Metadata ===
+- Summary: 1 total observable; 1 synonym; 1 inconsistency.
+- Observables:
+  - brake force
+- Synonyms:
+  - brake force: [force, clamping load]
+- Inconsistencies:
+  - MRS-001 specifies maximum 500 N force, while ERS-001 requires at least 600 N clamping load (synonym for brake force), creating a direct contradiction.

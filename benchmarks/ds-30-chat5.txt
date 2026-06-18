@@ -1,0 +1,50 @@
+
+=== Ground Truth Metadata ===
+- Summary:
+  Total number of observables: 20
+  Total number of synonyms: 5
+  Consistency: Mostly consistent with exactly one injected inconsistency.
+
+- Observables:
+  - Weight (kg)
+  - Wheel diameter (m)
+  - Trunk volume (L)
+  - Ground clearance (mm)
+  - Door opening angle (deg)
+  - Steering rotation (deg)
+  - Load capacity (kg)
+  - Windshield thickness (mm)
+  - Roof height (m)
+  - Braking distance (m)
+  - Battery voltage (V)
+  - Alternator current (A)
+  - Headlamp luminous intensity (cd)
+  - Display brightness (cd/m2)
+  - ECU response time (ms)
+  - Sensor sampling rate (Hz)
+  - Fuse rating (A)
+  - CAN bus rate (Mbps)
+  - Horn sound pressure (dB)
+  - Energy storage capacity (kWh)
+  - Headway time (s)
+  - Navigation recalculation time (s)
+  - Lane keeping assist speed (km/h)
+  - Voice recognition accuracy (%)
+  - Logging memory (entries)
+  - Update size (MB)
+  - HMI latency (ms)
+  - Relative distance (m)
+  - Deceleration (m/s2)
+  - Maximum velocity (km/h)
+
+- Synonyms:
+  - Weight ↔ Load capacity
+  - Maximum velocity ↔ Speed
+  - Battery voltage ↔ Li-ion energy storage pack capacity (indirect reference, energy-related synonym)
+  - Braking distance ↔ Deceleration
+  - ECU response time ↔ Human–machine interface response latency
+
+- Inconsistencies:
+  - MRS-010 requires braking distance at 100 km/h ≤ 42 m.
+  - SRS-009 requires regenerative braking to provide deceleration ≥ 2 m/s2, which implies a stopping distance > 50 m at 100 km/h.
+  - This creates a direct contradiction between MRS and SRS on braking performance.

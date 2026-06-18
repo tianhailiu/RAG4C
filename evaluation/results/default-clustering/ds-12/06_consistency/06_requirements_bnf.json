@@ -1,0 +1,79 @@
+[
+  {
+    "id": "3d6b9426-e887-4ca3-aee9-0852def6eaf5",
+    "name": "MRS-002",
+    "normalized_expression": "steering_rack_turning_angle >= 30",
+    "requirement": "steering_rack_turning_angle >= 30",
+    "document": "MRS"
+  },
+  {
+    "id": "4df51c7e-5cae-4de6-bb8c-41bebc31ed68",
+    "name": "MRS-003",
+    "normalized_expression": "engine_mount_vibration <= 20",
+    "requirement": "engine_mount_vibration <= 20",
+    "document": "MRS"
+  },
+  {
+    "id": "a18f1085-103f-444b-9c82-3c0dff28fe7f",
+    "name": "MRS-004",
+    "normalized_expression": "transmission_output_torque = 300",
+    "requirement": "transmission_output_torque = 300",
+    "document": "MRS"
+  },
+  {
+    "id": "0b702957-c0db-4980-8375-b773351bde58",
+    "name": "ERS-001",
+    "normalized_expression": "brake_actuator_clamping_load >= 600",
+    "requirement": "brake_actuator_clamping_load >= 600",
+    "document": "ERS"
+  },
+  {
+    "id": "2b022ac7-1251-469d-9dae-2a2fc36cc1d2",
+    "name": "ERS-002",
+    "normalized_expression": "motor_controller_voltage = 400",
+    "requirement": "motor_controller_voltage = 400",
+    "document": "ERS"
+  },
+  {
+    "id": "5c85d9df-93cd-4957-9f46-6ae9683be33e",
+    "name": "ERS-003",
+    "normalized_expression": "battery_pack_temperature <= 55",
+    "requirement": "battery_pack_temperature <= 55",
+    "document": "ERS"
+  },
+  {
+    "id": "9dbe211e-375b-4ee4-8a9e-3c276359d282",
+    "name": "ERS-004",
+    "normalized_expression": "inverter_phase_current <= 350",
+    "requirement": "inverter_phase_current <= 350",
+    "document": "ERS"
+  },
+  {
+    "id": "f9712276-e99b-430d-b113-f16b3be59306",
+    "name": "SRS-001",
+    "normalized_expression": "brake_force <= 550",
+    "requirement": "brake_force <= 550",
+    "document": "SRS"
+  },
+  {
+    "id": "f6b99603-a6db-4d58-8c23-84931f1fa280",
+    "name": "SRS-002",
+    "normalized_expression": "wheel_rotational_speed <= 2000",
+    "requirement": "wheel_rotational_speed <= 2000",
+    "document": "SRS"
+  },
+  {
+    "id": "58691a63-d53b-4095-8e8a-2acf59828a44",
+    "name": "SRS-003",
+    "normalized_expression": "accumulator_temperature > 60",
+    "requirement": "accumulator_temperature > 60",
+    "document": "SRS"
+  },
+  {
+    "id": "ca14cab6-4600-42f6-83ea-be9e7c6b43af",
+    "name": "SRS-004",
+    "normalized_expression": "longitudinal_acceleration <= 3",
+    "requirement": "longitudinal_acceleration <= 3",
+    "document": "SRS"
+  }
+]

@@ -1,0 +1,20 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The brake disc thickness shall be ≥ 25 mm.
+
+MRS-002
+Description: The steering column torque shall be ≤ 150 N.
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The braking rotor thickness shall be ≤ 20 mm.
+
+ERS-002
+Description: The battery voltage shall be ≥ 12 V.
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The diagnostic response time shall be ≤ 50 ms.
+
+SRS-002
+Description: The onboard communication bandwidth shall be ≥ 100 Mbps.

@@ -1,0 +1,738 @@
+[
+  {
+    "name": "hv_voltage_sensor",
+    "description": "Sensor in the power inverter for measuring high voltage."
+  },
+  {
+    "name": "current_sensor",
+    "description": "Sensor in the power inverter for measuring current."
+  },
+  {
+    "name": "temperature_sensor",
+    "description": "Sensor in the power inverter for measuring temperature."
+  },
+  {
+    "name": "rotor_position_sensor",
+    "description": "Sensor for determining the rotor position in the electric motor."
+  },
+  {
+    "name": "voltage_rating",
+    "description": "Maximum voltage rating of GaN devices."
+  },
+  {
+    "name": "r_ds",
+    "description": "On drain-source resistance of GaN HEMTs."
+  },
+  {
+    "name": "phase_output_voltage",
+    "description": "Voltage at the phase output of the inverter."
+  },
+  {
+    "name": "common_mode_voltage",
+    "description": "Voltage at the middle point of the three-phase system."
+  },
+  {
+    "name": "bearing_currents",
+    "description": "Currents that degrade the bearings of the electric motor."
+  },
+  {
+    "name": "phase_to_phase_voltage",
+    "description": "Voltage between two phases in a multi-phase system."
+  },
+  {
+    "name": "transistor_fault",
+    "description": "TRANSISTOR_FAULT refers to a fault condition that occurs in transistors, which are critical components in electronic circuits. This fault can manifest as either an open circuit or a short circuit, both of which can significantly impact the performance and functionality of the device in which the transistor is used. Specifically, TRANSISTOR_FAULT is associated with transistors within power inverters, which are devices that convert direct current (DC) to alternating current (AC). In power inverters, transistors play a crucial role in the switching process that enables the conversion of electrical power. An open circuit fault in a transistor can lead to a break in the electrical path, preventing the flow of current and causing the inverter to fail in delivering power. Conversely, a short circuit fault can result in excessive current flow, potentially damaging the transistor and other components, and leading to overheating or even catastrophic failure of the inverter. Addressing TRANSISTOR_FAULT is essential for maintaining the reliability and efficiency of power inverters, and it often involves diagnosing the specific nature of the fault and replacing or repairing the affected transistors."
+  },
+  {
+    "name": "drain_source_voltage",
+    "description": "Voltage across the drain and source terminals of a transistor."
+  },
+  {
+    "name": "gate_voltage",
+    "description": "Voltage applied to the gate terminal of a transistor."
+  },
+  {
+    "name": "motor_current",
+    "description": "Current flowing through the motor phases."
+  },
+  {
+    "name": "motor_voltage",
+    "description": "Voltage applied to the motor phases."
+  },
+  {
+    "name": "temperature",
+    "description": "The entity \"TEMPERATURE\" plays a crucial role in the monitoring and management of various systems within a vehicle, particularly in the context of electric and battery-powered systems. Temperature measurements are taken at various positions within the battery system to ensure optimal performance and safety. These readings are essential for detecting faults and monitoring the overall system health, as temperature fluctuations can indicate potential issues or inefficiencies.\n\nIn addition to the battery system, temperature is a key parameter in the mission profile of the vehicle, influencing operational decisions and performance outcomes. The thermal state of the electric drive system is particularly important, as it directly affects the vehicle's performance and efficiency. By maintaining an optimal thermal state, the vehicle can achieve better energy efficiency and prolong the lifespan of its components.\n\nTemperature readings are collected from various parts of the vehicle, providing a comprehensive overview of the thermal conditions throughout the system. This data is used to monitor the condition of components and to ensure that they are operating within safe and efficient temperature ranges. By integrating temperature monitoring into the vehicle's system, potential faults can be detected early, allowing for timely maintenance and reducing the risk of system failures.\n\nOverall, temperature is a critical parameter in the operation and maintenance of vehicle systems, particularly in electric and battery-powered vehicles. It serves as a key indicator of system health and efficiency, enabling proactive management and optimization of vehicle performance."
+  },
+  {
+    "name": "maximum_current",
+    "description": "Maximum allowable current through the system."
+  },
+  {
+    "name": "maximum_motor_power",
+    "description": "Maximum power output of the motor."
+  },
+  {
+    "name": "powertrain_output_power",
+    "description": "Output power provided by the powertrain."
+  },
+  {
+    "name": "powertrain_output_torque",
+    "description": "Output torque provided by the powertrain."
+  },
+  {
+    "name": "motor_speed",
+    "description": "Rotational speed of the electric motor rotor."
+  },
+  {
+    "name": "time",
+    "description": "Duration for which the powertrain can provide specified power and torque."
+  },
+  {
+    "name": "powertrain_max_power",
+    "description": "Maximum power output of the powertrain."
+  },
+  {
+    "name": "powertrain_max_torque",
+    "description": "Maximum torque output of the powertrain."
+  },
+  {
+    "name": "rotor_speed",
+    "description": "Speed of the electric motor rotor."
+  },
+  {
+    "name": "duration",
+    "description": "Time duration for which a condition is maintained."
+  },
+  {
+    "name": "continuous_power",
+    "description": "Continuous power output of the powertrain."
+  },
+  {
+    "name": "continuous_torque",
+    "description": "Continuous torque output of the powertrain."
+  },
+  {
+    "name": "power_loss",
+    "description": "Loss of power in the system."
+  },
+  {
+    "name": "transistor_voltage",
+    "description": "Voltage rating of the transistor."
+  },
+  {
+    "name": "rotor_position_measured",
+    "description": "Indicates if the rotor position is measured."
+  },
+  {
+    "name": "inverter_fault_detection_time",
+    "description": "Time taken to detect a fault in the inverter."
+  },
+  {
+    "name": "motor_fault_detection_time",
+    "description": "Time taken to detect a fault in the motor."
+  },
+  {
+    "name": "execution_time",
+    "description": "Time taken to execute a task or process."
+  },
+  {
+    "name": "detectability_of_electrical_faults",
+    "description": "Ability to detect faults in electrical systems."
+  },
+  {
+    "name": "detectability_of_critical_mechanical_faults",
+    "description": "Ability to detect critical faults in mechanical systems."
+  },
+  {
+    "name": "algorithm_power_efficiency",
+    "description": "Efficiency of the algorithm in terms of power usage."
+  },
+  {
+    "name": "comparison_with_other_existing_methods",
+    "description": "Evaluation metric comparing with other methods."
+  },
+  {
+    "name": "torque_accuracy",
+    "description": "Precision of the torque output by the electric drive system."
+  },
+  {
+    "name": "efficiency",
+    "description": "Ratio of useful power output to total power input in the electric drive system."
+  },
+  {
+    "name": "battery_current",
+    "description": "Current flowing through the battery system."
+  },
+  {
+    "name": "cell_voltage",
+    "description": "Voltage across individual battery cells."
+  },
+  {
+    "name": "temperature_sensor_drift",
+    "description": "Anomaly in temperature sensor signal due to drift."
+  },
+  {
+    "name": "temperature_sensor_interface_degradation",
+    "description": "Anomaly in temperature sensor signal due to interface degradation."
+  },
+  {
+    "name": "temperature_sensor_anomaly_detected",
+    "description": "Anomaly detected in temperature sensor readings."
+  },
+  {
+    "name": "measured_battery_current",
+    "description": "Current measured in the battery system."
+  },
+  {
+    "name": "cell_voltages",
+    "description": "Voltages measured across battery cells."
+  },
+  {
+    "name": "temperatures",
+    "description": "Temperatures measured by sensors in the battery system."
+  },
+  {
+    "name": "temperature_sensor_interface_degradation_detected",
+    "description": "Degradation detected in the temperature sensor interface."
+  },
+  {
+    "name": "temperature_sensor_drift_detected",
+    "description": "Drift detected in temperature sensor readings."
+  },
+  {
+    "name": "device_fulfills_hv_safety_requirements",
+    "description": "Device meets high voltage safety standards."
+  },
+  {
+    "name": "aurix_tc49x_power_demand",
+    "description": "Power demand of the Aurix TC49x microcontroller."
+  },
+  {
+    "name": "iso26262_compliance",
+    "description": "Compliance with ISO26262 standard for functional safety."
+  },
+  {
+    "name": "aec_q100_compliance",
+    "description": "Compliance with AEC-Q100 standard for integrated circuits."
+  },
+  {
+    "name": "anomalies_in_device",
+    "description": "Anomalies detected in the PMIC device."
+  },
+  {
+    "name": "anomalies_in_board",
+    "description": "Anomalies detected in the board."
+  },
+  {
+    "name": "anomalies_in_user_ic",
+    "description": "Anomalies detected in the user IC."
+  },
+  {
+    "name": "electromagnetic_compatibility",
+    "description": "Compatibility of the system with electromagnetic fields."
+  },
+  {
+    "name": "sensor_signal",
+    "description": "Signal produced by the sensor, subject to interference and processing."
+  },
+  {
+    "name": "magnetic_field",
+    "description": "External magnetic field due to inductive power transfer."
+  },
+  {
+    "name": "object_detectability",
+    "description": "Capability of the sensor to detect objects regardless of their position or orientation."
+  },
+  {
+    "name": "phase_current",
+    "description": "Current in the phases of the electric traction machine."
+  },
+  {
+    "name": "torque_fluctuations",
+    "description": "Variations in the torque output of the electric motor."
+  },
+  {
+    "name": "phase_currents",
+    "description": "Currents flowing through the phases of the electric motor."
+  },
+  {
+    "name": "motor_control_stability",
+    "description": "Stability of the motor control system."
+  },
+  {
+    "name": "temperature_change",
+    "description": "Change in temperature parameter in mission profile."
+  },
+  {
+    "name": "voltage",
+    "description": "Voltage parameter in mission profile."
+  },
+  {
+    "name": "relative_humidity",
+    "description": "Relative humidity parameter in mission profile."
+  },
+  {
+    "name": "operating_time",
+    "description": "Operating time parameter in mission profile."
+  },
+  {
+    "name": "kind_of_load",
+    "description": "Kind of load parameter in mission profile, can be a categorical variable."
+  },
+  {
+    "name": "adas_ad_function_behavior",
+    "description": "Behavior of ADAS/AD functions during driving."
+  },
+  {
+    "name": "human_driver_behavior",
+    "description": "Behavior of a human driver during driving."
+  },
+  {
+    "name": "data_transfer_rate",
+    "description": "Rate of data transfer to the AI training center."
+  },
+  {
+    "name": "scenario_criticality",
+    "description": "Level of criticality of driving scenarios."
+  },
+  {
+    "name": "deviation_detection",
+    "description": "Detection of deviations between human driver and ADAS/AD function."
+  },
+  {
+    "name": "data_transfer",
+    "description": "Automated and reliable transfer of data from vehicle to data center."
+  },
+  {
+    "name": "virtual_scenario",
+    "description": "Scenario equivalent to real-world scenarios in terms of traffic participants, road structure, and driving area."
+  },
+  {
+    "name": "critical_scenario_generation",
+    "description": "Generation of critical scenarios from collected, post-processed, and virtualized data."
+  },
+  {
+    "name": "real_world_data",
+    "description": "Data collected from real-world driving scenarios."
+  },
+  {
+    "name": "critical_scenarios",
+    "description": "Scenarios enhanced for criticality in AI training center."
+  },
+  {
+    "name": "overtaking_maneuver",
+    "description": "Process of safely overtaking a slower traffic participant with oncoming traffic."
+  },
+  {
+    "name": "crosswalk_handling",
+    "description": "Process of safely handling crosswalks, especially without traffic lights."
+  },
+  {
+    "name": "crosswalk_detection",
+    "description": "Detection of crosswalks using traffic signs, lane markings, or map data."
+  },
+  {
+    "name": "stop_decision",
+    "description": "Decision to stop in front of a crosswalk if a pedestrian intends to cross."
+  },
+  {
+    "name": "fetch_up_request",
+    "description": "Request received from a customer for the Robo-taxi to stop at a defined fetch-up zone."
+  },
+  {
+    "name": "safe_merging",
+    "description": "Safe merging into a lane with oncoming traffic."
+  },
+  {
+    "name": "shared_mobility_latency_time",
+    "description": "Mean time for a group of persons to reach their destination, measured in seconds."
+  },
+  {
+    "name": "adas_ad_function_availability",
+    "description": "Availability status of ADAS/AD functions in simulation or demonstrator vehicle."
+  },
+  {
+    "name": "adas_ad_function_integrateability",
+    "description": "Capability of integrating ADAS/AD functions into the simulation environment."
+  },
+  {
+    "name": "ego_vehicle_signals_accessible",
+    "description": "Accessibility of ego vehicle related signals during simulation."
+  },
+  {
+    "name": "adas_ad_function_signals_accessible",
+    "description": "Accessibility of ADAS/AD function related signals during simulation or driving."
+  },
+  {
+    "name": "deviation_detection_simulation",
+    "description": "Ability to detect deviations between human driver and ADAS/AD function in simulation."
+  },
+  {
+    "name": "deviation_detection_real_time",
+    "description": "Ability to detect deviations between human driver and ADAS/AD function in real-time."
+  },
+  {
+    "name": "data_buffer_implemented",
+    "description": "Implementation status of data buffering in simulation and demonstrator vehicle."
+  },
+  {
+    "name": "data_conversion_format",
+    "description": "Format for converting collected data for further processing."
+  },
+  {
+    "name": "virtual_testcase_semantics_translateable",
+    "description": "Capability of translating virtual testcase semantics to an abstract scenario."
+  },
+  {
+    "name": "critical_virtual_testcase_parameters_identified",
+    "description": "Identification status of critical parameters in virtual testcases."
+  },
+  {
+    "name": "common_data_format_agreed",
+    "description": "Agreement status on a common data format for interoperability."
+  },
+  {
+    "name": "expected_values_available",
+    "description": "Availability of expected values for virtual testcase parameters."
+  },
+  {
+    "name": "vehicle_obeys_minimum_safety_margin_to_observed_bounding_boxes_of_all_obstacles",
+    "description": "Vehicle's adherence to safety margins relative to obstacles."
+  },
+  {
+    "name": "vehicle_obeys_all_traffic_rules_relevant_in_present_traffic_situation",
+    "description": "Vehicle's compliance with traffic rules in current situation."
+  },
+  {
+    "name": "decision_making_module_provides_abstract_longitudinal_and_road_based_lateral_decisions",
+    "description": "Decisions made by the module for vehicle's longitudinal and lateral movements."
+  },
+  {
+    "name": "decision_making_module_provides_decision_for_safe_overtaking_of_slower_traffic_participants",
+    "description": "Decisions made by the module for overtaking maneuvers."
+  },
+  {
+    "name": "decision_making_module_provides_decision_for_fetch_up_of_customer_from_defined_zone",
+    "description": "Decisions made by the module for customer fetch-up operations."
+  },
+  {
+    "name": "path_planning_module_provides_continuous_reference_path_representation",
+    "description": "Continuous path representation provided by the path planning module."
+  },
+  {
+    "name": "path_planning_module_computes_reference_path_of_minimum_length_defined_by_minimum_look_ahead_time",
+    "description": "Reference path computed with minimum look-ahead time."
+  },
+  {
+    "name": "path_planning_module_provides_reference_paths_with_limited_curvature",
+    "description": "Reference paths with curvature limitations provided by the module."
+  },
+  {
+    "name": "planned_path_has_safety_distance_to_lane_borders_and_static_obstacles",
+    "description": "Safety distance maintained by planned path relative to lane borders and obstacles."
+  },
+  {
+    "name": "path_tracking_module_translates_reference_path_into_steering_commands",
+    "description": "Steering commands derived from reference path by the path tracking module."
+  },
+  {
+    "name": "path_tracking_module_achieves_maximum_tracking_error",
+    "description": "Maximum tracking error achieved by the path tracking module."
+  },
+  {
+    "name": "path_tracking_module_provides_steering_command_deviation",
+    "description": "Deviation of steering commands from nominal angles."
+  },
+  {
+    "name": "longitudinal_motion_module_translates_decision_into_pedal_positions",
+    "description": "Translation of longitudinal decisions into pedal positions."
+  },
+  {
+    "name": "longitudinal_decision",
+    "description": "Decision for longitudinal motion, such as required speed, stop, or launch."
+  },
+  {
+    "name": "pedal_position",
+    "description": "Position of the brake or accelerator pedal."
+  },
+  {
+    "name": "longitudinal_displacement_error",
+    "description": "Error in longitudinal displacement during stopping."
+  },
+  {
+    "name": "vehicle_launch_time",
+    "description": "Time taken to launch the vehicle from 0 to 30 km/h."
+  },
+  {
+    "name": "safety_time_range",
+    "description": "Time range ensuring safety in regular driving conditions."
+  },
+  {
+    "name": "occupancy_grid_output",
+    "description": "Output of the occupancy grid indicating if a cell is occupied or free."
+  },
+  {
+    "name": "occupancy_grid_accuracy",
+    "description": "Accuracy of the occupancy grid information."
+  },
+  {
+    "name": "ground_segmentation_accuracy",
+    "description": "Accuracy of ground point detection."
+  },
+  {
+    "name": "semantic_point_cloud_miou",
+    "description": "Mean Intersection over Union value for the semantic point cloud."
+  },
+  {
+    "name": "semantic_occupancy_grid_miou",
+    "description": "Mean Intersection over Union value for the semantic occupancy grid."
+  },
+  {
+    "name": "freedom_from_interferences",
+    "description": "Separation among applications with different criticality levels."
+  },
+  {
+    "name": "energy_optimized_route_time",
+    "description": "Time taken by the energy optimized route."
+  },
+  {
+    "name": "time_optimized_route_time",
+    "description": "Time taken by the time optimized route."
+  },
+  {
+    "name": "max_distance",
+    "description": "Maximum distance for the route service."
+  },
+  {
+    "name": "memory",
+    "description": "Amount of memory required by the route service."
+  },
+  {
+    "name": "bandwidth",
+    "description": "Bandwidth available to the system."
+  },
+  {
+    "name": "requests_per_minute",
+    "description": "Number of requests the system can handle per minute."
+  },
+  {
+    "name": "scalability",
+    "description": "Number of users the system can scale to."
+  },
+  {
+    "name": "amberg_simulation",
+    "description": "A simulation environment representing the town of Amberg."
+  },
+  {
+    "name": "ambient_temperature",
+    "description": "Temperature of the environment surrounding the vehicle."
+  },
+  {
+    "name": "vibration_profile",
+    "description": "Pattern of mechanical vibrations experienced by the vehicle."
+  },
+  {
+    "name": "protection_class",
+    "description": "Level of protection against environmental factors like dust and water."
+  },
+  {
+    "name": "system_voltage",
+    "description": "Voltage level of the vehicle's electrical system."
+  },
+  {
+    "name": "charging_power",
+    "description": "Power level at which the vehicle's battery is charged."
+  },
+  {
+    "name": "power_inverter_voltage_supply",
+    "description": "Voltage supply for the power inverter."
+  },
+  {
+    "name": "inverter_ac_output_connected",
+    "description": "Connection status of inverter AC output to electric motor."
+  },
+  {
+    "name": "hv_connection_realized",
+    "description": "Status of HV connection realization with cable lugs and glands."
+  },
+  {
+    "name": "inverter_voltage_supply",
+    "description": "Voltage supply for the inverter from the vehicle."
+  },
+  {
+    "name": "can_communication_interfaces",
+    "description": "Number of CAN communication interfaces implemented."
+  },
+  {
+    "name": "control_board_included",
+    "description": "Inclusion status of control board in the inverter."
+  },
+  {
+    "name": "microcontroller_used",
+    "description": "Type of microcontroller used in the inverter."
+  },
+  {
+    "name": "gate_driver_board_included",
+    "description": "Inclusion status of gate-driver board in the inverter."
+  },
+  {
+    "name": "dc_voltage_measured",
+    "description": "Measurement status of DC-link voltage."
+  },
+  {
+    "name": "dc_link_voltage",
+    "description": "Voltage across the DC link, necessary for microcontroller input."
+  },
+  {
+    "name": "ac_phase_currents",
+    "description": "Currents in the AC phases, necessary for microcontroller input."
+  },
+  {
+    "name": "temperature_internal_components",
+    "description": "Temperature of internal components of the power inverter."
+  },
+  {
+    "name": "can",
+    "description": "Controller Area Network communication interface."
+  },
+  {
+    "name": "hssl",
+    "description": "High-Speed Serial Link communication interface."
+  },
+  {
+    "name": "flexray",
+    "description": "FlexRay communication interface."
+  },
+  {
+    "name": "ethernet",
+    "description": "Ethernet communication interface."
+  },
+  {
+    "name": "traction_inverter_applications",
+    "description": "Applications related to automotive traction inverters."
+  },
+  {
+    "name": "ai_algorithms",
+    "description": "Algorithms related to artificial intelligence."
+  },
+  {
+    "name": "reliable_processing",
+    "description": "Mechanisms ensuring reliable processing."
+  },
+  {
+    "name": "internal_data_integrity",
+    "description": "Mechanisms ensuring internal data integrity."
+  },
+  {
+    "name": "communication",
+    "description": "Mechanisms ensuring reliable communication."
+  },
+  {
+    "name": "voltage_waveform",
+    "description": "Voltage waveform observable used for fault detection in power inverter."
+  },
+  {
+    "name": "current_waveform",
+    "description": "Current waveform observable used for fault detection in power inverter."
+  },
+  {
+    "name": "mechanical_vibrations",
+    "description": "Observable measuring mechanical vibrations for diagnostics."
+  },
+  {
+    "name": "measured_motor_data_frequency",
+    "description": "Frequency at which motor data is measured."
+  },
+  {
+    "name": "diagnostic_system_input_frequency",
+    "description": "Frequency at which data is input into the diagnostic system."
+  },
+  {
+    "name": "short_circuit_detection_time",
+    "description": "Time taken to detect a short circuit."
+  },
+  {
+    "name": "speed",
+    "description": "SPEED refers to the current speed of the vehicle or the speed of the motor or system. This encompasses the rate at which the vehicle or motor is moving or operating, providing a measure of how fast the entity is traveling or functioning at any given moment."
+  },
+  {
+    "name": "inference_time",
+    "description": "Time taken for the neural network to make an inference."
+  },
+  {
+    "name": "mechanical_sensor_available",
+    "description": "Availability of a sensor for measuring mechanical quantities."
+  },
+  {
+    "name": "sensor_placement_sufficient_features",
+    "description": "Placement of sensor allows capture of sufficient features for fault analysis."
+  },
+  {
+    "name": "platform_space",
+    "description": "Space available on the vehicle platform for sensor installation."
+  },
+  {
+    "name": "risk_of_unseen_objects",
+    "description": "Risk level of objects not being detected by sensors."
+  },
+  {
+    "name": "sensor_overlap",
+    "description": "Degree of overlap in the field of view of sensors."
+  },
+  {
+    "name": "power_consumption",
+    "description": "The entity \"POWER_CONSUMPTION\" refers to the total power usage associated with a particular hardware unit or system. It encompasses two primary aspects: the maximum current drawn by the hardware unit and the overall power consumed by the system. This indicates that \"POWER_CONSUMPTION\" is a measure of both the peak electrical current that the hardware can draw during its operation and the total energy usage over time. Understanding \"POWER_CONSUMPTION\" is crucial for assessing the efficiency and energy requirements of the system, ensuring that it operates within safe and optimal parameters."
+  },
+  {
+    "name": "display_size",
+    "description": "Size of the display used for data visualization."
+  },
+  {
+    "name": "interface_throughput",
+    "description": "Data throughput of the interface connected to sensors."
+  },
+  {
+    "name": "power_supply_system",
+    "description": "Status of the power supply system deployment."
+  },
+  {
+    "name": "operating_voltage",
+    "description": "The \"OPERATING_VOLTAGE\" refers to the voltage range necessary for the proper functioning of the communication platform. It specifies the voltage levels within which the platform is designed to operate efficiently and reliably. This range ensures that the platform receives the appropriate electrical power needed for its operation, thereby maintaining optimal performance and preventing potential issues related to under-voltage or over-voltage conditions."
+  },
+  {
+    "name": "operating_temperature",
+    "description": "Temperature range within which the system operates."
+  },
+  {
+    "name": "communication_interfaces",
+    "description": "Interfaces such as Ethernet, CAN-FD, LIN, FlexRay."
+  },
+  {
+    "name": "application_compatible_with_sw_framework",
+    "description": "Compatibility of application with software framework."
+  },
+  {
+    "name": "gps_position",
+    "description": "Current GPS position of the vehicle."
+  },
+  {
+    "name": "state_of_charge",
+    "description": "Current state of charge of the vehicle's battery."
+  },
+  {
+    "name": "acceleration",
+    "description": "Current acceleration of the vehicle."
+  },
+  {
+    "name": "driving_mode",
+    "description": "Current driving mode of the vehicle."
+  },
+  {
+    "name": "charging_status",
+    "description": "Current charging status of the vehicle."
+  },
+  {
+    "name": "external_data_sources",
+    "description": "Data sources external to the vehicle used for AI model training."
+  }
+]

@@ -1,0 +1,15 @@
+
+=== Ground Truth Metadata ===
+- Summary: 5 total observables; 2 synonym groups; 1 inconsistency.
+- Observables:
+  - brake disc thickness
+  - braking rotor thickness
+  - steering column torque
+  - battery voltage
+  - diagnostic response time
+  - onboard communication bandwidth
+- Synonyms:
+  - brake disc thickness ↔ braking rotor thickness
+  - onboard communication bandwidth ↔ data bus throughput
+- Inconsistencies:
+  - Conflict between MRS-001 (brake disc thickness ≥ 25 mm) and ERS-001 (braking rotor thickness ≤ 20 mm) since both refer to the same observable with synonyms but impose contradictory numerical constraints.

@@ -1,0 +1,611 @@
+[
+  {
+    "id": "f99b0687-b847-41e3-b4cb-ea1382850752",
+    "name": "AI4CSM_WP1_SCD4.1_2",
+    "normalized_expression": "powertrain_fulfills_hv_safety_requirements = TRUE",
+    "requirement": "powertrain_fulfills_hv_safety_requirements = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "3effb75f-8d0f-4b86-8210-105b6a8a3896",
+    "name": "AI4CSM_WP1_SCD4.1_3",
+    "normalized_expression": "single_fault_inverter OR single_fault_motor IMPLIES power_loss <= 50",
+    "requirement": "single_fault_inverter OR single_fault_motor IMPLIES power_loss <= 50",
+    "document": "AI"
+  },
+  {
+    "id": "0a498135-64f0-44c2-8d0a-ff35be63eb76",
+    "name": "AI4CSM_WP1_SCD4.1_4",
+    "normalized_expression": "transistor_voltage = 650 AND transistor_type = GAN_EMODE",
+    "requirement": "transistor_voltage = 650 AND TRANSISTOR_TYPE = GAN_EMODE",
+    "document": "AI"
+  },
+  {
+    "id": "3eff8ee0-44a8-4cf2-b9b1-e9c8c935a921",
+    "name": "AI4CSM_WP1_SCD4.1_5",
+    "normalized_expression": "rotor_position_measured = TRUE AND communication_interface = DIGITAL",
+    "requirement": "rotor_position_measured = TRUE AND COMMUNICATION_INTERFACE = DIGITAL",
+    "document": "AI"
+  },
+  {
+    "id": "aef4c929-adde-45e2-aef2-0fe0e027f583",
+    "name": "AI4CSM_WP1_SCD4.1_6",
+    "normalized_expression": "microcontroller_type = INFINEON_AURIX_3G_TC49X",
+    "requirement": "MICROCONTROLLER_TYPE = INFINEON_AURIX_3G_TC49X",
+    "document": "AI"
+  },
+  {
+    "id": "c5dbf6cb-df3b-4bb3-a9fd-fba79bdfa5b8",
+    "name": "AI4CSM_WP1_SCD4.1_7",
+    "normalized_expression": "software_functions_include = MULTIPHASE_MOTOR_CONTROL AND DIAGNOSTICS AND FAULT_DETECTION",
+    "requirement": "SOFTWARE_FUNCTIONS_INCLUDE = MULTIPHASE_MOTOR_CONTROL AND DIAGNOSTICS AND FAULT_DETECTION",
+    "document": "AI"
+  },
+  {
+    "id": "0d36cd83-85ca-4d3a-b2c6-5691115df51c",
+    "name": "AI4CSM_WP1_SCD4.1_8",
+    "normalized_expression": "inverter_fault_detection_time <= 100 OR inverter_fault_detection_time <= 50",
+    "requirement": "inverter_fault_detection_time <= 100 OR inverter_fault_detection_time <= 50",
+    "document": "AI"
+  },
+  {
+    "id": "9b6d2da7-e865-44df-a3a2-7484d92b864b",
+    "name": "AI4CSM_WP1_SCD4.1_9",
+    "normalized_expression": "motor_fault_detection_time <= 30",
+    "requirement": "motor_fault_detection_time <= 30",
+    "document": "AI"
+  },
+  {
+    "id": "2276f93f-eeda-4972-adaf-51471b218328",
+    "name": "AI4CSM_WP1_SCD4.1_11",
+    "normalized_expression": "increase_detectability_of_electrical_faults AND increase_detectability_of_critical_mechanical_faults",
+    "requirement": "increase_detectability_of_electrical_faults AND increase_detectability_of_critical_mechanical_faults",
+    "document": "AI"
+  },
+  {
+    "id": "e9dc742a-d6d8-472a-a674-994294758c2c",
+    "name": "AI4CSM_WP1_SCD4.1_12",
+    "normalized_expression": "algorithm_power_efficiency > classical_foc_control_algorithm",
+    "requirement": "algorithm_power_efficiency > classical_foc_control_algorithm",
+    "document": "AI"
+  },
+  {
+    "id": "05564d0f-510b-48c6-91ba-cc3352172c28",
+    "name": "AI4CSM_WP1_SCD4.2_5",
+    "normalized_expression": "ppu_executes_nn = TRUE",
+    "requirement": "ppu_executes_nn = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "8691c5a0-48b4-477d-a678-137dcd3a65bf",
+    "name": "AI4CSM_WP1_SCD4.2_6",
+    "normalized_expression": "sw_supports_ml_framework = TRUE",
+    "requirement": "sw_supports_ml_framework = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "a33377b0-1ce8-423d-b0d7-0425d31899bf",
+    "name": "AI4CSM_WP1_SCD4.2_7",
+    "normalized_expression": "sw_supports_matlab_simulink = TRUE",
+    "requirement": "sw_supports_matlab_simulink = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "c7cf2af9-38cd-47ac-97fd-df45e2c87964",
+    "name": "AI4CSM_WP1_SCD4.4_2",
+    "normalized_expression": "pmic_detects_anomalies_in_device OR pmic_detects_anomalies_in_board OR pmic_detects_anomalies_in_user_ic",
+    "requirement": "pmic_detects_anomalies_in_device OR pmic_detects_anomalies_in_board OR pmic_detects_anomalies_in_user_ic",
+    "document": "AI"
+  },
+  {
+    "id": "aebca26e-51c1-4ab3-ae67-6e97601dc1ac",
+    "name": "AI4CSM_WP1_SCD4.6_2",
+    "normalized_expression": "detection_accuracy > 90",
+    "requirement": "detection_accuracy > 90",
+    "document": "AI"
+  },
+  {
+    "id": "391562c3-21f7-423c-bf40-e24d799023d3",
+    "name": "AI4CSM_WP1_SCD2.1_26",
+    "normalized_expression": "energy_consumption = kWh",
+    "requirement": "energy_consumption = kWh",
+    "document": "AI"
+  },
+  {
+    "id": "8d4a1162-a381-45d1-b7c3-95bf3832c8b2",
+    "name": "AI4CSM_WP1_SCD1.1_2",
+    "normalized_expression": "ADAS_AD_function_availability = SIMILAR_TO_SIMULATION",
+    "requirement": "ADAS_AD_function_availability = SIMILAR_TO_SIMULATION",
+    "document": "AI"
+  },
+  {
+    "id": "372c6eaa-d72e-4480-8343-5a4c42d3973a",
+    "name": "AI4CSM_WP1_SCD1.1_3",
+    "normalized_expression": "ADAS_AD_function_integrateability = TRUE",
+    "requirement": "ADAS_AD_function_integrateability = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "6aca68ed-b20d-4251-a1fd-9704a1e21cfe",
+    "name": "AI4CSM_WP1_SCD1.1_4",
+    "normalized_expression": "ego_vehicle_signals_accessible = TRUE AND ADAS_AD_function_signals_accessible = TRUE",
+    "requirement": "ego_vehicle_signals_accessible = TRUE AND ADAS_AD_function_signals_accessible = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "f4ecae4b-4660-43ab-b1e3-d29bfaf7e177",
+    "name": "AI4CSM_WP1_SCD1.1.5",
+    "normalized_expression": "demonstrator_vehicle_signals_accessible = TRUE AND ADAS_AD_function_signals_accessible = TRUE",
+    "requirement": "demonstrator_vehicle_signals_accessible = TRUE AND ADAS_AD_function_signals_accessible = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "e3474f7d-332f-429b-b28a-139291b156a8",
+    "name": "AI4CSM_WP1_SCD1.1.6",
+    "normalized_expression": "deviation_detection_simulation = TRUE",
+    "requirement": "deviation_detection_simulation = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "7e2be22c-c668-4faa-a561-9ee820744438",
+    "name": "AI4CSM_WP1_SCD1.1.7",
+    "normalized_expression": "deviation_detection_real_time = TRUE",
+    "requirement": "deviation_detection_real_time = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "839739c9-6cac-4959-a54f-3b1569493319",
+    "name": "AI4CSM_WP1_SCD1.1.8",
+    "normalized_expression": "data_buffer_implemented = TRUE",
+    "requirement": "data_buffer_implemented = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "15daac52-ad6d-4701-9b01-ac0ab4d1d922",
+    "name": "AI4CSM_WP1_SCD1.1.9",
+    "normalized_expression": "data_conversion_format = OSI OR data_conversion_format = OpenScenario OR data_conversion_format = OpenDrive",
+    "requirement": "data_conversion_format = OSI OR data_conversion_format = OpenScenario OR data_conversion_format = OpenDrive",
+    "document": "AI"
+  },
+  {
+    "id": "2f31b352-c3be-4c6b-80c1-8171ec3a23e0",
+    "name": "AI4CSM_WP1_SCD1.1.10",
+    "normalized_expression": "virtual_testcase_semantics_translateable = TRUE",
+    "requirement": "virtual_testcase_semantics_translateable = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "6f66f03f-8ab2-4438-a886-4d0de7d55889",
+    "name": "AI4CSM_WP1_SCD1.1.11",
+    "normalized_expression": "critical_virtual_testcase_parameters_identified = TRUE",
+    "requirement": "critical_virtual_testcase_parameters_identified = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "a19b92c7-e2be-45fa-ab07-8a30618162e4",
+    "name": "A14CSM_WP_SCD1.1_12",
+    "normalized_expression": "common_data_format_agreed = TRUE",
+    "requirement": "common_data_format_agreed = TRUE",
+    "document": "A"
+  },
+  {
+    "id": "af9deb65-6143-4bf4-bde2-bfaa6777bb06",
+    "name": "A14CSM_WP_SCD1.1_13",
+    "normalized_expression": "expected_values_available = TRUE",
+    "requirement": "expected_values_available = TRUE",
+    "document": "A"
+  },
+  {
+    "id": "83ec89bb-21f2-4155-b76b-575be788fcf7",
+    "name": "AI4CSM_WP1_SCD1.2_11",
+    "normalized_expression": "path_tracking_module_achieves_maximum_tracking_error < 0.4",
+    "requirement": "path_tracking_module_achieves_maximum_tracking_error < 0.4",
+    "document": "AI"
+  },
+  {
+    "id": "a6467f56-78b7-4368-aacf-c3a8ede7ce4e",
+    "name": "AI4CSM_WP1_SCD1.2_12",
+    "normalized_expression": "path_tracking_module_provides_steering_command_deviation < 0.3",
+    "requirement": "path_tracking_module_provides_steering_command_deviation < 0.3",
+    "document": "AI"
+  },
+  {
+    "id": "e7a13a29-43ac-4ce7-9e39-d53fafc84f28",
+    "name": "AI4CSM_WP1_SCD1.2_14",
+    "normalized_expression": "longitudinal_displacement_error <= MAX_ERROR",
+    "requirement": "longitudinal_displacement_error <= MAX_ERROR",
+    "document": "AI"
+  },
+  {
+    "id": "6827d461-a2f1-4168-9528-3fbccf94b5a9",
+    "name": "AI4CSM_WP1_SCD1.2_15",
+    "normalized_expression": "vehicle_launch_time <= REASONABLE_TIME",
+    "requirement": "vehicle_launch_time <= REASONABLE_TIME",
+    "document": "AI"
+  },
+  {
+    "id": "a2cfe2b4-d729-4d66-974c-71af61a6513b",
+    "name": "AI4CSM_WP1_SCD1.2_16",
+    "normalized_expression": "safety_time_range = TRUE",
+    "requirement": "safety_time_range = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "8ec35083-75a4-4807-83d0-c9b00b657302",
+    "name": "AI4CSM_WP1_SCD1.2_17",
+    "normalized_expression": "occupancy_grid_output = OCCUPIED OR occupancy_grid_output = FREE",
+    "requirement": "occupancy_grid_output = OCCUPIED OR occupancy_grid_output = FREE",
+    "document": "AI"
+  },
+  {
+    "id": "802d20e4-78dd-4609-a8f8-c60395928e1c",
+    "name": "AI4CSM_WP1_SCD1.2_20",
+    "normalized_expression": "occupancy_grid_accuracy > 80",
+    "requirement": "occupancy_grid_accuracy > 80",
+    "document": "AI"
+  },
+  {
+    "id": "aa264749-9923-4328-9098-e5788727180b",
+    "name": "AI4CSM_WP1_SCD1.2_21",
+    "normalized_expression": "ground_segmentation_accuracy >= MIN_ACCURACY",
+    "requirement": "ground_segmentation_accuracy >= MIN_ACCURACY",
+    "document": "AI"
+  },
+  {
+    "id": "c0576693-165f-4a6c-85ab-c8a387fc2230",
+    "name": "AI4CSM_WP1_SCD1.2_22",
+    "normalized_expression": "semantic_point_cloud_miou >= MIN_MIOU",
+    "requirement": "semantic_point_cloud_miou >= MIN_MIOU",
+    "document": "AI"
+  },
+  {
+    "id": "7c117c16-ac4b-40e5-8bca-742c06d5a33d",
+    "name": "AI4CSM_WP1_SCD1.2_23",
+    "normalized_expression": "semantic_occupancy_grid_miou >= MIN_MIOU",
+    "requirement": "semantic_occupancy_grid_miou >= MIN_MIOU",
+    "document": "AI"
+  },
+  {
+    "id": "e57215ef-2038-4319-9246-e6980148148f",
+    "name": "AI4CSM_WP1_SCD1.2_26",
+    "normalized_expression": "freedom_from_interferences = TRUE",
+    "requirement": "freedom_from_interferences = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "67808277-907c-4049-b439-bfa076271a1b",
+    "name": "AI4CSM_WP1_SCD1.3_6",
+    "normalized_expression": "max_distance <= 40",
+    "requirement": "max_distance <= 40",
+    "document": "AI"
+  },
+  {
+    "id": "ed8b27ae-3d91-4d38-8cfb-ac018afc5b82",
+    "name": "AI4CSM_WP1_SCD1.3_7",
+    "normalized_expression": "memory >= specified_amount",
+    "requirement": "memory >= specified_amount",
+    "document": "AI"
+  },
+  {
+    "id": "d2b9e58a-abea-4201-b6ed-8d5d200808e6",
+    "name": "AI4CSM_WP1_SCD1.3_8",
+    "normalized_expression": "bandwidth >= defined_bandwidth",
+    "requirement": "bandwidth >= defined_bandwidth",
+    "document": "AI"
+  },
+  {
+    "id": "5352d8bd-893a-4ba9-8def-178d8294e4e9",
+    "name": "AI4CSM_WP1_SCD1.3_9",
+    "normalized_expression": "requests_per_minute >= defined_time_frame",
+    "requirement": "requests_per_minute >= defined_time_frame",
+    "document": "AI"
+  },
+  {
+    "id": "1df3d486-0ffd-4590-83d0-10cf34c0be64",
+    "name": "AI4CSM_WP1_SCD1.3_10",
+    "normalized_expression": "scalability >= defined_number_of_users",
+    "requirement": "scalability >= defined_number_of_users",
+    "document": "AI"
+  },
+  {
+    "id": "1134da50-ae0f-4ff7-ba17-2a48ee8ab972",
+    "name": "AI4CSM_WP1_SCD1.3_16",
+    "normalized_expression": "traffic_simulation = YES",
+    "requirement": "traffic_simulation = YES",
+    "document": "AI"
+  },
+  {
+    "id": "d021d760-4a10-4571-b4af-88d54e622034",
+    "name": "AI4CSM_WP1_SCD1.3_17",
+    "normalized_expression": "amberg_simulation = YES",
+    "requirement": "amberg_simulation = YES",
+    "document": "AI"
+  },
+  {
+    "id": "63ce3dc1-e9a1-4480-8ebf-56b8d282579a",
+    "name": "AI4CSM_WP_SCD2_1_27",
+    "normalized_expression": "inverter_ac_output_connected = TRUE",
+    "requirement": "inverter_ac_output_connected = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "23698bf0-ad62-414d-b9db-9e18820fe7b7",
+    "name": "AI4CSM_WP_SCD2_1_28",
+    "normalized_expression": "hv_connection_realized = TRUE",
+    "requirement": "hv_connection_realized = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "3bf0e316-1d44-4fc1-8d01-328314705fd5",
+    "name": "AI4CSM_WP_SCD2_1_29",
+    "normalized_expression": "inverter_voltage_supply = 12",
+    "requirement": "inverter_voltage_supply = 12",
+    "document": "AI"
+  },
+  {
+    "id": "38e3ec78-5886-4369-b28b-f89f566544c3",
+    "name": "AI4CSM_WP_SCD2_1_30",
+    "normalized_expression": "can_communication_interfaces = 2",
+    "requirement": "can_communication_interfaces = 2",
+    "document": "AI"
+  },
+  {
+    "id": "0b1d319c-6997-455d-8d65-e53c1b234619",
+    "name": "AL4CSM_WP1_SCD2_1_31",
+    "normalized_expression": "control_board_included = TRUE",
+    "requirement": "control_board_included = TRUE",
+    "document": "AL"
+  },
+  {
+    "id": "2ade7143-2c6d-47a7-8959-bfc41c8296f2",
+    "name": "AL4CSM_WP1_SCD2_1_32",
+    "normalized_expression": "microcontroller_used = INFINEON_AURIX_3G_TC49X",
+    "requirement": "microcontroller_used = INFINEON_AURIX_3G_TC49X",
+    "document": "AL"
+  },
+  {
+    "id": "48f75cb3-db29-48c3-a586-ec84198d6b14",
+    "name": "AL4CSM_WP1_SCD2_1_33",
+    "normalized_expression": "gate_driver_board_included = TRUE",
+    "requirement": "gate_driver_board_included = TRUE",
+    "document": "AL"
+  },
+  {
+    "id": "063f7c33-479d-4ca6-9370-876b389d2882",
+    "name": "AL4CSM_WP1_SCD2_1_34",
+    "normalized_expression": "dc_voltage_measured = TRUE",
+    "requirement": "dc_voltage_measured = TRUE",
+    "document": "AL"
+  },
+  {
+    "id": "eb847927-fbcf-4028-ad14-dbe55f946ed6",
+    "name": "AI4CSM_WP1_SCD2_1_35",
+    "normalized_expression": "ac_phase_currents_measured AND ac_phase_currents_provided_to_microcontroller",
+    "requirement": "ac_phase_currents_measured AND ac_phase_currents_provided_to_microcontroller",
+    "document": "AI"
+  },
+  {
+    "id": "c4d32ceb-3e67-43f6-af2f-3ebe65c680ab",
+    "name": "AI4CSM_WP1_SCD2_1_36",
+    "normalized_expression": "temperature_internal_components_measured AND temperature_provided_to_microcontroller",
+    "requirement": "temperature_internal_components_measured AND temperature_provided_to_microcontroller",
+    "document": "AI"
+  },
+  {
+    "id": "342022d6-6453-4abb-809b-866b69d8f9da",
+    "name": "AI4CSM_WP1_SCD2_1_37",
+    "normalized_expression": "power_inverter_cooled_by_liquid_cooling_system AND coolant_provided_by_vehicle AND pressure_provided_by_vehicle",
+    "requirement": "power_inverter_cooled_by_liquid_cooling_system AND coolant_provided_by_vehicle AND pressure_provided_by_vehicle",
+    "document": "AI"
+  },
+  {
+    "id": "f1c7d3e4-42dd-40a9-b188-adc33b3f44cd",
+    "name": "AI4CSM_WP_SCD2_1_44",
+    "normalized_expression": "mcu_ensures_reliable_processing AND mcu_ensures_internal_data_integrity AND mcu_ensures_communication",
+    "requirement": "mcu_ensures_reliable_processing AND mcu_ensures_internal_data_integrity AND mcu_ensures_communication",
+    "document": "AI"
+  },
+  {
+    "id": "6b6db295-0261-4b7f-9609-68887c8e3772",
+    "name": "AI4CSM_WP_SCD2_1_45",
+    "normalized_expression": "mcu_provides_voltage_supervision AND mcu_provides_temperature_supervision AND mcu_provides_timing_supervision",
+    "requirement": "mcu_provides_voltage_supervision AND mcu_provides_temperature_supervision AND mcu_provides_timing_supervision",
+    "document": "AI"
+  },
+  {
+    "id": "19ab2e98-a789-4769-8759-b956da0a6b56",
+    "name": "AI4CSM_WP1_SCD2_1_48",
+    "normalized_expression": "short_circuit_detection_time < 30 AND speed >= 20 AND speed <= 100",
+    "requirement": "short_circuit_detection_time < 30 AND speed >= 20 AND speed <= 100",
+    "document": "AI"
+  },
+  {
+    "id": "9e31aa25-c1dd-49d2-bca9-3c06279348f4",
+    "name": "AI4CSM_WP1_SCD2_1_50",
+    "normalized_expression": "dedicated_microcontroller_core = TRUE",
+    "requirement": "dedicated_microcontroller_core = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "700f113f-c738-4933-be65-8a64e3048f5b",
+    "name": "AI4CSM_WP1_SCD2_1_51",
+    "normalized_expression": "inference_time < 5",
+    "requirement": "inference_time < 5",
+    "document": "AI"
+  },
+  {
+    "id": "cb1cab32-91c0-41bf-a7fb-56de10984138",
+    "name": "AI4CSM_WP1_SCD2_1_52",
+    "normalized_expression": "mechanical_sensor_available = TRUE",
+    "requirement": "mechanical_sensor_available = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "11d3fccd-a42e-404e-808e-95f41f66f186",
+    "name": "AI4CSM_WP1_SCD2_1_53",
+    "normalized_expression": "sensor_placement_sufficient_features = TRUE",
+    "requirement": "sensor_placement_sufficient_features = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "39d71515-4492-4a6e-9a47-ed272b373d0c",
+    "name": "AI4CSM_WP1_SCD2_1_2",
+    "normalized_expression": "risk_of_unseen_objects = MINIMIZED",
+    "requirement": "risk_of_unseen_objects = MINIMIZED",
+    "document": "AI"
+  },
+  {
+    "id": "7ea9d980-376e-4ea5-9487-5552d2bcd03b",
+    "name": "AI4CSM_WP1_SCD2_1_3",
+    "normalized_expression": "sensor_overlap > 50",
+    "requirement": "sensor_overlap > 50",
+    "document": "AI"
+  },
+  {
+    "id": "42403ecc-d984-48e7-9ee9-b8cbedccb977",
+    "name": "AI4CSM_WP_SCD2_1_4",
+    "normalized_expression": "power_consumption < 150",
+    "requirement": "power_consumption < 150",
+    "document": "AI"
+  },
+  {
+    "id": "0fe80499-6f12-4189-8359-d851c2bbd41c",
+    "name": "AI4CSM_WP_SCD2_1_5",
+    "normalized_expression": "display_size > 10",
+    "requirement": "display_size > 10",
+    "document": "AI"
+  },
+  {
+    "id": "0686f2fe-f172-484d-8049-c667b4f552a8",
+    "name": "AI4CSM_WP_SCD2_1_6",
+    "normalized_expression": "interface_throughput >= 1",
+    "requirement": "interface_throughput >= 1",
+    "document": "AI"
+  },
+  {
+    "id": "46d01b88-dd70-4234-8867-77b10fcf2140",
+    "name": "AI4CSM_WP_SCD2_1_7",
+    "normalized_expression": "power_supply_system = DEPLOYED",
+    "requirement": "power_supply_system = DEPLOYED",
+    "document": "AI"
+  },
+  {
+    "id": "fa578e38-81ed-46a8-984a-ff8016c62728",
+    "name": "AI4CSM_WP1_SCD2_1_21",
+    "normalized_expression": "operating_voltage >= 9 AND operating_voltage <= 16",
+    "requirement": "operating_voltage >= 9 AND operating_voltage <= 16",
+    "document": "AI"
+  },
+  {
+    "id": "e761fe94-ce7c-4d22-b0a3-341ef4143ac7",
+    "name": "AI4CSM_WP1_SCD2_1_22",
+    "normalized_expression": "power_consumption <= 5",
+    "requirement": "power_consumption <= 5",
+    "document": "AI"
+  },
+  {
+    "id": "a96abb64-7723-40d7-bde0-a7d4060b8bf4",
+    "name": "AI4CSM_WP1_SCD2_1_23",
+    "normalized_expression": "communication_interfaces = MATCH_HARDWARE_SETUP",
+    "requirement": "communication_interfaces = MATCH_HARDWARE_SETUP",
+    "document": "AI"
+  },
+  {
+    "id": "2db42a2e-85fd-45fa-a607-74d37f39ad2a",
+    "name": "AI4CSM_WP1_SCD2_1_24",
+    "normalized_expression": "operating_temperature >= -40 AND operating_temperature <= 85",
+    "requirement": "operating_temperature >= - 40 AND operating_temperature <= 85",
+    "document": "AI"
+  },
+  {
+    "id": "16ababdc-cfd7-43b3-b31d-4fee961443a9",
+    "name": "AI4CSM_WP1_SCD2_1_25",
+    "normalized_expression": "application_compatible_with_sw_framework = TRUE",
+    "requirement": "application_compatible_with_sw_framework = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "ce565c5a-4e97-485b-9e40-15eda75266c7",
+    "name": "AI4CSM_WP1_SCD2_1_9",
+    "normalized_expression": "external_data_sources_used = TRUE",
+    "requirement": "external_data_sources_used = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "54b2a08e-dbf3-4acb-9f67-dc5f38aec0d3",
+    "name": "AI4CSM_WP1_SCD2_1_10",
+    "normalized_expression": "sufficient_data_sets_provided = TRUE",
+    "requirement": "sufficient_data_sets_provided = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "6e0182b6-e844-427e-b558-7ec306a86d0b",
+    "name": "AI4CSM_WP1_SCD2_1_11",
+    "normalized_expression": "network_connection_frequency < 24",
+    "requirement": "network_connection_frequency < 24",
+    "document": "AI"
+  },
+  {
+    "id": "673e7805-1208-4b19-aadd-79b08c4e21c5",
+    "name": "AI4CSM_WP1_SCD2_1_12",
+    "normalized_expression": "data_privacy_preserved = TRUE",
+    "requirement": "data_privacy_preserved = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "05647b55-cb60-4bb1-b993-e74cf09caa0c",
+    "name": "AI4CSM_WP1_SCD2_1_13",
+    "normalized_expression": "ai_model_takes_speed = TRUE AND ai_model_takes_elevation_profile = TRUE AND ai_model_takes_distance = TRUE AND ai_model_returns_energy_consumption = TRUE",
+    "requirement": "ai_model_takes_speed = TRUE AND ai_model_takes_elevation_profile = TRUE AND ai_model_takes_distance = TRUE AND ai_model_returns_energy_consumption = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "ca0df302-2403-4f8c-ac07-368961768253",
+    "name": "AI4CSM_WP1_SCD2_1_14",
+    "normalized_expression": "energy_predictions_fast = TRUE",
+    "requirement": "energy_predictions_fast = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "9aa0db0b-4533-4b56-ab5d-d5fa846bff63",
+    "name": "AI4CSM_WP1_SCD2_1_15",
+    "normalized_expression": "energy_prediction_done_in_cloud = TRUE",
+    "requirement": "energy_prediction_done_in_cloud = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "aaf49c29-a296-49e0-bce4-0a173a86153c",
+    "name": "AI4CSM_WP1_SCD2_1_16",
+    "normalized_expression": "energy_consumption_model_accuracy_sufficient = TRUE",
+    "requirement": "energy_consumption_model_accuracy_sufficient = TRUE",
+    "document": "AI"
+  },
+  {
+    "id": "97c7a61d-374c-4fbc-924a-abb298b94d78",
+    "name": "AI4CSM_WP1_SCD2_1_17",
+    "normalized_expression": "federated_learning_system IMPLIES cope_with_asynchronous_training AND cope_with_update_periods",
+    "requirement": "federated_learning_system IMPLIES cope_with_asynchronous_training AND cope_with_update_periods",
+    "document": "AI"
+  },
+  {
+    "id": "1686e0de-ed07-46e1-9a3c-c6408b593df4",
+    "name": "AI4CSM_WP1_SCD2_1_18",
+    "normalized_expression": "federated_learning_system IMPLIES create_self_improving_generic_model AND find_balanced_solution",
+    "requirement": "federated_learning_system IMPLIES create_self_improving_generic_model AND find_balanced_solution",
+    "document": "AI"
+  },
+  {
+    "id": "0562160d-5ace-4fc8-b409-1b718b7cdd25",
+    "name": "AI4CSM_WP1_SCD2_1_19",
+    "normalized_expression": "ai_edge_platform IMPLIES enough_computing_power AND enough_storage_space",
+    "requirement": "ai_edge_platform IMPLIES enough_computing_power AND enough_storage_space",
+    "document": "AI"
+  },
+  {
+    "id": "8f413ec4-e4cf-451d-90f9-231b930b9222",
+    "name": "AI4CSM_WP1_SCD2_1_20",
+    "normalized_expression": "explainable_ai_methods IMPLIES applied_to_ai_model AND evaluated_on_ai_model",
+    "requirement": "explainable_ai_methods IMPLIES applied_to_ai_model AND evaluated_on_ai_model",
+    "document": "AI"
+  }
+]

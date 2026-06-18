@@ -1,0 +1,14 @@
+@startuml
+skinparam classAttributeIconSize 0
+' Auto-generated class diagram: Systems as classes; produced Observables as attributes
+class ACCUMULATOR {
+}
+class CHASSIS {
+}
+class DATA_BUS {
+}
+class ELECTRONIC_CONTROL_UNIT {
+}
+class STEERING_SYSTEM {
+}
+@enduml

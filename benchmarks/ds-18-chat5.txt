@@ -1,0 +1,37 @@
+
+=== Ground Truth Metadata ===
+- Summary:
+  Total number of observables in the text: 12
+  Total number of synonyms used in the text: 4
+  Consistency: Exactly one inconsistency injected.
+
+- Observables:
+  * Door opening angle
+  * Trunk volume
+  * Steering wheel torque
+  * Stopping distance
+  * Suspension deflection
+  * Vehicle curb weight
+  * Headlamp power consumption
+  * Infotainment display brightness
+  * Battery capacity
+  * Alternator output current
+  * Motor torque sensor value
+  * Airbag deployment time
+  * Following distance
+  * Route calculation time
+  * Wheel slip
+  * Speedometer refresh rate
+  * State of charge
+  * Lateral deviation correction torque
+
+- Synonyms:
+  * Steering wheel torque ↔ Motor torque sensor value (Nm vs Nmm form)
+  * Battery capacity ↔ Energy storage module state of charge
+  * Stopping distance ↔ Braking distance (implied in context across documents)
+  * Door opening angle ↔ Door swing (only appears once synonymized)
+
+- Inconsistencies:
+  * MRS-003 specifies: "The steering wheel torque shall not exceed 5 Nm."
+  * ERS-005 specifies: "The motor torque sensor shall measure up to 4800 Nmm (i.e., 4.8 Nm)."
+  Conflict: One requirement states ≤5 Nm while another implies ≥4.8 Nm measurable range; the system cannot satisfy both constraints without contradiction.

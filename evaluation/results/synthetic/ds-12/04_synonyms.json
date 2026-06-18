@@ -1,0 +1,34 @@
+[
+  [
+    "brake_force",
+    "brake_pedal_force"
+  ],
+  [
+    "accumulator_temperature",
+    "battery_pack_temperature"
+  ],
+  [
+    "clamping_load"
+  ],
+  [
+    "longitudinal_acceleration"
+  ],
+  [
+    "phase_current"
+  ],
+  [
+    "supply_voltage"
+  ],
+  [
+    "torque"
+  ],
+  [
+    "turning_angle"
+  ],
+  [
+    "vibration_level"
+  ],
+  [
+    "wheel_rotational_speed"
+  ]
+]

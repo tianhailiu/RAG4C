@@ -1,0 +1,38 @@
+
+=== Ground Truth Metadata ===
+- Summary:
+  A total number of observables in the text: 13
+  A total number of synonyms used in the text: 5
+  One inconsistency is injected.
+
+- Observables:
+  - Vehicle mass
+  - Braking distance
+  - Steering angle / Turning radius
+  - Trunk volume
+  - Ride height clearance
+  - Axle load
+  - Door opening force
+  - Battery voltage / Supply voltage
+  - Alternator output current
+  - Headlamp luminous intensity
+  - ECU power consumption
+  - Infotainment system power-on / Application boot-up time
+  - Motor controller efficiency
+  - Time gap
+  - Steering torque
+  - Vehicle speed / Velocity
+  - Fault codes logged
+  - Route recalculation time
+  - Road curvature radius
+
+- Synonyms:
+  - Steering angle ↔ Turning radius
+  - Vehicle speed ↔ Velocity
+  - Battery voltage ↔ Supply voltage
+  - Infotainment system power-on ↔ Application boot-up time
+  - Vehicle mass ↔ Axle load (contextual synonym for weight distribution)
+
+- Inconsistencies:
+  - Infotainment start-up requirement conflict:
+    ERS-005 specifies "power on in under 3 s after ignition signal", while SRS-003 specifies "boot-up time shall not exceed 5 s". These two requirements set contradictory bounds for the same observable (infotainment startup time).

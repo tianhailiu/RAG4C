@@ -1,0 +1,4 @@
+{
+  "brake_force": "brake_actuator_clamping_load",
+  "brake_pedal_force": "brake_actuator_clamping_load"
+}

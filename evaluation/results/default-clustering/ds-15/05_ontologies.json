@@ -1,0 +1,6 @@
+{
+  "brake_force": "brake_actuator_clamping_load",
+  "brake_pedal_force": "brake_actuator_clamping_load",
+  "wheel_speed_sensor_velocity": "wheel_rotational_speed",
+  "battery_pack_temperature": "accumulator_temperature"
+}

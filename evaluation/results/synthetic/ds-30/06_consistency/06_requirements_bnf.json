@@ -1,0 +1,205 @@
+[
+  {
+    "id": "dee6c01b-049e-466e-bb6c-7d99763f4627",
+    "name": "MRS-002",
+    "normalized_expression": "wheel_diameter <= 0.7",
+    "requirement": "wheel_diameter <= 0.7",
+    "document": "MRS"
+  },
+  {
+    "id": "f1c53635-5f05-4bc5-94d3-2b4e04c12d0d",
+    "name": "MRS-003",
+    "normalized_expression": "trunk_volume >= 450",
+    "requirement": "trunk_volume >= 450",
+    "document": "MRS"
+  },
+  {
+    "id": "a3fa7932-5358-4e4e-b01c-c2f18542a59f",
+    "name": "MRS-004",
+    "normalized_expression": "ground_clearance >= 150",
+    "requirement": "ground_clearance >= 150",
+    "document": "MRS"
+  },
+  {
+    "id": "384d7d2a-b714-48fa-a36e-ab2c42b6ee98",
+    "name": "MRS-005",
+    "normalized_expression": "door_opening_angle <= 65",
+    "requirement": "door_opening_angle <= 65",
+    "document": "MRS"
+  },
+  {
+    "id": "038f08ba-c8df-4663-bd15-a422891ed118",
+    "name": "MRS-006",
+    "normalized_expression": "steering_wheel_rotation <= 720",
+    "requirement": "steering_wheel_rotation <= 720",
+    "document": "MRS"
+  },
+  {
+    "id": "4a04115e-33d6-45bb-8a99-59d8d4d1b583",
+    "name": "MRS-007",
+    "normalized_expression": "load_capacity <= 550",
+    "requirement": "load_capacity <= 550",
+    "document": "MRS"
+  },
+  {
+    "id": "6577193f-1863-4702-a0fe-b7d354dca2b2",
+    "name": "MRS-008",
+    "normalized_expression": "windshield_thickness >= 4",
+    "requirement": "windshield_thickness >= 4",
+    "document": "MRS"
+  },
+  {
+    "id": "223ad3a4-946f-42e9-b2ae-9087c2041387",
+    "name": "MRS-009",
+    "normalized_expression": "roof_height >= 1.2",
+    "requirement": "roof_height >= 1.2",
+    "document": "MRS"
+  },
+  {
+    "id": "62e3f212-3918-4358-8fb5-1e68b37d2663",
+    "name": "MRS-010",
+    "normalized_expression": "braking_distance <= 42",
+    "requirement": "braking_distance <= 42",
+    "document": "MRS"
+  },
+  {
+    "id": "289b1dd1-16b0-48e9-bbb2-bd2201d88598",
+    "name": "ERS-001",
+    "normalized_expression": "battery_voltage >= 11.5 AND battery_voltage <= 14.5",
+    "requirement": "battery_voltage >= 11.5 AND battery_voltage <= 14.5",
+    "document": "ERS"
+  },
+  {
+    "id": "3cc2e9c9-502b-439d-99fc-2aa6dd0750df",
+    "name": "ERS-002",
+    "normalized_expression": "alternator_current_output <= 120",
+    "requirement": "alternator_current_output <= 120",
+    "document": "ERS"
+  },
+  {
+    "id": "4cf799c8-e0df-487f-9cc1-e7527641b13d",
+    "name": "ERS-003",
+    "normalized_expression": "headlamp_luminous_intensity >= 1200",
+    "requirement": "headlamp_luminous_intensity >= 1200",
+    "document": "ERS"
+  },
+  {
+    "id": "5ce3669b-918b-4859-8e44-58ef64bdc38a",
+    "name": "ERS-004",
+    "normalized_expression": "infotainment_display_brightness <= 500",
+    "requirement": "infotainment_display_brightness <= 500",
+    "document": "ERS"
+  },
+  {
+    "id": "4fd2f294-c1fd-419c-bc6c-4e709f6dbc89",
+    "name": "ERS-005",
+    "normalized_expression": "ecu_response_time < 10",
+    "requirement": "ecu_response_time < 10",
+    "document": "ERS"
+  },
+  {
+    "id": "8f35b5de-3cbd-43d1-8b01-d5415b598f6e",
+    "name": "ERS-006",
+    "normalized_expression": "sensor_sampling_rate >= 100",
+    "requirement": "sensor_sampling_rate >= 100",
+    "document": "ERS"
+  },
+  {
+    "id": "57137ca1-a5ce-43c9-8691-62d473792b95",
+    "name": "ERS-007",
+    "normalized_expression": "fuse_rating <= 30",
+    "requirement": "fuse_rating <= 30",
+    "document": "ERS"
+  },
+  {
+    "id": "c1d1a76f-ea8c-40d2-a7cd-bc8c57df6325",
+    "name": "ERS-008",
+    "normalized_expression": "can_bus_data_rate <= 1",
+    "requirement": "can_bus_data_rate <= 1",
+    "document": "ERS"
+  },
+  {
+    "id": "1bc420c5-f970-4252-a0bc-103a7938af91",
+    "name": "ERS-009",
+    "normalized_expression": "horn_sound_pressure_level >= 105",
+    "requirement": "horn_sound_pressure_level >= 105",
+    "document": "ERS"
+  },
+  {
+    "id": "583ffbc1-65c0-4233-8b00-2754289d4430",
+    "name": "ERS-010",
+    "normalized_expression": "li_ion_energy_storage_pack_capacity >= 40",
+    "requirement": "li_ion_energy_storage_pack_capacity >= 40",
+    "document": "ERS"
+  },
+  {
+    "id": "876a233f-9f4e-42ce-bbd6-917222b1dcd9",
+    "name": "SRS-001",
+    "normalized_expression": "adaptive_cruise_control_headway_time >= 2",
+    "requirement": "adaptive_cruise_control_headway_time >= 2",
+    "document": "SRS"
+  },
+  {
+    "id": "d5f41d2a-b1a0-4bbb-aa8a-b31c6da4915a",
+    "name": "SRS-002",
+    "normalized_expression": "navigation_route_recalculation_time <= 3",
+    "requirement": "navigation_route_recalculation_time <= 3",
+    "document": "SRS"
+  },
+  {
+    "id": "e67e87a0-cb79-485c-9313-e4df58908016",
+    "name": "SRS-003",
+    "normalized_expression": "lane_keeping_assist_speed >= 60 AND lane_keeping_assist_speed <= 180",
+    "requirement": "lane_keeping_assist_speed >= 60 AND lane_keeping_assist_speed <= 180",
+    "document": "SRS"
+  },
+  {
+    "id": "8ebac7f7-8c0a-4cdb-afba-5de89b184fb6",
+    "name": "SRS-004",
+    "normalized_expression": "voice_recognition_accuracy >= 90",
+    "requirement": "voice_recognition_accuracy >= 90",
+    "document": "SRS"
+  },
+  {
+    "id": "ef89bb0a-9dd3-4e17-a30e-c1eed48bc108",
+    "name": "SRS-005",
+    "normalized_expression": "diagnostic_trouble_code_logging_memory >= 2000",
+    "requirement": "diagnostic_trouble_code_logging_memory >= 2000",
+    "document": "SRS"
+  },
+  {
+    "id": "42651b76-1f7c-45a8-9123-3a0425bd9fe8",
+    "name": "SRS-006",
+    "normalized_expression": "over_the_air_update_size <= 500",
+    "requirement": "over_the_air_update_size <= 500",
+    "document": "SRS"
+  },
+  {
+    "id": "57cd9221-b8d2-49e6-bb7d-5fe1f124f929",
+    "name": "SRS-007",
+    "normalized_expression": "hmi_response_latency < 200",
+    "requirement": "hmi_response_latency < 200",
+    "document": "SRS"
+  },
+  {
+    "id": "1d7dd93b-a706-4413-ad6c-0fffc1422ba7",
+    "name": "SRS-008",
+    "normalized_expression": "collision_warning_system_trigger_distance = 20",
+    "requirement": "collision_warning_system_trigger_distance = 20",
+    "document": "SRS"
+  },
+  {
+    "id": "8caa4f08-f850-4947-b050-6e48638b9162",
+    "name": "SRS-009",
+    "normalized_expression": "regenerative_braking_control_deceleration >= 2",
+    "requirement": "regenerative_braking_control_deceleration >= 2",
+    "document": "SRS"
+  },
+  {
+    "id": "a5dbb9c4-cd48-4a9f-b87e-a54e7c815620",
+    "name": "SRS-010",
+    "normalized_expression": "autonomous_driving_function_velocity <= 140",
+    "requirement": "autonomous_driving_function_velocity <= 140",
+    "document": "SRS"
+  }
+]

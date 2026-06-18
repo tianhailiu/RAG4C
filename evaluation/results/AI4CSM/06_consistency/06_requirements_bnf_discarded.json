@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ef76b0a2-6f3a-4857-abd3-06b1a88022e9",
+    "name": "MRS-001",
+    "reason": "expression not BNF-normalized",
+    "witness": "The entity \"MRS-001\" is a sophisticated system designed to emulate human driver behavior through its ADAS (Advanced Driver Assistance Systems) function. It is equipped with a FOD (Foreign Object Detection) sensor that can detect objects in compliance with the SAE J2954 standard or when the object's temperature is below a specified limit. The system is capable of detecting crosswalks, which triggers a stop decision to ensure safety.\n\nMRS-001 features a deviation detection mechanism that, when activated, ensures data transfer and the collection of real-world data, enhancing its operational accuracy and reliability. The system is energy-efficient, with its energy consumption consistently below a predefined baseline, indicating its capability to operate effectively while conserving energy.\n\nIn terms of fault detection, MRS-001 is highly responsive, with the ability to detect motor short-circuit faults in under 30 seconds. In the event of an open transistor fault, the system ensures that the maximum current remains below the nominal maximum current, maintaining operational safety and integrity. Additionally, if a transistor fault occurs, the system ensures that the phase-to-phase voltage is not zero, preventing potential electrical issues.\n\nThe system is designed to perform overtaking maneuvers with high precision, relying on precise position estimation and accurate motion prediction to execute these actions safely and effectively. MRS-001 operates at a system voltage of 800 volts, although its voltage rating is capped at 650 volts, ensuring that it functions within safe electrical parameters.\n\nOverall, MRS-001 is a highly advanced and efficient system, capable of performing complex driving tasks while maintaining safety, energy efficiency, and fault tolerance."
+  },
+  {
+    "id": "dc2ac7d1-654a-4300-aeac-b6129880c3b2",
+    "name": "MRS-002",
+    "reason": "expression not BNF-normalized",
+    "witness": "The entity \"MRS-002\" is characterized by several advanced technical specifications and operational conditions. It features a charging power greater than 400, indicating a robust capability for energy intake. The system is designed to handle critical scenarios effectively, as it ensures that if critical scenarios are present, an analysis is performed to address them. This is complemented by its ability to manage crosswalk situations, which implies a reliable pedestrian detection system, enhancing safety in shared environments.\n\n\"MRS-002\" boasts a high data transfer rate, ensuring efficient communication and data handling. It is equipped with electromagnetic compatibility, which allows it to operate without interference from or to other electronic devices. The system's design includes a mechanism where a fetch-up request guarantees safe merging, likely improving its integration and interaction with other systems or vehicles.\n\nIn terms of electrical performance, \"MRS-002\" has a drain-source voltage that exceeds the nominal value or operates at a temperature above the nominal level, which can lead to an open transistor fault. However, it is equipped with a fault detection system that identifies transistor short-circuit faults in less time than the pulse-width modulation (PWM) period, ensuring quick response to potential issues. Additionally, if a transistor fault occurs and the gate voltage is greater than zero, the drain-source voltage will also be greater than zero, indicating a fail-safe mechanism.\n\nThe system's resistance (r_ds) is greater than that of silicon carbide (SiC) resistance (sic_r_ds), suggesting a specific design choice for its electrical components. Furthermore, \"MRS-002\" operates with a shared mobility latency time that is less than the baseline latency time, indicating superior performance in time-sensitive operations.\n\nFinally, \"MRS-002\" is capable of generating critical scenarios in virtual environments, as the presence of a virtual scenario implies the generation of critical scenarios. This capability likely supports advanced testing and simulation processes, ensuring the system's readiness for real-world applications. Overall, \"MRS-002\" is a highly capable and reliable system designed to perform efficiently in various demanding scenarios."
+  },
+  {
+    "id": "1de4183d-f553-4a8e-a852-a21b7bbebff7",
+    "name": "MRS-003",
+    "reason": "expression not BNF-normalized",
+    "witness": "The entity \"MRS-003\" is a system or device characterized by several operational and safety parameters. It is designed to function effectively within a wide range of ambient temperatures, specifically from -40 to 85 degrees Celsius. This broad temperature tolerance suggests that MRS-003 is suitable for use in diverse environmental conditions, from extremely cold to relatively hot climates.\n\nIn terms of electrical performance, MRS-003 maintains a phase output voltage that does not exceed 400 volts. This specification indicates the system's capacity to handle electrical loads within this voltage limit, ensuring safe and efficient operation under normal conditions.\n\nA critical safety feature of MRS-003 is its response to a transistor short circuit fault. In such scenarios, the system requires a reduction in dummy DC link voltage. This precautionary measure is likely implemented to prevent damage to the system and ensure continued operation or safe shutdown during fault conditions.\n\nThe scenario criticality for MRS-003 is rated as HIGH. This rating implies that the system operates in environments or under conditions where the consequences of failure could be significant. Therefore, MRS-003 is likely equipped with robust safety and reliability features to mitigate risks associated with high-criticality scenarios.\n\nAdditionally, MRS-003 boasts a sensor fault detection rate greater than 0.9. This high detection rate indicates that the system is highly proficient at identifying sensor faults, which is crucial for maintaining operational integrity and preventing potential failures. The ability to detect faults reliably ensures that MRS-003 can take corrective actions promptly, thereby enhancing its overall safety and reliability.\n\nIn summary, MRS-003 is a versatile and robust system designed to operate across a wide temperature range and maintain a phase output voltage of up to 400 volts. It incorporates critical safety features, such as voltage reduction during transistor short circuit faults, and is rated for high scenario criticality, indicating its suitability for high-stakes environments. Its high sensor fault detection rate further underscores its reliability and effectiveness in maintaining operational safety."
+  },
+  {
+    "id": "f5c3e06c-8b87-4d9e-b525-a4512754f925",
+    "name": "MRS-004",
+    "reason": "expression not BNF-normalized",
+    "witness": "The entity \"MRS-004\" is characterized by several operational parameters. Firstly, it operates with a common mode voltage that is less than zero, indicating a negative voltage level in its common mode operation. This could suggest a specific design choice or a potential issue that needs addressing, depending on the intended application of the system.\n\nAdditionally, \"MRS-004\" is currently functioning with power provided by a damaged subsystem that is less than or equal to half of its maximum power capacity. This indicates that the subsystem is not operating at full efficiency, possibly due to damage or malfunction, which could impact the overall performance and reliability of \"MRS-004.\"\n\nFurthermore, the vibration profile of \"MRS-004\" is maintained at a level less than or equal to 5. This suggests that the system is designed or currently operating with a relatively low level of vibration, which is often desirable in mechanical and electronic systems to reduce wear and tear, minimize noise, and ensure stability and longevity.\n\nOverall, \"MRS-004\" is operating under conditions that include a negative common mode voltage, reduced power output due to a damaged subsystem, and a controlled vibration profile. These factors together provide a comprehensive overview of the current state and operational characteristics of \"MRS-004.\""
+  },
+  {
+    "id": "346358bd-7ef7-4e17-8ff1-22e56bc06931",
+    "name": "MRS-005",
+    "reason": "expression not BNF-normalized",
+    "witness": "The entity \"MRS-005\" is characterized by several key features that define its performance and reliability. It is designed to achieve an inference time that is as short as possible, ensuring rapid processing and efficient operation. This makes it particularly suitable for applications where speed is critical. Additionally, \"MRS-005\" is engineered to have zero bearing currents, which enhances its durability and reduces the risk of electrical damage, thereby extending its operational lifespan. Furthermore, it boasts a protection class of IP67, indicating that it is highly resistant to dust and can withstand immersion in water up to a certain depth and duration. This level of protection makes \"MRS-005\" ideal for use in harsh environments where exposure to dust and moisture is a concern. Overall, \"MRS-005\" combines speed, durability, and robust protection, making it a reliable choice for demanding applications."
+  },
+  {
+    "id": "92ad46ce-b5c4-4708-a573-955d795a3082",
+    "name": "AI4CSM_WP1_SCD4.1_10",
+    "reason": "no normalized expression found",
+    "witness": "comparison_with_other_existing_methods"
+  },
+  {
+    "id": "7433b713-b6b6-4050-8e3c-21e26c88b9fa",
+    "name": "AI4CSM_WP_SCD4.2_2",
+    "reason": "no normalized expression found",
+    "witness": "MCU_supports_battery_management_applications"
+  },
+  {
+    "id": "06a8686b-243e-49ec-855e-3de7a814cdd3",
+    "name": "AI4CSM_WP1_SCD4.2_3",
+    "reason": "no normalized expression found",
+    "witness": "MCU_supports_PPU_for_AI_algorithms"
+  },
+  {
+    "id": "b8022600-0062-4683-8507-f38f9ce189ba",
+    "name": "AI4CSM_WP1_SCD4.3_2",
+    "reason": "no normalized expression found",
+    "witness": "temperature_sensor_interface_degradation_detected"
+  },
+  {
+    "id": "3304002b-e047-42ea-94d2-4ce84ebb0bcf",
+    "name": "AI4CSM_WP1_SCD4.3_3",
+    "reason": "no normalized expression found",
+    "witness": "temperature_sensor_drift_detected"
+  },
+  {
+    "id": "b43ae7c6-1f4d-44a5-b2e6-d7378224d86e",
+    "name": "AI4CSM_WP1_SCD4.3_4",
+    "reason": "no normalized expression found",
+    "witness": "device_fulfills_HV_safety_requirements"
+  },
+  {
+    "id": "f45260c4-9aa9-496d-ad59-de3c33de5cab",
+    "name": "A14CSM_WP1_SCD4.5_2",
+    "reason": "no normalized expression found",
+    "witness": "sensor_functional_under_external_magnetic_field_exposition"
+  },
+  {
+    "id": "1a9d7133-2df1-4047-90c8-3190589673ad",
+    "name": "AI4CSM_WP1_SCD4.5_3",
+    "reason": "no normalized expression found",
+    "witness": "sensor_design_free_of_blind_spots"
+  },
+  {
+    "id": "84eb67d4-8852-474c-97d1-daf4a2aa1566",
+    "name": "AI4CSM_WP1_SCD4.1_13",
+    "reason": "no normalized expression found",
+    "witness": "phase_based_control_algorithms_derive_motor_parameters_during_operation"
+  },
+  {
+    "id": "8d5d39b2-7014-4fc2-89d5-4afb1bff0b21",
+    "name": "AI4CSM_WP1_SCD4.1_14",
+    "reason": "no normalized expression found",
+    "witness": "phase_based_control_algorithms_generate_optimized_reference_current"
+  },
+  {
+    "id": "dc960ea9-22ab-44a3-9007-c5956300057f",
+    "name": "AI4CSM_WP1_SCD4.9_2",
+    "reason": "no normalized expression found",
+    "witness": "USAGE_CONDITIONS_OVER_TIME_REFLECTED"
+  },
+  {
+    "id": "11678759-f5a5-44e3-aca6-db31300ff8fc",
+    "name": "AI4CSM_WP1_SCD1.2_2",
+    "reason": "no normalized expression found",
+    "witness": "vehicle_obeys_all_traffic_rules_relevant_in_present_traffic_situation"
+  },
+  {
+    "id": "7cdfc986-e861-411e-9994-d2a2da841e87",
+    "name": "AI4CSM_WP1_SCD1.2_3",
+    "reason": "no normalized expression found",
+    "witness": "decision_making_module_provides_abstract_longitudinal_and_road_based_lateral_decisions"
+  },
+  {
+    "id": "cb6435a6-9ff9-49b5-99bf-9f1130a82085",
+    "name": "AI4CSM_WP1_SCD1.2_4",
+    "reason": "no normalized expression found",
+    "witness": "decision_making_module_provides_decision_for_safe_overtaking_of_slower_traffic_participants"
+  },
+  {
+    "id": "10171c9f-11b5-4152-b3ad-bad6649dc33f",
+    "name": "AI4CSM_WP1_SCD1.2_5",
+    "reason": "no normalized expression found",
+    "witness": "decision_making_module_provides_decision_for_fetch_up_of_customer_from_defined_zone"
+  },
+  {
+    "id": "9030f26d-8b88-4754-8c19-1ae62ca2eefb",
+    "name": "AI4CSM_WP1_SCD1.2_6",
+    "reason": "no normalized expression found",
+    "witness": "path_planning_module_provides_continuous_reference_path_representation"
+  },
+  {
+    "id": "38a30961-c2bc-4eb8-a27d-37d7fcd76c4a",
+    "name": "AI4CSM_WP1_SCD1.2.7",
+    "reason": "no normalized expression found",
+    "witness": "path_planning_module_computes_reference_path_of_minimum_length_defined_by_minimum_look_ahead_time"
+  },
+  {
+    "id": "baaf6130-953d-44fa-8fcb-cba15b9eb952",
+    "name": "AI4CSM_WP1_SCD1.2.8",
+    "reason": "no normalized expression found",
+    "witness": "path_planning_module_provides_reference_paths_with_limited_curvature"
+  },
+  {
+    "id": "e67fe5d1-054e-47ec-b13a-4ef85cbe2a4b",
+    "name": "AI4CSM_WP1_SCD1.2.9",
+    "reason": "no normalized expression found",
+    "witness": "planned_path_has_safety_distance_to_lane_borders_and_static_obstacles"
+  },
+  {
+    "id": "ddfdfdc2-66c4-4f8b-8ac2-3f7118ced250",
+    "name": "AI4CSM_WP1_SCD1.2_10",
+    "reason": "no normalized expression found",
+    "witness": "path_tracking_module_translates_reference_path_into_steering_commands"
+  },
+  {
+    "id": "39c649ff-e638-4fde-be0f-f9c3b7193ce1",
+    "name": "AI4CSM_WP1_SCD1.2_13",
+    "reason": "no normalized expression found",
+    "witness": "longitudinal_motion_module_translates_decision_into_pedal_positions"
+  },
+  {
+    "id": "8e559ea3-11a0-4ade-8811-4166950b8e6d",
+    "name": "AI4CSM_WP1_SCD2_1_38",
+    "reason": "no normalized expression found",
+    "witness": "power_inverter_enters_safe_state IF conditions_lead_to_uncontrolled_torque"
+  },
+  {
+    "id": "87c91ad6-2176-4ed8-a126-82e969e31f2e",
+    "name": "AI4CSM_WP1_SCD2_1_39",
+    "reason": "no normalized expression found",
+    "witness": "power_inverter_minimizes_risk_due_to_hv_faults"
+  },
+  {
+    "id": "997f7a61-b0aa-494c-9204-ea11bcb73821",
+    "name": "AI4CSM_WP1_SCD2_1_40",
+    "reason": "no normalized expression found",
+    "witness": "power_inverter_has_safety_functions_minimizing_risk_due_to_hv_faults"
+  },
+  {
+    "id": "b8411403-58b6-4b8d-923c-6adf4fdb3c0b",
+    "name": "AI4CSM_WP_SCD2_1_42",
+    "reason": "no normalized expression found",
+    "witness": "mcu_supports_traction_inverter_applications"
+  },
+  {
+    "id": "4f0a42f6-8e23-4cdd-9f96-1ef696773a82",
+    "name": "AI4CSM_WP_SCD2_1_43",
+    "reason": "no normalized expression found",
+    "witness": "mcu_supports_ppu_for_ai_algorithms"
+  },
+  {
+    "id": "35d8a79f-b866-42c8-b8bf-e5b0a80653b1",
+    "name": "AI4CSM_WP1_SCD2_1_46",
+    "reason": "no normalized expression found",
+    "witness": "mcu_supports_automotive_temperature_range_profiles"
+  },
+  {
+    "id": "9a84ec08-bb11-4279-ae91-720e28590b6b",
+    "name": "AI4CSM_WP1_SCD2_1_49",
+    "reason": "no normalized expression found",
+    "witness": "system_reacts_to_detected_fault"
+  }
+]

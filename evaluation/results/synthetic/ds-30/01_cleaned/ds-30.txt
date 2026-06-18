@@ -1,0 +1,92 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The vehicle curb weight shall not exceed 1500 kg.
+
+MRS-002
+Description: The maximum wheel diameter shall be 0.7 m.
+
+MRS-003
+Description: The minimum trunk volume shall be 450 L.
+
+MRS-004
+Description: The ground clearance shall be at least 150 mm.
+
+MRS-005
+Description: The maximum door opening angle shall be 65 deg.
+
+MRS-006
+Description: The steering wheel rotation shall not exceed 720 deg.
+
+MRS-007
+Description: The maximum load capacity shall be 550 kg.
+
+MRS-008
+Description: The minimum windshield thickness shall be 4 mm.
+
+MRS-009
+Description: The vehicle roof height shall be at least 1.2 m.
+
+MRS-010
+Description: The braking distance at 100 km/h shall not exceed 42 m.
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The battery voltage shall remain between 11.5 V and 14.5 V.
+
+ERS-002
+Description: The maximum alternator current output shall be 120 A.
+
+ERS-003
+Description: The headlamp luminous intensity shall be at least 1200 cd.
+
+ERS-004
+Description: The infotainment display brightness shall not exceed 500 cd/m2.
+
+ERS-005
+Description: The electronic control unit (ECU) response time shall be less than 10 ms.
+
+ERS-006
+Description: The sensor sampling rate shall be at least 100 Hz.
+
+ERS-007
+Description: The maximum fuse rating for the cabin circuit shall be 30 A.
+
+ERS-008
+Description: The CAN bus data rate shall not exceed 1 Mbps.
+
+ERS-009
+Description: The horn sound pressure level shall be at least 105 dB.
+
+ERS-010
+Description: The Li-ion energy storage pack capacity shall be at least 40 kWh.
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The adaptive cruise control shall maintain a headway time of at least 2 s.
+
+SRS-002
+Description: The navigation route recalculation time shall not exceed 3 s.
+
+SRS-003
+Description: The lane keeping assist shall operate between speeds of 60 km/h and 180 km/h.
+
+SRS-004
+Description: The voice recognition accuracy shall be at least 90 percent.
+
+SRS-005
+Description: The diagnostic trouble code logging memory shall support at least 2000 entries.
+
+SRS-006
+Description: The over-the-air update size shall not exceed 500 MB.
+
+SRS-007
+Description: The human–machine interface response latency shall be less than 200 ms.
+
+SRS-008
+Description: The collision warning system shall trigger at a relative distance of 20 m.
+
+SRS-009
+Description: The regenerative braking control shall provide a deceleration of at least 2 m/s2.
+
+SRS-010
+Description: The autonomous driving function shall operate up to a maximum velocity of 140 km/h.

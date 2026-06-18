@@ -1,0 +1,23 @@
+
+=== Ground Truth Metadata ===
+- Summary: 8 total observables; 8 synonyms; 1 inconsistency.
+- Observables:
+  - brake force
+  - steering angle
+  - vibration
+  - torque
+  - voltage
+  - temperature
+  - current
+  - acceleration
+- Synonyms:
+  - brake force: [force, clamping load]
+  - steering angle: [turning angle]
+  - vibration: [vibration levels]
+  - torque: [continuous torque, output shaft torque]
+  - voltage: [supply voltage]
+  - temperature: [battery pack temperature, accumulator temperature]
+  - current: [phase current]
+  - acceleration: [longitudinal acceleration]
+- Inconsistencies:
+  - Temperature inconsistency: ERS-003 limits battery pack temperature to ≤55 C, but SRS-003 allows accumulator temperature (synonym) up to 60 C. This creates a direct conflict between electronic and software requirements.

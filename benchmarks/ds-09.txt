@@ -1,0 +1,29 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The brake disc thickness shall be ≥ 25 mm.
+
+MRS-002
+Description: The steering column torque shall be ≤ 150 N.
+
+MRS-003
+Description: The chassis yield strength shall be ≥ 250 MPa.
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The braking rotor thickness shall be ≤ 20 mm.
+
+ERS-002
+Description: The accumulator voltage shall be ≥ 12 V.
+
+ERS-003
+Description: The electronic control unit clock frequency shall be = 200 MHz.
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The diagnostic response time shall be ≤ 50 ms.
+
+SRS-002
+Description: The data bus throughput shall be ≥ 100 Mbps.
+
+SRS-003
+Description: The ECU cycle time shall be ≤ 5 ms.

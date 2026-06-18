@@ -1,0 +1,35 @@
+
+=== Ground Truth Metadata ===
+- Summary: 10 total observables; 10 synonyms; 2 inconsistencies.
+- Observables:
+  - brake force
+  - steering angle
+  - vibration
+  - torque
+  - pressure
+  - voltage
+  - temperature
+  - current
+  - speed
+  - acceleration
+- Synonyms:
+  - brake force: [force, clamping load]
+  - steering angle: [turning angle]
+  - vibration: [vibration levels]
+  - torque: [continuous torque, output shaft torque]
+  - pressure: [line pressure]
+  - voltage: [supply voltage, bus voltage]
+  - temperature: [battery pack temperature, accumulator temperature]
+  - current: [phase current]
+  - speed: [wheel rotational speed, rotational velocity]
+  - acceleration: [longitudinal acceleration]
+- Inconsistencies:
+  1. **Brake force conflict:**
+     - MRS-001 specifies maximum 500 N force.
+     - ERS-001 requires at least 600 N clamping load (synonym).
+     - SRS-001 specifies maximum 550 N.
+     → These are contradictory.
+  2. **Voltage conflict:**
+     - ERS-002 requires nominal 400 V ±5 V (→ range 395–405 V).
+     - SRS-005 enforces nominal bus voltage of 410 V.
+     → Contradiction between electronic and software requirements.

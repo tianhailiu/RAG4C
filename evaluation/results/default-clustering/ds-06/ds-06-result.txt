@@ -1,0 +1,27 @@
+GROUND TRUTH:
+synonymGroups = [
+  [
+    brake disc thickness,
+    braking rotor thickness
+  ],
+  [
+    battery voltage
+  ],
+  [
+    diagnostic response time
+  ],
+  [
+    onboard communication bandwidth
+  ],
+  [
+    steering column torque
+  ]
+]
+
+PREDICTED (GraphRAG):
+synonymGroups = [
+  [
+    "brake_disc_thickness",
+    "mrs_001"
+  ]
+]

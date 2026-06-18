@@ -1,0 +1,38 @@
+=== Mechanical Requirements Specification (MRS) ===
+[MRS-001]
+Description: The brake pedal shall withstand a maximum force of 500 N without permanent deformation.
+
+[MRS-002]
+Description: The steering rack shall provide a turning angle of at least 30 deg at full lock.
+
+[MRS-003]
+Description: The engine mount shall sustain vibration levels up to 20 g without structural cracks.
+
+[MRS-004]
+Description: The transmission output shaft shall deliver a continuous torque of 300 Nm under normal load.
+
+=== Electronic Requirements Specification (ERS) ===
+[ERS-001]
+Description: The brake actuator shall deliver a peak clamping load of at least 600 N during emergency braking.
+
+[ERS-002]
+Description: The motor controller shall regulate the supply voltage to a nominal 400 V with ±5 V tolerance.
+
+[ERS-003]
+Description: The thermal management unit shall ensure battery pack temperature does not exceed 55 C.
+
+[ERS-004]
+Description: The inverter shall support a maximum phase current of 350 A without triggering protection.
+
+=== Software Requirements Specification (SRS) ===
+[SRS-001]
+Description: The braking control algorithm shall limit the brake force applied to a maximum of 550 N under normal operation.
+
+[SRS-002]
+Description: The vehicle dynamics module shall restrict wheel rotational speed to 2000 rpm during diagnostics.
+
+[SRS-003]
+Description: The power management software shall trigger a warning when accumulator temperature rises above 60 C.
+
+[SRS-004]
+Description: The driver assistance system shall limit longitudinal acceleration to 3 m/s^2 during adaptive cruise control.

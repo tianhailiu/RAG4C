@@ -1,0 +1,70 @@
+[
+  {
+    "name": "trunk_volume",
+    "description": "Usable storage space available in the vehicle's trunk."
+  },
+  {
+    "name": "steering_wheel_torque",
+    "description": "Torque applied by the lane keeping assist to the steering wheel."
+  },
+  {
+    "name": "stopping_distance",
+    "description": "Distance required for the vehicle to come to a complete stop."
+  },
+  {
+    "name": "suspension_deflection",
+    "description": "Vertical movement of the vehicle's suspension system."
+  },
+  {
+    "name": "vehicle_curb_weight",
+    "description": "Weight of the vehicle without passengers or cargo."
+  },
+  {
+    "name": "headlamp_power_consumption",
+    "description": "Power used by each headlamp unit."
+  },
+  {
+    "name": "infotainment_display_brightness",
+    "description": "Brightness level of the infotainment system's display."
+  },
+  {
+    "name": "battery_capacity",
+    "description": "Amount of charge the battery can store."
+  },
+  {
+    "name": "alternator_output_current",
+    "description": "Current output provided by the alternator."
+  },
+  {
+    "name": "motor_torque_sensor",
+    "description": "Maximum torque measurable by the motor torque sensor."
+  },
+  {
+    "name": "airbag_deployment_time",
+    "description": "Time taken for the airbag to deploy after crash detection."
+  },
+  {
+    "name": "following_distance",
+    "description": "Time gap maintained by adaptive cruise control from the vehicle ahead."
+  },
+  {
+    "name": "route_calculation_time",
+    "description": "Time taken by the navigation system to calculate a route."
+  },
+  {
+    "name": "wheel_slip",
+    "description": "Percentage of wheel slip detected by the traction control system."
+  },
+  {
+    "name": "speedometer_refresh_rate",
+    "description": "Interval at which the speedometer reading is updated."
+  },
+  {
+    "name": "state_of_charge",
+    "description": "Percentage of charge remaining in the energy storage module."
+  },
+  {
+    "name": "corrective_torque",
+    "description": "Torque applied by the lane keeping assist for correction."
+  }
+]

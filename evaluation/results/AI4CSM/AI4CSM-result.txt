@@ -1,0 +1,1988 @@
+GROUND TRUTH:
+observables = [
+"system voltage",
+"total system power",
+"driving range",
+"peak electrical power",
+"energy content",
+"ambient temperature",
+"vibration profile",
+"protection class",
+"over voltage tolerance",
+"under voltage tolerance",
+"ambient conditions",
+"coolant temperature",
+"coolant flow rate",
+"power inverter voltage supply",
+"inverter ac output connected",
+"hv connection realized",
+"inverter voltage supply",
+"can communication interfaces",
+"control board inclusion",
+"microcontroller used",
+"gate driver board inclusion",
+"dc link voltage measured",
+"environmental conditions",
+"rotor position sensor",
+"dc link voltage",
+"ac phase currents",
+"temperature",
+"t coolant",
+"instruction fetch requests",
+"data fetch requests",
+"vector instructions",
+"scalar value",
+"voltage waveform",
+"current waveform",
+"mechanical vibrations",
+"ann inference time",
+"fault detection time",
+"mcu supports ppu",
+"mcu provides voltage supervision",
+"mcu provides temperature supervision",
+"mcu provides timing supervision",
+"mcu supports temperature range profiles",
+"measured motor data frequency",
+"diagnostic system input frequency",
+"short circuit detection time",
+"speed",
+"fault detected",
+"control algorithm reaction",
+"visualization reaction",
+"dedicated microcontroller core",
+"inference time",
+"mechanical sensor availability",
+"sensor placement sufficient features",
+"field of view",
+"measurement range",
+"power consumption",
+"sensor overlap",
+"operating voltage",
+"interface throughput",
+"display size",
+"number of tof sensors",
+"risk of unseen objects",
+"operating temperature",
+"software compatibility",
+"elevation profile",
+"distance",
+"energy consumption",
+"auxiliary energy consumption",
+"weather data",
+"traffic information",
+"network connection",
+"current gps position",
+"state of charge",
+"temperature outside",
+"temperature inside",
+"temperature motor",
+"temperature battery",
+"acceleration",
+"energy consumption overall",
+"energy consumption comfort systems",
+"driving mode",
+"charging status",
+"street network map",
+"height data",
+"adas ad function behavior",
+"human driver behavior",
+"data transfer",
+"critical scenarios",
+"urban scenarios",
+"safety kpi",
+"efficiency kpi",
+"green deal kpi",
+"deviation detected",
+"critical scenario",
+"virtual scenario",
+"v2v v2x communication",
+"perceived environment",
+"maneuver intentions",
+"cloud information",
+"structured end to end learning",
+"semantic occupancy grid",
+"deviation detection",
+"real world data",
+"criticality enhancements",
+"diagnosis and analysis",
+"accurate position estimation",
+"accurate bounding box estimation",
+"accurate motion prediction",
+"pedestrian detected",
+"robo taxi stops",
+"sensor information",
+"cloud data",
+"cloud services",
+"object list",
+"ego motion states",
+"crosswalk detection",
+"fetch up request",
+"perception accuracy",
+"safety margin",
+"safety gap",
+"tracking accuracy",
+"virtual approval",
+"real world approval",
+"green deal objectives",
+"shared mobility latency",
+"traffic throughput",
+"shared mobility latency time",
+"route request",
+"ego vehicle signals",
+"demonstrator vehicle signals",
+"gps signal",
+"soc signal",
+"traffic volume",
+"weather conditions",
+"vehicle obeys minimum safety margin to observed bounding boxes of all obstacles",
+"vehicle obeys all traffic rules relevant in present traffic situation",
+"complete environment perception",
+"abstract longitudinal and road based lateral decisions",
+"reference path",
+"observed vehicle position",
+"nominal steering angles",
+"common data format",
+"longitudinal decision",
+"pedal position",
+"cell occupancy",
+"semantic label",
+"ground points",
+"semantic point cloud",
+"cell information accuracy",
+"ground detection accuracy",
+"mean intersection over union",
+"edge location support",
+"kubernetes cluster deployment",
+"cloud to edge support",
+"freedom from interference",
+"aurix interfaces",
+"ai code generation effectiveness",
+"aurix com board",
+"aurix tof board",
+"aurix radar board",
+"meta language",
+"communication parameter classification",
+"hv voltage",
+"rotor position",
+"voltage rating",
+"phase output voltage",
+"common mode voltage",
+"bearing currents",
+"torque ripple",
+"nvh",
+"phase to phase voltage",
+"drain source voltage",
+"gate voltage",
+"motor currents",
+"voltages",
+"actual motor position",
+"required currents",
+"pwm period",
+"output vector amplitude",
+"maximum power",
+"fcs mpc sampling period",
+"duty cycles",
+"switching frequency",
+"severity of detected inverter fault",
+"transistor fault flag",
+"motor interturn short circuit",
+"phase to phase short circuit",
+"power inverter transistor short circuit",
+"maximum current",
+"motor power",
+"success rate",
+"vibrations",
+"sound",
+"ultrasound",
+"powertrain output power",
+"powertrain output torque",
+"rotor speed",
+"torque",
+"dc voltage",
+"current",
+"phase current",
+"sensor address",
+"signal propagation time",
+"transmission security",
+"powertrain maximum power",
+"powertrain maximum torque",
+"time",
+"continuous power",
+"continuous torque",
+"powertrain hv safety",
+"powertrain single fault operation",
+"power loss",
+"transistor voltage",
+"transistor current",
+"rotor position sensor communication",
+"microcontroller type",
+"software functions",
+"inverter fault detection time",
+"stator fault detection",
+"detection time",
+"comparison with other existing methods",
+"increase detectability of electrical faults",
+"increase detectability of critical mechanical faults",
+"algorithm power efficiency compared to classical foc control algorithm",
+"execution time",
+"pwm sampling period",
+"5 gbit ethernet",
+"pci express",
+"can xl",
+"10base t1s ethernet",
+"torque accuracy",
+"efficiency",
+"thermal behavior",
+"cooling requirements",
+"short term overload capacity",
+"parameter drift",
+"sensor data",
+"route information",
+"battery current",
+"cell voltage",
+"state of health",
+"ntc thermistor",
+"temperature sensor",
+"measured battery current",
+"cell voltages",
+"temperatures",
+"temperature sensor anomaly",
+"temperature sensor interface degradation",
+"temperature sensor drift",
+"hv safety requirements",
+"power supply rails",
+"functional safety",
+"anomalies",
+"predictive maintenance",
+"voltage",
+"alternating magnetic field",
+"fod sensor",
+"object temperature",
+"temperature limit",
+"object detected by fod system",
+"magnetic field",
+"sensor layout",
+"electromagnetic properties",
+"sensor signal",
+"magnetic field strength",
+"electromagnetic field",
+"sensor susceptibility",
+"induced voltage peaks",
+"motor parameters",
+"detection accuracy",
+"reference current",
+"torque fluctuations",
+"phase currents",
+"motor control stability",
+"multivariate paths",
+"time dependent information",
+"order of stresses",
+"temperature change",
+"relative humidity",
+"operating time",
+"kind of load"
+]
+synonym groups = [
+  [
+    "hv_voltage",
+    "system_voltage"
+  ],
+  [
+    "ambient_temperature",
+    "temperature",
+    "temperature_battery",
+    "temperature_motor",
+    "temperature_sensor",
+    "temperatures"
+  ],
+  [
+    "rotor_position",
+    "rotor_position_measured"
+  ],
+  [
+    "phase_a_voltage",
+    "phase_output_voltage",
+    "phase_to_phase_voltage"
+  ],
+  [
+    "torque_fluctuations",
+    "torque_ripple"
+  ],
+  [
+    "t1_failure",
+    "t4_failure",
+    "transistor_failure"
+  ],
+  [
+    "pwm_switching_frequency",
+    "switching_frequency",
+    "switching_state"
+  ],
+  [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  [
+    "drain_source_voltage",
+    "vds"
+  ],
+  [
+    "t2_t5_gate_drivers",
+    "t3_t6_gate_drivers"
+  ],
+  [
+    "control_algorithm",
+    "control_algorithm_reacts",
+    "visualization_reacts"
+  ],
+  [
+    "overvoltage",
+    "overvoltage_tolerance",
+    "undervoltage_tolerance"
+  ],
+  [
+    "actual_motor_position",
+    "motor_currents",
+    "required_currents"
+  ],
+  [
+    "dc_link_voltage",
+    "dc_voltage_measured"
+  ],
+  [
+    "maximum_motor_power",
+    "peak_electrical_power",
+    "peak_power",
+    "powertrain_provides_maximum_power",
+    "powertrain_provides_maximum_torque",
+    "total_system_power"
+  ],
+  [
+    "electric_motor_rotor_continuous_power",
+    "electric_motor_rotor_continuous_speed",
+    "electric_motor_rotor_continuous_torque",
+    "electric_motor_rotor_power",
+    "electric_motor_rotor_speed",
+    "electric_motor_rotor_torque",
+    "rotor_speed"
+  ],
+  [
+    "ac_phase_currents",
+    "current",
+    "phase_current",
+    "phase_currents"
+  ],
+  [
+    "sensor_rx_data",
+    "sensor_tx_data"
+  ],
+  [
+    "continuous_power",
+    "continuous_torque"
+  ],
+  [
+    "dc_voltage",
+    "transistor_current",
+    "transistor_voltage"
+  ],
+  [
+    "microcontroller_type",
+    "microcontroller_used"
+  ],
+  [
+    "detection_time",
+    "short_circuit_detection_time",
+    "stator_fault_detection_time"
+  ],
+  [
+    "motor_faults",
+    "stator_faults"
+  ],
+  [
+    "dynamic_mechanical_quantities",
+    "mechanical_acoustical_quantities",
+    "mechanical_sensor_available",
+    "mechanical_vibrations"
+  ],
+  [
+    "drivetrain_efficiency",
+    "efficiency"
+  ],
+  [
+    "cell_voltage",
+    "cell_voltages"
+  ],
+  [
+    "hv_faults",
+    "hv_safety"
+  ],
+  [
+    "sensor_coverage",
+    "sensor_overlap"
+  ],
+  [
+    "operating_temperature",
+    "temperature_limit"
+  ],
+  [
+    "application_compatibility",
+    "electromagnetic_compatibility",
+    "emc"
+  ],
+  [
+    "relative_humidity",
+    "temperature_change"
+  ],
+  [
+    "adas_ad_function_behavior",
+    "deviations_detected",
+    "human_driver_behavior"
+  ],
+  [
+    "critical_scenarios",
+    "defined_target_scenarios"
+  ],
+  [
+    "cloud_information",
+    "cloud_to_edge_communication_support"
+  ],
+  [
+    "accurate_estimation_of_bounding_boxes",
+    "accurate_estimation_of_position",
+    "accurate_estimation_of_predicted_motions"
+  ],
+  [
+    "crosswalk_detection",
+    "reliable_detection_of_crosswalk",
+    "reliable_detection_of_pedestrians"
+  ],
+  [
+    "ambient_conditions",
+    "surrounding_environment"
+  ],
+  [
+    "auxiliary_energy_consumption",
+    "energy_consumption",
+    "energy_consumption_comfort_systems",
+    "energy_consumption_composition",
+    "energy_consumption_overall",
+    "energy_content",
+    "energy_simulation_explainability_module",
+    "overall_energy_consumption"
+  ],
+  [
+    "charging_status",
+    "state_of_charge"
+  ],
+  [
+    "demonstrator_vehicle_signals",
+    "ego_vehicle_signals"
+  ],
+  [
+    "ground_points_detection_accuracy",
+    "ground_points_output"
+  ],
+  [
+    "aurix_com_board_support",
+    "aurix_radar_board_support",
+    "aurix_tof_board_support"
+  ],
+  [
+    "meta_language_for_communication",
+    "meta_language_support"
+  ],
+  [
+    "communication_parameter_classification",
+    "communication_parameters_classification"
+  ],
+  [
+    "energy_optimized_route_energy_efficiency",
+    "energy_optimized_route_time",
+    "speed",
+    "speed_optimized_route_energy_efficiency",
+    "time_optimized_route_time"
+  ],
+  [
+    "memory",
+    "specified_amount"
+  ],
+  [
+    "bandwidth",
+    "defined_bandwidth"
+  ],
+  [
+    "defined_requests",
+    "requests_per_minute"
+  ],
+  [
+    "current_gps_position",
+    "gps_position",
+    "gps_positions"
+  ],
+  [
+    "acceleration",
+    "current_acceleration",
+    "current_speed"
+  ],
+  [
+    "dynamic_traffic_participants",
+    "realistic_traffic_simulation",
+    "simulate_traffic_participants"
+  ],
+  [
+    "energy_simulation_parameters",
+    "interface_to_energy_simulation"
+  ],
+  [
+    "interface_to_eqc",
+    "interface_to_virtual_vehicle_car"
+  ],
+  [
+    "inverter_voltage_supply",
+    "power_inverter_voltage_supply"
+  ],
+  [
+    "can_communication_interfaces",
+    "can_interfaces"
+  ],
+  [
+    "control_board_included",
+    "gate_driver_board_included"
+  ],
+  [
+    "data_fetch_requests",
+    "instruction_fetch_requests"
+  ],
+  [
+    "current_waveform",
+    "voltage_waveform"
+  ],
+  [
+    "power_consumption",
+    "system_power_consumption"
+  ],
+  [
+    "temperature_inside",
+    "temperature_outside"
+  ],
+  [
+    "battery_current",
+    "maximum_current"
+  ],
+  [
+    "cell_information_accuracy",
+    "perception_accuracy"
+  ],
+  [
+    "diagnostic_system_input_frequency",
+    "measured_motor_data_frequency"
+  ],
+  [
+    "height",
+    "height_data"
+  ],
+  [
+    "increase_detectability",
+    "object_detectability"
+  ],
+  [
+    "magnetic_field",
+    "rotating_magnetic_field_generation"
+  ],
+  [
+    "open_failure_probability",
+    "short_circuit_probability"
+  ],
+  [
+    "operating_voltage",
+    "voltage"
+  ],
+  [
+    "response_time_route_service",
+    "route_distance"
+  ],
+  [
+    "stress_parameters",
+    "usage_parameters"
+  ],
+  [
+    "temperature_sensor_anomaly",
+    "temperature_sensor_drift",
+    "temperature_sensor_interface_degradation"
+  ],
+  [
+    "accuracy_of_energy_consumption_model"
+  ],
+  [
+    "ai_code_generation_effectiveness"
+  ],
+  [
+    "algorithm_power_efficiency"
+  ],
+  [
+    "altitudes"
+  ],
+  [
+    "anomalies"
+  ],
+  [
+    "aurix_interfaces_provision"
+  ],
+  [
+    "bearing_current"
+  ],
+  [
+    "characteristic_impedance"
+  ],
+  [
+    "classical_foc_control_algorithm"
+  ],
+  [
+    "common_mode_voltage"
+  ],
+  [
+    "communication_data_flow_simulation"
+  ],
+  [
+    "communication_interface"
+  ],
+  [
+    "confirm_diagnostic_results"
+  ],
+  [
+    "cooling_requirements"
+  ],
+  [
+    "data_collection_process_initiated"
+  ],
+  [
+    "data_privacy"
+  ],
+  [
+    "data_sources"
+  ],
+  [
+    "data_transfer"
+  ],
+  [
+    "dedicated_microcontroller_core"
+  ],
+  [
+    "defined_multiple"
+  ],
+  [
+    "defined_users"
+  ],
+  [
+    "display_modes"
+  ],
+  [
+    "display_size"
+  ],
+  [
+    "distance"
+  ],
+  [
+    "drag_rolling_resistance_values"
+  ],
+  [
+    "driving_mode"
+  ],
+  [
+    "driving_range"
+  ],
+  [
+    "duration"
+  ],
+  [
+    "edge_location_support"
+  ],
+  [
+    "ego_motion_states"
+  ],
+  [
+    "elevation_profile"
+  ],
+  [
+    "energy_calculation_in_cloud"
+  ],
+  [
+    "evaluation_metrics"
+  ],
+  [
+    "execution_time"
+  ],
+  [
+    "fast_energy_calculation"
+  ],
+  [
+    "fault_detected"
+  ],
+  [
+    "fetch_up_request"
+  ],
+  [
+    "field_of_view"
+  ],
+  [
+    "field_usage_data"
+  ],
+  [
+    "field_weakening_speed"
+  ],
+  [
+    "flow_rate"
+  ],
+  [
+    "foreign_object"
+  ],
+  [
+    "gate_voltage"
+  ],
+  [
+    "gps_signal"
+  ],
+  [
+    "high_speed_interface"
+  ],
+  [
+    "hv_connection_realized"
+  ],
+  [
+    "inference_time"
+  ],
+  [
+    "influence_factors"
+  ],
+  [
+    "inverter_ac_output_connected"
+  ],
+  [
+    "inverter_fault_detection_methods_proposed"
+  ],
+  [
+    "kind_of_load"
+  ],
+  [
+    "laboratory_data"
+  ],
+  [
+    "load_current_steps"
+  ],
+  [
+    "longitudinal_decision"
+  ],
+  [
+    "longitudinal_displacement_error"
+  ],
+  [
+    "maneuver_intentions"
+  ],
+  [
+    "mean_intersection_over_union"
+  ],
+  [
+    "measurement_range"
+  ],
+  [
+    "min_velocity_for_recuperation"
+  ],
+  [
+    "mixed_reality_use_case"
+  ],
+  [
+    "model_parameters_protected"
+  ],
+  [
+    "motor_control_stability"
+  ],
+  [
+    "network_connection"
+  ],
+  [
+    "node_supports_kubernetes"
+  ],
+  [
+    "ntc_thermistor"
+  ],
+  [
+    "nvh"
+  ],
+  [
+    "object_detected"
+  ],
+  [
+    "object_list"
+  ],
+  [
+    "object_temperature"
+  ],
+  [
+    "occupancy_grid_output"
+  ],
+  [
+    "open_charge_map"
+  ],
+  [
+    "operating_time"
+  ],
+  [
+    "output_current"
+  ],
+  [
+    "output_vector_amplitude"
+  ],
+  [
+    "pedal_position"
+  ],
+  [
+    "perceived_environment"
+  ],
+  [
+    "phase_operation"
+  ],
+  [
+    "power_loss"
+  ],
+  [
+    "predictive_maintenance"
+  ],
+  [
+    "protection_class"
+  ],
+  [
+    "pwm_signal"
+  ],
+  [
+    "route_information"
+  ],
+  [
+    "route_request"
+  ],
+  [
+    "safety_margin"
+  ],
+  [
+    "safety_time_range"
+  ],
+  [
+    "scalability"
+  ],
+  [
+    "semantic_point_cloud_output"
+  ],
+  [
+    "sensing_components"
+  ],
+  [
+    "sensor_address"
+  ],
+  [
+    "sensor_data"
+  ],
+  [
+    "sensor_placement_sufficient_features"
+  ],
+  [
+    "sensor_signal"
+  ],
+  [
+    "sensor_susceptibility"
+  ],
+  [
+    "separation_of_criticality_levels"
+  ],
+  [
+    "shared_mobility_latency_time"
+  ],
+  [
+    "soc_signal"
+  ],
+  [
+    "software_functions_include"
+  ],
+  [
+    "street_network_map"
+  ],
+  [
+    "thermal_behavior"
+  ],
+  [
+    "thermal_contact"
+  ],
+  [
+    "throughput"
+  ],
+  [
+    "torque"
+  ],
+  [
+    "torque_accuracy"
+  ],
+  [
+    "traffic_information"
+  ],
+  [
+    "training_data"
+  ],
+  [
+    "uncontrolled_torque"
+  ],
+  [
+    "usb3_interface"
+  ],
+  [
+    "vector_instructions"
+  ],
+  [
+    "vehicle_launch_time"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "velocities"
+  ],
+  [
+    "vibration_profile"
+  ],
+  [
+    "voltage_fluctuations"
+  ],
+  [
+    "voltage_rating"
+  ],
+  [
+    "voltages"
+  ],
+  [
+    "weather_data"
+  ],
+  [
+    "wheel_radius_transmission_ratio"
+  ]
+]
+
+PREDICTED (RAG4C):
+observables = [
+"system voltage",
+"total system power",
+"driving range",
+"peak electrical power",
+"energy content",
+"ambient temperature",
+"vibration profile",
+"protection class",
+"over voltage tolerance",
+"under voltage tolerance",
+"ambient conditions",
+"coolant temperature",
+"coolant flow rate",
+"power inverter voltage supply",
+"inverter ac output connected",
+"hv connection realized",
+"inverter voltage supply",
+"can communication interfaces",
+"control board inclusion",
+"microcontroller used",
+"gate driver board inclusion",
+"dc link voltage measured",
+"environmental conditions",
+"rotor position sensor",
+"dc link voltage",
+"ac phase currents",
+"temperature",
+"t coolant",
+"instruction fetch requests",
+"data fetch requests",
+"vector instructions",
+"scalar value",
+"voltage waveform",
+"current waveform",
+"mechanical vibrations",
+"ann inference time",
+"fault detection time",
+"mcu supports ppu",
+"mcu provides voltage supervision",
+"mcu provides temperature supervision",
+"mcu provides timing supervision",
+"mcu supports temperature range profiles",
+"measured motor data frequency",
+"diagnostic system input frequency",
+"short circuit detection time",
+"speed",
+"fault detected",
+"control algorithm reaction",
+"visualization reaction",
+"dedicated microcontroller core",
+"inference time",
+"mechanical sensor availability",
+"sensor placement sufficient features",
+"field of view",
+"measurement range",
+"power consumption",
+"sensor overlap",
+"operating voltage",
+"interface throughput",
+"display size",
+"number of tof sensors",
+"risk of unseen objects",
+"operating temperature",
+"software compatibility",
+"elevation profile",
+"distance",
+"energy consumption",
+"auxiliary energy consumption",
+"weather data",
+"traffic information",
+"network connection",
+"current gps position",
+"state of charge",
+"temperature outside",
+"temperature inside",
+"temperature motor",
+"temperature battery",
+"acceleration",
+"energy consumption overall",
+"energy consumption comfort systems",
+"driving mode",
+"charging status",
+"street network map",
+"height data",
+"adas ad function behavior",
+"human driver behavior",
+"data transfer",
+"critical scenarios",
+"urban scenarios",
+"safety kpi",
+"efficiency kpi",
+"green deal kpi",
+"deviation detected",
+"critical scenario",
+"virtual scenario",
+"v2v v2x communication",
+"perceived environment",
+"maneuver intentions",
+"cloud information",
+"structured end to end learning",
+"semantic occupancy grid",
+"deviation detection",
+"real world data",
+"criticality enhancements",
+"diagnosis and analysis",
+"accurate position estimation",
+"accurate bounding box estimation",
+"accurate motion prediction",
+"pedestrian detected",
+"robo taxi stops",
+"sensor information",
+"cloud data",
+"cloud services",
+"object list",
+"ego motion states",
+"crosswalk detection",
+"fetch up request",
+"perception accuracy",
+"safety margin",
+"safety gap",
+"tracking accuracy",
+"virtual approval",
+"real world approval",
+"green deal objectives",
+"shared mobility latency",
+"traffic throughput",
+"shared mobility latency time",
+"route request",
+"ego vehicle signals",
+"demonstrator vehicle signals",
+"gps signal",
+"soc signal",
+"traffic volume",
+"weather conditions",
+"vehicle obeys minimum safety margin to observed bounding boxes of all obstacles",
+"vehicle obeys all traffic rules relevant in present traffic situation",
+"complete environment perception",
+"abstract longitudinal and road based lateral decisions",
+"reference path",
+"observed vehicle position",
+"nominal steering angles",
+"common data format",
+"longitudinal decision",
+"pedal position",
+"cell occupancy",
+"semantic label",
+"ground points",
+"semantic point cloud",
+"cell information accuracy",
+"ground detection accuracy",
+"mean intersection over union",
+"edge location support",
+"kubernetes cluster deployment",
+"cloud to edge support",
+"freedom from interference",
+"aurix interfaces",
+"ai code generation effectiveness",
+"aurix com board",
+"aurix tof board",
+"aurix radar board",
+"meta language",
+"communication parameter classification",
+"hv voltage",
+"rotor position",
+"voltage rating",
+"phase output voltage",
+"common mode voltage",
+"bearing currents",
+"torque ripple",
+"nvh",
+"phase to phase voltage",
+"drain source voltage",
+"gate voltage",
+"motor currents",
+"voltages",
+"actual motor position",
+"required currents",
+"pwm period",
+"output vector amplitude",
+"maximum power",
+"fcs mpc sampling period",
+"duty cycles",
+"switching frequency",
+"severity of detected inverter fault",
+"transistor fault flag",
+"motor interturn short circuit",
+"phase to phase short circuit",
+"power inverter transistor short circuit",
+"maximum current",
+"motor power",
+"success rate",
+"vibrations",
+"sound",
+"ultrasound",
+"powertrain output power",
+"powertrain output torque",
+"rotor speed",
+"torque",
+"dc voltage",
+"current",
+"phase current",
+"sensor address",
+"signal propagation time",
+"transmission security",
+"powertrain maximum power",
+"powertrain maximum torque",
+"time",
+"continuous power",
+"continuous torque",
+"powertrain hv safety",
+"powertrain single fault operation",
+"power loss",
+"transistor voltage",
+"transistor current",
+"rotor position sensor communication",
+"microcontroller type",
+"software functions",
+"inverter fault detection time",
+"stator fault detection",
+"detection time",
+"comparison with other existing methods",
+"increase detectability of electrical faults",
+"increase detectability of critical mechanical faults",
+"algorithm power efficiency compared to classical foc control algorithm",
+"execution time",
+"pwm sampling period",
+"5 gbit ethernet",
+"pci express",
+"can xl",
+"10base t1s ethernet",
+"torque accuracy",
+"efficiency",
+"thermal behavior",
+"cooling requirements",
+"short term overload capacity",
+"parameter drift",
+"sensor data",
+"route information",
+"battery current",
+"cell voltage",
+"state of health",
+"ntc thermistor",
+"temperature sensor",
+"measured battery current",
+"cell voltages",
+"temperatures",
+"temperature sensor anomaly",
+"temperature sensor interface degradation",
+"temperature sensor drift",
+"hv safety requirements",
+"power supply rails",
+"functional safety",
+"anomalies",
+"predictive maintenance",
+"voltage",
+"alternating magnetic field",
+"fod sensor",
+"object temperature",
+"temperature limit",
+"object detected by fod system",
+"magnetic field",
+"sensor layout",
+"electromagnetic properties",
+"sensor signal",
+"magnetic field strength",
+"electromagnetic field",
+"sensor susceptibility",
+"induced voltage peaks",
+"motor parameters",
+"detection accuracy",
+"reference current",
+"torque fluctuations",
+"phase currents",
+"motor control stability",
+"multivariate paths",
+"time dependent information",
+"order of stresses",
+"temperature change",
+"relative humidity",
+"operating time",
+"kind of load"
+]
+synonym_groups = [
+  [
+    "hv voltage",
+    "system voltage"
+  ],
+  [
+    "motor power",
+    "peak electrical power",
+    "powertrain maximum power",
+    "powertrain maximum torque",
+    "powertrain output power",
+    "powertrain output torque",
+    "total system power"
+  ],
+  [
+    "ambient temperature",
+    "temperature battery",
+    "temperature inside",
+    "temperature motor",
+    "temperature outside"
+  ],
+  [
+    "over voltage tolerance",
+    "under voltage tolerance"
+  ],
+  [
+    "ambient conditions",
+    "environmental conditions"
+  ],
+  [
+    "coolant flow rate",
+    "coolant temperature",
+    "t coolant"
+  ],
+  [
+    "inverter voltage supply",
+    "power inverter voltage supply"
+  ],
+  [
+    "control board inclusion",
+    "gate driver board inclusion"
+  ],
+  [
+    "microcontroller type",
+    "microcontroller used"
+  ],
+  [
+    "dc link voltage",
+    "dc link voltage measured",
+    "drain source voltage",
+    "voltage"
+  ],
+  [
+    "rotor position",
+    "rotor position sensor",
+    "rotor position sensor communication",
+    "rotor speed",
+    "speed"
+  ],
+  [
+    "ac phase currents",
+    "motor currents",
+    "phase current",
+    "phase currents"
+  ],
+  [
+    "data fetch requests",
+    "instruction fetch requests"
+  ],
+  [
+    "current waveform",
+    "voltage waveform"
+  ],
+  [
+    "mechanical sensor availability",
+    "mechanical vibrations",
+    "vibrations"
+  ],
+  [
+    "ann inference time",
+    "inference time"
+  ],
+  [
+    "detection time",
+    "fault detection time",
+    "short circuit detection time"
+  ],
+  [
+    "mcu provides temperature supervision",
+    "mcu provides timing supervision",
+    "mcu provides voltage supervision"
+  ],
+  [
+    "field of view",
+    "sensor overlap"
+  ],
+  [
+    "operating temperature",
+    "operating voltage"
+  ],
+  [
+    "distance",
+    "elevation profile"
+  ],
+  [
+    "auxiliary energy consumption",
+    "energy consumption",
+    "energy consumption comfort systems",
+    "energy consumption overall"
+  ],
+  [
+    "actual motor position",
+    "current gps position",
+    "observed vehicle position"
+  ],
+  [
+    "soc signal",
+    "state of charge"
+  ],
+  [
+    "adas ad function behavior",
+    "deviation detected",
+    "deviation detection",
+    "human driver behavior"
+  ],
+  [
+    "critical scenario",
+    "critical scenarios",
+    "criticality enhancements"
+  ],
+  [
+    "efficiency kpi",
+    "green deal kpi",
+    "safety kpi"
+  ],
+  [
+    "complete environment perception",
+    "perceived environment"
+  ],
+  [
+    "cloud information",
+    "cloud to edge support"
+  ],
+  [
+    "accurate bounding box estimation",
+    "accurate motion prediction",
+    "accurate position estimation"
+  ],
+  [
+    "sensor data",
+    "sensor information"
+  ],
+  [
+    "cloud data",
+    "cloud services"
+  ],
+  [
+    "safety gap",
+    "safety margin"
+  ],
+  [
+    "real world approval",
+    "virtual approval"
+  ],
+  [
+    "shared mobility latency",
+    "shared mobility latency time"
+  ],
+  [
+    "demonstrator vehicle signals",
+    "ego vehicle signals"
+  ],
+  [
+    "vehicle obeys all traffic rules relevant in present traffic situation",
+    "vehicle obeys minimum safety margin to observed bounding boxes of all obstacles"
+  ],
+  [
+    "abstract longitudinal and road based lateral decisions",
+    "longitudinal decision"
+  ],
+  [
+    "detection accuracy",
+    "ground detection accuracy"
+  ],
+  [
+    "aurix com board",
+    "aurix interfaces",
+    "aurix radar board",
+    "aurix tof board"
+  ],
+  [
+    "phase output voltage",
+    "phase to phase voltage"
+  ],
+  [
+    "torque accuracy",
+    "torque fluctuations",
+    "torque ripple"
+  ],
+  [
+    "reference current",
+    "required currents"
+  ],
+  [
+    "execution time",
+    "pwm period",
+    "pwm sampling period"
+  ],
+  [
+    "maximum current",
+    "maximum power"
+  ],
+  [
+    "inverter fault detection time",
+    "severity of detected inverter fault"
+  ],
+  [
+    "motor interturn short circuit",
+    "phase to phase short circuit",
+    "power inverter transistor short circuit"
+  ],
+  [
+    "sound",
+    "ultrasound"
+  ],
+  [
+    "continuous power",
+    "continuous torque"
+  ],
+  [
+    "hv safety requirements",
+    "powertrain hv safety"
+  ],
+  [
+    "transistor current",
+    "transistor voltage"
+  ],
+  [
+    "increase detectability of critical mechanical faults",
+    "increase detectability of electrical faults"
+  ],
+  [
+    "10base t1s ethernet",
+    "5 gbit ethernet",
+    "pci express"
+  ],
+  [
+    "parameter drift",
+    "temperature sensor anomaly",
+    "temperature sensor drift"
+  ],
+  [
+    "battery current",
+    "measured battery current"
+  ],
+  [
+    "cell voltage",
+    "cell voltages"
+  ],
+  [
+    "temperature sensor",
+    "temperatures"
+  ],
+  [
+    "alternating magnetic field",
+    "electromagnetic field",
+    "magnetic field"
+  ],
+  [
+    "fod sensor",
+    "sensor layout",
+    "sensor signal"
+  ],
+  [
+    "object detected by fod system",
+    "object temperature",
+    "temperature limit"
+  ],
+  [
+    "control algorithm reaction",
+    "visualization reaction"
+  ],
+  [
+    "diagnostic system input frequency",
+    "measured motor data frequency"
+  ],
+  [
+    "mcu supports ppu",
+    "mcu supports temperature range profiles"
+  ],
+  [
+    "semantic occupancy grid",
+    "semantic point cloud"
+  ],
+  [
+    "acceleration"
+  ],
+  [
+    "ai code generation effectiveness"
+  ],
+  [
+    "algorithm power efficiency compared to classical foc control algorithm"
+  ],
+  [
+    "anomalies"
+  ],
+  [
+    "bearing currents"
+  ],
+  [
+    "can communication interfaces"
+  ],
+  [
+    "can xl"
+  ],
+  [
+    "cell information accuracy"
+  ],
+  [
+    "cell occupancy"
+  ],
+  [
+    "charging status"
+  ],
+  [
+    "common data format"
+  ],
+  [
+    "common mode voltage"
+  ],
+  [
+    "communication parameter classification"
+  ],
+  [
+    "comparison with other existing methods"
+  ],
+  [
+    "cooling requirements"
+  ],
+  [
+    "crosswalk detection"
+  ],
+  [
+    "current"
+  ],
+  [
+    "data transfer"
+  ],
+  [
+    "dc voltage"
+  ],
+  [
+    "dedicated microcontroller core"
+  ],
+  [
+    "diagnosis and analysis"
+  ],
+  [
+    "display size"
+  ],
+  [
+    "driving mode"
+  ],
+  [
+    "driving range"
+  ],
+  [
+    "duty cycles"
+  ],
+  [
+    "edge location support"
+  ],
+  [
+    "efficiency"
+  ],
+  [
+    "ego motion states"
+  ],
+  [
+    "electromagnetic properties"
+  ],
+  [
+    "energy content"
+  ],
+  [
+    "fault detected"
+  ],
+  [
+    "fcs mpc sampling period"
+  ],
+  [
+    "fetch up request"
+  ],
+  [
+    "freedom from interference"
+  ],
+  [
+    "functional safety"
+  ],
+  [
+    "gate voltage"
+  ],
+  [
+    "gps signal"
+  ],
+  [
+    "green deal objectives"
+  ],
+  [
+    "ground points"
+  ],
+  [
+    "height data"
+  ],
+  [
+    "hv connection realized"
+  ],
+  [
+    "induced voltage peaks"
+  ],
+  [
+    "interface throughput"
+  ],
+  [
+    "inverter ac output connected"
+  ],
+  [
+    "kind of load"
+  ],
+  [
+    "kubernetes cluster deployment"
+  ],
+  [
+    "magnetic field strength"
+  ],
+  [
+    "maneuver intentions"
+  ],
+  [
+    "mean intersection over union"
+  ],
+  [
+    "measurement range"
+  ],
+  [
+    "meta language"
+  ],
+  [
+    "motor control stability"
+  ],
+  [
+    "motor parameters"
+  ],
+  [
+    "multivariate paths"
+  ],
+  [
+    "network connection"
+  ],
+  [
+    "nominal steering angles"
+  ],
+  [
+    "ntc thermistor"
+  ],
+  [
+    "number of tof sensors"
+  ],
+  [
+    "nvh"
+  ],
+  [
+    "object list"
+  ],
+  [
+    "operating time"
+  ],
+  [
+    "order of stresses"
+  ],
+  [
+    "output vector amplitude"
+  ],
+  [
+    "pedal position"
+  ],
+  [
+    "pedestrian detected"
+  ],
+  [
+    "perception accuracy"
+  ],
+  [
+    "power consumption"
+  ],
+  [
+    "power loss"
+  ],
+  [
+    "power supply rails"
+  ],
+  [
+    "powertrain single fault operation"
+  ],
+  [
+    "predictive maintenance"
+  ],
+  [
+    "protection class"
+  ],
+  [
+    "real world data"
+  ],
+  [
+    "reference path"
+  ],
+  [
+    "relative humidity"
+  ],
+  [
+    "risk of unseen objects"
+  ],
+  [
+    "robo taxi stops"
+  ],
+  [
+    "route information"
+  ],
+  [
+    "route request"
+  ],
+  [
+    "scalar value"
+  ],
+  [
+    "semantic label"
+  ],
+  [
+    "sensor address"
+  ],
+  [
+    "sensor placement sufficient features"
+  ],
+  [
+    "sensor susceptibility"
+  ],
+  [
+    "short term overload capacity"
+  ],
+  [
+    "signal propagation time"
+  ],
+  [
+    "software compatibility"
+  ],
+  [
+    "software functions"
+  ],
+  [
+    "state of health"
+  ],
+  [
+    "stator fault detection"
+  ],
+  [
+    "street network map"
+  ],
+  [
+    "structured end to end learning"
+  ],
+  [
+    "success rate"
+  ],
+  [
+    "switching frequency"
+  ],
+  [
+    "temperature"
+  ],
+  [
+    "temperature change"
+  ],
+  [
+    "temperature sensor interface degradation"
+  ],
+  [
+    "thermal behavior"
+  ],
+  [
+    "time"
+  ],
+  [
+    "time dependent information"
+  ],
+  [
+    "torque"
+  ],
+  [
+    "tracking accuracy"
+  ],
+  [
+    "traffic information"
+  ],
+  [
+    "traffic throughput"
+  ],
+  [
+    "traffic volume"
+  ],
+  [
+    "transistor fault flag"
+  ],
+  [
+    "transmission security"
+  ],
+  [
+    "urban scenarios"
+  ],
+  [
+    "v2v v2x communication"
+  ],
+  [
+    "vector instructions"
+  ],
+  [
+    "vibration profile"
+  ],
+  [
+    "virtual scenario"
+  ],
+  [
+    "voltage rating"
+  ],
+  [
+    "voltages"
+  ],
+  [
+    "weather conditions"
+  ],
+  [
+    "weather data"
+  ]
+]
+
+PREDICTED (ChatGPT):
+observables = ['ADAS/AD function availability-Simulation', 'Signal availability-Demonstrator Vehicle', 'Deviation Detection (Passive Testing)-Simulation',
+'Deviation Detection (Passive Testing)-Demonstrator Vehicle', 'Data Collection Buffering', 'AD function-minimum safety margin', 'AD function-traffic rules',
+'Decision making-IO interface', 'Decision making-overtaking feature', 'Path planning-minimum look-ahead time', 'Path planning-maximum curvature',
+'Path planning-minimum safety margin', 'Path tracking-IO interface', 'Path tracking-accuracy', 'Path tracking-steering comfort', 'Longitudinal motion-IO interfaces',
+'Occupancy grid-output interface', 'Ground segmentation-accuracy', 'Availability of Standard Platform on Edge Locations',
+'Architectural support for Cloud to Edge communication', 'Mixed Criticality Functionality', 'Memory constraints', 'Minimum Bandwidth to cloud',
+'Min possible requests per minute', 'Scalability', 'Display Modes', 'Interface to EQC', 'Interface to Virtual Vehicle Car', 'Data sources',
+'Dynamic traffic participants', 'Static obstacles', 'Road structure', 'Driving area', 'Highway driving', 'Urban driving', 'Traffic participants',
+'Autonomous emergency braking (AEB)', 'Adaptive cruise control (ACC)', 'Automated lane keeping (ALKS)', 'Fallback trigger', 'Automated and reliable data transfer',
+'Reduced data transfer and storage', 'Virtual scenario equivalence', 'Open-source and standardized formats', 'Concrete test-case generation',
+'Sampling strategies', 'Critical scenarios generated', 'Feature coverage guarantees', 'Perception accuracy of ground segmentation and occupancy grid',
+'Mean Intersection over Union (mIoU)', 'Precision', 'Recall', 'F1-score', 'Safety (minimum safety margin and minimum safety gap)', 'Compliance to traffic rules',
+'Trustworthiness/acceptance', 'Performance (tracking accuracy)', 'Comfort (launch time, planned path curvature)', 'CO2 and time-optimized routes',
+'Shared mobility latency time', 'Traffic throughput increase', 'HV supply', 'HV AC output', 'HV connectors', 'LV supply', 'CAN Communication', 'Control board',
+'Microcontroller', 'Gate-driver board', 'DC voltage measurement', 'AC phase current measurement', 'Temperature measurements', 'Liquid cooling system',
+'Safe states', 'HV safety design', 'HV safety functions', 'System Integration', 'Traction inverter application', 'PPU support for AI algorithms',
+'Processing, data integrity, communication', 'Voltage, temperature, timing supervision', 'Temperature range profiles', 'Output characteristics (motor peak power)',
+'Output characteristics (motor continuous power)', 'HV (800 V) power supply', 'LV (12 V) power supply', 'Cooling system (pump and heat exchanger)',
+'Battery simulator voltage rating', 'Torque capability', 'Speed capability', 'Phase currents measurement', 'GPHSSI sensor update rate', 'Deterministic signal transmission',
+'Signal propagation time', 'Transmission security (ASIL-D)', 'Synchronization mechanism (up to 8 sensors)', 'Unique sensor address', 'Data consistency check',
+'Overvoltage protection', 'Reverse polarity protection', 'Supply ratings (-18V ... +24V)', 'Fault detection (transistor short-circuit)',
+'Fault detection time (<30 ms for motor short-circuit faults)', 'Inference time (<5 ms)', 'Sensor trustworthiness reporting',
+'Critical internal sensing components fault detection success rate (>90%)', 'Vibration sensing', 'Acoustic sensing', 'Ultrasound sensing', 'mIoU',
+'1-score', 'CO2', 'CO_2', 'DC-link voltage', 'phase current', 'voltage', 'current', 'temperature', 'pressure', 'coolant', 'flow rate', 'latency',
+'launch time', 'tracking accuracy', 'planned path curvature', 'safety gap', 'safety margin', 'traffic throughput', 'bandwidth', '800 V voltage supply', '12V voltage supply'
+]
+synonym_groups = [
+['Deviation Detection (Passive Testing)-Simulation', 'Deviation Detection (Passive Testing)-Demonstrator Vehicle'],
+['mIoU', 'Mean Intersection over Union (mIoU)'],
+['F1-score', '1-score'],
+['CO2', 'CO_2'],
+['HV supply', '800 V voltage supply'],
+['LV supply', '12V voltage supply'],
+['DC voltage measurement', 'DC-link voltage'],
+['AC phase current measurement', 'phase current'],
+['Temperature measurements', 'temperature'],
+['Minimum Bandwidth to cloud', 'bandwidth'],
+['AD function-minimum safety margin', 'safety margin'],
+]
+
+PREDICTED (Gemini):
+observables = ["gps position", "state of charge", "temperature", "current speed", "current acceleration", "energy consumption", "driving mode",
+"charging status", "voltage", "current", "power", "driving range", "flow rate of coolant", "ambient temperature", "vibration profile",
+"rotor position", "switching frequency", "torque ripple", "drain-source resistance", "drain-source voltage", "gate voltage", "leakage currents",
+"bearing currents", "latency time", "traffic throughput"]
+synonym_groups = [
+["gps position", "Trace of location"],
+["state of charge", "SOC", "energy of the HV-battery"],
+["temperature", "motor temperature", "outside temperature", "inside temperature", "ambient temperature", "coolant temperature"],
+["current speed", "speed"],
+["current acceleration", "acceleration"],
+["energy consumption", "energy prediction", "power consumption"],
+["driving mode", "driving status"],
+["charging status", "charging rate", "charging power"],
+["voltage", "HV voltage", "system voltage", "DC-link voltage", "common-mode voltage", "overvoltage", "undervoltage", "phase-to-phase voltage"],
+["current", "HV current", "charging currents", "output current", "drain current", "gate currents", "leakage currents", "bearing currents"],
+["power", "peak electrical power", "total system power", "continuous power", "limited power"],
+["driving range", "range"],
+["flow rate of coolant", "coolant flow"],
+["vibration profile", "mechanical stress", "shocks and vibration", "NVH"],
+["rotor position", "rotor angle"],
+["switching frequency", "PWM switching frequency"],
+["torque ripple", "torque fluctuations"],
+["drain-source resistance", "RDS"],
+["drain-source voltage", "VDS"],
+["gate voltage", "control voltage"],
+["latency time", "shared mobility latency time"],
+["traffic throughput", "traffic flow"]
+]
+
+TASK:
+Compute precision, recall, and F1-score for observables and synonym groups.
+
+
+Timing summary (seconds):
+  01_cleaning: 0.008
+  02_vector_space: 517.217
+  03_observable: 0.012
+  04_synonym: 5.761
+  05_ontology: 0.000
+  06_consistency: 0.047
+  08_visualization: 2.310
+  total: 525.365
+Pipeline completed.
+Processed 3 files
+Total cleaned text length: 200171 chars
+Outputs written under: output
+
+status: unsat
+unsat-core: AI_AI4CSM_WP1_SCD4_1_4

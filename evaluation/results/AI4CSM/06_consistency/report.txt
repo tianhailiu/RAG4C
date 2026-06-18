@@ -1,0 +1,652 @@
+status: sat
+model:
+(
+;; universe for Enum:
+;;   Enum!val!0 Enum!val!1 Enum!val!2 Enum!val!3
+;; -----------
+;; definitions for universe elements:
+(declare-fun Enum!val!0 () Enum)
+(declare-fun Enum!val!1 () Enum)
+(declare-fun Enum!val!2 () Enum)
+(declare-fun Enum!val!3 () Enum)
+;; cardinality constraint:
+(forall ((x Enum))
+(or (= x Enum!val!0)
+(= x Enum!val!1)
+(= x Enum!val!2)
+(= x Enum!val!3)))
+;; -----------
+(define-fun ego_vehicle_signals_accessible () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_1_9 () Bool
+(<= motor_fault_detection_time 30.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_14 () Bool
+(> energy_predictions_fast 0.0))
+(define-fun current_sensor () Real
+3.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_13 () Bool
+(and (> ai_model_takes_speed 0.0) (= ai_model_takes_elevation_profile TRUE)))
+(define-fun demonstrator_vehicle_signals_accessible () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_1_2 () Bool
+(> powertrain_fulfills_hv_safety_requirements 0.0))
+(define-fun AI_AI4CSM_WP1_SCD4_1_3 () Bool
+(or (> single_fault_inverter 0.0) (<= single_fault_motor 50.0)))
+(define-fun AI_AI4CSM_WP_SCD2_1_6 () Bool
+(>= interface_throughput 1.0))
+(define-fun temperature_sensor_anomaly_detected () Real
+17.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_15 () Bool
+(<= vehicle_launch_time REASONABLE_TIME))
+(define-fun AI_AI4CSM_WP1_SCD1_3_9 () Bool
+(>= requests_per_minute defined_time_frame))
+(define-fun time_optimized_route_time () Real
+25.0)
+(define-fun data_conversion_format () Real
+36.0)
+(define-fun MAX_ERROR () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD4_1_7 () Bool
+(and (= SOFTWARE_FUNCTIONS_INCLUDE MULTIPHASE_MOTOR_CONTROL)
+(> DIAGNOSTICS 0.0)))
+(define-fun AI_AI4CSM_WP1_SCD1_3_16 () Bool
+(= traffic_simulation YES))
+(define-fun ac_phase_currents () Real
+7.0)
+(define-fun powertrain_output_power () Real
+10.0)
+(define-fun AL_AL4CSM_WP1_SCD2_1_32 () Real
+microcontroller_used)
+(define-fun AL_AL4CSM_WP1_SCD2_1_33 () Bool
+(> gate_driver_board_included 0.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_19 () Bool
+(=> (> ai_edge_platform 0.0) (> enough_computing_power 0.0)))
+(define-fun energy_consumption () Real
+34.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_20 () Bool
+(> occupancy_grid_accuracy 80.0))
+(define-fun continuous_torque () Real
+10.0)
+(define-fun state_of_charge () Real
+26.0)
+(define-fun AI_AI4CSM_WP1_SCD4_1_6 () Bool
+(= MICROCONTROLLER_TYPE INFINEON_AURIX_3G_TC49X))
+(define-fun ADAS_AD_function_integrateability () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD1_1_11 () Bool
+(> critical_virtual_testcase_parameters_identified 0.0))
+(define-fun gate_driver_board_included () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP_SCD2_1_7 () Bool
+(= power_supply_system DEPLOYED))
+(define-fun mcu_provides_voltage_supervision () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD1_2_23 () Bool
+(>= semantic_occupancy_grid_miou MIN_MIOU))
+(define-fun AI_AI4CSM_WP1_SCD1_1_3 () Bool
+(> ADAS_AD_function_integrateability 0.0))
+(define-fun AI_AI4CSM_WP1_SCD1_2_22 () Bool
+(>= semantic_point_cloud_miou MIN_MIOU))
+(define-fun AI_AI4CSM_WP1_SCD2_1_48 () Bool
+(and (< short_circuit_detection_time 30.0) (>= speed 20.0)))
+(define-fun AI_AI4CSM_WP1_SCD4_6_2 () Bool
+(> detection_accuracy 90.0))
+(define-fun SOFTWARE_FUNCTIONS_INCLUDE () Enum
+Enum!val!3)
+(define-fun classical_foc_control_algorithm () Real
+(- (/ 3.0 10.0)))
+(define-fun MIN_ACCURACY () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD1_3_8 () Bool
+(>= bandwidth defined_bandwidth))
+(define-fun pmic_detects_anomalies_in_board () Real
+(/ 3.0 10.0))
+(define-fun power_consumption () Real
+0.0)
+(define-fun temperature_provided_to_microcontroller () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_23 () Bool
+(= communication_interfaces MATCH_HARDWARE_SETUP))
+(define-fun anomalies_in_board () Real
+18.0)
+(define-fun communication_interfaces () Real
+2.0)
+(define-fun operating_voltage () Real
+9.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_11 () Bool
+(< network_connection_frequency 24.0))
+(define-fun inference_time () Real
+0.0)
+(define-fun detectability_of_electrical_faults () Real
+13.0)
+(define-fun energy_consumption_model_accuracy_sufficient () Real
+(/ 3.0 10.0))
+(define-fun occupancy_grid_accuracy () Real
+(/ 803.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_2_5 () Bool
+(> ppu_executes_nn 0.0))
+(define-fun ppu_executes_nn () Real
+(/ 3.0 10.0))
+(define-fun traffic_simulation () Real
+45.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_6 () Bool
+(> deviation_detection_simulation 0.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_37 () Bool
+(and (> power_inverter_cooled_by_liquid_cooling_system 0.0)
+(> coolant_provided_by_vehicle 0.0)))
+(define-fun crosswalk_handling () Real
+22.0)
+(define-fun COMMUNICATION_INTERFACE () Enum
+Enum!val!1)
+(define-fun deviation_detection_simulation () Real
+(/ 3.0 10.0))
+(define-fun freedom_from_interferences () Real
+(/ 3.0 10.0))
+(define-fun control_board_included () Real
+(/ 3.0 10.0))
+(define-fun phase_to_phase_voltage () Real
+5.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_26 () Bool
+(> freedom_from_interferences 0.0))
+(define-fun rotor_position_sensor () Real
+(/ 3.0 10.0))
+(define-fun crosswalk_detection () Real
+22.0)
+(define-fun application_compatible_with_sw_framework () Real
+(/ 3.0 10.0))
+(define-fun path_planning_module_provides_continuous_reference_path_representation () Real
+24.0)
+(define-fun can () Real
+2.0)
+(define-fun inverter_ac_output_connected () Real
+(/ 3.0 10.0))
+(define-fun OSI () Real
+36.0)
+(define-fun phase_currents () Real
+7.0)
+(define-fun short_circuit_detection_time () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_20 () Bool
+(=> (> explainable_ai_methods 0.0) (> applied_to_ai_model 0.0)))
+(define-fun defined_number_of_users () Real
+0.0)
+(define-fun maximum_current () Real
+15.0)
+(define-fun can_communication_interfaces () Real
+2.0)
+(define-fun sufficient_data_sets_provided () Real
+(/ 3.0 10.0))
+(define-fun temperature_sensor_drift () Real
+17.0)
+(define-fun sw_supports_ml_framework () Real
+(/ 3.0 10.0))
+(define-fun voltage_rating () Real
+650.0)
+(define-fun mcu_ensures_reliable_processing () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP_SCD2_1_44 () Bool
+(and (> mcu_ensures_reliable_processing 0.0)
+(> mcu_ensures_internal_data_integrity 0.0)))
+(define-fun inverter_voltage_supply () Real
+12.0)
+(define-fun max_distance () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_3 () Bool
+(> sensor_overlap 50.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_53 () Bool
+(> sensor_placement_sufficient_features 0.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_36 () Bool
+(and (> temperature_internal_components_measured 0.0)
+(> temperature_provided_to_microcontroller 0.0)))
+(define-fun AI_AI4CSM_WP_SCD2_1_30 () Bool
+(= can_communication_interfaces 2.0))
+(define-fun phase_output_voltage () Real
+5.0)
+(define-fun energy_optimized_route_time () Real
+25.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_17 () Bool
+(or (= occupancy_grid_output OCCUPIED) (= occupancy_grid_output FREE)))
+(define-fun ground_segmentation_accuracy () Real
+0.0)
+(define-fun data_buffer_implemented () Real
+(/ 3.0 10.0))
+(define-fun MINIMIZED () Real
+46.0)
+(define-fun transistor_voltage () Real
+650.0)
+(define-fun AI_AI4CSM_WP1_SCD4_1_11 () Bool
+(and (> increase_detectability_of_electrical_faults 0.0)
+(> increase_detectability_of_critical_mechanical_faults 0.0)))
+(define-fun energy_predictions_fast () Real
+(/ 3.0 10.0))
+(define-fun mcu_ensures_internal_data_integrity () Real
+(/ 3.0 10.0))
+(define-fun common_mode_voltage () Real
+5.0)
+(define-fun AI_AI4CSM_WP_SCD2_1_5 () Bool
+(> display_size 10.0))
+(define-fun algorithm_power_efficiency () Real
+0.0)
+(define-fun decision_making_module_provides_abstract_longitudinal_and_road_based_lateral_decisions () Real
+23.0)
+(define-fun hv_voltage_sensor () Real
+3.0)
+(define-fun display_size () Real
+(/ 103.0 10.0))
+(define-fun cope_with_asynchronous_training () Real
+(/ 3.0 10.0))
+(define-fun temperature () Real
+8.0)
+(define-fun current_waveform () Real
+28.0)
+(define-fun mcu_provides_temperature_supervision () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP_SCD2_1_28 () Bool
+(> hv_connection_realized 0.0))
+(define-fun defined_time_frame () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_12 () Bool
+(> data_privacy_preserved 0.0))
+(define-fun iso26262_compliance () Real
+29.0)
+(define-fun AL_AL4CSM_WP1_SCD2_1_34 () Bool
+(> dc_voltage_measured 0.0))
+(define-fun A_A14CSM_WP_SCD1_1_12 () Bool
+(> common_data_format_agreed 0.0))
+(define-fun anomalies_in_device () Real
+18.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_9 () Bool
+(> external_data_sources_used 0.0))
+(define-fun motor_current () Real
+7.0)
+(define-fun AI_AI4CSM_WP1_SCD4_1_4 () Bool
+(and (= transistor_voltage 650.0) (= TRANSISTOR_TYPE GAN_EMODE)))
+(define-fun adas_ad_function_integrateability () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP_SCD2_1_45 () Bool
+(and (> mcu_provides_voltage_supervision 0.0)
+(> mcu_provides_temperature_supervision 0.0)))
+(define-fun temperature_sensor_drift_detected () Real
+17.0)
+(define-fun critical_virtual_testcase_parameters_identified () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_2_7 () Bool
+(> sw_supports_matlab_simulink 0.0))
+(define-fun torque_accuracy () Real
+14.0)
+(define-fun MULTIPHASE_MOTOR_CONTROL () Enum
+Enum!val!3)
+(define-fun FREE () Real
+(/ 803.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD1_2_12 () Bool
+(< path_tracking_module_provides_steering_command_deviation (/ 3.0 10.0)))
+(define-fun AI_AI4CSM_WP1_SCD2_1_50 () Bool
+(> dedicated_microcontroller_core 0.0))
+(define-fun torque_fluctuations () Real
+14.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_35 () Bool
+(and (> ac_phase_currents_measured 0.0)
+(> ac_phase_currents_provided_to_microcontroller 0.0)))
+(define-fun cell_voltage () Real
+16.0)
+(define-fun increase_detectability_of_critical_mechanical_faults () Real
+(/ 3.0 10.0))
+(define-fun network_connection_frequency () Real
+0.0)
+(define-fun AI_AI4CSM_WP_SCD2_1_27 () Bool
+(> inverter_ac_output_connected 0.0))
+(define-fun maximum_motor_power () Real
+10.0)
+(define-fun sensor_placement_sufficient_features () Real
+(/ 3.0 10.0))
+(define-fun increase_detectability_of_electrical_faults () Real
+(/ 3.0 10.0))
+(define-fun motor_speed () Real
+11.0)
+(define-fun gate_voltage () Real
+6.0)
+(define-fun dc_link_voltage () Real
+(/ 3.0 10.0))
+(define-fun scalability () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD4_1_8 () Bool
+(or (<= inverter_fault_detection_time 100.0)
+(<= inverter_fault_detection_time 50.0)))
+(define-fun AI_AI4CSM_WP1_SCD2_1_15 () Bool
+(> energy_prediction_done_in_cloud 0.0))
+(define-fun AI_AI4CSM_WP1_SCD1_1_5 () Bool
+(and (> demonstrator_vehicle_signals_accessible 0.0)
+(> ADAS_AD_function_signals_accessible 0.0)))
+(define-fun longitudinal_displacement_error () Real
+0.0)
+(define-fun coolant_provided_by_vehicle () Real
+(/ 3.0 10.0))
+(define-fun critical_scenarios () Real
+21.0)
+(define-fun applied_to_ai_model () Real
+(/ 3.0 10.0))
+(define-fun power_supply_system () Real
+12.0)
+(define-fun sensor_overlap () Real
+(/ 503.0 10.0))
+(define-fun DIAGNOSTICS () Real
+(/ 3.0 10.0))
+(define-fun ADAS_AD_function_availability () Real
+35.0)
+(define-fun rotor_position_measured () Real
+(/ 3.0 10.0))
+(define-fun amberg_simulation () Real
+45.0)
+(define-fun hv_connection_realized () Real
+(/ 3.0 10.0))
+(define-fun power_inverter_voltage_supply () Real
+12.0)
+(define-fun detection_accuracy () Real
+(/ 903.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_2_6 () Bool
+(> sw_supports_ml_framework 0.0))
+(define-fun continuous_power () Real
+10.0)
+(define-fun vehicle_launch_time () Real
+0.0)
+(define-fun virtual_testcase_semantics_translateable () Real
+(/ 3.0 10.0))
+(define-fun anomalies_in_user_ic () Real
+18.0)
+(define-fun human_driver_behavior () Real
+(/ 3.0 10.0))
+(define-fun ac_phase_currents_provided_to_microcontroller () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_10 () Bool
+(> sufficient_data_sets_provided 0.0))
+(define-fun interface_throughput () Real
+1.0)
+(define-fun bearing_currents () Real
+7.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_52 () Bool
+(> mechanical_sensor_available 0.0))
+(define-fun relative_humidity () Real
+19.0)
+(define-fun AL_AL4CSM_WP1_SCD2_1_31 () Bool
+(> control_board_included 0.0))
+(define-fun diagnostic_system_input_frequency () Real
+31.0)
+(define-fun operating_temperature () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_8 () Bool
+(> data_buffer_implemented 0.0))
+(define-fun risk_of_unseen_objects () Real
+46.0)
+(define-fun powertrain_max_power () Real
+10.0)
+(define-fun temperature_sensor () Real
+4.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_21 () Bool
+(>= ground_segmentation_accuracy MIN_ACCURACY))
+(define-fun temperature_internal_components () Real
+4.0)
+(define-fun single_fault_inverter () Real
+(/ 3.0 10.0))
+(define-fun SIMILAR_TO_SIMULATION () Real
+35.0)
+(define-fun AI_AI4CSM_WP1_SCD4_4_2 () Bool
+(or (> pmic_detects_anomalies_in_device 0.0)
+(> pmic_detects_anomalies_in_board 0.0)))
+(define-fun common_data_format_agreed () Real
+(/ 3.0 10.0))
+(define-fun occupancy_grid_output () Real
+(/ 803.0 10.0))
+(define-fun motor_fault_detection_time () Real
+0.0)
+(define-fun powertrain_max_torque () Real
+10.0)
+(define-fun dc_voltage_measured () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_21 () Bool
+(and (>= operating_voltage 9.0) (<= operating_voltage 16.0)))
+(define-fun AI_AI4CSM_WP1_SCD2_1_16 () Bool
+(> energy_consumption_model_accuracy_sufficient 0.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_24 () Bool
+(and (>= operating_temperature (- 40.0)) (<= operating_temperature 85.0)))
+(define-fun speed () Real
+20.0)
+(define-fun kWh () Real
+34.0)
+(define-fun requests_per_minute () Real
+0.0)
+(define-fun defined_bandwidth () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_2 () Bool
+(= ADAS_AD_function_availability SIMILAR_TO_SIMULATION))
+(define-fun temperature_sensor_interface_degradation_detected () Real
+17.0)
+(define-fun MIN_MIOU () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_26 () Bool
+(= energy_consumption kWh))
+(define-fun measured_motor_data_frequency () Real
+31.0)
+(define-fun charging_status () Real
+26.0)
+(define-fun mechanical_sensor_available () Real
+(/ 3.0 10.0))
+(define-fun REASONABLE_TIME () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_14 () Bool
+(<= longitudinal_displacement_error MAX_ERROR))
+(define-fun path_planning_module_provides_reference_paths_with_limited_curvature () Real
+24.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_16 () Bool
+(> safety_time_range 0.0))
+(define-fun temperatures () Real
+8.0)
+(define-fun semantic_point_cloud_miou () Real
+0.0)
+(define-fun ac_phase_currents_measured () Real
+(/ 3.0 10.0))
+(define-fun sw_supports_matlab_simulink () Real
+(/ 3.0 10.0))
+(define-fun communication () Real
+27.0)
+(define-fun voltage_waveform () Real
+28.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_22 () Bool
+(<= power_consumption 5.0))
+(define-fun path_tracking_module_achieves_maximum_tracking_error () Real
+0.0)
+(define-fun bandwidth () Real
+0.0)
+(define-fun drain_source_voltage () Real
+6.0)
+(define-fun A_A14CSM_WP_SCD1_1_13 () Bool
+(> expected_values_available 0.0))
+(define-fun data_transfer_rate () Real
+30.0)
+(define-fun data_transfer () Real
+30.0)
+(define-fun aec_q100_compliance () Real
+29.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_7 () Bool
+(> deviation_detection_real_time 0.0))
+(define-fun AI_AI4CSM_WP1_SCD1_1_9 () Bool
+(or (= data_conversion_format OSI) (= data_conversion_format OpenScenario)))
+(define-fun DIGITAL () Enum
+Enum!val!1)
+(define-fun detectability_of_critical_mechanical_faults () Real
+13.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_4 () Bool
+(and (> ego_vehicle_signals_accessible 0.0)
+(> ADAS_AD_function_signals_accessible 0.0)))
+(define-fun data_privacy_preserved () Real
+(/ 3.0 10.0))
+(define-fun powertrain_output_torque () Real
+10.0)
+(define-fun INFINEON_AURIX_3G_TC49X () Enum
+Enum!val!2)
+(define-fun temperature_change () Real
+19.0)
+(define-fun specified_amount () Real
+0.0)
+(define-fun external_data_sources_used () Real
+(/ 3.0 10.0))
+(define-fun TRUE () Real
+47.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_18 () Bool
+(=> (> federated_learning_system 0.0)
+(> create_self_improving_generic_model 0.0)))
+(define-fun YES () Real
+45.0)
+(define-fun cell_voltages () Real
+16.0)
+(define-fun DEPLOYED () Real
+12.0)
+(define-fun battery_current () Real
+15.0)
+(define-fun adas_ad_function_behavior () Real
+(/ 3.0 10.0))
+(define-fun powertrain_fulfills_hv_safety_requirements () Real
+(/ 3.0 10.0))
+(define-fun decision_making_module_provides_decision_for_fetch_up_of_customer_from_defined_zone () Real
+23.0)
+(define-fun decision_making_module_provides_decision_for_safe_overtaking_of_slower_traffic_participants () Real
+23.0)
+(define-fun power_inverter_cooled_by_liquid_cooling_system () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD4_1_5 () Bool
+(and (> rotor_position_measured 0.0) (= COMMUNICATION_INTERFACE DIGITAL)))
+(define-fun ai_model_takes_speed () Real
+(/ 3.0 10.0))
+(define-fun expected_values_available () Real
+(/ 3.0 10.0))
+(define-fun charging_power () Real
+26.0)
+(define-fun reliable_processing () Real
+27.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_25 () Bool
+(> application_compatible_with_sw_framework 0.0))
+(define-fun AI_AI4CSM_WP_SCD2_1_4 () Bool
+(< power_consumption 150.0))
+(define-fun energy_prediction_done_in_cloud () Real
+(/ 3.0 10.0))
+(define-fun measured_battery_current () Real
+15.0)
+(define-fun TRANSISTOR_TYPE () Enum
+Enum!val!0)
+(define-fun enough_computing_power () Real
+(/ 3.0 10.0))
+(define-fun adas_ad_function_availability () Real
+(/ 3.0 10.0))
+(define-fun memory () Real
+0.0)
+(define-fun AI_AI4CSM_WP1_SCD2_1_2 () Bool
+(= risk_of_unseen_objects MINIMIZED))
+(define-fun critical_scenario_generation () Real
+21.0)
+(define-fun AI_AI4CSM_WP1_SCD1_2_11 () Bool
+(< path_tracking_module_achieves_maximum_tracking_error (/ 2.0 5.0)))
+(define-fun GAN_EMODE () Enum
+Enum!val!0)
+(define-fun rotor_speed () Real
+11.0)
+(define-fun ADAS_AD_function_signals_accessible () Real
+(/ 3.0 10.0))
+(define-fun ai_model_takes_elevation_profile () Real
+47.0)
+(define-fun AI_AI4CSM_WP1_SCD1_1_10 () Bool
+(> virtual_testcase_semantics_translateable 0.0))
+(define-fun AI_AI4CSM_WP1_SCD4_1_12 () Bool
+(> algorithm_power_efficiency classical_foc_control_algorithm))
+(define-fun create_self_improving_generic_model () Real
+(/ 3.0 10.0))
+(define-fun dedicated_microcontroller_core () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD2_1_17 () Bool
+(=> (> federated_learning_system 0.0) (> cope_with_asynchronous_training 0.0)))
+(define-fun AI_AI4CSM_WP1_SCD1_3_17 () Bool
+(= amberg_simulation YES))
+(define-fun motor_voltage () Real
+6.0)
+(define-fun inverter_fault_detection_time () Real
+0.0)
+(define-fun path_tracking_module_provides_steering_command_deviation () Real
+0.0)
+(define-fun safety_time_range () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD1_3_10 () Bool
+(>= scalability defined_number_of_users))
+(define-fun external_data_sources () Real
+30.0)
+(define-fun deviation_detection_real_time () Real
+(/ 3.0 10.0))
+(define-fun AI_AI4CSM_WP1_SCD1_3_7 () Bool
+(>= memory specified_amount))
+(define-fun AI_AI4CSM_WP1_SCD2_1_51 () Bool
+(< inference_time 5.0))
+(define-fun semantic_occupancy_grid_miou () Real
+0.0)
+(define-fun temperature_internal_components_measured () Real
+(/ 3.0 10.0))
+(define-fun deviation_detection () Real
+(/ 3.0 10.0))
+(define-fun phase_current () Real
+7.0)
+(define-fun temperature_sensor_interface_degradation () Real
+17.0)
+(define-fun adas_ad_function_signals_accessible () Real
+(/ 3.0 10.0))
+(define-fun path_tracking_module_translates_reference_path_into_steering_commands () Real
+0.0)
+(define-fun AI_AI4CSM_WP_SCD2_1_29 () Bool
+(= inverter_voltage_supply 12.0))
+(define-fun MATCH_HARDWARE_SETUP () Real
+2.0)
+(define-fun MICROCONTROLLER_TYPE () Enum
+Enum!val!2)
+(define-fun AI_AI4CSM_WP1_SCD1_3_6 () Bool
+(<= max_distance 40.0))
+(define-fun power_loss () Real
+0.0)
+(define-fun microcontroller_used () Real
+0.0)
+(define-fun pmic_detects_anomalies_in_user_ic () Real
+0.0)
+(define-fun find_balanced_solution () Real
+0.0)
+(define-fun ai_model_returns_energy_consumption () Real
+0.0)
+(define-fun enough_storage_space () Real
+0.0)
+(define-fun pmic_detects_anomalies_in_device () Real
+0.0)
+(define-fun OPERATING_MODE () Enum
+Enum!val!0)
+(define-fun single_fault_motor () Real
+0.0)
+(define-fun evaluated_on_ai_model () Real
+0.0)
+(define-fun FAULT_DETECTION () Real
+0.0)
+(define-fun ai_model_takes_distance () Real
+0.0)
+(define-fun OpenDrive () Real
+0.0)
+(define-fun mcu_provides_timing_supervision () Real
+0.0)
+(define-fun ai_edge_platform () Real
+0.0)
+(define-fun pressure_provided_by_vehicle () Real
+0.0)
+(define-fun federated_learning_system () Real
+0.0)
+(define-fun cope_with_update_periods () Real
+0.0)
+(define-fun OpenScenario () Real
+0.0)
+(define-fun mcu_ensures_communication () Real
+0.0)
+(define-fun OCCUPIED () Real
+0.0)
+(define-fun explainable_ai_methods () Real
+0.0)
+)
+(error "line 484 column 15: unsat core is not available")

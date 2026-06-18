@@ -1,0 +1,929 @@
+GROUND TRUTH:
+synonym groups =  [
+  [
+    "road curvature radius",
+    "turning radius"
+  ],
+  [
+    "infotainment application boot up time",
+    "infotainment system power on time"
+  ],
+  [
+    "adaptive cruise control time gap"
+  ],
+  [
+    "alternator output current"
+  ],
+  [
+    "autopilot system engage"
+  ],
+  [
+    "axle load front"
+  ],
+  [
+    "battery voltage"
+  ],
+  [
+    "braking distance"
+  ],
+  [
+    "diagnostic system fault codes"
+  ],
+  [
+    "door opening force"
+  ],
+  [
+    "electronic control unit power"
+  ],
+  [
+    "headlamp luminous intensity"
+  ],
+  [
+    "lane keeping assist steering torque"
+  ],
+  [
+    "motor controller efficiency"
+  ],
+  [
+    "navigation software route recalculation time"
+  ],
+  [
+    "rear camera supply voltage"
+  ],
+  [
+    "ride height clearance"
+  ],
+  [
+    "steering angle"
+  ],
+  [
+    "trunk volume"
+  ],
+  [
+    "vehicle mass"
+  ],
+  [
+    "vehicle speed limiter velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0):
+synonym groups =[
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "battery_voltage"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "ecu_power_consumption"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "lane_keeping_assist_steering_torque"
+  ],
+  [
+    "motor_controller_efficiency"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "road_curvature_radius"
+  ],
+  [
+    "steering_angle"
+  ],
+  [
+    "trunk_volume"
+  ],
+  [
+    "turning_radius"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.1):
+synonym groups =[
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "battery_voltage"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "ecu_power_consumption"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "lane_keeping_assist_steering_torque"
+  ],
+  [
+    "motor_controller_efficiency"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "road_curvature_radius"
+  ],
+  [
+    "steering_angle"
+  ],
+  [
+    "trunk_volume"
+  ],
+  [
+    "turning_radius"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.2):
+synonym groups =[
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "battery_voltage"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "ecu_power_consumption"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "lane_keeping_assist_steering_torque"
+  ],
+  [
+    "motor_controller_efficiency"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "road_curvature_radius"
+  ],
+  [
+    "steering_angle"
+  ],
+  [
+    "trunk_volume"
+  ],
+  [
+    "turning_radius"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.3):
+synonym groups =[
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "battery_voltage"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "ecu_power_consumption"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "lane_keeping_assist_steering_torque"
+  ],
+  [
+    "motor_controller_efficiency"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "road_curvature_radius"
+  ],
+  [
+    "steering_angle"
+  ],
+  [
+    "trunk_volume"
+  ],
+  [
+    "turning_radius"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.4):
+synonym groups =[
+  [
+    "road_curvature_radius",
+    "turning_radius"
+  ],
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "battery_voltage"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "ecu_power_consumption"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "lane_keeping_assist_steering_torque"
+  ],
+  [
+    "motor_controller_efficiency"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "steering_angle"
+  ],
+  [
+    "trunk_volume"
+  ],
+  [
+    "vehicle_mass"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.5):
+synonym groups =[
+  [
+    "trunk_volume",
+    "vehicle_mass"
+  ],
+  [
+    "lane_keeping_assist_steering_torque",
+    "steering_angle"
+  ],
+  [
+    "road_curvature_radius",
+    "turning_radius"
+  ],
+  [
+    "battery_voltage",
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "ecu_power_consumption",
+    "motor_controller_efficiency"
+  ],
+  [
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time"
+  ],
+  [
+    "adaptive_cruise_control_time_gap"
+  ],
+  [
+    "alternator_output_current"
+  ],
+  [
+    "autopilot_system_engage"
+  ],
+  [
+    "axle_load_front"
+  ],
+  [
+    "braking_distance"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ],
+  [
+    "door_opening_force"
+  ],
+  [
+    "headlamp_luminous_intensity"
+  ],
+  [
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "ride_height_clearance"
+  ],
+  [
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.6):
+synonym groups =[
+  [
+    "axle_load_front",
+    "door_opening_force",
+    "headlamp_luminous_intensity",
+    "trunk_volume",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ],
+  [
+    "braking_distance",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "turning_radius"
+  ],
+  [
+    "autopilot_system_engage",
+    "lane_keeping_assist_steering_torque",
+    "steering_angle"
+  ],
+  [
+    "alternator_output_current",
+    "battery_voltage",
+    "ecu_power_consumption",
+    "motor_controller_efficiency",
+    "rear_camera_supply_voltage"
+  ],
+  [
+    "adaptive_cruise_control_time_gap",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "navigation_software_route_recalculation_time"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.7):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ],
+  [
+    "diagnostic_system_fault_codes_logged"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.8):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 0.9):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.0):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.1):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.2):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.3):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.4):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.5):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.6):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.7):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.8):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 1.9):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]
+
+PREDICTED (RAG4C distance threshold 2.0):
+synonym groups =[
+  [
+    "adaptive_cruise_control_time_gap",
+    "alternator_output_current",
+    "autopilot_system_engage",
+    "axle_load_front",
+    "battery_voltage",
+    "braking_distance",
+    "diagnostic_system_fault_codes_logged",
+    "door_opening_force",
+    "ecu_power_consumption",
+    "headlamp_luminous_intensity",
+    "infotainment_application_boot_up_time",
+    "infotainment_system_power_on_time",
+    "lane_keeping_assist_steering_torque",
+    "motor_controller_efficiency",
+    "navigation_software_route_recalculation_time",
+    "rear_camera_supply_voltage",
+    "ride_height_clearance",
+    "road_curvature_radius",
+    "steering_angle",
+    "trunk_volume",
+    "turning_radius",
+    "vehicle_mass",
+    "vehicle_speed_limiter_velocity"
+  ]
+]

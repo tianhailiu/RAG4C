@@ -1,0 +1,4 @@
+{
+  "braking_rotor_thickness": "brake_disc_thickness",
+  "electronic_control_unit_clock_frequency": "ecu_cycle_time"
+}

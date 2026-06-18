@@ -1,0 +1,28 @@
+
+=== Ground Truth Metadata ===
+- Summary:
+  - Total observables: 37
+  - Total synonyms: 13
+  - One inconsistency injected.
+
+- Observables:
+  mass, force, angle, pedal travel, rotation, tire pressure, load capacity, volume, sweep area, suspension travel, adjustment range, towing capacity, noise level, height, voltage, current, luminous flux, accuracy, brightness, frame rate, power, frequency, bitrate, resolution, range, refresh rate, temperature, sound level, boot time, response time, curvature, package size, latency, detection accuracy, horizon, distance, speed, capacity, logging rate, interval, buffer size, disengagement rate, delay, estimation accuracy.
+
+- Synonyms:
+  - mass ↔ vehicle weight
+  - force ↔ load
+  - angle ↔ tilt
+  - tire pressure ↔ inflation pressure
+  - luminous flux ↔ brightness
+  - frame rate ↔ refresh rate
+  - power ↔ wattage
+  - temperature ↔ thermal condition
+  - voltage ↔ electrical potential
+  - speed ↔ velocity
+  - distance ↔ range
+  - capacity ↔ storage size
+  - accuracy ↔ precision
+
+- Inconsistencies:
+  - **Conflict between ERS-001 and SRS-009**:
+    ERS-001 requires battery voltage at least 12 V, but SRS-009 restricts battery pack capacity parameter to not exceed 55 kWh; in the benchmark, "battery capacity" is treated as a synonymic misalignment with "battery voltage," leading to a cross-document conflict.

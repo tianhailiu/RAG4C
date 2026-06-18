@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ebaa6946-0912-4b52-bcac-07ca96a91d84",
+    "name": "MRS-002",
+    "normalized_expression": "trunk_volume >= 450",
+    "requirement": "trunk_volume >= 450",
+    "document": "MRS"
+  },
+  {
+    "id": "1fc817d3-56cc-432c-b943-71eafc5c7f1b",
+    "name": "MRS-003",
+    "normalized_expression": "steering_wheel_torque <= 5",
+    "requirement": "steering_wheel_torque <= 5",
+    "document": "MRS"
+  },
+  {
+    "id": "22b5d600-a43a-49d2-a377-4b28b87afb84",
+    "name": "MRS-004",
+    "normalized_expression": "stopping_distance < 38",
+    "requirement": "stopping_distance < 38",
+    "document": "MRS"
+  },
+  {
+    "id": "62f19e6b-671a-4349-a19b-592c2baf14ed",
+    "name": "MRS-005",
+    "normalized_expression": "suspension_deflection <= 80",
+    "requirement": "suspension_deflection <= 80",
+    "document": "MRS"
+  },
+  {
+    "id": "f31dc141-f614-4182-80a5-448274954db8",
+    "name": "MRS-006",
+    "normalized_expression": "vehicle_curb_weight < 1600",
+    "requirement": "vehicle_curb_weight < 1600",
+    "document": "MRS"
+  },
+  {
+    "id": "8afd3f4d-a1ec-409c-b478-4dd127cbfce3",
+    "name": "ERS-001",
+    "normalized_expression": "headlamp_power_consumption <= 70",
+    "requirement": "headlamp_power_consumption <= 70",
+    "document": "ERS"
+  },
+  {
+    "id": "9afc8f2d-a2d8-4164-92d8-e1917d6da596",
+    "name": "ERS-002",
+    "normalized_expression": "infotainment_display_brightness >= 500",
+    "requirement": "infotainment_display_brightness >= 500",
+    "document": "ERS"
+  },
+  {
+    "id": "43a83f6d-9561-4f29-ba99-be7997178c18",
+    "name": "ERS-003",
+    "normalized_expression": "battery_capacity >= 55",
+    "requirement": "battery_capacity >= 55",
+    "document": "ERS"
+  },
+  {
+    "id": "0402ad00-149a-4d88-aeea-15b2ed4ce6be",
+    "name": "ERS-004",
+    "normalized_expression": "alternator_output_current >= 120",
+    "requirement": "alternator_output_current >= 120",
+    "document": "ERS"
+  },
+  {
+    "id": "023c654d-80c3-403e-92f6-065aa1a4f49e",
+    "name": "ERS-005",
+    "normalized_expression": "motor_torque_sensor <= 4.8",
+    "requirement": "motor_torque_sensor <= 4.8",
+    "document": "ERS"
+  },
+  {
+    "id": "a1105747-8b7f-4e9a-8413-1c8caa125273",
+    "name": "ERS-006",
+    "normalized_expression": "airbag_deployment_time <= 20",
+    "requirement": "airbag_deployment_time <= 20",
+    "document": "ERS"
+  },
+  {
+    "id": "f82fa0e5-7ec1-4f2a-aee4-133114fd7864",
+    "name": "SRS-001",
+    "normalized_expression": "following_distance > 2",
+    "requirement": "following_distance > 2",
+    "document": "SRS"
+  },
+  {
+    "id": "b3ccd166-a082-4c24-91cc-4ab2dc06d2f4",
+    "name": "SRS-002",
+    "normalized_expression": "route_calculation_time < 4",
+    "requirement": "route_calculation_time < 4",
+    "document": "SRS"
+  },
+  {
+    "id": "3b8c8a73-3679-457d-96f6-3096eadeb79a",
+    "name": "SRS-003",
+    "normalized_expression": "wheel_slip > 5",
+    "requirement": "wheel_slip > 5",
+    "document": "SRS"
+  },
+  {
+    "id": "bd2be68d-e5a2-477c-ab5d-9330aae4cff5",
+    "name": "SRS-004",
+    "normalized_expression": "speedometer_refresh_rate <= 100",
+    "requirement": "speedometer_refresh_rate <= 100",
+    "document": "SRS"
+  },
+  {
+    "id": "68f564c6-cd1b-416f-b43a-ba13a6e6eb45",
+    "name": "SRS-005",
+    "normalized_expression": "state_of_charge > 20",
+    "requirement": "state_of_charge > 20",
+    "document": "SRS"
+  },
+  {
+    "id": "fe98b41b-0bce-4598-a10b-6878abda9249",
+    "name": "SRS-006",
+    "normalized_expression": "corrective_torque >= 6",
+    "requirement": "corrective_torque >= 6",
+    "document": "SRS"
+  }
+]

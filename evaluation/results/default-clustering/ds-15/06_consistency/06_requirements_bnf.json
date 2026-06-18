@@ -1,0 +1,107 @@
+[
+  {
+    "id": "a0b907bf-15b7-49d7-a1c3-edbe0677f7a4",
+    "name": "MRS-001",
+    "normalized_expression": "brake_pedal_force <= 500",
+    "requirement": "brake_pedal_force <= 500",
+    "document": "MRS"
+  },
+  {
+    "id": "68770562-7349-4bfa-aeb5-3cc01fe5be04",
+    "name": "MRS-002",
+    "normalized_expression": "steering_rack_turning_angle >= 30",
+    "requirement": "steering_rack_turning_angle >= 30",
+    "document": "MRS"
+  },
+  {
+    "id": "4926b78f-cde9-493e-b91e-97ecb0e6e546",
+    "name": "MRS-003",
+    "normalized_expression": "engine_mount_vibration <= 20",
+    "requirement": "engine_mount_vibration <= 20",
+    "document": "MRS"
+  },
+  {
+    "id": "a60d2444-447e-4618-badc-9772bba06b45",
+    "name": "MRS-004",
+    "normalized_expression": "transmission_output_torque = 300",
+    "requirement": "transmission_output_torque = 300",
+    "document": "MRS"
+  },
+  {
+    "id": "15dab883-d764-4d5e-996d-63563c633834",
+    "name": "MRS-005",
+    "normalized_expression": "hydraulic_line_pressure >= 8",
+    "requirement": "hydraulic_line_pressure >= 8",
+    "document": "MRS"
+  },
+  {
+    "id": "ea545a05-1d2e-40a3-80d4-585884fa0d62",
+    "name": "ERS-001",
+    "normalized_expression": "brake_actuator_clamping_load >= 600",
+    "requirement": "brake_actuator_clamping_load >= 600",
+    "document": "ERS"
+  },
+  {
+    "id": "f4d85e0e-2dd5-40c0-8fff-3fc85d581779",
+    "name": "ERS-002",
+    "normalized_expression": "motor_controller_supply_voltage = 400",
+    "requirement": "motor_controller_supply_voltage = 400",
+    "document": "ERS"
+  },
+  {
+    "id": "6d19c446-e0c4-4049-83b8-fc531293783a",
+    "name": "ERS-003",
+    "normalized_expression": "battery_pack_temperature <= 55",
+    "requirement": "battery_pack_temperature <= 55",
+    "document": "ERS"
+  },
+  {
+    "id": "d8ce8029-c3aa-4d5b-898c-bc9ae3bffa50",
+    "name": "ERS-004",
+    "normalized_expression": "inverter_phase_current <= 350",
+    "requirement": "inverter_phase_current <= 350",
+    "document": "ERS"
+  },
+  {
+    "id": "97b4b1f9-6064-4367-810f-f7f52916edc5",
+    "name": "ERS-005",
+    "normalized_expression": "wheel_speed_sensor_velocity <= 2200",
+    "requirement": "wheel_speed_sensor_velocity <= 2200",
+    "document": "ERS"
+  },
+  {
+    "id": "3b212a46-1f9e-4882-a347-bb1d48669465",
+    "name": "SRS-001",
+    "normalized_expression": "brake_force <= 550",
+    "requirement": "brake_force <= 550",
+    "document": "SRS"
+  },
+  {
+    "id": "1471817a-24f6-4897-b23d-f406d30603fa",
+    "name": "SRS-002",
+    "normalized_expression": "wheel_rotational_speed <= 2000",
+    "requirement": "wheel_rotational_speed <= 2000",
+    "document": "SRS"
+  },
+  {
+    "id": "436ccbb3-84a9-42ef-aec9-dfe5b3acc225",
+    "name": "SRS-003",
+    "normalized_expression": "accumulator_temperature > 60",
+    "requirement": "accumulator_temperature > 60",
+    "document": "SRS"
+  },
+  {
+    "id": "969f82c8-a478-4116-831d-b67f92b3fa71",
+    "name": "SRS-004",
+    "normalized_expression": "longitudinal_acceleration <= 3",
+    "requirement": "longitudinal_acceleration <= 3",
+    "document": "SRS"
+  },
+  {
+    "id": "8214e980-ce57-4bf5-946a-1b817ad07a8b",
+    "name": "SRS-005",
+    "normalized_expression": "bus_voltage = 410",
+    "requirement": "bus_voltage = 410",
+    "document": "SRS"
+  }
+]

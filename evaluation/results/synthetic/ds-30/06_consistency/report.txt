@@ -1,0 +1,121 @@
+status: sat
+model:
+(
+(define-fun SRS_SRS_003 () Bool
+(and (>= lane_keeping_assist_speed 60.0) (<= lane_keeping_assist_speed 180.0)))
+(define-fun MRS_MRS_009 () Bool
+(>= roof_height (/ 6.0 5.0)))
+(define-fun ERS_ERS_009 () Bool
+(>= horn_sound_pressure_level 105.0))
+(define-fun sensor_sampling_rate () Real
+100.0)
+(define-fun SRS_SRS_001 () Bool
+(>= adaptive_cruise_control_headway_time 2.0))
+(define-fun ERS_ERS_005 () Bool
+(< ecu_response_time 10.0))
+(define-fun windshield_thickness () Real
+4.0)
+(define-fun braking_distance () Real
+0.0)
+(define-fun headlamp_luminous_intensity () Real
+1200.0)
+(define-fun load_capacity () Real
+0.0)
+(define-fun SRS_SRS_004 () Bool
+(>= voice_recognition_accuracy 90.0))
+(define-fun ground_clearance () Real
+150.0)
+(define-fun SRS_SRS_010 () Bool
+(<= autonomous_driving_function_velocity 140.0))
+(define-fun fuse_rating () Real
+0.0)
+(define-fun MRS_MRS_010 () Bool
+(<= braking_distance 42.0))
+(define-fun ERS_ERS_002 () Bool
+(<= alternator_current_output 120.0))
+(define-fun li_ion_energy_storage_pack_capacity () Real
+40.0)
+(define-fun MRS_MRS_003 () Bool
+(>= trunk_volume 450.0))
+(define-fun over_the_air_update_size () Real
+0.0)
+(define-fun diagnostic_trouble_code_logging_memory () Real
+2000.0)
+(define-fun infotainment_display_brightness () Real
+0.0)
+(define-fun voice_recognition_accuracy () Real
+90.0)
+(define-fun navigation_route_recalculation_time () Real
+0.0)
+(define-fun horn_sound_pressure_level () Real
+105.0)
+(define-fun SRS_SRS_006 () Bool
+(<= over_the_air_update_size 500.0))
+(define-fun ERS_ERS_004 () Bool
+(<= infotainment_display_brightness 500.0))
+(define-fun SRS_SRS_002 () Bool
+(<= navigation_route_recalculation_time 3.0))
+(define-fun regenerative_braking_control_deceleration () Real
+2.0)
+(define-fun SRS_SRS_009 () Bool
+(>= regenerative_braking_control_deceleration 2.0))
+(define-fun MRS_MRS_006 () Bool
+(<= steering_wheel_rotation 720.0))
+(define-fun ERS_ERS_008 () Bool
+(<= can_bus_data_rate 1.0))
+(define-fun hmi_response_latency () Real
+0.0)
+(define-fun SRS_SRS_005 () Bool
+(>= diagnostic_trouble_code_logging_memory 2000.0))
+(define-fun trunk_volume () Real
+450.0)
+(define-fun adaptive_cruise_control_headway_time () Real
+2.0)
+(define-fun can_bus_data_rate () Real
+0.0)
+(define-fun roof_height () Real
+(/ 6.0 5.0))
+(define-fun ERS_ERS_001 () Bool
+(and (>= battery_voltage (/ 23.0 2.0)) (<= battery_voltage (/ 29.0 2.0))))
+(define-fun battery_voltage () Real
+(/ 23.0 2.0))
+(define-fun collision_warning_system_trigger_distance () Real
+20.0)
+(define-fun ERS_ERS_003 () Bool
+(>= headlamp_luminous_intensity 1200.0))
+(define-fun steering_wheel_rotation () Real
+0.0)
+(define-fun MRS_MRS_005 () Bool
+(<= door_opening_angle 65.0))
+(define-fun MRS_MRS_008 () Bool
+(>= windshield_thickness 4.0))
+(define-fun ERS_ERS_006 () Bool
+(>= sensor_sampling_rate 100.0))
+(define-fun SRS_SRS_007 () Bool
+(< hmi_response_latency 200.0))
+(define-fun wheel_diameter () Real
+0.0)
+(define-fun alternator_current_output () Real
+0.0)
+(define-fun MRS_MRS_004 () Bool
+(>= ground_clearance 150.0))
+(define-fun SRS_SRS_008 () Bool
+(= collision_warning_system_trigger_distance 20.0))
+(define-fun door_opening_angle () Real
+0.0)
+(define-fun lane_keeping_assist_speed () Real
+60.0)
+(define-fun autonomous_driving_function_velocity () Real
+0.0)
+(define-fun ERS_ERS_010 () Bool
+(>= li_ion_energy_storage_pack_capacity 40.0))
+(define-fun ecu_response_time () Real
+0.0)
+(define-fun MRS_MRS_002 () Bool
+(<= wheel_diameter (/ 7.0 10.0)))
+(define-fun ERS_ERS_007 () Bool
+(<= fuse_rating 30.0))
+(define-fun MRS_MRS_007 () Bool
+(<= load_capacity 550.0))
+)
+(error "line 110 column 15: unsat core is not available")

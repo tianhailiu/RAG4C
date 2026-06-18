@@ -1,0 +1,22 @@
+# id=ebfe8aae-fc98-45b0-97c6-46018d0ecdcc, name=MRS-002, document=MRS
+turning_angle >= 30
+# id=11c5d0d0-afa4-4818-af16-7bdc9ecc65c3, name=MRS-003, document=MRS
+vibration_level <= 20
+# id=4beaa504-f9bd-4231-90ee-cb6196921e13, name=MRS-004, document=MRS
+torque = 300
+# id=2226c1cc-6bae-443e-a378-6ebc053e1bb0, name=ERS-001, document=ERS
+clamping_load >= 600
+# id=35b29589-06d7-461d-a3e9-17db2b756304, name=ERS-002, document=ERS
+supply_voltage = 400
+# id=aee03641-9550-4c15-ba27-b455e319ec9b, name=ERS-003, document=ERS
+battery_pack_temperature <= 55
+# id=95b8ffb6-227e-4ba8-bfe2-7a22c2752578, name=ERS-004, document=ERS
+phase_current <= 350
+# id=15fca61e-248b-4b70-9b5c-34be77d30b46, name=SRS-001, document=SRS
+brake_force <= 550
+# id=d204b5dc-12a3-4bfe-a447-2b7eb44bed30, name=SRS-002, document=SRS
+wheel_rotational_speed <= 2000
+# id=7668416c-2815-4c41-a030-d579b65d24b9, name=SRS-003, document=SRS
+accumulator_temperature > 60
+# id=b23bf5c6-2201-4e56-b2cb-b3ced97ad504, name=SRS-004, document=SRS
+longitudinal_acceleration <= 3

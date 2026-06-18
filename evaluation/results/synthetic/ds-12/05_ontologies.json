@@ -1,0 +1,4 @@
+{
+  "brake_pedal_force": "brake_force",
+  "battery_pack_temperature": "accumulator_temperature"
+}

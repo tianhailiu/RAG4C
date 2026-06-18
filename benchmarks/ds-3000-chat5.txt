@@ -1,0 +1,20 @@
+=== Ground Truth Metadata ===
+- Summary: A total number of observables in the text = 60;
+  A total number of synonyms used in the text = 6;
+  Consistency = one injected inconsistency.
+
+- Observables:
+  MRS: wheel diameter, tire pressure, brake disc thickness, clutch pedal force, steering wheel rotation angle, front axle load, rear axle load, hood opening angle, trunk volume, door closing force, windshield thickness, bumper height, ground clearance, roof load capacity, seat recline angle, seat slide travel, fuel tank volume, radiator thickness, exhaust pipe outer diameter, suspension spring rate
+  ERS: supply voltage, current draw, resistance of wiring, capacitance of filter, inductance of coil, signal frequency, oscillator accuracy, pulse width, duty cycle, logic high voltage, logic low voltage, input impedance, output impedance, gain of amplifier, bandwidth of filter, sampling rate, ADC resolution, DAC resolution, PWM frequency, rise time
+  SRS: execution time, response latency, memory usage, stack size, heap size, frame rate, data throughput, message delay, retry count, error rate, CPU utilization, GPU utilization, cache hit rate, cache miss rate, thread count, process ID limit, priority level, scheduling latency, deadline miss count, jitter
+
+- Synonyms:
+  tire pressure: wheel air pressure
+  brake disc thickness: brake lining thickness
+  supply voltage: line voltage
+  current draw: power consumption
+  execution time: runtime
+  response latency: response delay
+
+- Inconsistencies:
+  MRS specifies brake disc thickness shall be at least 28 mm, while ERS specifies brake lining thickness shall be no more than 8 mm, which is contradictory.

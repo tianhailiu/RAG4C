@@ -1,0 +1,43 @@
+GROUND TRUTH:
+synonymGroups = [
+  [
+    brake pedal force,
+    brake force
+  ],
+  [
+    accumulator temperature,
+    battery pack temperature
+  ],
+  [
+    brake actuator clamping load
+  ],
+  [
+    engine mount vibration
+  ],
+  [
+    inverter phase current
+  ],
+  [
+    longitudinal acceleration
+  ],
+  [
+    motor controller supply voltage
+  ],
+  [
+    steering rack turning angle
+  ],
+  [
+    transmission output shaft
+  ],
+  [
+    wheel rotational speed
+  ]
+]
+
+PREDICTED (GraphRAG):
+synonymGroups = [
+  [
+    "mrs_002",
+    "steering_rack_turning_angle"
+  ]
+]

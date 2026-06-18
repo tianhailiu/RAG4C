@@ -1,0 +1,65 @@
+[
+  {
+    "id": "a3603d4f-5122-40dc-b38a-7a3655e1fce9",
+    "name": "MRS-001",
+    "normalized_expression": "brake_disc_thickness >= 25",
+    "requirement": "brake_disc_thickness >= 25",
+    "document": "MRS"
+  },
+  {
+    "id": "8ae78a59-1a51-4601-b03e-b3ac2b1d2765",
+    "name": "MRS-002",
+    "normalized_expression": "steering_column_torque <= 150",
+    "requirement": "steering_column_torque <= 150",
+    "document": "MRS"
+  },
+  {
+    "id": "d4815ce7-e7c7-47d3-ba2f-533122285c2d",
+    "name": "MRS-003",
+    "normalized_expression": "chassis_yield_strength >= 250",
+    "requirement": "chassis_yield_strength >= 250",
+    "document": "MRS"
+  },
+  {
+    "id": "2af41940-cdd0-4dce-a43f-24c431d91867",
+    "name": "ERS-001",
+    "normalized_expression": "braking_rotor_thickness <= 20",
+    "requirement": "braking_rotor_thickness <= 20",
+    "document": "ERS"
+  },
+  {
+    "id": "beb60256-8b21-4e01-8ede-6ba1e4c46478",
+    "name": "ERS-002",
+    "normalized_expression": "accumulator_voltage >= 12",
+    "requirement": "accumulator_voltage >= 12",
+    "document": "ERS"
+  },
+  {
+    "id": "93aca24f-b850-4c48-b9d0-fdd45b996fb7",
+    "name": "ERS-003",
+    "normalized_expression": "electronic_control_unit_clock_frequency = 200",
+    "requirement": "electronic_control_unit_clock_frequency = 200",
+    "document": "ERS"
+  },
+  {
+    "id": "c264a220-ef56-4b38-8087-8fe85f98c660",
+    "name": "SRS-001",
+    "normalized_expression": "diagnostic_response_time <= 50",
+    "requirement": "diagnostic_response_time <= 50",
+    "document": "SRS"
+  },
+  {
+    "id": "226f86e5-977e-4638-8656-e6bdf8d2221d",
+    "name": "SRS-002",
+    "normalized_expression": "data_bus_throughput >= 100",
+    "requirement": "data_bus_throughput >= 100",
+    "document": "SRS"
+  },
+  {
+    "id": "f0aa0e11-9c41-4ff0-81f4-864e765fef40",
+    "name": "SRS-003",
+    "normalized_expression": "ecu_cycle_time <= 5",
+    "requirement": "ecu_cycle_time <= 5",
+    "document": "SRS"
+  }
+]

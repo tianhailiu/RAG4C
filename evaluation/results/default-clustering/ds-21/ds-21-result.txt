@@ -1,0 +1,77 @@
+GROUND TRUTH:
+synonymGroups = [
+  [
+    "road curvature radius",
+    "turning radius"
+  ],
+  [
+    "infotainment application boot up time",
+    "infotainment system power on time"
+  ],
+  [
+    "adaptive cruise control time gap"
+  ],
+  [
+    "alternator output current"
+  ],
+  [
+    "autopilot system engage"
+  ],
+  [
+    "axle load front"
+  ],
+  [
+    "battery voltage"
+  ],
+  [
+    "braking distance"
+  ],
+  [
+    "diagnostic system fault codes"
+  ],
+  [
+    "door opening force"
+  ],
+  [
+    "electronic control unit power"
+  ],
+  [
+    "headlamp luminous intensity"
+  ],
+  [
+    "lane keeping assist steering torque"
+  ],
+  [
+    "motor controller efficiency"
+  ],
+  [
+    "navigation software route recalculation time"
+  ],
+  [
+    "rear camera supply voltage"
+  ],
+  [
+    "ride height clearance"
+  ],
+  [
+    "steering angle"
+  ],
+  [
+    "trunk volume"
+  ],
+  [
+    "vehicle mass"
+  ],
+  [
+    "vehicle speed limiter velocity"
+  ]
+]
+
+PREDICTED (GraphRAG):
+synonymGroups = [
+  [
+    "mrs_003",
+    "steering_angle",
+    "turning_radius"
+  ]
+]

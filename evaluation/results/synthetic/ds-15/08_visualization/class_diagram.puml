@@ -1,0 +1,22 @@
+@startuml
+skinparam classAttributeIconSize 0
+' Auto-generated class diagram: Systems as classes; produced Observables as attributes
+class BRAKING_CONTROL_ALGORITHM {
+}
+class DRIVER_ASSISTANCE_SYSTEM {
+}
+class ENERGY_MANAGEMENT_FUNCTION {
+}
+class INVERTER {
+}
+class MOTOR_CONTROLLER {
+}
+class POWER_MANAGEMENT_SOFTWARE {
+}
+class THERMAL_MANAGEMENT_UNIT {
+}
+class VEHICLE_DYNAMICS_MODULE {
+}
+class WHEEL_SPEED_SENSOR {
+}
+@enduml

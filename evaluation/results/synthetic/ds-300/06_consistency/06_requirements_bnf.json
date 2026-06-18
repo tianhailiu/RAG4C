@@ -1,0 +1,2088 @@
+[
+  {
+    "id": "16536631-18f6-4517-8a05-d712fd7c5ad6",
+    "name": "MRS-002",
+    "normalized_expression": "acceleration <= 3.5",
+    "requirement": "acceleration <= 3.5",
+    "document": "MRS"
+  },
+  {
+    "id": "3e0e14dc-fd7a-43ef-889e-2d57d641dcaa",
+    "name": "MRS-003",
+    "normalized_expression": "stopping_distance <= 40",
+    "requirement": "stopping_distance <= 40",
+    "document": "MRS"
+  },
+  {
+    "id": "ceba2238-7ed2-45ed-9eb8-a88b73662bc2",
+    "name": "MRS-004",
+    "normalized_expression": "turning_radius <= 5.5",
+    "requirement": "turning_radius <= 5.5",
+    "document": "MRS"
+  },
+  {
+    "id": "0bc6f798-31c5-4e63-ab03-6159bef330cc",
+    "name": "MRS-005",
+    "normalized_expression": "tire_pressure <= 240",
+    "requirement": "tire_pressure <= 240",
+    "document": "MRS"
+  },
+  {
+    "id": "2cc820bf-77f8-4af6-b818-67b468dc3344",
+    "name": "MRS-006",
+    "normalized_expression": "vehicle_mass <= 1600",
+    "requirement": "vehicle_mass <= 1600",
+    "document": "MRS"
+  },
+  {
+    "id": "0184ac1b-dc89-44cd-96c6-33f29beab70d",
+    "name": "MRS-007",
+    "normalized_expression": "wheelbase <= 2700",
+    "requirement": "wheelbase <= 2700",
+    "document": "MRS"
+  },
+  {
+    "id": "63c7200f-0dba-49fc-84cf-946ec1ec6a95",
+    "name": "MRS-008",
+    "normalized_expression": "ground_clearance <= 140",
+    "requirement": "ground_clearance <= 140",
+    "document": "MRS"
+  },
+  {
+    "id": "31d206e7-c7a1-4f49-9fb9-35ef3e8ce59b",
+    "name": "MRS-009",
+    "normalized_expression": "trunk_volume <= 450",
+    "requirement": "trunk_volume <= 450",
+    "document": "MRS"
+  },
+  {
+    "id": "f893f5a0-4b69-4ca6-a44d-a46c5345ef59",
+    "name": "MRS-010",
+    "normalized_expression": "engine_torque <= 320",
+    "requirement": "engine_torque <= 320",
+    "document": "MRS"
+  },
+  {
+    "id": "3ef89a79-d4f6-41ab-aa80-9882baaff200",
+    "name": "MRS-011",
+    "normalized_expression": "engine_power <= 150",
+    "requirement": "engine_power <= 150",
+    "document": "MRS"
+  },
+  {
+    "id": "36f9acc2-cced-420a-b8b4-39e605185544",
+    "name": "MRS-012",
+    "normalized_expression": "fuel_tank_capacity <= 55",
+    "requirement": "fuel_tank_capacity <= 55",
+    "document": "MRS"
+  },
+  {
+    "id": "f0081abd-f969-4648-a915-d5bd52bd1645",
+    "name": "MRS-013",
+    "normalized_expression": "battery_voltage <= 400",
+    "requirement": "battery_voltage <= 400",
+    "document": "MRS"
+  },
+  {
+    "id": "cca735be-a7cb-418e-b4ba-255e50fbc2d8",
+    "name": "MRS-014",
+    "normalized_expression": "battery_current <= 300",
+    "requirement": "battery_current <= 300",
+    "document": "MRS"
+  },
+  {
+    "id": "cc680286-acbb-4c92-8886-7c94efe9edd6",
+    "name": "MRS-015",
+    "normalized_expression": "state_of_charge <= 80",
+    "requirement": "state_of_charge <= 80",
+    "document": "MRS"
+  },
+  {
+    "id": "e2af0f3c-c2c8-42b3-8a02-60f2ecd985c7",
+    "name": "MRS-016",
+    "normalized_expression": "sensor_sampling_rate <= 100",
+    "requirement": "sensor_sampling_rate <= 100",
+    "document": "MRS"
+  },
+  {
+    "id": "9c8239e3-855e-48fb-8121-fdaa4122ed79",
+    "name": "MRS-017",
+    "normalized_expression": "can_bitrate <= 500",
+    "requirement": "can_bitrate <= 500",
+    "document": "MRS"
+  },
+  {
+    "id": "aa404ca4-c4f4-4b96-8e49-5889a07e1245",
+    "name": "MRS-018",
+    "normalized_expression": "ecu_boot_time <= 800",
+    "requirement": "ecu_boot_time <= 800",
+    "document": "MRS"
+  },
+  {
+    "id": "c46950ef-c66b-41c9-b4e9-c1655a72fb0a",
+    "name": "MRS-019",
+    "normalized_expression": "memory_usage <= 512",
+    "requirement": "memory_usage <= 512",
+    "document": "MRS"
+  },
+  {
+    "id": "21943ba7-4a57-4156-954a-c639d4a00880",
+    "name": "MRS-020",
+    "normalized_expression": "cpu_utilization <= 75",
+    "requirement": "cpu_utilization <= 75",
+    "document": "MRS"
+  },
+  {
+    "id": "4465b528-6cc6-4f96-b2c3-cbdb4c29e9c6",
+    "name": "MRS-021",
+    "normalized_expression": "response_time <= 50",
+    "requirement": "response_time <= 50",
+    "document": "MRS"
+  },
+  {
+    "id": "61d0322e-0238-428e-932f-e36ec0f7b853",
+    "name": "MRS-022",
+    "normalized_expression": "network_latency <= 20",
+    "requirement": "network_latency <= 20",
+    "document": "MRS"
+  },
+  {
+    "id": "865c53bc-f77a-4ed3-9fc9-f8c24dc8dc02",
+    "name": "MRS-023",
+    "normalized_expression": "packet_loss <= 0.1",
+    "requirement": "packet_loss <= 0.1",
+    "document": "MRS"
+  },
+  {
+    "id": "1ed27727-06aa-425a-a9ba-4c2ef3a6577a",
+    "name": "MRS-024",
+    "normalized_expression": "camera_resolution <= 1920000",
+    "requirement": "camera_resolution <= 1920000",
+    "document": "MRS"
+  },
+  {
+    "id": "5fb91c20-eb2b-4ae0-a41b-51572442f6d4",
+    "name": "MRS-025",
+    "normalized_expression": "frame_rate <= 60",
+    "requirement": "frame_rate <= 60",
+    "document": "MRS"
+  },
+  {
+    "id": "8bac6c05-5e60-4767-8a6e-7d90f295c542",
+    "name": "MRS-026",
+    "normalized_expression": "update_frequency <= 100",
+    "requirement": "update_frequency <= 100",
+    "document": "MRS"
+  },
+  {
+    "id": "794d9353-e746-433e-82e4-462d9f4f0f95",
+    "name": "MRS-027",
+    "normalized_expression": "object_detection_confidence <= 95",
+    "requirement": "object_detection_confidence <= 95",
+    "document": "MRS"
+  },
+  {
+    "id": "2ee039c7-bff3-4b1c-abef-046e7f27d377",
+    "name": "MRS-028",
+    "normalized_expression": "map_update_age <= 7",
+    "requirement": "map_update_age <= 7",
+    "document": "MRS"
+  },
+  {
+    "id": "717425b4-8806-4047-95dc-4a00882e2ec4",
+    "name": "MRS-029",
+    "normalized_expression": "ota_download_speed <= 12",
+    "requirement": "ota_download_speed <= 12",
+    "document": "MRS"
+  },
+  {
+    "id": "8780b277-fdd1-4d8d-b03b-7b1ddc2bb31b",
+    "name": "MRS-030",
+    "normalized_expression": "log_storage <= 50",
+    "requirement": "log_storage <= 50",
+    "document": "MRS"
+  },
+  {
+    "id": "b4153864-957c-4947-bf90-07b1dcb15c8c",
+    "name": "MRS-031",
+    "normalized_expression": "vehicle_speed < 153",
+    "requirement": "vehicle_speed < 153",
+    "document": "MRS"
+  },
+  {
+    "id": "c7405ee2-9ba1-4f2d-8977-555170bdf054",
+    "name": "MRS-032",
+    "normalized_expression": "acceleration > 3.15",
+    "requirement": "acceleration > 3.15",
+    "document": "MRS"
+  },
+  {
+    "id": "bfe01946-c157-4c2f-b4db-45e7a81194ef",
+    "name": "MRS-033",
+    "normalized_expression": "stopping_distance <= 38",
+    "requirement": "stopping_distance <= 38",
+    "document": "MRS"
+  },
+  {
+    "id": "ee45fab9-3d0d-4a51-b80b-bd2cfb035847",
+    "name": "MRS-034",
+    "normalized_expression": "turning_radius <= 6",
+    "requirement": "turning_radius <= 6",
+    "document": "MRS"
+  },
+  {
+    "id": "000f0790-bab0-442b-be68-49720075f517",
+    "name": "MRS-035",
+    "normalized_expression": "tire_pressure >= 252",
+    "requirement": "tire_pressure >= 252",
+    "document": "MRS"
+  },
+  {
+    "id": "a3e86d52-06a5-48d1-afd4-dde4a38f848c",
+    "name": "MRS-036",
+    "normalized_expression": "vehicle_mass < 1760",
+    "requirement": "vehicle_mass < 1760",
+    "document": "MRS"
+  },
+  {
+    "id": "8f952e17-473b-45c8-80f7-9206bc982e81",
+    "name": "MRS-037",
+    "normalized_expression": "wheelbase > 3105",
+    "requirement": "wheelbase > 3105",
+    "document": "MRS"
+  },
+  {
+    "id": "faf8c9c3-9f06-4244-b88a-fa9ad3b5e852",
+    "name": "MRS-038",
+    "normalized_expression": "ground_clearance <= 119",
+    "requirement": "ground_clearance <= 119",
+    "document": "MRS"
+  },
+  {
+    "id": "1c721bb5-a1ff-48ce-85dd-c26e65711456",
+    "name": "MRS-039",
+    "normalized_expression": "trunk_volume <= 405",
+    "requirement": "trunk_volume <= 405",
+    "document": "MRS"
+  },
+  {
+    "id": "71612f6c-a928-42e1-a98d-6a6406c12cc4",
+    "name": "MRS-040",
+    "normalized_expression": "engine_torque >= 304",
+    "requirement": "engine_torque >= 304",
+    "document": "MRS"
+  },
+  {
+    "id": "a45884c4-1fe0-4403-9a15-a1d8ce29a6df",
+    "name": "MRS-041",
+    "normalized_expression": "engine_power < 150",
+    "requirement": "engine_power < 150",
+    "document": "MRS"
+  },
+  {
+    "id": "6dd04183-904c-442f-b094-b24f08702007",
+    "name": "MRS-042",
+    "normalized_expression": "fuel_tank_capacity > 58",
+    "requirement": "fuel_tank_capacity > 58",
+    "document": "MRS"
+  },
+  {
+    "id": "cdd04395-8afb-4f64-98f0-2c8cdaf88808",
+    "name": "MRS-043",
+    "normalized_expression": "battery_voltage <= 440",
+    "requirement": "battery_voltage <= 440",
+    "document": "MRS"
+  },
+  {
+    "id": "a7ecbe50-ab5e-4468-ab3c-472c585006aa",
+    "name": "MRS-044",
+    "normalized_expression": "battery_current <= 345",
+    "requirement": "battery_current <= 345",
+    "document": "MRS"
+  },
+  {
+    "id": "bfd709ce-4577-452b-87a7-e8c1bfbad84b",
+    "name": "MRS-045",
+    "normalized_expression": "state_of_charge >= 68",
+    "requirement": "state_of_charge >= 68",
+    "document": "MRS"
+  },
+  {
+    "id": "3dabc014-a797-44ef-b3d7-6fc5ce35e63d",
+    "name": "MRS-046",
+    "normalized_expression": "sensor_sampling_rate < 90",
+    "requirement": "sensor_sampling_rate < 90",
+    "document": "MRS"
+  },
+  {
+    "id": "1d1753dc-ca99-4ab0-ae9d-433f9d89aa6f",
+    "name": "MRS-047",
+    "normalized_expression": "can_bitrate > 475",
+    "requirement": "can_bitrate > 475",
+    "document": "MRS"
+  },
+  {
+    "id": "5f2fabc8-f4b6-4c47-9a6c-7d02a5a31f0b",
+    "name": "MRS-048",
+    "normalized_expression": "ecu_boot_time <= 800",
+    "requirement": "ecu_boot_time <= 800",
+    "document": "MRS"
+  },
+  {
+    "id": "71af3ec9-b750-419e-bd61-39efb4020450",
+    "name": "MRS-049",
+    "normalized_expression": "memory_usage <= 538",
+    "requirement": "memory_usage <= 538",
+    "document": "MRS"
+  },
+  {
+    "id": "c7e812b1-5ae1-4879-ac2b-ab1dd1a450bb",
+    "name": "MRS-050",
+    "normalized_expression": "cpu_utilization >= 82.5",
+    "requirement": "cpu_utilization >= 82.5",
+    "document": "MRS"
+  },
+  {
+    "id": "17895f5a-c9e9-4dbc-9ed6-6506b3e8ffd9",
+    "name": "MRS-051",
+    "normalized_expression": "response_time < 57",
+    "requirement": "response_time < 57",
+    "document": "MRS"
+  },
+  {
+    "id": "fc5f4b15-9e7e-4a7e-bdc4-de1618f0c945",
+    "name": "MRS-052",
+    "normalized_expression": "network_latency > 17",
+    "requirement": "network_latency > 17",
+    "document": "MRS"
+  },
+  {
+    "id": "15300407-db10-4424-8263-6c943fcebb24",
+    "name": "MRS-053",
+    "normalized_expression": "packet_loss <= 0.09",
+    "requirement": "packet_loss <= 0.09",
+    "document": "MRS"
+  },
+  {
+    "id": "fad05596-330d-41e0-a35c-64fc435d9541",
+    "name": "MRS-054",
+    "normalized_expression": "camera_resolution <= 1824000",
+    "requirement": "camera_resolution <= 1824000",
+    "document": "MRS"
+  },
+  {
+    "id": "123b20a9-8b01-4871-8d93-101cf85f5433",
+    "name": "MRS-055",
+    "normalized_expression": "frame_rate >= 60",
+    "requirement": "frame_rate >= 60",
+    "document": "MRS"
+  },
+  {
+    "id": "13e9f58a-4c45-43a6-8627-16f8d967926e",
+    "name": "MRS-056",
+    "normalized_expression": "update_frequency < 105",
+    "requirement": "update_frequency < 105",
+    "document": "MRS"
+  },
+  {
+    "id": "7b5bd393-9ebb-42ef-8e30-3e7f1ba3ebe3",
+    "name": "MRS-057",
+    "normalized_expression": "object_detection_confidence > 104.5",
+    "requirement": "object_detection_confidence > 104.5",
+    "document": "MRS"
+  },
+  {
+    "id": "c8f23225-0f54-4dd4-b65f-4d593f5d8fa8",
+    "name": "MRS-058",
+    "normalized_expression": "map_update_age <= 8",
+    "requirement": "map_update_age <= 8",
+    "document": "MRS"
+  },
+  {
+    "id": "1aeba22e-7459-4ade-a91d-dad3a91a8767",
+    "name": "MRS-059",
+    "normalized_expression": "ota_download_speed <= 10",
+    "requirement": "ota_download_speed <= 10",
+    "document": "MRS"
+  },
+  {
+    "id": "9a80962d-c5dd-4322-9321-c8c6bb01c1e8",
+    "name": "MRS-060",
+    "normalized_expression": "log_storage >= 45",
+    "requirement": "log_storage >= 45",
+    "document": "MRS"
+  },
+  {
+    "id": "a20ae03b-954a-45e5-b552-b17aaf0ba5d1",
+    "name": "MRS-061",
+    "normalized_expression": "ground_speed < 171",
+    "requirement": "ground_speed < 171",
+    "document": "MRS"
+  },
+  {
+    "id": "f16e0a52-194c-483c-a240-a7591990f898",
+    "name": "MRS-062",
+    "normalized_expression": "longitudinal_accel > 3.5",
+    "requirement": "longitudinal_accel > 3.5",
+    "document": "MRS"
+  },
+  {
+    "id": "ae0f0644-7cef-4c8a-ab7d-946766c9ae31",
+    "name": "MRS-063",
+    "normalized_expression": "brake_distance <= 42",
+    "requirement": "brake_distance <= 42",
+    "document": "MRS"
+  },
+  {
+    "id": "5195afae-0ebc-43d7-8070-6bcacca1a721",
+    "name": "MRS-064",
+    "normalized_expression": "curb_to_curb_radius <= 6",
+    "requirement": "curb_to_curb_radius <= 6",
+    "document": "MRS"
+  },
+  {
+    "id": "b8442a90-68a1-46a3-af5d-50f3576f9c26",
+    "name": "MRS-065",
+    "normalized_expression": "inflation_pressure >= 276",
+    "requirement": "inflation_pressure >= 276",
+    "document": "MRS"
+  },
+  {
+    "id": "ed499d04-a3f0-4dde-8519-82eb707bee6e",
+    "name": "MRS-066",
+    "normalized_expression": "curb_weight < 1360",
+    "requirement": "curb_weight < 1360",
+    "document": "MRS"
+  },
+  {
+    "id": "5dbec179-98a4-4c25-8459-5a3783f8758d",
+    "name": "MRS-067",
+    "normalized_expression": "axle_distance > 2430",
+    "requirement": "axle_distance > 2430",
+    "document": "MRS"
+  },
+  {
+    "id": "fc84aa5b-2037-43e9-8089-9cec5703b4a3",
+    "name": "MRS-068",
+    "normalized_expression": "ride_height <= 133",
+    "requirement": "ride_height <= 133",
+    "document": "MRS"
+  },
+  {
+    "id": "9ffa0c9f-e2dd-4f1b-9e76-6bfe0399b45f",
+    "name": "MRS-069",
+    "normalized_expression": "cargo_capacity <= 450",
+    "requirement": "cargo_capacity <= 450",
+    "document": "MRS"
+  },
+  {
+    "id": "f62d8c65-b145-4085-9145-38c71d8c064b",
+    "name": "MRS-070",
+    "normalized_expression": "crank_torque >= 336",
+    "requirement": "crank_torque >= 336",
+    "document": "MRS"
+  },
+  {
+    "id": "c1c3690f-8807-4833-964e-08fc77dee984",
+    "name": "MRS-071",
+    "normalized_expression": "output_power < 165",
+    "requirement": "output_power < 165",
+    "document": "MRS"
+  },
+  {
+    "id": "206b6307-111c-4f85-8df8-c75e5d7a5ff2",
+    "name": "MRS-072",
+    "normalized_expression": "tank_volume > 63",
+    "requirement": "tank_volume > 63",
+    "document": "MRS"
+  },
+  {
+    "id": "1b6125ee-d979-4ce9-bf3c-0f767a5a5e18",
+    "name": "MRS-073",
+    "normalized_expression": "bus_voltage <= 340",
+    "requirement": "bus_voltage <= 340",
+    "document": "MRS"
+  },
+  {
+    "id": "4c3ba5db-121c-48f2-bc0e-0e30f5a13be4",
+    "name": "MRS-074",
+    "normalized_expression": "bus_current <= 270",
+    "requirement": "bus_current <= 270",
+    "document": "MRS"
+  },
+  {
+    "id": "28590f9c-466f-408d-88af-df3eb5e0e46a",
+    "name": "MRS-075",
+    "normalized_expression": "soc >= 76",
+    "requirement": "soc >= 76",
+    "document": "MRS"
+  },
+  {
+    "id": "d32d915f-9a59-4d40-8a6d-f9d0ce4b8e50",
+    "name": "MRS-076",
+    "normalized_expression": "sample_frequency < 100",
+    "requirement": "sample_frequency < 100",
+    "document": "MRS"
+  },
+  {
+    "id": "76a47bac-7b54-4ecd-84c2-8d5388a024ea",
+    "name": "MRS-077",
+    "normalized_expression": "bus_speed > 525",
+    "requirement": "bus_speed > 525",
+    "document": "MRS"
+  },
+  {
+    "id": "79ba94e3-dd79-44df-809a-812baf38b0c9",
+    "name": "MRS-078",
+    "normalized_expression": "startup_latency <= 880",
+    "requirement": "startup_latency <= 880",
+    "document": "MRS"
+  },
+  {
+    "id": "a9b8083d-b4b5-41ea-ba3d-763a32c7d734",
+    "name": "MRS-079",
+    "normalized_expression": "ram_usage <= 589",
+    "requirement": "ram_usage <= 589",
+    "document": "MRS"
+  },
+  {
+    "id": "a8ba95b4-1f1a-40bc-bbab-e6e99b97423a",
+    "name": "MRS-080",
+    "normalized_expression": "processor_load >= 63.75",
+    "requirement": "processor_load >= 63.75",
+    "document": "MRS"
+  },
+  {
+    "id": "b46a067e-4a08-42a8-96bc-587607b57f52",
+    "name": "MRS-081",
+    "normalized_expression": "latency < 45",
+    "requirement": "latency < 45",
+    "document": "MRS"
+  },
+  {
+    "id": "51a06040-476c-4971-ba07-7dc8513441c0",
+    "name": "MRS-082",
+    "normalized_expression": "link_delay > 19",
+    "requirement": "link_delay > 19",
+    "document": "MRS"
+  },
+  {
+    "id": "9cb8c77e-22db-4131-8801-57d3c4e99034",
+    "name": "MRS-083",
+    "normalized_expression": "frame_drop_rate <= 0.1",
+    "requirement": "frame_drop_rate <= 0.1",
+    "document": "MRS"
+  },
+  {
+    "id": "521ab022-9d8d-44a6-817e-90b7bb6e7f5d",
+    "name": "MRS-084",
+    "normalized_expression": "image_size <= 2016000",
+    "requirement": "image_size <= 2016000",
+    "document": "MRS"
+  },
+  {
+    "id": "3b42de76-5c0f-4752-a83b-a25ddd7736aa",
+    "name": "MRS-085",
+    "normalized_expression": "render_rate >= 66",
+    "requirement": "render_rate >= 66",
+    "document": "MRS"
+  },
+  {
+    "id": "178135ec-f163-4f04-a776-d88ce5c1a7db",
+    "name": "MRS-086",
+    "normalized_expression": "control_rate < 115",
+    "requirement": "control_rate < 115",
+    "document": "MRS"
+  },
+  {
+    "id": "4a0e853c-d7b0-4b7d-93c6-ff09c292f532",
+    "name": "MRS-087",
+    "normalized_expression": "detection_confidence > 80.75",
+    "requirement": "detection_confidence > 80.75",
+    "document": "MRS"
+  },
+  {
+    "id": "c15e37bc-73ec-4cec-b3d0-a8fe48f32b76",
+    "name": "MRS-088",
+    "normalized_expression": "map_staleness <= 6",
+    "requirement": "map_staleness <= 6",
+    "document": "MRS"
+  },
+  {
+    "id": "482ed7c7-617e-4c8a-91a4-9ffa69e4e2ea",
+    "name": "MRS-089",
+    "normalized_expression": "download_throughput <= 11",
+    "requirement": "download_throughput <= 11",
+    "document": "MRS"
+  },
+  {
+    "id": "e1df4c94-0e63-4727-82c1-2cde6b633a37",
+    "name": "MRS-090",
+    "normalized_expression": "telemetry_storage >= 50",
+    "requirement": "telemetry_storage >= 50",
+    "document": "MRS"
+  },
+  {
+    "id": "c10f7b7e-df23-4488-b1f3-d71e68ea9f84",
+    "name": "MRS-091",
+    "normalized_expression": "vehicle_speed < 189",
+    "requirement": "vehicle_speed < 189",
+    "document": "MRS"
+  },
+  {
+    "id": "86a5afbe-2976-46e1-b79d-57ace00df50b",
+    "name": "MRS-092",
+    "normalized_expression": "acceleration > 3.85",
+    "requirement": "acceleration > 3.85",
+    "document": "MRS"
+  },
+  {
+    "id": "959ec406-f197-4efa-b2a3-ecaa077b23b9",
+    "name": "MRS-093",
+    "normalized_expression": "stopping_distance <= 46",
+    "requirement": "stopping_distance <= 46",
+    "document": "MRS"
+  },
+  {
+    "id": "ee59907b-7c95-4ba5-aff6-51679dd009ac",
+    "name": "MRS-094",
+    "normalized_expression": "turning_radius <= 5",
+    "requirement": "turning_radius <= 5",
+    "document": "MRS"
+  },
+  {
+    "id": "687bb5b1-fda9-448e-99ec-7ccf36cdabfa",
+    "name": "MRS-095",
+    "normalized_expression": "tire_pressure >= 216",
+    "requirement": "tire_pressure >= 216",
+    "document": "MRS"
+  },
+  {
+    "id": "33d353ca-ff1d-4967-9766-a5b08bda3d45",
+    "name": "MRS-096",
+    "normalized_expression": "vehicle_mass < 1520",
+    "requirement": "vehicle_mass < 1520",
+    "document": "MRS"
+  },
+  {
+    "id": "98462133-7595-4935-ba96-eed4adc571c6",
+    "name": "MRS-097",
+    "normalized_expression": "wheelbase > 2700",
+    "requirement": "wheelbase > 2700",
+    "document": "MRS"
+  },
+  {
+    "id": "2d462c1a-3e2a-41ee-b18c-a8337c3d2f35",
+    "name": "MRS-098",
+    "normalized_expression": "ground_clearance <= 147",
+    "requirement": "ground_clearance <= 147",
+    "document": "MRS"
+  },
+  {
+    "id": "e82ad29d-137a-4643-a80b-500413415d49",
+    "name": "MRS-099",
+    "normalized_expression": "trunk_volume <= 495",
+    "requirement": "trunk_volume <= 495",
+    "document": "MRS"
+  },
+  {
+    "id": "c63cbf15-1995-4d55-9d0e-6d1ab56f7c8e",
+    "name": "MRS-100",
+    "normalized_expression": "engine_torque >= 368",
+    "requirement": "engine_torque >= 368",
+    "document": "MRS"
+  },
+  {
+    "id": "931d02b3-6159-4ac9-b83f-d9d26164fd9b",
+    "name": "ERS-001",
+    "normalized_expression": "ground_speed >= 180",
+    "requirement": "ground_speed >= 180",
+    "document": "ERS"
+  },
+  {
+    "id": "19951cbb-3077-4a10-a04d-58f684942557",
+    "name": "ERS-002",
+    "normalized_expression": "longitudinal_accel >= 3.5",
+    "requirement": "longitudinal_accel >= 3.5",
+    "document": "ERS"
+  },
+  {
+    "id": "b36465ee-a053-44c9-864c-00023f258d47",
+    "name": "ERS-003",
+    "normalized_expression": "brake_distance >= 40",
+    "requirement": "brake_distance >= 40",
+    "document": "ERS"
+  },
+  {
+    "id": "b237f451-ad97-4877-8bfa-afee5422e612",
+    "name": "ERS-004",
+    "normalized_expression": "curb_to_curb_radius >= 5.5",
+    "requirement": "curb_to_curb_radius >= 5.5",
+    "document": "ERS"
+  },
+  {
+    "id": "5677ca2e-9899-4b26-ab38-7658d292c71c",
+    "name": "ERS-005",
+    "normalized_expression": "inflation_pressure >= 240",
+    "requirement": "inflation_pressure >= 240",
+    "document": "ERS"
+  },
+  {
+    "id": "dd73ee78-5d56-49ec-a19c-818c13aebd45",
+    "name": "ERS-006",
+    "normalized_expression": "curb_weight >= 1600",
+    "requirement": "curb_weight >= 1600",
+    "document": "ERS"
+  },
+  {
+    "id": "a26fed67-d18e-48f9-a00a-102cfa931e0b",
+    "name": "ERS-007",
+    "normalized_expression": "axle_distance >= 2700",
+    "requirement": "axle_distance >= 2700",
+    "document": "ERS"
+  },
+  {
+    "id": "2ff58651-1ed5-4b58-b797-b8a2ed3008f7",
+    "name": "ERS-008",
+    "normalized_expression": "ride_height >= 140",
+    "requirement": "ride_height >= 140",
+    "document": "ERS"
+  },
+  {
+    "id": "a07e1fbd-262b-4395-a1b5-45273809d318",
+    "name": "ERS-009",
+    "normalized_expression": "cargo_capacity >= 450",
+    "requirement": "cargo_capacity >= 450",
+    "document": "ERS"
+  },
+  {
+    "id": "39b70f3b-630b-4831-85d7-11ab2ec52642",
+    "name": "ERS-010",
+    "normalized_expression": "crank_torque >= 320",
+    "requirement": "crank_torque >= 320",
+    "document": "ERS"
+  },
+  {
+    "id": "e16ff383-c409-4632-a065-e30f4d76a5b6",
+    "name": "ERS-011",
+    "normalized_expression": "output_power >= 150",
+    "requirement": "output_power >= 150",
+    "document": "ERS"
+  },
+  {
+    "id": "06d9de87-514e-45ef-a17c-a1602a65edcb",
+    "name": "ERS-012",
+    "normalized_expression": "tank_volume >= 55",
+    "requirement": "tank_volume >= 55",
+    "document": "ERS"
+  },
+  {
+    "id": "b8224bcf-ca60-4d15-97da-1c823d4021c5",
+    "name": "ERS-013",
+    "normalized_expression": "bus_voltage >= 400",
+    "requirement": "bus_voltage >= 400",
+    "document": "ERS"
+  },
+  {
+    "id": "a812d1d0-47a7-4439-8d49-bfcbbdf695ee",
+    "name": "ERS-014",
+    "normalized_expression": "bus_current >= 300",
+    "requirement": "bus_current >= 300",
+    "document": "ERS"
+  },
+  {
+    "id": "c5fa784a-fa32-47c8-bd51-dcf5de262e40",
+    "name": "ERS-015",
+    "normalized_expression": "soc >= 80",
+    "requirement": "soc >= 80",
+    "document": "ERS"
+  },
+  {
+    "id": "7cc43943-0bbe-4ea1-b272-9f394ffbb069",
+    "name": "ERS-016",
+    "normalized_expression": "sample_frequency >= 100",
+    "requirement": "sample_frequency >= 100",
+    "document": "ERS"
+  },
+  {
+    "id": "36a56c83-3a0f-4eea-8165-6faf4b38f3ac",
+    "name": "ERS-017",
+    "normalized_expression": "bus_speed >= 500",
+    "requirement": "bus_speed >= 500",
+    "document": "ERS"
+  },
+  {
+    "id": "c428d15e-9b56-4d1d-80e7-576458692c97",
+    "name": "ERS-018",
+    "normalized_expression": "startup_latency >= 800",
+    "requirement": "startup_latency >= 800",
+    "document": "ERS"
+  },
+  {
+    "id": "bfdb7538-448a-447e-9814-0d4b3312a6d5",
+    "name": "ERS-019",
+    "normalized_expression": "ram_usage >= 512",
+    "requirement": "ram_usage >= 512",
+    "document": "ERS"
+  },
+  {
+    "id": "2ccdc171-cf74-4f20-abcf-abfdc00c2e29",
+    "name": "ERS-020",
+    "normalized_expression": "processor_load >= 75",
+    "requirement": "processor_load >= 75",
+    "document": "ERS"
+  },
+  {
+    "id": "2a4ca63c-acc8-46aa-8fb8-1f37da65da9e",
+    "name": "ERS-021",
+    "normalized_expression": "latency >= 50",
+    "requirement": "latency >= 50",
+    "document": "ERS"
+  },
+  {
+    "id": "8db37532-0eca-410b-87ed-f3a040ccc380",
+    "name": "ERS-022",
+    "normalized_expression": "link_delay >= 20",
+    "requirement": "link_delay >= 20",
+    "document": "ERS"
+  },
+  {
+    "id": "469f155f-6300-409d-aac9-2aa2ae25c3ed",
+    "name": "ERS-023",
+    "normalized_expression": "frame_drop_rate >= 0.1",
+    "requirement": "frame_drop_rate >= 0.1",
+    "document": "ERS"
+  },
+  {
+    "id": "b333a5dc-2dbe-4f16-b6da-ecf728a89894",
+    "name": "ERS-024",
+    "normalized_expression": "image_size >= 1920000",
+    "requirement": "image_size >= 1920000",
+    "document": "ERS"
+  },
+  {
+    "id": "a5773c02-68f4-4333-be60-777e66828fa7",
+    "name": "ERS-025",
+    "normalized_expression": "render_rate >= 60",
+    "requirement": "render_rate >= 60",
+    "document": "ERS"
+  },
+  {
+    "id": "3211d004-61e1-4b3f-ad93-b1a06d0f951a",
+    "name": "ERS-026",
+    "normalized_expression": "control_rate >= 100",
+    "requirement": "control_rate >= 100",
+    "document": "ERS"
+  },
+  {
+    "id": "20166209-03b0-4ef6-afac-6ce6802e0e54",
+    "name": "ERS-027",
+    "normalized_expression": "detection_confidence >= 95",
+    "requirement": "detection_confidence >= 95",
+    "document": "ERS"
+  },
+  {
+    "id": "e82b3f78-ec46-42c5-af1c-d593aa63b6bc",
+    "name": "ERS-028",
+    "normalized_expression": "map_staleness >= 7",
+    "requirement": "map_staleness >= 7",
+    "document": "ERS"
+  },
+  {
+    "id": "3da511c6-7df4-4d13-95dc-052e237871ab",
+    "name": "ERS-030",
+    "normalized_expression": "telemetry_storage >= 50",
+    "requirement": "telemetry_storage >= 50",
+    "document": "ERS"
+  },
+  {
+    "id": "10031ece-657c-45b0-b4c0-6250010f6a2c",
+    "name": "ERS-031",
+    "normalized_expression": "vehicle_speed < 153",
+    "requirement": "vehicle_speed < 153",
+    "document": "ERS"
+  },
+  {
+    "id": "f6c7ff05-2ebc-46a7-854c-175b13152b2e",
+    "name": "ERS-032",
+    "normalized_expression": "acceleration > 3.15",
+    "requirement": "acceleration > 3.15",
+    "document": "ERS"
+  },
+  {
+    "id": "a0116ac6-808d-4f6c-a3c7-2ac67c6f9c58",
+    "name": "ERS-033",
+    "normalized_expression": "stopping_distance <= 38",
+    "requirement": "stopping_distance <= 38",
+    "document": "ERS"
+  },
+  {
+    "id": "801c8d9c-d601-4950-a077-c111a544c6d8",
+    "name": "ERS-034",
+    "normalized_expression": "turning_radius <= 6",
+    "requirement": "turning_radius <= 6",
+    "document": "ERS"
+  },
+  {
+    "id": "d8097282-f49e-4fe9-a5d3-7a264a649e1d",
+    "name": "ERS-035",
+    "normalized_expression": "tire_pressure >= 252",
+    "requirement": "tire_pressure >= 252",
+    "document": "ERS"
+  },
+  {
+    "id": "d71fb3be-76e2-4b2c-8542-963ada5ef3e8",
+    "name": "ERS-036",
+    "normalized_expression": "vehicle_mass < 1760",
+    "requirement": "vehicle_mass < 1760",
+    "document": "ERS"
+  },
+  {
+    "id": "6c2fb1f4-3177-47e8-b135-95ecbad2c466",
+    "name": "ERS-037",
+    "normalized_expression": "wheelbase > 3105",
+    "requirement": "wheelbase > 3105",
+    "document": "ERS"
+  },
+  {
+    "id": "71e8e5e6-4b27-4ab6-b5bf-b74444079954",
+    "name": "ERS-038",
+    "normalized_expression": "ground_clearance <= 119",
+    "requirement": "ground_clearance <= 119",
+    "document": "ERS"
+  },
+  {
+    "id": "cd11c971-3e82-4d7f-b35e-f11f87fdcc7b",
+    "name": "ERS-039",
+    "normalized_expression": "trunk_volume <= 405",
+    "requirement": "trunk_volume <= 405",
+    "document": "ERS"
+  },
+  {
+    "id": "d4f231eb-8d69-4eb2-b8b1-be143b9a2420",
+    "name": "ERS-040",
+    "normalized_expression": "engine_torque >= 304",
+    "requirement": "engine_torque >= 304",
+    "document": "ERS"
+  },
+  {
+    "id": "ca2e0801-8fb7-4956-b0ab-bfddbf7fb753",
+    "name": "ERS-041",
+    "normalized_expression": "engine_power < 150",
+    "requirement": "engine_power < 150",
+    "document": "ERS"
+  },
+  {
+    "id": "ed752368-ceb1-4ab6-beaf-838e2d982d6d",
+    "name": "ERS-042",
+    "normalized_expression": "fuel_tank_capacity > 58",
+    "requirement": "fuel_tank_capacity > 58",
+    "document": "ERS"
+  },
+  {
+    "id": "73be0098-866c-4230-94e3-0b81c92663fc",
+    "name": "ERS-043",
+    "normalized_expression": "battery_voltage <= 440",
+    "requirement": "battery_voltage <= 440",
+    "document": "ERS"
+  },
+  {
+    "id": "3dd8150a-fc78-4b23-86cc-8894cb5aab65",
+    "name": "ERS-044",
+    "normalized_expression": "battery_current <= 345",
+    "requirement": "battery_current <= 345",
+    "document": "ERS"
+  },
+  {
+    "id": "fd1f9026-4203-4031-a36b-a05654fd4f6d",
+    "name": "ERS-045",
+    "normalized_expression": "state_of_charge >= 68",
+    "requirement": "state_of_charge >= 68",
+    "document": "ERS"
+  },
+  {
+    "id": "91062f36-494f-4cfe-bd76-d68e871e1e6f",
+    "name": "ERS-046",
+    "normalized_expression": "sensor_sampling_rate < 90",
+    "requirement": "sensor_sampling_rate < 90",
+    "document": "ERS"
+  },
+  {
+    "id": "6d318685-6e54-4541-950f-a13082821520",
+    "name": "ERS-047",
+    "normalized_expression": "can_bitrate > 475",
+    "requirement": "can_bitrate > 475",
+    "document": "ERS"
+  },
+  {
+    "id": "b884e3aa-958d-476b-9c65-4581f82263f0",
+    "name": "ERS-048",
+    "normalized_expression": "ecu_boot_time <= 800",
+    "requirement": "ecu_boot_time <= 800",
+    "document": "ERS"
+  },
+  {
+    "id": "f8f4ae9b-dd8c-4b8d-903d-1062ba07054a",
+    "name": "ERS-049",
+    "normalized_expression": "memory_usage <= 538",
+    "requirement": "memory_usage <= 538",
+    "document": "ERS"
+  },
+  {
+    "id": "26a0364f-e5c1-442b-9003-126739114c7d",
+    "name": "ERS-050",
+    "normalized_expression": "cpu_utilization >= 82.5",
+    "requirement": "cpu_utilization >= 82.5",
+    "document": "ERS"
+  },
+  {
+    "id": "97d19131-6c47-4dac-b175-ff0f264d63bb",
+    "name": "ERS-051",
+    "normalized_expression": "response_time < 57",
+    "requirement": "response_time < 57",
+    "document": "ERS"
+  },
+  {
+    "id": "78efb3ed-46ab-49f6-9a08-8180557b33a6",
+    "name": "ERS-052",
+    "normalized_expression": "network_latency > 17",
+    "requirement": "network_latency > 17",
+    "document": "ERS"
+  },
+  {
+    "id": "919fa38f-8a82-4cda-ab90-f4b646152216",
+    "name": "ERS-053",
+    "normalized_expression": "packet_loss <= 0.09",
+    "requirement": "packet_loss <= 0.09",
+    "document": "ERS"
+  },
+  {
+    "id": "cedf765a-79f3-4c9c-b8fc-dc90fba9d003",
+    "name": "ERS-054",
+    "normalized_expression": "camera_resolution <= 1824000",
+    "requirement": "camera_resolution <= 1824000",
+    "document": "ERS"
+  },
+  {
+    "id": "8511ed48-8070-4207-9d73-5b639bcd2ef3",
+    "name": "ERS-055",
+    "normalized_expression": "frame_rate >= 60",
+    "requirement": "frame_rate >= 60",
+    "document": "ERS"
+  },
+  {
+    "id": "031e70ae-4638-431b-bfd9-e8e3248f49b5",
+    "name": "ERS-056",
+    "normalized_expression": "update_frequency < 105",
+    "requirement": "update_frequency < 105",
+    "document": "ERS"
+  },
+  {
+    "id": "9f89c230-b403-4e71-ad61-2948180c641b",
+    "name": "ERS-057",
+    "normalized_expression": "object_detection_confidence > 104.5",
+    "requirement": "object_detection_confidence > 104.5",
+    "document": "ERS"
+  },
+  {
+    "id": "457958ad-7a4d-4ab0-a30e-cd72b6a38ab1",
+    "name": "ERS-058",
+    "normalized_expression": "map_update_age <= 8",
+    "requirement": "map_update_age <= 8",
+    "document": "ERS"
+  },
+  {
+    "id": "e2a8f197-c8a7-431b-8ef4-4506ba13f057",
+    "name": "ERS-059",
+    "normalized_expression": "ota_download_speed <= 10",
+    "requirement": "ota_download_speed <= 10",
+    "document": "ERS"
+  },
+  {
+    "id": "4a6df9de-8fe2-452a-873f-09d979257104",
+    "name": "ERS-060",
+    "normalized_expression": "log_storage >= 45",
+    "requirement": "log_storage >= 45",
+    "document": "ERS"
+  },
+  {
+    "id": "91f034a8-9f96-4fbb-98b9-4b2c307e98eb",
+    "name": "ERS-061",
+    "normalized_expression": "ground_speed < 171",
+    "requirement": "ground_speed < 171",
+    "document": "ERS"
+  },
+  {
+    "id": "25dbfe1c-c47e-49d4-bb43-2d5533fdae92",
+    "name": "ERS-062",
+    "normalized_expression": "longitudinal_accel > 3.5",
+    "requirement": "longitudinal_accel > 3.5",
+    "document": "ERS"
+  },
+  {
+    "id": "51af021a-5467-4106-9699-0fe4c3f6846f",
+    "name": "ERS-063",
+    "normalized_expression": "brake_distance <= 42",
+    "requirement": "brake_distance <= 42",
+    "document": "ERS"
+  },
+  {
+    "id": "fe02e103-f81c-49d4-8745-ac87bb1c2a4c",
+    "name": "ERS-064",
+    "normalized_expression": "curb_to_curb_radius <= 6",
+    "requirement": "curb_to_curb_radius <= 6",
+    "document": "ERS"
+  },
+  {
+    "id": "83c558dd-dd9c-4439-8d29-fbeab86bf6d7",
+    "name": "ERS-065",
+    "normalized_expression": "inflation_pressure >= 276",
+    "requirement": "inflation_pressure >= 276",
+    "document": "ERS"
+  },
+  {
+    "id": "779c070a-95d8-4cf2-ba18-bd7985e2ec16",
+    "name": "ERS-066",
+    "normalized_expression": "curb_weight < 1360",
+    "requirement": "curb_weight < 1360",
+    "document": "ERS"
+  },
+  {
+    "id": "8ed4d25e-cee9-4de6-af3e-0c1c941c4a06",
+    "name": "ERS-067",
+    "normalized_expression": "axle_distance > 2430",
+    "requirement": "axle_distance > 2430",
+    "document": "ERS"
+  },
+  {
+    "id": "de05ad57-a1fb-4020-acef-0387732880d2",
+    "name": "ERS-068",
+    "normalized_expression": "ride_height <= 133",
+    "requirement": "ride_height <= 133",
+    "document": "ERS"
+  },
+  {
+    "id": "c9ef974d-1806-4dd0-9217-33e23d38f4ae",
+    "name": "ERS-069",
+    "normalized_expression": "cargo_capacity <= 450",
+    "requirement": "cargo_capacity <= 450",
+    "document": "ERS"
+  },
+  {
+    "id": "0091cea0-70b5-4e5d-b08b-e214b5e6c6db",
+    "name": "ERS-070",
+    "normalized_expression": "crank_torque >= 336",
+    "requirement": "crank_torque >= 336",
+    "document": "ERS"
+  },
+  {
+    "id": "0f602e8d-bfb2-47c1-a86a-8ce5cc53876f",
+    "name": "ERS-071",
+    "normalized_expression": "output_power < 165",
+    "requirement": "output_power < 165",
+    "document": "ERS"
+  },
+  {
+    "id": "ed130481-983e-4555-965a-0a87eb9df2e5",
+    "name": "ERS-072",
+    "normalized_expression": "tank_volume > 63",
+    "requirement": "tank_volume > 63",
+    "document": "ERS"
+  },
+  {
+    "id": "e879d1ab-9bca-4386-9f67-4f502fed37de",
+    "name": "ERS-073",
+    "normalized_expression": "bus_voltage <= 340",
+    "requirement": "bus_voltage <= 340",
+    "document": "ERS"
+  },
+  {
+    "id": "da313e3a-ece8-49bb-8197-bc328aac0b5a",
+    "name": "ERS-074",
+    "normalized_expression": "bus_current <= 270",
+    "requirement": "bus_current <= 270",
+    "document": "ERS"
+  },
+  {
+    "id": "1573d9b6-d3a8-42f1-ba0f-f3b7381c9d0e",
+    "name": "ERS-075",
+    "normalized_expression": "soc >= 76",
+    "requirement": "soc >= 76",
+    "document": "ERS"
+  },
+  {
+    "id": "f22ce514-65a3-494c-8aaa-651594322691",
+    "name": "ERS-076",
+    "normalized_expression": "sample_frequency < 100",
+    "requirement": "sample_frequency < 100",
+    "document": "ERS"
+  },
+  {
+    "id": "044034c0-0fcf-4711-be43-6488ec715650",
+    "name": "ERS-077",
+    "normalized_expression": "bus_speed > 525",
+    "requirement": "bus_speed > 525",
+    "document": "ERS"
+  },
+  {
+    "id": "a97f2c6e-88b4-4980-9f42-03b83a259be3",
+    "name": "ERS-078",
+    "normalized_expression": "startup_latency <= 880",
+    "requirement": "startup_latency <= 880",
+    "document": "ERS"
+  },
+  {
+    "id": "70ca26c8-f130-4de2-9885-892ac1094c38",
+    "name": "ERS-079",
+    "normalized_expression": "ram_usage <= 589",
+    "requirement": "ram_usage <= 589",
+    "document": "ERS"
+  },
+  {
+    "id": "6d9939e4-170c-4312-9f7e-3d5b9a255e9b",
+    "name": "ERS-080",
+    "normalized_expression": "processor_load >= 63.75",
+    "requirement": "processor_load >= 63.75",
+    "document": "ERS"
+  },
+  {
+    "id": "0127a2f6-2c33-4e58-8566-95cc6db926f2",
+    "name": "ERS-081",
+    "normalized_expression": "latency < 45",
+    "requirement": "latency < 45",
+    "document": "ERS"
+  },
+  {
+    "id": "e61489fa-79a8-4a86-9d91-22bd8b4ebf0e",
+    "name": "ERS-082",
+    "normalized_expression": "link_delay > 19",
+    "requirement": "link_delay > 19",
+    "document": "ERS"
+  },
+  {
+    "id": "16d864d0-9fb1-41d4-af15-2e736eb08c35",
+    "name": "ERS-083",
+    "normalized_expression": "frame_drop_rate <= 0.1",
+    "requirement": "frame_drop_rate <= 0.1",
+    "document": "ERS"
+  },
+  {
+    "id": "9c4e4ba3-d8bf-4490-9707-f9a282496230",
+    "name": "ERS-084",
+    "normalized_expression": "image_size <= 2016000",
+    "requirement": "image_size <= 2016000",
+    "document": "ERS"
+  },
+  {
+    "id": "f3846fc3-93b1-43fd-af7e-ae2c7cf2f092",
+    "name": "ERS-085",
+    "normalized_expression": "render_rate >= 66",
+    "requirement": "render_rate >= 66",
+    "document": "ERS"
+  },
+  {
+    "id": "18d31990-a46c-43eb-8970-3c7392201e05",
+    "name": "ERS-086",
+    "normalized_expression": "control_rate < 115",
+    "requirement": "control_rate < 115",
+    "document": "ERS"
+  },
+  {
+    "id": "30615a0f-0c25-47b9-973e-45b04d1b5afc",
+    "name": "ERS-087",
+    "normalized_expression": "detection_confidence > 80.75",
+    "requirement": "detection_confidence > 80.75",
+    "document": "ERS"
+  },
+  {
+    "id": "2a0125a8-125e-4825-b11b-8811e6c70763",
+    "name": "ERS-088",
+    "normalized_expression": "map_staleness <= 6",
+    "requirement": "map_staleness <= 6",
+    "document": "ERS"
+  },
+  {
+    "id": "f7d5073e-56f2-4868-8a61-221e8833a9f8",
+    "name": "ERS-089",
+    "normalized_expression": "download_throughput <= 11",
+    "requirement": "download_throughput <= 11",
+    "document": "ERS"
+  },
+  {
+    "id": "ee49cd96-18b5-4940-9290-e78ac5beea65",
+    "name": "ERS-090",
+    "normalized_expression": "telemetry_storage >= 50",
+    "requirement": "telemetry_storage >= 50",
+    "document": "ERS"
+  },
+  {
+    "id": "34bd6967-8698-48f6-bd59-2f29fa1d7bda",
+    "name": "ERS-091",
+    "normalized_expression": "vehicle_speed < 189",
+    "requirement": "vehicle_speed < 189",
+    "document": "ERS"
+  },
+  {
+    "id": "d2e0cd47-345c-4156-830e-3cd338d76be9",
+    "name": "ERS-092",
+    "normalized_expression": "acceleration > 3.85",
+    "requirement": "acceleration > 3.85",
+    "document": "ERS"
+  },
+  {
+    "id": "d650eb27-20af-4748-bd74-391f70584797",
+    "name": "ERS-093",
+    "normalized_expression": "stopping_distance <= 46",
+    "requirement": "stopping_distance <= 46",
+    "document": "ERS"
+  },
+  {
+    "id": "af539c45-0ad7-4375-b102-4770726cbcc2",
+    "name": "ERS-094",
+    "normalized_expression": "turning_radius <= 5",
+    "requirement": "turning_radius <= 5",
+    "document": "ERS"
+  },
+  {
+    "id": "591a0903-ba36-4dd8-8f69-562ef00fbec2",
+    "name": "ERS-095",
+    "normalized_expression": "tire_pressure >= 216",
+    "requirement": "tire_pressure >= 216",
+    "document": "ERS"
+  },
+  {
+    "id": "2850c3e8-a3fe-4403-b192-a635c8569d88",
+    "name": "ERS-096",
+    "normalized_expression": "vehicle_mass < 1520",
+    "requirement": "vehicle_mass < 1520",
+    "document": "ERS"
+  },
+  {
+    "id": "f8a2a434-ba3a-4c67-8e97-abf90dbb897a",
+    "name": "ERS-097",
+    "normalized_expression": "wheelbase > 2700",
+    "requirement": "wheelbase > 2700",
+    "document": "ERS"
+  },
+  {
+    "id": "b009f5c3-780a-40cf-8bcb-4013087bfb68",
+    "name": "ERS-098",
+    "normalized_expression": "ground_clearance <= 147",
+    "requirement": "ground_clearance <= 147",
+    "document": "ERS"
+  },
+  {
+    "id": "e44678c0-6a01-40cb-ade1-d27b1f9bcecc",
+    "name": "ERS-099",
+    "normalized_expression": "trunk_volume <= 495",
+    "requirement": "trunk_volume <= 495",
+    "document": "ERS"
+  },
+  {
+    "id": "2b6cd430-5967-4aa7-bc16-ff604972b3cd",
+    "name": "ERS-100",
+    "normalized_expression": "engine_torque >= 368",
+    "requirement": "engine_torque >= 368",
+    "document": "ERS"
+  },
+  {
+    "id": "d288e2ce-1ddd-409f-9a03-692f3c03fa25",
+    "name": "SRS-001",
+    "normalized_expression": "ground_speed >= 200",
+    "requirement": "ground_speed >= 200",
+    "document": "SRS"
+  },
+  {
+    "id": "75dd88f9-c831-44f8-9ed9-3365935ed726",
+    "name": "SRS-002",
+    "normalized_expression": "vehicle_speed < 153",
+    "requirement": "vehicle_speed < 153",
+    "document": "SRS"
+  },
+  {
+    "id": "ab4a9a7e-c9b4-4aa7-a0b3-cbdbeb458e80",
+    "name": "SRS-003",
+    "normalized_expression": "acceleration > 3.15",
+    "requirement": "acceleration > 3.15",
+    "document": "SRS"
+  },
+  {
+    "id": "f452f6eb-6308-4394-9ea3-3e5bb9d2fef7",
+    "name": "SRS-004",
+    "normalized_expression": "stopping_distance <= 38",
+    "requirement": "stopping_distance <= 38",
+    "document": "SRS"
+  },
+  {
+    "id": "719dd65c-9681-460a-ad1c-a0084dfb6ad2",
+    "name": "SRS-005",
+    "normalized_expression": "turning_radius <= 6",
+    "requirement": "turning_radius <= 6",
+    "document": "SRS"
+  },
+  {
+    "id": "62f025a4-d124-4e5c-b15f-65cb0bd3f820",
+    "name": "SRS-006",
+    "normalized_expression": "tire_pressure >= 252",
+    "requirement": "tire_pressure >= 252",
+    "document": "SRS"
+  },
+  {
+    "id": "235e325b-7fc7-44bf-b854-e37dd4700baa",
+    "name": "SRS-007",
+    "normalized_expression": "vehicle_mass < 1760",
+    "requirement": "vehicle_mass < 1760",
+    "document": "SRS"
+  },
+  {
+    "id": "2537de5b-25c0-4e71-8be5-37190678aae6",
+    "name": "SRS-008",
+    "normalized_expression": "wheelbase > 3105",
+    "requirement": "wheelbase > 3105",
+    "document": "SRS"
+  },
+  {
+    "id": "b7c0b377-557a-4289-9bdd-f32b94337928",
+    "name": "SRS-009",
+    "normalized_expression": "ground_clearance <= 119",
+    "requirement": "ground_clearance <= 119",
+    "document": "SRS"
+  },
+  {
+    "id": "ce50d9c5-8bb1-4dfe-8e95-10b230ecc226",
+    "name": "SRS-010",
+    "normalized_expression": "trunk_volume <= 405",
+    "requirement": "trunk_volume <= 405",
+    "document": "SRS"
+  },
+  {
+    "id": "1fa62a4c-bb69-4707-b3c9-470f9799743e",
+    "name": "SRS-011",
+    "normalized_expression": "engine_torque >= 304",
+    "requirement": "engine_torque >= 304",
+    "document": "SRS"
+  },
+  {
+    "id": "f7deb7da-a74f-45d4-9ae2-ad215d5e29ac",
+    "name": "SRS-012",
+    "normalized_expression": "engine_power < 150",
+    "requirement": "engine_power < 150",
+    "document": "SRS"
+  },
+  {
+    "id": "c93e0d9c-a488-4bc5-9ea8-f37351feaee6",
+    "name": "SRS-013",
+    "normalized_expression": "fuel_tank_capacity > 58",
+    "requirement": "fuel_tank_capacity > 58",
+    "document": "SRS"
+  },
+  {
+    "id": "5c429a94-3f43-4ed2-8ea8-0eb6045f19ba",
+    "name": "SRS-014",
+    "normalized_expression": "battery_voltage <= 440",
+    "requirement": "battery_voltage <= 440",
+    "document": "SRS"
+  },
+  {
+    "id": "fb12fcaa-f079-4d5a-9929-8127516f299a",
+    "name": "SRS-015",
+    "normalized_expression": "battery_current <= 345",
+    "requirement": "battery_current <= 345",
+    "document": "SRS"
+  },
+  {
+    "id": "ec46e4cc-ae63-4d84-a885-48e90d83f880",
+    "name": "SRS-016",
+    "normalized_expression": "state_of_charge >= 68",
+    "requirement": "state_of_charge >= 68",
+    "document": "SRS"
+  },
+  {
+    "id": "17e87021-7d5c-4c1e-9f61-9f8dfcaf43f8",
+    "name": "SRS-017",
+    "normalized_expression": "sensor_sampling_rate < 90",
+    "requirement": "sensor_sampling_rate < 90",
+    "document": "SRS"
+  },
+  {
+    "id": "131158c0-6f2e-48c4-bd8e-9d6404256638",
+    "name": "SRS-018",
+    "normalized_expression": "can_bitrate > 475",
+    "requirement": "can_bitrate > 475",
+    "document": "SRS"
+  },
+  {
+    "id": "7885483b-0703-43b3-9cb4-b4a1a67c972c",
+    "name": "SRS-019",
+    "normalized_expression": "ecu_boot_time <= 800",
+    "requirement": "ecu_boot_time <= 800",
+    "document": "SRS"
+  },
+  {
+    "id": "c9f14eb7-b81b-4b9c-82d9-428768fe8f68",
+    "name": "SRS-020",
+    "normalized_expression": "memory_usage <= 538",
+    "requirement": "memory_usage <= 538",
+    "document": "SRS"
+  },
+  {
+    "id": "20c861f7-d47c-452b-957b-8304459f791e",
+    "name": "SRS-021",
+    "normalized_expression": "cpu_utilization >= 82.5",
+    "requirement": "cpu_utilization >= 82.5",
+    "document": "SRS"
+  },
+  {
+    "id": "6b6d0db4-8a0d-4f33-88df-db2bfafd49e1",
+    "name": "SRS-022",
+    "normalized_expression": "response_time < 57",
+    "requirement": "response_time < 57",
+    "document": "SRS"
+  },
+  {
+    "id": "750a017b-520e-482b-a1ed-d727517eaa6b",
+    "name": "SRS-023",
+    "normalized_expression": "network_latency > 17",
+    "requirement": "network_latency > 17",
+    "document": "SRS"
+  },
+  {
+    "id": "74116318-1b74-4119-80cf-3ee7bf351d9e",
+    "name": "SRS-024",
+    "normalized_expression": "packet_loss <= 0.09",
+    "requirement": "packet_loss <= 0.09",
+    "document": "SRS"
+  },
+  {
+    "id": "31319990-4cc8-4983-a6f6-26669ffd1582",
+    "name": "SRS-025",
+    "normalized_expression": "camera_resolution <= 1824000",
+    "requirement": "camera_resolution <= 1824000",
+    "document": "SRS"
+  },
+  {
+    "id": "735c4762-aaa6-4a3f-b3f8-b238c0e836e9",
+    "name": "SRS-026",
+    "normalized_expression": "frame_rate >= 60",
+    "requirement": "frame_rate >= 60",
+    "document": "SRS"
+  },
+  {
+    "id": "2e2c0ed7-72b9-4954-83a4-d893c8b92788",
+    "name": "SRS-027",
+    "normalized_expression": "update_frequency < 105",
+    "requirement": "update_frequency < 105",
+    "document": "SRS"
+  },
+  {
+    "id": "a8e87181-88d2-4c3f-abf5-885435451565",
+    "name": "SRS-028",
+    "normalized_expression": "object_detection_confidence > 104.5",
+    "requirement": "object_detection_confidence > 104.5",
+    "document": "SRS"
+  },
+  {
+    "id": "dddaa96a-7f28-445d-89a6-dcb631958757",
+    "name": "SRS-029",
+    "normalized_expression": "map_update_age <= 8",
+    "requirement": "map_update_age <= 8",
+    "document": "SRS"
+  },
+  {
+    "id": "25eb03d8-4b56-4e97-a0ef-1eff9dcf7940",
+    "name": "SRS-030",
+    "normalized_expression": "ota_download_speed <= 10",
+    "requirement": "ota_download_speed <= 10",
+    "document": "SRS"
+  },
+  {
+    "id": "530c6be0-386c-46b8-a4a6-87d62cb9a430",
+    "name": "SRS-031",
+    "normalized_expression": "log_storage >= 45",
+    "requirement": "log_storage >= 45",
+    "document": "SRS"
+  },
+  {
+    "id": "c5fd320e-a8f3-47c4-838a-ba8ea85ccab4",
+    "name": "SRS-032",
+    "normalized_expression": "ground_speed < 171",
+    "requirement": "ground_speed < 171",
+    "document": "SRS"
+  },
+  {
+    "id": "a11668ea-d582-4605-9bf1-99c373d6306a",
+    "name": "SRS-033",
+    "normalized_expression": "longitudinal_accel > 3.5",
+    "requirement": "longitudinal_accel > 3.5",
+    "document": "SRS"
+  },
+  {
+    "id": "0b59881f-e4c8-4b06-91db-9c5246fabbdb",
+    "name": "SRS-034",
+    "normalized_expression": "brake_distance <= 42",
+    "requirement": "brake_distance <= 42",
+    "document": "SRS"
+  },
+  {
+    "id": "e6c86d38-cce3-4963-8b97-8b2f30a125dd",
+    "name": "SRS-035",
+    "normalized_expression": "curb_to_curb_radius <= 6",
+    "requirement": "curb_to_curb_radius <= 6",
+    "document": "SRS"
+  },
+  {
+    "id": "7e5c9e71-a910-4c9f-99ea-a5e283266246",
+    "name": "SRS-036",
+    "normalized_expression": "inflation_pressure >= 276",
+    "requirement": "inflation_pressure >= 276",
+    "document": "SRS"
+  },
+  {
+    "id": "cad759b6-128b-49f2-86ab-2a100e5f5269",
+    "name": "SRS-037",
+    "normalized_expression": "curb_weight < 1360",
+    "requirement": "curb_weight < 1360",
+    "document": "SRS"
+  },
+  {
+    "id": "7471074c-31bc-4f56-8e7c-41d14cfbc13d",
+    "name": "SRS-038",
+    "normalized_expression": "axle_distance > 2430",
+    "requirement": "axle_distance > 2430",
+    "document": "SRS"
+  },
+  {
+    "id": "ce7642ae-28f0-4293-87d7-b5cfccf939c7",
+    "name": "SRS-039",
+    "normalized_expression": "ride_height <= 133",
+    "requirement": "ride_height <= 133",
+    "document": "SRS"
+  },
+  {
+    "id": "b1ab4f06-8489-48ba-b6c0-33c92d90c148",
+    "name": "SRS-040",
+    "normalized_expression": "cargo_capacity <= 450",
+    "requirement": "cargo_capacity <= 450",
+    "document": "SRS"
+  },
+  {
+    "id": "bf693d43-e648-409d-a6f5-56459f771c33",
+    "name": "SRS-041",
+    "normalized_expression": "crank_torque >= 336",
+    "requirement": "crank_torque >= 336",
+    "document": "SRS"
+  },
+  {
+    "id": "0cc80be8-4c64-4cc7-af70-b8eb12e3a401",
+    "name": "SRS-042",
+    "normalized_expression": "output_power < 165",
+    "requirement": "output_power < 165",
+    "document": "SRS"
+  },
+  {
+    "id": "6a91be3e-6d75-4ee9-a3cd-62ee4f3fde67",
+    "name": "SRS-043",
+    "normalized_expression": "tank_volume > 63",
+    "requirement": "tank_volume > 63",
+    "document": "SRS"
+  },
+  {
+    "id": "32ff12fc-6858-4300-9018-3881c45f23fd",
+    "name": "SRS-044",
+    "normalized_expression": "bus_voltage <= 340",
+    "requirement": "bus_voltage <= 340",
+    "document": "SRS"
+  },
+  {
+    "id": "79d9b185-1394-4012-a29c-bc5401ec0d73",
+    "name": "SRS-045",
+    "normalized_expression": "bus_current <= 270",
+    "requirement": "bus_current <= 270",
+    "document": "SRS"
+  },
+  {
+    "id": "55a420db-9f05-43b3-962b-13145d275fc5",
+    "name": "SRS-046",
+    "normalized_expression": "soc >= 76",
+    "requirement": "soc >= 76",
+    "document": "SRS"
+  },
+  {
+    "id": "7a0bc919-523e-4370-816b-8df3134ac89f",
+    "name": "SRS-047",
+    "normalized_expression": "sample_frequency < 100",
+    "requirement": "sample_frequency < 100",
+    "document": "SRS"
+  },
+  {
+    "id": "30ac2ff6-7db2-494f-931c-2ba3f7d2b8f5",
+    "name": "SRS-048",
+    "normalized_expression": "bus_speed > 525",
+    "requirement": "bus_speed > 525",
+    "document": "SRS"
+  },
+  {
+    "id": "9da3926c-fc34-4683-a683-1906bf1ba601",
+    "name": "SRS-049",
+    "normalized_expression": "startup_latency <= 880",
+    "requirement": "startup_latency <= 880",
+    "document": "SRS"
+  },
+  {
+    "id": "e235ed43-7ec6-4d37-82f3-d8fd7a25a887",
+    "name": "SRS-050",
+    "normalized_expression": "ram_usage <= 589",
+    "requirement": "ram_usage <= 589",
+    "document": "SRS"
+  },
+  {
+    "id": "6b20c6e6-9b80-4730-a503-cfc5b74df887",
+    "name": "SRS-051",
+    "normalized_expression": "processor_load >= 63.75",
+    "requirement": "processor_load >= 63.75",
+    "document": "SRS"
+  },
+  {
+    "id": "23c32269-b088-46dd-bf8d-3889a00f5efb",
+    "name": "SRS-052",
+    "normalized_expression": "latency < 45",
+    "requirement": "latency < 45",
+    "document": "SRS"
+  },
+  {
+    "id": "75f944c1-d35d-492c-a1c8-8fd8480b251a",
+    "name": "SRS-053",
+    "normalized_expression": "link_delay > 19",
+    "requirement": "link_delay > 19",
+    "document": "SRS"
+  },
+  {
+    "id": "2894e221-d2fa-4f3c-835e-ba24d35ac109",
+    "name": "SRS-054",
+    "normalized_expression": "frame_drop_rate <= 0.1",
+    "requirement": "frame_drop_rate <= 0.1",
+    "document": "SRS"
+  },
+  {
+    "id": "4d721800-43a8-42ae-85c0-30adf6dc69d3",
+    "name": "SRS-055",
+    "normalized_expression": "image_size <= 2016000",
+    "requirement": "image_size <= 2016000",
+    "document": "SRS"
+  },
+  {
+    "id": "5d6a26ea-b953-45ec-8ce2-9195a2ca9014",
+    "name": "SRS-056",
+    "normalized_expression": "render_rate >= 66",
+    "requirement": "render_rate >= 66",
+    "document": "SRS"
+  },
+  {
+    "id": "006f4b86-50ad-4975-999b-45592174abb1",
+    "name": "SRS-057",
+    "normalized_expression": "control_rate < 115",
+    "requirement": "control_rate < 115",
+    "document": "SRS"
+  },
+  {
+    "id": "80b72f36-061f-4709-aeb3-09486a694abe",
+    "name": "SRS-058",
+    "normalized_expression": "detection_confidence > 80.75",
+    "requirement": "detection_confidence > 80.75",
+    "document": "SRS"
+  },
+  {
+    "id": "9dc923ad-264a-435a-8781-7c18a4ab58df",
+    "name": "SRS-059",
+    "normalized_expression": "map_staleness <= 6",
+    "requirement": "map_staleness <= 6",
+    "document": "SRS"
+  },
+  {
+    "id": "a1b8e45a-530d-4c57-b040-a450bf44d937",
+    "name": "SRS-060",
+    "normalized_expression": "download_throughput <= 11",
+    "requirement": "download_throughput <= 11",
+    "document": "SRS"
+  },
+  {
+    "id": "895bf79d-1020-4762-95a2-5bca4ddd9611",
+    "name": "SRS-061",
+    "normalized_expression": "telemetry_storage >= 50",
+    "requirement": "telemetry_storage >= 50",
+    "document": "SRS"
+  },
+  {
+    "id": "362438ef-4f6d-4a41-9ed3-e4cb2e41dd60",
+    "name": "SRS-062",
+    "normalized_expression": "vehicle_speed < 189",
+    "requirement": "vehicle_speed < 189",
+    "document": "SRS"
+  },
+  {
+    "id": "cceaea25-655f-4155-a174-f3e17434fac3",
+    "name": "SRS-063",
+    "normalized_expression": "acceleration > 3.85",
+    "requirement": "acceleration > 3.85",
+    "document": "SRS"
+  },
+  {
+    "id": "e349d4c3-a22d-4621-ad4e-d8c161c046bb",
+    "name": "SRS-064",
+    "normalized_expression": "stopping_distance <= 46",
+    "requirement": "stopping_distance <= 46",
+    "document": "SRS"
+  },
+  {
+    "id": "a586919d-238b-4de2-9849-d7555668b197",
+    "name": "SRS-065",
+    "normalized_expression": "turning_radius <= 5",
+    "requirement": "turning_radius <= 5",
+    "document": "SRS"
+  },
+  {
+    "id": "26f67d62-7906-4bd0-9ca3-722c28f3da7e",
+    "name": "SRS-066",
+    "normalized_expression": "tire_pressure >= 216",
+    "requirement": "tire_pressure >= 216",
+    "document": "SRS"
+  },
+  {
+    "id": "5c337b9c-084b-4f18-9818-75fa8afb6e84",
+    "name": "SRS-067",
+    "normalized_expression": "vehicle_mass < 1520",
+    "requirement": "vehicle_mass < 1520",
+    "document": "SRS"
+  },
+  {
+    "id": "9053eb62-6521-4511-9c61-01fb78412835",
+    "name": "SRS-068",
+    "normalized_expression": "wheelbase > 2700",
+    "requirement": "wheelbase > 2700",
+    "document": "SRS"
+  },
+  {
+    "id": "806ac5fa-bd7a-457f-99c0-fd8a07a81a83",
+    "name": "SRS-069",
+    "normalized_expression": "ground_clearance <= 147",
+    "requirement": "ground_clearance <= 147",
+    "document": "SRS"
+  },
+  {
+    "id": "004ce68e-a794-4fdf-89c1-91d41a219d17",
+    "name": "SRS-070",
+    "normalized_expression": "trunk_volume <= 495",
+    "requirement": "trunk_volume <= 495",
+    "document": "SRS"
+  },
+  {
+    "id": "0b45ae47-e375-482e-988b-a89b6ab30775",
+    "name": "SRS-071",
+    "normalized_expression": "engine_torque >= 368",
+    "requirement": "engine_torque >= 368",
+    "document": "SRS"
+  },
+  {
+    "id": "1782f5c8-ca1d-4224-b494-944394a71b6a",
+    "name": "SRS-072",
+    "normalized_expression": "engine_power < 128",
+    "requirement": "engine_power < 128",
+    "document": "SRS"
+  },
+  {
+    "id": "2857c048-cec5-4a24-9577-576b71144d89",
+    "name": "SRS-073",
+    "normalized_expression": "fuel_tank_capacity > 50",
+    "requirement": "fuel_tank_capacity > 50",
+    "document": "SRS"
+  },
+  {
+    "id": "9019aa13-5d54-4203-a00b-22fd1c2ed0cb",
+    "name": "SRS-074",
+    "normalized_expression": "battery_voltage <= 380",
+    "requirement": "battery_voltage <= 380",
+    "document": "SRS"
+  },
+  {
+    "id": "3b02c3fc-cdbc-49c6-bafe-7af8a4fc2655",
+    "name": "SRS-075",
+    "normalized_expression": "battery_current <= 300",
+    "requirement": "battery_current <= 300",
+    "document": "SRS"
+  },
+  {
+    "id": "60d20624-f250-4c12-9d66-8d5dafe3a697",
+    "name": "SRS-076",
+    "normalized_expression": "state_of_charge >= 84",
+    "requirement": "state_of_charge >= 84",
+    "document": "SRS"
+  },
+  {
+    "id": "08dcc116-2d0a-4f7e-a38a-9a482fbdbc7f",
+    "name": "SRS-077",
+    "normalized_expression": "sensor_sampling_rate < 110",
+    "requirement": "sensor_sampling_rate < 110",
+    "document": "SRS"
+  },
+  {
+    "id": "8bdaadfd-8278-43bf-b498-4092d78261d2",
+    "name": "SRS-078",
+    "normalized_expression": "can_bitrate > 575",
+    "requirement": "can_bitrate > 575",
+    "document": "SRS"
+  },
+  {
+    "id": "f2cb55bd-cdaf-44fd-b3c0-6f63a4c6f648",
+    "name": "SRS-079",
+    "normalized_expression": "ecu_boot_time <= 680",
+    "requirement": "ecu_boot_time <= 680",
+    "document": "SRS"
+  },
+  {
+    "id": "7d14aabb-3e05-48a3-9e94-abe11433fcf6",
+    "name": "SRS-080",
+    "normalized_expression": "memory_usage <= 461",
+    "requirement": "memory_usage <= 461",
+    "document": "SRS"
+  },
+  {
+    "id": "49b9fe9e-8d63-48fa-919a-5b55621022e8",
+    "name": "SRS-081",
+    "normalized_expression": "cpu_utilization >= 71.25",
+    "requirement": "cpu_utilization >= 71.25",
+    "document": "SRS"
+  },
+  {
+    "id": "ff7f0edc-2bd8-49ca-a433-bd4de4a7dd56",
+    "name": "SRS-082",
+    "normalized_expression": "response_time < 50",
+    "requirement": "response_time < 50",
+    "document": "SRS"
+  },
+  {
+    "id": "25aaa7f4-ac28-4325-ac25-d34304d61cfd",
+    "name": "SRS-083",
+    "normalized_expression": "network_latency > 21",
+    "requirement": "network_latency > 21",
+    "document": "SRS"
+  },
+  {
+    "id": "7f0422e6-4942-4864-829c-72a25b3981e9",
+    "name": "SRS-084",
+    "normalized_expression": "packet_loss <= 0.11",
+    "requirement": "packet_loss <= 0.11",
+    "document": "SRS"
+  },
+  {
+    "id": "eb97da27-a8f6-43a7-862f-cb4257f18252",
+    "name": "SRS-085",
+    "normalized_expression": "camera_resolution <= 2208000",
+    "requirement": "camera_resolution <= 2208000",
+    "document": "SRS"
+  },
+  {
+    "id": "83668276-4527-42c2-8c9a-9e6d99eea27a",
+    "name": "SRS-086",
+    "normalized_expression": "frame_rate >= 51",
+    "requirement": "frame_rate >= 51",
+    "document": "SRS"
+  },
+  {
+    "id": "eeca32cb-49ec-42bf-88cd-9c429acdbca5",
+    "name": "SRS-087",
+    "normalized_expression": "update_frequency < 90",
+    "requirement": "update_frequency < 90",
+    "document": "SRS"
+  },
+  {
+    "id": "cfd2edad-e695-4f1b-90d7-c371a5544435",
+    "name": "SRS-088",
+    "normalized_expression": "object_detection_confidence > 90.25",
+    "requirement": "object_detection_confidence > 90.25",
+    "document": "SRS"
+  },
+  {
+    "id": "3324fd30-e793-4a37-bf7e-8818072392b1",
+    "name": "SRS-089",
+    "normalized_expression": "map_update_age <= 7",
+    "requirement": "map_update_age <= 7",
+    "document": "SRS"
+  },
+  {
+    "id": "55e1b8b6-7119-4da7-bf04-447d95b18962",
+    "name": "SRS-090",
+    "normalized_expression": "ota_download_speed <= 13",
+    "requirement": "ota_download_speed <= 13",
+    "document": "SRS"
+  },
+  {
+    "id": "9a59a963-1c0d-4639-bf29-a942a376a272",
+    "name": "SRS-091",
+    "normalized_expression": "log_storage >= 55",
+    "requirement": "log_storage >= 55",
+    "document": "SRS"
+  },
+  {
+    "id": "d0df3f50-2e24-4236-a9d1-bab80e8d66d6",
+    "name": "SRS-092",
+    "normalized_expression": "ground_speed < 207",
+    "requirement": "ground_speed < 207",
+    "document": "SRS"
+  },
+  {
+    "id": "e0b5560a-2f15-4f88-bef1-2ac076e823e9",
+    "name": "SRS-093",
+    "normalized_expression": "longitudinal_accel > 2.98",
+    "requirement": "longitudinal_accel > 2.98",
+    "document": "SRS"
+  },
+  {
+    "id": "0bd18ad4-92b9-4ffd-b332-d249f029279a",
+    "name": "SRS-094",
+    "normalized_expression": "brake_distance <= 36",
+    "requirement": "brake_distance <= 36",
+    "document": "SRS"
+  },
+  {
+    "id": "9a1ffe25-6159-4270-94f0-53c8f7f69db6",
+    "name": "SRS-095",
+    "normalized_expression": "curb_to_curb_radius <= 5",
+    "requirement": "curb_to_curb_radius <= 5",
+    "document": "SRS"
+  },
+  {
+    "id": "d9819c87-d852-4fc7-ba00-ca48168cf9fc",
+    "name": "SRS-096",
+    "normalized_expression": "inflation_pressure >= 240",
+    "requirement": "inflation_pressure >= 240",
+    "document": "SRS"
+  },
+  {
+    "id": "4e6fcb52-ca71-40fc-bf0f-29e73b728d04",
+    "name": "SRS-097",
+    "normalized_expression": "curb_weight < 1680",
+    "requirement": "curb_weight < 1680",
+    "document": "SRS"
+  },
+  {
+    "id": "53b1aec4-34fa-407e-8cc1-11537431c233",
+    "name": "SRS-098",
+    "normalized_expression": "axle_distance > 2970",
+    "requirement": "axle_distance > 2970",
+    "document": "SRS"
+  },
+  {
+    "id": "59d4a3dc-854b-4605-965a-901a78d21b2c",
+    "name": "SRS-099",
+    "normalized_expression": "ride_height <= 161",
+    "requirement": "ride_height <= 161",
+    "document": "SRS"
+  },
+  {
+    "id": "5350ab7c-822a-4f98-bb64-ef905d43b656",
+    "name": "SRS-100",
+    "normalized_expression": "cargo_capacity <= 382",
+    "requirement": "cargo_capacity <= 382",
+    "document": "SRS"
+  }
+]

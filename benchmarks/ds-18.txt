@@ -1,0 +1,58 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The maximum door opening angle shall not exceed 65 deg to ensure passenger safety.
+
+MRS-002
+Description: The trunk volume shall provide at least 450 liters of usable storage space.
+
+MRS-003
+Description: The steering wheel torque shall not exceed 5 Nm under normal driving conditions.
+
+MRS-004
+Description: The braking system shall achieve a stopping distance of less than 38 m from a speed of 100 km/h on dry asphalt.
+
+MRS-005
+Description: The suspension deflection shall not be greater than 80 mm under full load conditions.
+
+MRS-006
+Description: The vehicle curb weight shall be less than 1600 kg in base trim configuration.
+
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The headlamp power consumption shall not exceed 70 W per unit.
+
+ERS-002
+Description: The infotainment display brightness shall reach at least 500 cd/m2 at maximum setting.
+
+ERS-003
+Description: The battery capacity shall be no less than 55 Ah to support electrical loads.
+
+ERS-004
+Description: The alternator output current shall be at least 120 A at 2000 rpm engine speed.
+
+ERS-005
+Description: The motor torque sensor shall measure up to 4800 Nmm with accuracy better than 2 percent.
+
+ERS-006
+Description: The airbag deployment circuit shall activate within 20 ms of crash detection.
+
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The adaptive cruise control shall maintain a following distance greater than 2.0 s at speeds above 60 km/h.
+
+SRS-002
+Description: The navigation system route calculation time shall be less than 4 s for a 500 km route request.
+
+SRS-003
+Description: The traction control system shall react to wheel slip exceeding 5 percent within 30 ms.
+
+SRS-004
+Description: The instrument cluster shall refresh the speedometer indication every 100 ms.
+
+SRS-005
+Description: The energy storage module shall report a state of charge above 20 percent at vehicle startup.
+
+SRS-006
+Description: The lane keeping assist shall issue a corrective torque of at least 6 Nm to the steering column when lateral deviation exceeds 0.4 m.

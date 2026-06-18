@@ -1,0 +1,23 @@
+[
+  {
+    "id": "8539cb50-cd33-4636-bc17-eec91380c88b",
+    "name": "MRS-001",
+    "normalized_expression": "brake_pedal_force <= 500",
+    "requirement": "brake_pedal_force <= 500",
+    "document": "MRS"
+  },
+  {
+    "id": "08f8aa65-1c25-42f1-9e24-31d1f8c660a1",
+    "name": "ERS-001",
+    "normalized_expression": "brake_actuator_clamping_load >= 600",
+    "requirement": "brake_actuator_clamping_load >= 600",
+    "document": "ERS"
+  },
+  {
+    "id": "88c88d88-5fc4-4c2f-8f9e-6556e6c0e166",
+    "name": "SRS-001",
+    "normalized_expression": "brake_force <= 550",
+    "requirement": "brake_force <= 550",
+    "document": "SRS"
+  }
+]

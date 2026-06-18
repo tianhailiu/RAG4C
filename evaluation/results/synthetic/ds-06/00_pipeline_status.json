@@ -1,0 +1,66 @@
+{
+  "stages": {
+    "01_cleaning": {
+      "success": true,
+      "message": "Cleaning completed for 1 files",
+      "duration_sec": 0.0
+    },
+    "02_vector_space": {
+      "success": true,
+      "message": "Indexing completed",
+      "return_code": 0,
+      "duration_sec": 6.507
+    },
+    "03_observable": {
+      "success": true,
+      "message": "Observables extracted",
+      "duration_sec": 0.003,
+      "output": "output/03_observables.json"
+    },
+    "04_synonym": {
+      "success": true,
+      "message": "Synonym clustering completed",
+      "duration_sec": 0.376,
+      "output": "output/04_synonyms.json"
+    },
+    "05_ontology": {
+      "success": true,
+      "message": "Ontology mapping generation completed",
+      "duration_sec": 0.0,
+      "output": "output/05_ontologies.json"
+    },
+    "06_consistency": {
+      "success": true,
+      "message": "Consistency check completed: 6 requirements processed",
+      "requirements": 6,
+      "bnf_path": "output/06_consistency/06_requirements_bnf.json",
+      "bnf_txt": "output/06_consistency/06_requirements_bnf.txt",
+      "smt2": "output/06_consistency/06_consistency.smt2",
+      "report": "output/06_consistency/report.txt",
+      "duration_sec": 0.023
+    },
+    "08_visualization": {
+      "success": true,
+      "message": "Visualization generated",
+      "puml": "output/08_visualization/class_diagram.puml",
+      "image": "output/08_visualization/class_diagram.svg",
+      "duration_sec": 0.368
+    },
+    "99_summary": {
+      "success": true,
+      "message": "Pipeline finished",
+      "timings_sec": {
+        "01_cleaning": 0.0,
+        "02_vector_space": 6.507,
+        "03_observable": 0.003,
+        "04_synonym": 0.376,
+        "05_ontology": 0.0,
+        "06_consistency": 0.023,
+        "08_visualization": 0.368,
+        "total": 7.288
+      }
+    }
+  },
+  "last_stage": "99_summary",
+  "overall_success": true
+}

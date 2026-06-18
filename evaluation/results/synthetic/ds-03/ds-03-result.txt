@@ -1,0 +1,91 @@
+GROUND TRUTH:
+observables = [brake actuator clamping load, brake force, brake pedal force]
+synonymGroups = [[brake actuator clamping load, brake force, brake pedal force]]
+
+PREDICTED (SpaCy):
+observables = [
+  "= = [ ers-001 ] description",
+  "= = [ mrs-001 ] description",
+  "= = [ srs-001 ] description",
+  "brake actuator",
+  "brake control algorithm",
+  "brake force",
+  "brake pedal",
+  "ers",
+  "load",
+  "maximum",
+  "maximum force",
+  "n.",
+  "peak",
+  "srs"
+]
+synonymGroups = [
+  [
+    "= = [ ers-001 ] description",
+    "= = [ mrs-001 ] description",
+    "= = [ srs-001 ] description",
+    "load",
+    "maximum",
+    "maximum force"
+  ],
+  [
+    "brake actuator",
+    "brake control algorithm",
+    "brake force",
+    "brake pedal",
+    "peak"
+  ],
+  [
+    "ers"
+  ],
+  [
+    "n."
+  ],
+  [
+    "srs"
+  ]
+]
+
+PREDICTED (RAG4C):
+observables = [brake  actuator  clamping  load, brake  force, brake  pedal  force]
+synonymGroups = [[brake  actuator  clamping  load, brake  force, brake  pedal  force]]
+
+PREDICTED (ChatGpt):
+observables = [
+brake pedal,
+maximum force 500 N,
+brake actuator,
+peak clamping load 600 N,
+braking control algorithm,
+brake force limit 550 N
+]
+synonymGroups = [
+  [ maximum force 500 N, peak clamping load 600 N, brake force limit 550 N ],
+  [ brake pedal, brake actuator, braking control algorithm ]
+]
+
+PREDICTED (Gemini):
+observables = [Force, Peak clamping load, Brake force]
+synonymGroups = [[Force, Peak clamping load, Brake force]]
+
+TASK:
+Compute precision, recall, and F1-score for observables and synonymGroups.
+
+
+Timing summary (seconds):
+  01  cleaning: 0.000
+  02  vector  space: 7.921
+  03  observable: 0.004
+  04  synonym: 1.072
+  05  ontology: 0.000
+  06  consistency: 0.026
+  07  equivalence: 0.053
+  08  visualization: 0.391
+  total: 9.480
+Pipeline completed.
+Processed 1 files
+Total cleaned text length: 444 chars
+Outputs written under: output
+
+status: unsat
+unsat-core: MRS  MRS  001, ERS  ERS  001

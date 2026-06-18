@@ -1,0 +1,26 @@
+{
+  "status": {
+    "success": true,
+    "message": "Indexing completed",
+    "project_root": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb",
+    "settings_path": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/settings.yaml",
+    "env_path": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/.env",
+    "prompts_dir": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/prompts",
+    "data_dir": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb",
+    "output_dir": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output",
+    "logs_dir": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/logs",
+    "cache_dir": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/cache",
+    "return_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  "artifacts": {
+    "vector_db": "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output/lancedb",
+    "parquet_files": [
+      "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output/text_units.parquet",
+      "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output/entities.parquet",
+      "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output/documents.parquet",
+      "/home/tianhai/projects/gen_model/rag4c/tmp/graphrag/rag4c_graphrag_1766102684_28312_390ba2cb/output/relationships.parquet"
+    ]
+  }
+}

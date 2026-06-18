@@ -1,0 +1,68 @@
+# RAG4C Configuration File
+
+# API Settings: Configure your LLM and Embedding providers here.
+# Compatible with OpenAI-style APIs.
+api:
+  # Base URL for the chat model (e.g., https://api.openai.com/v1 or https://api.deepseek.com)
+  chat_model_api_base: https://api.openai.com/v1
+  # Your API key for the chat model
+  chat_model_api_key: # "REPLACE_WITH_YOUR_KEY"
+  # The model name to use (e.g., gpt-4o, deepseek-chat)
+  chat_model_name: gpt-4o
+  
+  # Base URL for the embedding model
+  embedding_model_api_base: https://api.openai.com/v1
+  # Your API key for the embedding model
+  embedding_model_api_key: # "REPLACE_WITH_YOUR_KEY"
+  # The embedding model name (e.g., text-embedding-3-small)
+  embedding_model_name: text-embedding-3-small
+
+# General Application Settings
+app:
+  # Default namespace for generated OWL ontologies
+  owl_namespace: "https://example.com/"
+  # Maximum number of concurrent requests to the API
+  max_concurrent_requests: 25
+  # Language of the input documents
+  doc_language: "en"
+  # Whether to use vision models for OCR (not supported in all pipelines)
+  use_openai_vision_for_ocr: false
+
+# Pipeline Workflow Configuration
+workflow:
+  # If true, skip stages that have already produced artifacts in the output directory.
+  # If 'steps' is explicitly provided, it's recommended to set this to false to ensure a fresh run.
+  skip_completed: false
+
+  # Define which stages to execute and their order.
+  # Available stages: cleaning, vectorization, observable, synonym, ontology, consistency, equivalence, visualization
+  steps:
+    - "cleaning"
+    - "vectorization"
+    - "observable"
+    - "synonym"
+    - "ontology"
+    - "consistency"
+    - "visualization"
+
+  # Force specific stages to rerun even if skip_completed is true.
+  force_rerun: []
+
+# GraphRAG Specific Settings
+graphrag:
+  # When true, use GraphRAG's stock prompts. 
+  # When false, RAG4C injects custom prompts optimized for requirement extraction.
+  use_default_prompts: false
+  entity_types: observable
+
+# Synonym Detection & Clustering Settings
+synonyms:
+  # Algorithm to use: agglomerative (recommended), faiss, or kmeans
+  algorithm: agglomerative
+  # For agglomerative: distance threshold for merging clusters (0.0 to 2.0 for cosine distance)
+  distance_threshold: 0.35
+  # Alternatively, specify a fixed number of clusters:
+  # n_clusters: 10
+  random_state: 42
+  # Entity type to cluster (must match GraphRAG entity types)
+  entity_type: observable

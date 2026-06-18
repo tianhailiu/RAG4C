@@ -1,0 +1,40 @@
+# id=2dea3dcb-ca96-4e2e-ac33-27d71bc259ea, name=MRS-002, document=MRS
+braking_distance < 40
+# id=33732fa8-de1a-4170-8de9-103c1116e5df, name=MRS-003, document=MRS
+steering_angle IMPLIES turning_radius >= 5.5
+# id=377cea52-879a-418f-9500-6556b595c3df, name=MRS-004, document=MRS
+trunk_volume >= 450
+# id=3910d50b-292f-4630-a6d7-760325308a2e, name=MRS-005, document=MRS
+ride_height_clearance >= 140
+# id=8417e2c9-462a-40c6-b9e0-55ac913771eb, name=MRS-006, document=MRS
+axle_load_front <= 950
+# id=8978b0fd-7c97-4b32-9043-edd496b73b3b, name=MRS-007, document=MRS
+door_opening_force < 35
+# id=f598fb39-6f78-4780-8fbe-388613f2010f, name=ERS-001, document=ERS
+battery_voltage >= 11.5 AND battery_voltage <= 14.8
+# id=8d8249c5-ddfb-4576-9dc2-285e7a902848, name=ERS-002, document=ERS
+alternator_output_current >= 120
+# id=d0cd6595-0c8f-4129-8c62-aa29b03e4a1f, name=ERS-003, document=ERS
+headlamp_luminous_intensity >= 1200
+# id=afb42aa6-ab38-4c27-be8c-5f8ad05c6be2, name=ERS-004, document=ERS
+ecu_power_consumption < 50
+# id=ab422142-06fb-4b8c-bc33-34ff65922c37, name=ERS-005, document=ERS
+infotainment_power_on_time < 3
+# id=4aa17f2b-cf5d-4cfc-8731-d843402e5102, name=ERS-006, document=ERS
+motor_controller_efficiency > 92
+# id=80aef0a1-3684-4652-b64c-be7d111713ea, name=ERS-007, document=ERS
+rear_camera_supply_voltage >= 9
+# id=862fbcc5-6eeb-496e-8b5e-747b4ddddfa4, name=SRS-001, document=SRS
+adaptive_cruise_control_time_gap >= 2.0
+# id=114faa3f-3c75-4a37-957a-791d39c95b04, name=SRS-002, document=SRS
+lane_keeping_assist_steering_torque <= 5
+# id=90b252d4-63ed-43d7-8c9c-bc303852dad3, name=SRS-003, document=SRS
+infotainment_boot_up_time > 5
+# id=12867edf-a719-44a5-a3e3-5af7002c3e16, name=SRS-004, document=SRS
+vehicle_speed <= 210
+# id=6dd4a516-6485-4502-9835-cebbf89e45f1, name=SRS-005, document=SRS
+diagnostic_system_fault_codes >= 2000
+# id=c6b66ed4-bcaa-4813-8353-a89c9af220ba, name=SRS-006, document=SRS
+navigation_recalculation_time < 8
+# id=5bd35bf1-1ad8-4649-b03c-11c2e59f9572, name=SRS-007, document=SRS
+road_curvature_radius >= 90 IMPLIES autopilot_engage

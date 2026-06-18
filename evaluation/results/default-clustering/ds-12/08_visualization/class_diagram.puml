@@ -1,0 +1,4 @@
+@startuml
+skinparam classAttributeIconSize 0
+' Auto-generated class diagram: Systems as classes; produced Observables as attributes
+@enduml

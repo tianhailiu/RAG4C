@@ -1,0 +1,11 @@
+=== Mechanical Requirements Specification (MRS) ===
+[MRS-001]
+Description: The brake pedal shall withstand a maximum force of 500 N.
+
+=== Electronic Requirements Specification (ERS) ===
+[ERS-001]
+Description: The brake actuator shall deliver a peak clamping load of at least 600 N.
+
+=== Software Requirements Specification (SRS) ===
+[SRS-001]
+Description: The braking control algorithm shall limit the brake force applied to a maximum of 550 N.

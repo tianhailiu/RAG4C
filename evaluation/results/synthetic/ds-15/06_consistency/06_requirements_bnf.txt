@@ -1,0 +1,28 @@
+# id=2a3c2832-c4e0-43a1-a231-e40e796c9bc4, name=MRS-002, document=MRS
+steering_rack_turning_angle >= 30
+# id=18f6f4e0-ef4e-4880-b77b-9e8fb25c044b, name=MRS-003, document=MRS
+engine_mount_vibration <= 20
+# id=35d81e27-9c90-4c0c-b439-9dc9c9bb5f71, name=MRS-004, document=MRS
+transmission_output_torque = 300
+# id=d652ff1d-a150-444f-b3e2-c390f6bf9e11, name=MRS-005, document=MRS
+hydraulic_line_pressure >= 8
+# id=56542485-5502-4f4f-80e1-bf45d0c0e4a5, name=ERS-001, document=ERS
+brake_actuator_clamping_load >= 600
+# id=fc673dd5-a14d-4f45-9d42-39d02c159cff, name=ERS-002, document=ERS
+motor_controller_supply_voltage = 400
+# id=de15bb54-e13a-43ea-93c8-5a7797739383, name=ERS-003, document=ERS
+battery_pack_temperature <= 55
+# id=127bcf28-8a18-4a29-9192-2c5c4646b98f, name=ERS-004, document=ERS
+inverter_phase_current <= 350
+# id=8fe8092f-e23f-41a9-b677-bf2a275657c4, name=ERS-005, document=ERS
+wheel_speed_sensor_velocity <= 2200
+# id=7ec529da-78fa-4733-92e6-fd2a3535e06e, name=SRS-001, document=SRS
+brake_force <= 550
+# id=32967569-0b64-46dd-8845-3d4e2ba40de4, name=SRS-002, document=SRS
+wheel_rotational_speed <= 2000
+# id=daafdadf-0f39-4ca6-8093-a1e1b40edb31, name=SRS-003, document=SRS
+accumulator_temperature > 60
+# id=46b287da-0e93-403d-b1d9-2a5e14f8d25c, name=SRS-004, document=SRS
+longitudinal_acceleration <= 3
+# id=c4c0fb79-bcdd-417b-b90d-fb28bf66e070, name=SRS-005, document=SRS
+bus_voltage = 410

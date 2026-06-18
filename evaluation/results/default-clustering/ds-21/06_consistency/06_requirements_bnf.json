@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ecb5a344-7dab-47ce-bc91-3d7881a3d717",
+    "name": "MRS-002",
+    "normalized_expression": "braking_distance < 40",
+    "requirement": "braking_distance < 40",
+    "document": "MRS"
+  },
+  {
+    "id": "abc536dc-c4e8-4425-8224-dc6c9eacbbe1",
+    "name": "MRS-003",
+    "normalized_expression": "steering_angle IMPLIES turning_radius >= 5.5",
+    "requirement": "steering_angle IMPLIES turning_radius >= 5.5",
+    "document": "MRS"
+  },
+  {
+    "id": "1525b32e-8975-4d89-8cc3-3f97925fe23a",
+    "name": "MRS-004",
+    "normalized_expression": "trunk_volume >= 450",
+    "requirement": "trunk_volume >= 450",
+    "document": "MRS"
+  },
+  {
+    "id": "c5cdcc59-6471-47af-acca-cd35062caf19",
+    "name": "MRS-005",
+    "normalized_expression": "ride_height_clearance >= 140",
+    "requirement": "ride_height_clearance >= 140",
+    "document": "MRS"
+  },
+  {
+    "id": "2fa7cc37-de3d-4eb3-9fa7-7b58591e6d84",
+    "name": "MRS-006",
+    "normalized_expression": "axle_load_front <= 950",
+    "requirement": "axle_load_front <= 950",
+    "document": "MRS"
+  },
+  {
+    "id": "faa1c820-ae6c-4ca2-abd0-2224fdf86450",
+    "name": "MRS-007",
+    "normalized_expression": "door_opening_force < 35",
+    "requirement": "door_opening_force < 35",
+    "document": "MRS"
+  },
+  {
+    "id": "4fe5bc77-9e78-4abb-b14d-a9e65da31a39",
+    "name": "ERS-001",
+    "normalized_expression": "battery_voltage >= 11.5 AND battery_voltage <= 14.8",
+    "requirement": "battery_voltage >= 11.5 AND battery_voltage <= 14.8",
+    "document": "ERS"
+  },
+  {
+    "id": "abfa43d0-bd51-4ac6-a6fb-e680e075afc5",
+    "name": "ERS-002",
+    "normalized_expression": "alternator_output_current >= 120",
+    "requirement": "alternator_output_current >= 120",
+    "document": "ERS"
+  },
+  {
+    "id": "dd156e66-145e-403f-a779-f3942184cbd2",
+    "name": "ERS-003",
+    "normalized_expression": "headlamp_luminous_intensity >= 1200",
+    "requirement": "headlamp_luminous_intensity >= 1200",
+    "document": "ERS"
+  },
+  {
+    "id": "bf2a0ac0-2a7a-4b8d-8139-ab967102a522",
+    "name": "ERS-004",
+    "normalized_expression": "ecu_power_consumption < 50",
+    "requirement": "ecu_power_consumption < 50",
+    "document": "ERS"
+  },
+  {
+    "id": "05a912c0-60bc-45f3-90c1-5cc28a3d5783",
+    "name": "ERS-005",
+    "normalized_expression": "infotainment_system_power_on_time < 3",
+    "requirement": "infotainment_system_power_on_time < 3",
+    "document": "ERS"
+  },
+  {
+    "id": "256b7f85-6468-4ffe-b27b-a2563626ab1f",
+    "name": "ERS-006",
+    "normalized_expression": "motor_controller_efficiency > 92",
+    "requirement": "motor_controller_efficiency > 92",
+    "document": "ERS"
+  },
+  {
+    "id": "fc2c7a24-e3b7-4728-bab8-f88aab0b5fb2",
+    "name": "ERS-007",
+    "normalized_expression": "rear_camera_supply_voltage >= 9",
+    "requirement": "rear_camera_supply_voltage >= 9",
+    "document": "ERS"
+  },
+  {
+    "id": "0a854122-fae9-40d6-9c57-02681b5cbd64",
+    "name": "SRS-001",
+    "normalized_expression": "adaptive_cruise_control_time_gap >= 2.0",
+    "requirement": "adaptive_cruise_control_time_gap >= 2.0",
+    "document": "SRS"
+  },
+  {
+    "id": "c2095694-11e1-4a2b-8dbe-765e94537bfb",
+    "name": "SRS-002",
+    "normalized_expression": "lane_keeping_assist_steering_torque <= 5",
+    "requirement": "lane_keeping_assist_steering_torque <= 5",
+    "document": "SRS"
+  },
+  {
+    "id": "12d8c431-76d4-4bcd-ac07-45b4338dc006",
+    "name": "SRS-003",
+    "normalized_expression": "infotainment_application_boot_up_time > 5",
+    "requirement": "infotainment_application_boot_up_time > 5",
+    "document": "SRS"
+  },
+  {
+    "id": "1424c4ad-3133-42d3-930d-d012d7a71976",
+    "name": "SRS-004",
+    "normalized_expression": "vehicle_speed <= 210",
+    "requirement": "vehicle_speed <= 210",
+    "document": "SRS"
+  },
+  {
+    "id": "6e19a8d6-ed5b-42a0-9269-d9e706868da6",
+    "name": "SRS-005",
+    "normalized_expression": "diagnostic_system_fault_codes >= 2000",
+    "requirement": "diagnostic_system_fault_codes >= 2000",
+    "document": "SRS"
+  },
+  {
+    "id": "850daa56-05b3-40eb-8192-0cd323a99b1d",
+    "name": "SRS-006",
+    "normalized_expression": "navigation_software_route_recalculation_time < 8",
+    "requirement": "navigation_software_route_recalculation_time < 8",
+    "document": "SRS"
+  },
+  {
+    "id": "68bf09bd-0d20-45f8-a0b6-01fbcee1273d",
+    "name": "SRS-007",
+    "normalized_expression": "road_curvature_radius < 90 IMPLIES NOT autopilot_engage",
+    "requirement": "road_curvature_radius < 90 IMPLIES NOT autopilot_engage",
+    "document": "SRS"
+  }
+]
