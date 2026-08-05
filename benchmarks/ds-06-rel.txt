@@ -1,0 +1,52 @@
+=== System Description ===
+
+The system is an electric brake-by-wire system that converts a driver's pedal
+effort into braking torque. The driver pedal is connected to a mechanical
+booster, which amplifies the driver's pedal effort. A pedal force sensor
+measures the boosted pedal force. An electronic control unit reads the sensor
+measurement, reports the pedal force, and issues a brake torque command when
+the reported force reaches the activation threshold. The control unit is
+powered by a battery and provides diagnostic responses within the specified
+time limit. The commanded braking torque is applied through a brake actuator
+to a brake disc. The main system elements are Driver, Pedal, Booster,
+PedalForceSensor, Battery, ElectronicControlUnit, BrakeActuator, BrakeDisc,
+and DiagnosticService; the Pedal is operated by the Driver, the Booster
+amplifies the Pedal force, the PedalForceSensor measures the boosted force,
+the Battery powers the ElectronicControlUnit, the ElectronicControlUnit
+controls the BrakeActuator, and the BrakeActuator applies torque to the
+BrakeDisc.
+
+=== Mechanical Requirements Specification (MRS) ===
+
+MRS-001
+Description: The driver pedal effort shall be within the range [100, 200] N.
+
+MRS-002
+Description: The boosted pedal force shall be four times the driver pedal effort.
+
+MRS-003
+Description: The brake disc thickness shall be ≥ 25 mm.
+
+
+=== Electronic Requirements Specification (ERS) ===
+
+ERS-001
+Description: The pedal force sensor shall measure the boosted pedal force.
+
+ERS-002
+Description: The measured pedal force shall be within the range [400, 800] N.
+
+ERS-003
+Description: The battery voltage shall be ≥ 12 V.
+
+
+=== Software Requirements Specification (SRS) ===
+
+SRS-001
+Description: The reported pedal force shall be equal to the measured pedal force.
+
+SRS-002
+Description: The brake torque command shall be active whenever the reported pedal force is ≥ 500 N.
+
+SRS-003
+Description: The diagnostic response time shall be ≤ 50 ms.

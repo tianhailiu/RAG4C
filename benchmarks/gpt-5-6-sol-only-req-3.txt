@@ -1,0 +1,11 @@
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The brake clamp load shall be >= 6000 N.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The brake squeeze force shall be <= 6500 N.

@@ -1,0 +1,73 @@
+=====System Model=====
+The system is an electromechanical parking brake that applies and releases a passenger vehicle brake on command.
+The main system elements are ControlSoftware, ActuatorElectronics, ActuationCable, MechanicalCaliper, BrakePad, BrakeDisc, GapSensor, StrokeSensor, TemperatureSensor, VoltageMonitor, CurrentSensor, and DiagnosticService.
+The ControlSoftware commands the ActuatorElectronics, which drives the MechanicalCaliper through the ActuationCable to press or release the BrakePad at the BrakeDisc.
+The sensors, monitors, and DiagnosticService provide interfaces to the ControlSoftware.
+The canonical observables are brake clamping force, released pad clearance, brake disc temperature, parking cable tension, brake release time, parking brake holding torque, actuator stroke, brake application time, motor supply current, diagnostic response time, motor supply voltage, and actuator command frequency.
+Brake clamping force and actuator clamp load name the same force at the BrakePad and BrakeDisc interface during the same operating instant.
+Released pad clearance and brake gap name the same distance between the BrakePad and BrakeDisc in the fully released state.
+Brake disc temperature and rotor temperature name the same surface temperature at the BrakeDisc friction interface during the same operating instant.
+Parking cable tension and actuation cable load name the same tensile force in the ActuationCable under the same hold condition.
+Brake release time and release latency name the same interval from acceptance of a release request to disengagement of the BrakePad.
+Parking brake holding torque and static brake torque name the same resisting torque at the BrakeDisc under the same hold condition.
+Actuator stroke and caliper travel name the same displacement of the MechanicalCaliper output under the same operating condition.
+Brake application time and brake engagement latency name the same interval from acceptance of an apply request to attainment of the hold state.
+Motor supply current and actuator current draw name the same current at the ActuatorElectronics output under the same operating condition.
+Diagnostic response time and diagnostic reply latency name the same interval from receipt of a valid diagnostic request to transmission of the first response byte.
+Motor supply voltage and actuator feed potential name the same electrical potential difference at the ActuatorElectronics motor terminals under the same operating condition.
+Actuator command frequency and actuator command rate name the same observable at the ControlSoftware and ActuatorElectronics interface under the same operating condition.
+Within each pair, the two observable names are exact synonyms.
+
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+[MRS-002]
+Description: The released pad clearance shall be >= 1 mm.
+[MRS-003]
+Description: The brake disc temperature shall be >= -40 degC.
+[MRS-004]
+Description: The brake release time shall be >= 200 ms.
+[MRS-005]
+Description: The parking brake holding torque shall be >= 1200 Nm.
+[MRS-006]
+Description: The actuator stroke shall be >= 5 mm.
+[MRS-007]
+Description: The parking cable tension shall be >= 800 N.
+[MRS-008]
+Description: The brake application time shall be >= 150 ms.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The actuator clamp load shall be >= 6000 N.
+[ERS-002]
+Description: The brake gap shall be <= 2 mm.
+[ERS-003]
+Description: The rotor temperature shall be <= 200 degC.
+[ERS-004]
+Description: The motor supply current shall be >= 10 A.
+[ERS-005]
+Description: The diagnostic response time shall be >= 20 ms.
+[ERS-006]
+Description: The motor supply voltage shall be >= 10 V.
+[ERS-007]
+Description: The actuation cable load shall be <= 1200 N.
+[ERS-008]
+Description: The actuator command frequency shall be >= 100 Hz.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The release latency shall be <= 350 ms.
+[SRS-002]
+Description: The static brake torque shall be <= 1500 Nm.
+[SRS-003]
+Description: The caliper travel shall be <= 10 mm.
+[SRS-004]
+Description: The actuator current draw shall be <= 30 A.
+[SRS-005]
+Description: The diagnostic reply latency shall be <= 60 ms.
+[SRS-006]
+Description: The actuator feed potential shall be <= 16 V.
+[SRS-007]
+Description: The brake engagement latency shall be <= 300 ms.
+[SRS-008]
+Description: The actuator command rate shall be <= 200 Hz.

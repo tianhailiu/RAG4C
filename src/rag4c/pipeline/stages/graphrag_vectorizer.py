@@ -15,6 +15,14 @@ import asyncio
 import pandas as pd
 import logging
 
+# GraphRAG imports graspologic/hyppo, whose Numba-decorated functions may fail
+# when Poetry's site-packages tree is not writable. Keep compiled caches in a
+# writable temporary location unless the caller explicitly configured one.
+if not os.environ.get("NUMBA_CACHE_DIR"):
+    numba_cache_dir = Path("/tmp") / "rag4c-numba-cache"
+    numba_cache_dir.mkdir(parents=True, exist_ok=True)
+    os.environ["NUMBA_CACHE_DIR"] = str(numba_cache_dir)
+
 from rag4c.pipeline.utils.settings_api import update_settings_leaf
 
 logger = logging.getLogger(__name__)
@@ -24,7 +32,8 @@ try:
     from graphrag.config.load_config import load_config  # type: ignore
     from graphrag.config.enums import IndexingMethod, ReportingType, CacheType  # type: ignore
     from graphrag.logger.standard_logging import init_loggers  # type: ignore
-except Exception:
+except Exception as exc:
+    logger.warning("GraphRAG Python API import failed: %s", exc)
     graphrag_api = None  # type: ignore
     load_config = None  # type: ignore
     IndexingMethod = None  # type: ignore
@@ -74,13 +83,69 @@ class VectorizeStatus:
 
 
 def _read_root_config(project_root: Path) -> Dict[str, Any]:
+    """Load the root config with the same environment expansion as the CLI.
+
+    GraphRAG is initialized from the root config independently of the CLI's
+    already-expanded ``PipelineConfig``.  Without expanding here, values such
+    as ``${OPENAI_API_KEY}`` were written literally into GraphRAG's settings
+    and ``.env`` files, causing the embedding client to receive the placeholder
+    instead of the working chat-model key.
+    """
+    def expand(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {key: expand(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [expand(item) for item in value]
+        if isinstance(value, str):
+            return os.path.expandvars(value)
+        return value
+
     cfg_path = project_root / "config.yaml"
     if not cfg_path.exists():
         return {}
     with cfg_path.open("r", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return expand(yaml.safe_load(f) or {})
 
 
+def _configure_provider_compatibility(api_cfg: Dict[str, Any]) -> None:
+    """Remove unset and provider-incompatible parameters before API requests."""
+    bases = [
+        str((api_cfg or {}).get("chat_model_api_base", "")),
+        str((api_cfg or {}).get("embedding_model_api_base", "")),
+    ]
+    is_gemini = any("generativelanguage.googleapis.com" in base for base in bases)
+
+    try:
+        import graphrag.language_model.providers.fnllm.utils as fnllm_utils
+
+        if getattr(fnllm_utils, "_rag4c_parameter_compat", False):
+            return
+
+        original = fnllm_utils.get_openai_model_parameters_from_dict
+
+        def filtered_parameters(config: Dict[str, Any]) -> Dict[str, Any]:
+            params = original(config)
+            # GraphRAG's adapter includes optional parameters with a None
+            # value. The OpenAI API rejects null max_tokens, so omit all
+            # unset parameters instead of serializing them as JSON null.
+            params = {key: value for key, value in params.items() if value is not None}
+            model = str(config.get("model", "")).lower()
+            if model.startswith(("gpt-5", "o1", "o3", "o4")):
+                # GPT-5 and o-series reasoning models do not accept the
+                # legacy sampling controls used by GraphRAG (for example,
+                # temperature=0). Let the model use its documented defaults.
+                for key in ("temperature", "top_p", "frequency_penalty", "presence_penalty"):
+                    params.pop(key, None)
+            if is_gemini:
+                params.pop("frequency_penalty", None)
+                params.pop("presence_penalty", None)
+            return params
+
+        fnllm_utils.get_openai_model_parameters_from_dict = filtered_parameters
+        fnllm_utils._rag4c_parameter_compat = True
+        logger.info("vectorizer: enabled provider-compatible parameter filtering")
+    except Exception as exc:
+        raise RuntimeError(f"Could not configure provider compatibility: {exc}") from exc
 def _unique_run_dir(base: Path, prefix: str = "rag4c_graphrag") -> Path:
     ts = int(time.time())
     pid = os.getpid()
@@ -339,6 +404,7 @@ def build_vector_space(
 
     # Merge with our app config and optional overrides
     root_cfg = _read_root_config(project_root)
+    _configure_provider_compatibility((root_cfg or {}).get("api", {}))
     settings = _merge_settings_with_config(settings, root_cfg, settings_overrides)
     _write_yaml(settings_path, settings)
     logger.debug("vectorizer: wrote settings.yaml at %s", settings_path)

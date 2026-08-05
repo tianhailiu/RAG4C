@@ -1,2 +1,0 @@
-status: unsat
-unsat-core: MRS_MRS_003, SRS_SRS_006

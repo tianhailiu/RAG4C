@@ -1,8 +1,0 @@
-[
-  {
-    "id": "998416b6-2f84-4e89-8a6b-e589e11c2d5a",
-    "name": "ERS-029",
-    "reason": "expression not BNF-normalized",
-    "witness": "ERS-029 is characterized by a download throughput that meets or exceeds 12. This indicates that the entity consistently achieves a download speed of at least 12, ensuring efficient data transfer and reliable performance."
-  }
-]

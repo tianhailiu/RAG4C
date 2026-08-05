@@ -1,6 +1,0 @@
-# id=8539cb50-cd33-4636-bc17-eec91380c88b, name=MRS-001, document=MRS
-brake_pedal_force <= 500
-# id=08f8aa65-1c25-42f1-9e24-31d1f8c660a1, name=ERS-001, document=ERS
-brake_actuator_clamping_load >= 600
-# id=88c88d88-5fc4-4c2f-8f9e-6556e6c0e166, name=SRS-001, document=SRS
-brake_force <= 550

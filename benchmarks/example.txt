@@ -1,0 +1,42 @@
+=== System Description ===
+The system is an electric brake-by-wire system that converts a driver's pedal effort into braking torque.
+The force applied by the driver to the pedal forms the pedal input force of a mechanical booster.
+The booster amplifies this input and produces a boosted pedal force.
+The booster output is directly coupled to a pedal force sensor and therefore forms the sensor input force.
+The sensor measures this force and produces a measured pedal force.
+An electronic control unit reads the measurement and represents it as the reported pedal force.
+The controller issues a brake torque command when the reported force reaches the activation threshold.
+The control unit is powered by a battery and provides diagnostic responses within the specified time limit.
+The commanded braking torque is applied through a brake actuator to a brake disc.
+
+The main system elements are Driver, Pedal, Booster, PedalForceSensor, Battery, ElectronicControlUnit, BrakeActuator, BrakeDisc, and DiagnosticService.
+The Pedal is operated by the Driver.
+The Booster amplifies the Pedal input force.
+The PedalForceSensor measures the force produced by the Booster.
+The Battery powers the ElectronicControlUnit.
+The ElectronicControlUnit controls the BrakeActuator.
+The BrakeActuator applies torque to the BrakeDisc.
+
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001
+Description: The driver pedal effort shall be within the range [100, 200] N.
+MRS-002
+Description: The boosted pedal force shall be four times the pedal input force.
+MRS-003
+Description: The brake disc thickness shall be >= 25 mm.
+
+=== Electronic Requirements Specification (ERS) ===
+ERS-001
+Description: The sensor input force shall be within the range [400, 800] N.
+ERS-002
+Description: The measured pedal force shall be equal to the sensor input force.
+ERS-003
+Description: The battery voltage shall be >= 12 V.
+
+=== Software Requirements Specification (SRS) ===
+SRS-001
+Description: The reported pedal force shall be equal to the measured pedal force.
+SRS-002
+Description: The brake torque command shall be active whenever the reported pedal force is >= 500 N.
+SRS-003
+Description: The diagnostic response time shall be <= 50 ms.

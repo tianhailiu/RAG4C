@@ -119,7 +119,7 @@ def build_class_diagram_puml(vector_space_json: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def run(vector_space_json: str = "output/02_vector_space.json", out_dir: str = "output/08_visualization") -> Tuple[str, str]:
+def run(vector_space_json: str = "output/02_vector_space.json", out_dir: str = "output/09_visualization") -> Tuple[str, str]:
     logger.info("visualization: start (out_dir=%s)", out_dir)
     os.makedirs(out_dir, exist_ok=True)
     puml_text = build_class_diagram_puml(vector_space_json)

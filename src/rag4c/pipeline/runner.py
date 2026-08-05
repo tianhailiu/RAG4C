@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 import json
+import shutil
 
 from .stages.cleaning import clean_text
 from .stages.graphrag_vectorizer import build_vector_space
@@ -11,9 +12,22 @@ from .stages.synonyms import detect_synonyms, build_synonyms_payload
 from .stages.observables import generate_observables
 from .stages.ontology import generate_ontology
 from .stages import smt_consistency as smtgen
+from .stages.normalized_specification import generate_normalized_specification
 from .utils.io import read_text_file, write_text_file, write_json as _write_json, read_yaml
 import os
 import time
+
+
+def _clean_output_dir(output_dir: Path) -> None:
+    """Remove all existing contents of ``output_dir`` before a fresh run."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for entry in output_dir.iterdir():
+        # Do not follow directory symlinks; remove the link itself instead.
+        if entry.is_symlink() or not entry.is_dir():
+            entry.unlink()
+        else:
+            shutil.rmtree(entry)
 
 
 def _update_pipeline_status(output_dir: Path, stage: str, success: bool, message: str,
@@ -204,7 +218,8 @@ def run_pipeline(
 ) -> PipelineArtifacts:
     """
     Run the full pipeline using placeholder implementations.
-    Supports resumable execution and workflow configuration.
+    Starts each invocation with a clean output directory and applies the
+    configured workflow stages.
     Measures and reports time spent per step and total according to workflow config.
 
     Parameters
@@ -214,7 +229,7 @@ def run_pipeline(
 
     Returns PipelineArtifacts with in-memory results.
     """
-    output_dir.mkdir(parents=True, exist_ok=True)
+    _clean_output_dir(output_dir)
     cfg = config or PipelineConfig()
 
     # Get workflow configuration
@@ -223,7 +238,8 @@ def run_pipeline(
     # If steps are explicitly defined in config, default behavior is to rerun them regardless of previous success
     skip_completed = workflow_config.get("skip_completed", False if explicit_steps else True)
     enabled_steps = workflow_config.get("steps", [
-        "cleaning", "vectorization", "observable", "synonym", "ontology", "consistency", "equivalence", "visualization"
+        "cleaning", "vectorization", "observable", "synonym", "ontology",
+        "normalization", "consistency", "equivalence", "visualization"
     ])
     force_rerun = workflow_config.get("force_rerun", [])
 
@@ -397,6 +413,7 @@ def run_pipeline(
                 synonyms = build_synonyms_payload(
                     vector_space,
                     observables_cached or [],
+                    context_text=cleaned,
                     entity_type=syn_cfg.get("entity_type", "observable"),
                     algorithm=algorithm,
                     n_clusters=n_clusters,
@@ -460,9 +477,42 @@ def run_pipeline(
         print("Skipping: Ontology generation (disabled in workflow)")
         ontology_map = _load_previous_output(output_dir, "05_ontologies.json")
 
-    # 6) Consistency checking (SMT generator & Z3)
+    # 6) Normalized natural-language specification
+    if "normalization" in enabled_steps:
+        stage_completed = _is_stage_completed(output_dir, "06_normalized_specification")
+        should_run = not skip_completed or not stage_completed or "normalization" in force_rerun
+
+        if should_run:
+            print("Running: Normalized natural-language specification...")
+            t0 = time.perf_counter()
+            try:
+                normalized_path = output_dir / "06_normalized_specification.txt"
+                count = generate_normalized_specification(
+                    vector_space_json=str(output_dir / "02_vector_space.json"),
+                    ontology=ontology_map or {},
+                    output_path=normalized_path,
+                )
+                timings["06_normalized_specification"] = time.perf_counter() - t0
+                _update_pipeline_status(
+                    output_dir,
+                    "06_normalized_specification",
+                    True,
+                    f"Normalized specification generated for {count} requirements",
+                    {"requirements": count, "output": str(normalized_path),
+                     "duration_sec": round(timings["06_normalized_specification"], 3)},
+                )
+            except Exception as e:
+                _update_pipeline_status(output_dir, "06_normalized_specification", False,
+                                        f"Normalized specification generation failed: {e}")
+                raise
+        else:
+            print("Skipping: Normalized natural-language specification (already completed)")
+    else:
+        print("Skipping: Normalized natural-language specification (disabled in workflow)")
+
+    # 7) Consistency checking (SMT generator & Z3)
     if "consistency" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "06_consistency")
+        stage_completed = _is_stage_completed(output_dir, "07_consistency")
         should_run = not skip_completed or not stage_completed or "consistency" in force_rerun
 
         if should_run:
@@ -471,27 +521,27 @@ def run_pipeline(
             try:
                 # smt_consistency.run will read output/02_vector_space.json by default and write outputs under output/
                 out_path, n = smtgen.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                          output_path=str(output_dir / "06_requirements_bnf.json"))
-                timings["06_consistency"] = time.perf_counter() - t0
-                # Paths inside 06_consistency folder
-                bnf_json = str(output_dir / "06_consistency" / "06_requirements_bnf.json")
-                bnf_txt = str(output_dir / "06_consistency" / "06_requirements_bnf.txt")
-                smt2_p = str(output_dir / "06_consistency" / "06_consistency.smt2")
-                report_p = str(output_dir / "06_consistency" / "report.txt")
-                _update_pipeline_status(output_dir, "06_consistency", True,
+                                          output_path=str(output_dir / "07_requirements_bnf.json"),
+                                          output_root=str(output_dir))
+                timings["07_consistency"] = time.perf_counter() - t0
+                bnf_json = str(output_dir / "07_consistency" / "07_requirements_bnf.json")
+                bnf_txt = str(output_dir / "07_consistency" / "07_requirements_bnf.txt")
+                smt2_p = str(output_dir / "07_consistency" / "07_consistency.smt2")
+                report_p = str(output_dir / "07_consistency" / "report.txt")
+                _update_pipeline_status(output_dir, "07_consistency", True,
                                         f"Consistency check completed: {n} requirements processed",
-                                        {"requirements": n, "bnf_path": bnf_json, "bnf_txt": bnf_txt, "smt2": smt2_p, "report": report_p, "duration_sec": round(timings["06_consistency"], 3)})
+                                        {"requirements": n, "bnf_path": bnf_json, "bnf_txt": bnf_txt, "smt2": smt2_p, "report": report_p, "duration_sec": round(timings["07_consistency"], 3)})
             except Exception as e:
-                _update_pipeline_status(output_dir, "06_consistency", False, f"Consistency checking failed: {e}")
+                _update_pipeline_status(output_dir, "07_consistency", False, f"Consistency checking failed: {e}")
                 raise
         else:
             print("Skipping: Consistency checking (already completed)")
     else:
         print("Skipping: Consistency checking (disabled in workflow)")
 
-    # 7) Document-wise negation checks
+    # 8) Document-wise negation checks
     if "equivalence" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "07_equivalence")
+        stage_completed = _is_stage_completed(output_dir, "08_equivalence")
         should_run = not skip_completed or not stage_completed or "equivalence" in force_rerun
         if should_run:
             print("Running: Document-wise negation checks (SMT + Z3)...")
@@ -499,23 +549,24 @@ def run_pipeline(
             try:
                 from .stages import smt_equivalence as smtneg
                 out_dir, k = smtneg.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                        bnf_path=str(output_dir / "06_consistency" / "06_requirements_bnf.json"),
-                                        out_dir=str(output_dir / "07_equivalence"))
-                timings["07_equivalence"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "07_equivalence", True,
+                                        bnf_path=str(output_dir / "07_consistency" / "07_requirements_bnf.json"),
+                                        out_dir=str(output_dir / "08_equivalence"),
+                                        ontology_path=str(output_dir / "05_ontologies.json"))
+                timings["08_equivalence"] = time.perf_counter() - t0
+                _update_pipeline_status(output_dir, "08_equivalence", True,
                                         f"Doc-negation checks completed for {k} documents",
-                                        {"documents": k, "out_dir": out_dir, "duration_sec": round(timings["07_equivalence"], 3)})
+                                        {"documents": k, "out_dir": out_dir, "duration_sec": round(timings["08_equivalence"], 3)})
             except Exception as e:
-                _update_pipeline_status(output_dir, "07_equivalence", False, f"Doc-negation stage failed: {e}")
+                _update_pipeline_status(output_dir, "08_equivalence", False, f"Doc-negation stage failed: {e}")
                 raise
         else:
             print("Skipping: Document-wise negation checks (already completed)")
     else:
         print("Skipping: Document-wise negation checks (disabled in workflow)")
 
-    # 8) Class diagram visualization (PlantUML)
+    # 9) Class diagram visualization (PlantUML)
     if "visualization" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "08_visualization")
+        stage_completed = _is_stage_completed(output_dir, "09_visualization")
         should_run = not skip_completed or not stage_completed or "visualization" in force_rerun
         if should_run:
             print("Running: Class diagram visualization (PlantUML)...")
@@ -523,13 +574,13 @@ def run_pipeline(
             try:
                 from .stages import visualization as viz
                 puml_path, image_path = viz.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                              out_dir=str(output_dir / "08_visualization"))
-                timings["08_visualization"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "08_visualization", True,
+                                              out_dir=str(output_dir / "09_visualization"))
+                timings["09_visualization"] = time.perf_counter() - t0
+                _update_pipeline_status(output_dir, "09_visualization", True,
                                         "Visualization generated",
-                                        {"puml": puml_path, "image": image_path or "", "duration_sec": round(timings["08_visualization"], 3)})
+                                        {"puml": puml_path, "image": image_path or "", "duration_sec": round(timings["09_visualization"], 3)})
             except Exception as e:
-                _update_pipeline_status(output_dir, "08_visualization", False, f"Visualization failed: {e}")
+                _update_pipeline_status(output_dir, "09_visualization", False, f"Visualization failed: {e}")
                 raise
         else:
             print("Skipping: Class diagram visualization (already completed)")

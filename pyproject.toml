@@ -28,6 +28,7 @@ opencv-python-headless = ">=4.11.0.86,<5.0.0.0"
 z3-solver = ">=4.12.5.0,<5.0.0"
 plantuml = ">=0.3.0,<1.0.0"
 poetry-core = ">=2.0.0"
+pandas-stubs = "~=2.3.2"
 
 [tool.poetry.group.dev.dependencies]
 notebook = "^7.3.2"

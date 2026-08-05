@@ -37,20 +37,14 @@ pip install -e .
 
 ## Configuration
 
-RAG4C requires an OpenAI API key (or a compatible provider like DeepSeek) for GraphRAG and semantic embeddings.
+RAG4C requires API credentials for GraphRAG and semantic embeddings.
 
-1. Copy the example configuration or create a `config.yaml`:
-   ```yaml
-   api:
-     chat_model_api_base: https://api.openai.com/v1
-     chat_model_api_key: "YOUR_API_KEY"
-     chat_model_name: gpt-4o
-     embedding_model_api_base: https://api.openai.com/v1
-     embedding_model_api_key: "YOUR_API_KEY"
-     embedding_model_name: text-embedding-3-small
+1. Copy the example configuration:
+   ```bash
+   cp config.example.yaml config.yaml
    ```
-
-2. Adjust pipeline settings in `config.yaml` as needed (e.g., enabling/disabling stages).
+2. Set `OPENAI_API_KEY` in your environment. The example uses it for both the chat and embedding models.
+3. Adjust pipeline settings or provider details in your local `config.yaml` as needed. Git ignores this file.
 
 ## Usage
 
@@ -61,25 +55,46 @@ RAG4C requires an OpenAI API key (or a compatible provider like DeepSeek) for Gr
 rag4c run -i input -o output -c config.yaml
 ```
 
-Artifacts will be written to the specified output directory.
+Artifacts will be written to the specified output directory. Its existing
+contents are removed at the start of each run so artifacts cannot be mixed
+with results from an earlier run.
+
+## Related Publications
+
+```bibtex
+@inproceedings{liu2026observable,
+  author    = {Liu, Tianhai and Tyszberowicz, Shmuel and Beckert, Bernhard},
+  title     = {Observable Consistency Checking across Requirements and Models},
+  booktitle = {Proceedings of the 21st International Conference on Evaluation of Novel Approaches to Software Engineering (ENASE)},
+  year      = {2026},
+  volume    = {1},
+  pages     = {50--63},
+  publisher = {SciTePress},
+  doi       = {10.5220/0014719400004015},
+  note      = {Best Paper Award}
+}
+
+@unpublished{liu-semantic-consistency,
+  author = {Liu, Tianhai and Tyszberowicz, Shmuel and Beckert, Bernhard},
+  title  = {Semantic Consistency Analysis of Heterogeneous Engineering Artefacts},
+  note   = {Accepted for publication in Springer's Communications in Computer and Information Science (CCIS). Extended version of the ENASE 2026 paper. Expected publication on 4 March 2027}
+}
+```
 
 ## Reproducing Paper Results
 
-To reproduce the results presented in the RAG4C paper:
+The ENASE evaluation archive includes the benchmark datasets, intermediate outputs, final metrics, and the scripts used for the published tables and figures. Use the data and scripts from the same archive when reproducing those results. [RAG4C evaluation archive on Zenodo](https://doi.org/10.5281/zenodo.18351040)
 
-1. Use the datasets provided in `RAG4C-datasets/`.
-2. Ensure `z3-solver` and `plantuml` (Python package and/or system binary) are installed.
-3. Run the pipeline on the benchmark datasets:
-   ```bash
-   # Example for synthetic dataset
-   rag4c run -i RAG4C-datasets/synthetic -o output_synthetic -c config.yaml
-   ```
-4. Analysis scripts like `plot_metrics.R` can be used to visualize results from the generated artifacts.
+To run the current pipeline on the included synthetic datasets:
+
+```bash
+rag4c run -i evaluation/datasets/synthetic -o output_synthetic -c config.yaml
+```
 
 ## Project Structure
 
 - `src/rag4c/pipeline/stages/`: Implementation of each pipeline stage.
 - `src/rag4c/rag4c_cli.py`: CLI entry point and command definitions.
-- `config.yaml`: Global configuration for API keys and pipeline behavior.
-- `RAG4C-datasets/`: Benchmarks used in the paper.
-- `materials/`: Supporting scripts for validation and benchmarking.
+- `config.example.yaml`: Template for the local pipeline configuration.
+- `evaluation/datasets/synthetic/`: Synthetic requirements used in the evaluation.
+- `scripts/`: Supporting scripts for validation and benchmarking.

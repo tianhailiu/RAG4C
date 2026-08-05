@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional, Set
 import json
 import math
 import os
+import re
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans, AgglomerativeClustering
@@ -269,6 +270,7 @@ def detect_synonyms(
     vector_space: Dict[str, Any],
     *,
     entity_type: str = "observable",
+    exclude_names: Optional[Set[str]] = None,
     algorithm: str = "faiss",
     n_clusters: Optional[int] = None,
     distance_threshold: Optional[float] = None,
@@ -286,6 +288,7 @@ def detect_synonyms(
     Parameters
     - vector_space: the dict produced by build_vector_space (02_vector_space.json content)
     - entity_type: filter entities by df['type'] value (default: "observable")
+    - exclude_names: canonical entity names already assigned by authoritative evidence
     - algorithm: "agglomerative" (hierarchical, cosine/average), "faiss" (KMeans), or "kmeans" (sklearn)
     - n_clusters: optional number of clusters; if None and algorithm=="agglomerative", use silhouette-based auto-k; otherwise sqrt(n) heuristic
     - distance_threshold: cosine distance threshold for agglomerative clustering (if specified, overrides n_clusters)
@@ -315,6 +318,9 @@ def detect_synonyms(
     # Filter by entity type
     pre_n = len(df)
     df = df[df["type"].astype(str).str.lower() == str(entity_type).lower()].copy()
+    if exclude_names:
+        excluded = {_canonical_name(name) for name in exclude_names}
+        df = df[~df["title"].astype(str).map(_canonical_name).isin(excluded)].copy()
     logger.info("detect_synonyms: filtered entities by type '%s': %d -> %d", entity_type, pre_n, len(df))
     if df.empty:
         logger.info("detect_synonyms: no entities of requested type; returning empty result")
@@ -325,6 +331,9 @@ def detect_synonyms(
 
     # Build a canonicalized view for grouping to avoid case-induced splits
     names = [_canonical_name(n) for n in names_orig]
+    if len(names) < 2:
+        logger.info("detect_synonyms: only %d samples available (<2); returning empty result", len(names))
+        return []
 
     # Combine names and descriptions for better semantic understanding (use original name for readability)
     combined_texts = _combine_text_for_embedding(names_orig, descriptions)
@@ -340,11 +349,6 @@ def detect_synonyms(
         logger.info("detect_synonyms: using semantic embeddings (shape=%s)", str(emb.shape))
     if emb.shape[0] != len(names):
         logger.warning("detect_synonyms: embedding count (%d) != names (%d); returning empty result", emb.shape[0], len(names))
-        return []  # Changed from {} to []
-
-    n = emb.shape[0]
-    if n < 2:
-        logger.info("detect_synonyms: only %d samples available (<2); returning empty result", n)
         return []  # Changed from {} to []
 
     # Normalize for cosine-based clustering/silhouette
@@ -382,10 +386,61 @@ def detect_synonyms(
     return groups
 
 
+def _context_synonym_groups(observable_names: Set[str], context_text: str) -> List[Set[str]]:
+    """Extract authoritative synonym groups stated in the system context.
+
+    The embedding model is useful for discovering candidates, but it can miss
+    an explicit synonym pair when the descriptions are short or asymmetric.
+    System-model statements such as "A and B name the same ...", "A and B
+    are exact synonyms", or descriptions of an unchanged transmission are
+    deterministic evidence and must take precedence.
+    """
+    if not context_text or len(observable_names) < 2:
+        return []
+
+    phrases = {
+        name: re.sub(r"[_-]+", " ", name).lower()
+        for name in observable_names
+    }
+    groups: List[Set[str]] = []
+    # Evidence is local to a sentence or semicolon-delimited clause. This keeps
+    # an unchanged transmission separate from a later scaling or command action.
+    sentences = re.split(r"(?:\r?\n+)|(?<=[.!?;])\s+", context_text)
+    evidence = re.compile(
+        r"\b(?:exact\s+synonyms?|synonyms?|same\s+(?:quantity|force|interval|distance|torque|current|temperature|displacement|potential|value)|name\s+the\s+same|unchanged|without\s+(?:transformation|alteration|conversion))\b",
+        flags=re.IGNORECASE,
+    )
+    for sentence in sentences:
+        if not evidence.search(sentence):
+            continue
+        members = {
+            name for name, phrase in phrases.items()
+            # Permit natural possessives such as "driver's pedal effort".
+            if re.search(
+                r"\b" + re.escape(phrase).replace(r"\ ", r"(?:'s)?\s+") + r"\b",
+                sentence.lower(),
+            )
+        }
+        if len(members) < 2:
+            continue
+        # Merge overlapping declarations into one equivalence group.
+        merged = set(members)
+        remaining: List[Set[str]] = []
+        for group in groups:
+            if group & merged:
+                merged.update(group)
+            else:
+                remaining.append(group)
+        remaining.append(merged)
+        groups = remaining
+    return groups
+
+
 def build_synonyms_payload(
     vector_space: Dict[str, Any],
     observables: List[Dict[str, Any]],
     *,
+    context_text: str = "",
     entity_type: str = "observable",
     algorithm: str = "agglomerative",
     n_clusters: Optional[int] = None,
@@ -410,10 +465,18 @@ def build_synonyms_payload(
         original_to_canon[nm_raw] = nm
     logger.info("build_synonyms_payload: canonicalized %d observable name(s)", len(name_info))
 
+    # Explicit synonym declarations in the system model are authoritative and
+    # must be incorporated before embedding-based clustering.
+    explicit_groups = _context_synonym_groups(set(name_info), context_text)
+    if explicit_groups:
+        logger.info("build_synonyms_payload: found %d explicit context synonym group(s)", len(explicit_groups))
+
     # Cluster names using existing synonym detection; if fails/empty, we still return entries with ontology==observable
+    explicit_members = set().union(*explicit_groups) if explicit_groups else set()
     groups = detect_synonyms(
         vector_space,
         entity_type=entity_type,
+        exclude_names=explicit_members,
         algorithm=algorithm,
         n_clusters=n_clusters,
         distance_threshold=distance_threshold,
@@ -487,15 +550,26 @@ def build_synonyms_payload(
     cluster_list: List[List[str]] = []
     assigned: Set[str] = set()
 
-    # Add multi-member groups from existing clustering first
+    # Add explicit context groups first; these are stronger evidence than
+    # approximate/semantic similarity and must not be split by clustering.
+    for grp in explicit_groups:
+        cand = sorted(grp)
+        cluster_list.append(cand)
+        assigned.update(cand)
+
+    # Add multi-member groups from existing clustering next
     init_groups = 0
     for grp in groups or []:
         cand = sorted(list(grp)) if isinstance(grp, (set, list)) else [str(grp)]
         if len(cand) >= 2:
+            if set(cand) & assigned:
+                # Do not override an explicit context group. Any unassigned
+                # member will be handled as a singleton below.
+                continue
             cluster_list.append(cand)
             assigned.update(cand)
             init_groups += 1
-    logger.info("build_synonyms_payload: seeded %d multi-member clusters from detect_synonyms", init_groups)
+    logger.info("build_synonyms_payload: seeded %d multi-member clusters from detect_synonyms (%d explicit context groups)", init_groups, len(explicit_groups))
 
     # Merge singletons with nearest neighbor if overall similarity is high
     names_sorted = sorted(name_info.keys())

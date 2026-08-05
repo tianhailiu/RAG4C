@@ -11,8 +11,8 @@ spacy    <- read.csv("spacy_syn.csv",    stringsAsFactors = FALSE)
 graphrag <- read.csv("graphrag_syn.csv", stringsAsFactors = FALSE)
 
 rag4c$Method    <- "RAG4C"
-chatgpt$Method  <- "ChatGPT"
-gemini$Method   <- "Gemini"
+chatgpt$Method  <- "ChatGPT 5.5"
+gemini$Method   <- "Gemini 3.6"
 spacy$Method    <- "SpaCy"
 graphrag$Method <- "GraphRAG"
 
@@ -23,24 +23,24 @@ all_data$DatasetNum <- as.numeric(sub("ds", "", all_data$Dataset))
 # FIXED, consistent ordering
 all_data$Method <- factor(
   all_data$Method,
-  levels = c("RAG4C", "ChatGPT", "Gemini", "SpaCy", "GraphRAG")
+  levels = c("RAG4C", "ChatGPT 5.5", "Gemini 3.6", "SpaCy", "GraphRAG")
 )
 
 # --- unified colors + line styles ---
 tool_colors <- c(
-  "RAG4C"   = "#1f77b4",
-  "ChatGPT" = "#e15759",
-  "Gemini"  = "#8c564b",
-  "SpaCy"   = "#bc80bd",
-  "GraphRAG"= "#2ca02c"
+  "RAG4C"       = "#1f77b4",
+  "ChatGPT 5.5" = "#e15759",
+  "Gemini 3.6"  = "#8c564b",
+  "SpaCy"       = "#bc80bd",
+  "GraphRAG"    = "#2ca02c"
 )
 
 tool_linetypes <- c(
-  "RAG4C"   = "solid",
-  "ChatGPT" = "dashed",
-  "Gemini"  = "dotdash",
-  "SpaCy"   = "dotted",
-  "GraphRAG"= "twodash"
+  "RAG4C"       = "solid",
+  "ChatGPT 5.5" = "dashed",
+  "Gemini 3.6"  = "dotdash",
+  "SpaCy"       = "dotted",
+  "GraphRAG"    = "twodash"
 )
 
 # ---- 2. metric plot builder (NO legend) ----

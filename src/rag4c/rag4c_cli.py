@@ -13,6 +13,17 @@ from .pipeline import run_pipeline, PipelineConfig
 import yaml
 
 
+def _expand_environment_variables(value):
+    """Expand ${VAR} and $VAR references in YAML-loaded configuration values."""
+    if isinstance(value, dict):
+        return {key: _expand_environment_variables(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_expand_environment_variables(item) for item in value]
+    if isinstance(value, str):
+        return os.path.expandvars(value)
+    return value
+
+
 @click.group(context_settings={"help_option_names": ["-h", "--help"]})
 @click.version_option(__version__, prog_name="rag4c")
 @click.option("--log-level", default=lambda: os.getenv("RAG4C_LOG_LEVEL", "INFO"), show_default=True,
@@ -74,7 +85,7 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
     
     # Load the config file
     with open(path, "r", encoding="utf-8") as f:
-        yml = yaml.safe_load(f) or {}
+        yml = _expand_environment_variables(yaml.safe_load(f) or {})
     app_cfg = (yml or {}).get("app", {})
     api_cfg = (yml or {}).get("api", {})
     workflow_cfg = (yml or {}).get("workflow", {})

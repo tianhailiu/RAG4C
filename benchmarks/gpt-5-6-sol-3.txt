@@ -1,0 +1,18 @@
+=====System Model=====
+The system is an electromechanical parking brake comprising ControlSoftware, ActuatorElectronics, MechanicalCaliper, BrakePad, and BrakeDisc.
+The ControlSoftware commands the ActuatorElectronics, which drives the MechanicalCaliper to press the BrakePad against the BrakeDisc.
+The canonical observable is brake clamping force.
+Actuator clamp load and brake squeeze force are exact synonyms for brake clamping force.
+Each name denotes the same quantity at the BrakePad and BrakeDisc interface during the same operating instant.
+
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The actuator clamp load shall be >= 6000 N.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The brake squeeze force shall be <= 6500 N.

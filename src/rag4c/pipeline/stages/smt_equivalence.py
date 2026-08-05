@@ -29,7 +29,8 @@ def _group_by_document(reqs: List[smtgen.RequirementBNF]) -> Tuple[Dict[str, Lis
     return groups, order
 
 
-def _emit_common_header(results: List[smtgen.RequirementBNF]) -> Tuple[List[str], Dict[str, str]]:
+def _emit_common_header(results: List[smtgen.RequirementBNF],
+                        ontology_path: str = "output/05_ontologies.json") -> Tuple[List[str], Dict[str, str]]:
     # Mirrors save_smt2 up to (but not including) the per-requirement assertions
     reqs = [r.requirement for r in results]
     sym_sorts, req_enums = smtgen._collect_symbols_and_enums(reqs)
@@ -111,7 +112,7 @@ def _emit_common_header(results: List[smtgen.RequirementBNF]) -> Tuple[List[str]
 
     # Ontology equalities (with sort checking similar to smt_consistency.save_smt2)
     try:
-        with open("output/05_ontologies.json", "r", encoding="utf-8") as f:
+        with open(ontology_path, "r", encoding="utf-8") as f:
             ont = json.load(f)
         if isinstance(ont, dict) and ont:
             lines.append("")
@@ -162,9 +163,10 @@ def _emit_named_assert(name: str, body: str) -> str:
     return f"(assert (! {body} :named {n}))"
 
 
-def generate_per_doc_negation_smt(results: List[smtgen.RequirementBNF], target_doc: str) -> str:
+def generate_per_doc_negation_smt(results: List[smtgen.RequirementBNF], target_doc: str,
+                                  ontology_path: str = "output/05_ontologies.json") -> str:
     groups, order = _group_by_document(results)
-    header_lines, sym_sorts = _emit_common_header(results)
+    header_lines, sym_sorts = _emit_common_header(results, ontology_path=ontology_path)
 
     lines: List[str] = []
     lines.extend(header_lines)
@@ -270,8 +272,9 @@ def generate_per_doc_negation_smt(results: List[smtgen.RequirementBNF], target_d
 
 
 def run(vector_space_json: str = "output/02_vector_space.json",
-        bnf_path: str = "output/06_requirements_bnf.json",
-        out_dir: str = "output/07_equivalence") -> Tuple[str, int]:
+        bnf_path: str = "output/07_requirements_bnf.json",
+        out_dir: str = "output/08_equivalence",
+        ontology_path: str = "output/05_ontologies.json") -> Tuple[str, int]:
     logger.info("smt_equivalence: start (bnf=%s, out_dir=%s)", bnf_path, out_dir)
     os.makedirs(out_dir, exist_ok=True)
 
@@ -299,7 +302,7 @@ def run(vector_space_json: str = "output/02_vector_space.json",
         results = [smtgen.RequirementBNF(**item) for item in arr]
     else:
         # Recompute via smt generator pipeline
-        results = smtgen.process_requirements(entities_parquet)
+        results = smtgen.process_requirements(entities_parquet, discarded_output_dir=None)
         smtgen.save_requirements(results, bnf_path)
 
     groups, order = _group_by_document(results)
@@ -309,7 +312,7 @@ def run(vector_space_json: str = "output/02_vector_space.json",
     if not order:
         report_path = os.path.join(out_dir, "report.txt")
         with open(report_path, 'w', encoding='utf-8') as f:
-            f.write("No documents found in 06_requirements_bnf.json\n")
+            f.write("No documents found in 07_requirements_bnf.json\n")
         return out_dir, 0
 
     # For each document, generate SMT with its negation and solve via z3 python API
@@ -321,18 +324,18 @@ def run(vector_space_json: str = "output/02_vector_space.json",
         for doc in order:
             path = os.path.join(out_dir, f"{doc}.smt2")
             with open(path, 'w', encoding='utf-8') as f:
-                f.write(generate_per_doc_negation_smt(results, doc))
+                f.write(generate_per_doc_negation_smt(results, doc, ontology_path=ontology_path))
         return out_dir, len(order)
 
     summary_lines: List[str] = []
     sat_cases = 0
     for doc in order:
         logger.info("smt_equivalence: generating and solving for doc=%s", doc)
-        smt_text = generate_per_doc_negation_smt(results, doc)
+        smt_text = generate_per_doc_negation_smt(results, doc, ontology_path=ontology_path)
         smt_path = os.path.join(out_dir, f"{doc}.smt2")
         with open(smt_path, 'w', encoding='utf-8') as f:
             f.write(smt_text)
-        # Solve using shared helper for consistency with 06_consistency
+        # Solve using shared helper for consistency with 07_consistency
         z3res = smtgen.solve_with_z3(smt_path) or {"status": "unknown"}
         status = z3res.get("status")
         if status == 'sat':

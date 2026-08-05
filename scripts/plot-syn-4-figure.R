@@ -10,8 +10,8 @@ spacy    <- read.csv("spacy_syn.csv",    stringsAsFactors = FALSE)
 graphrag <- read.csv("graphrag_syn.csv", stringsAsFactors = FALSE)
 
 rag4c$Method    <- "RAG4C"
-chatgpt$Method  <- "ChatGPT"
-gemini$Method   <- "Gemini"
+chatgpt$Method  <- "ChatGPT 5.5"
+gemini$Method   <- "Gemini 3.6"
 spacy$Method    <- "SpaCy"
 graphrag$Method <- "GraphRAG"
 
@@ -26,7 +26,7 @@ all_data$DatasetNum <- as.numeric(sub("ds", "", all_data$Dataset))
 # Fix method order so colors are consistent across all plots
 all_data$Method <- factor(
   all_data$Method,
-  levels = c("RAG4C", "ChatGPT", "Gemini", "SpaCy", "GraphRAG")
+  levels = c("RAG4C", "ChatGPT 5.5", "Gemini 3.6", "SpaCy", "GraphRAG")
 )
 
 # ---- 2. Helper: metric-specific plot WITHOUT legend ----

@@ -1,0 +1,38 @@
+api:
+  chat_model_api_base: https://api.openai.com/v1
+  chat_model_api_key: "${OPENAI_API_KEY}"
+  chat_model_name: gpt-4o
+  chat_model_tokenizer: o200k_base
+  embedding_model_api_base: https://api.openai.com/v1
+  embedding_model_api_key: "${OPENAI_API_KEY}"
+  embedding_model_name: text-embedding-3-small
+  embedding_model_tokenizer: o200k_base
+
+app:
+  owl_namespace: "https://example.com/"
+  max_concurrent_requests: 25
+  doc_language: en
+  use_openai_vision_for_ocr: false
+
+workflow:
+  skip_completed: false
+  steps:
+    - cleaning
+    - vectorization
+    - observable
+    - synonym
+    - ontology
+    - normalization
+    - consistency
+    - visualization
+  force_rerun: []
+
+graphrag:
+  use_default_prompts: false
+  entity_types: observable
+
+synonyms:
+  algorithm: agglomerative
+  distance_threshold: 0.35
+  random_state: 42
+  entity_type: observable

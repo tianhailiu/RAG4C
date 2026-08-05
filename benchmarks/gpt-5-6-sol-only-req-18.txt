@@ -1,0 +1,41 @@
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+[MRS-002]
+Description: The released pad clearance shall be >= 1 mm.
+[MRS-003]
+Description: The brake disc temperature shall be >= -40 degC.
+[MRS-004]
+Description: The brake release time shall be >= 200 ms.
+[MRS-005]
+Description: The parking brake holding torque shall be >= 1200 Nm.
+[MRS-006]
+Description: The actuator stroke shall be >= 5 mm.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The actuator clamp load shall be >= 6000 N.
+[ERS-002]
+Description: The brake gap shall be <= 2 mm.
+[ERS-003]
+Description: The rotor temperature shall be <= 200 degC.
+[ERS-004]
+Description: The motor supply current shall be >= 10 A.
+[ERS-005]
+Description: The diagnostic response time shall be >= 20 ms.
+[ERS-006]
+Description: The motor supply voltage shall be >= 10 V.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The release latency shall be <= 350 ms.
+[SRS-002]
+Description: The static brake torque shall be <= 1500 Nm.
+[SRS-003]
+Description: The caliper travel shall be <= 10 mm.
+[SRS-004]
+Description: The actuator current draw shall be <= 30 A.
+[SRS-005]
+Description: The diagnostic reply latency shall be <= 60 ms.
+[SRS-006]
+Description: The actuator feed potential shall be <= 16 V.

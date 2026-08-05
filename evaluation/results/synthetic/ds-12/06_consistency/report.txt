@@ -1,2 +1,0 @@
-status: unsat
-unsat-core: ERS_ERS_003, SRS_SRS_003

@@ -1,0 +1,34 @@
+=====System Model=====
+The system is an electromechanical parking brake comprising ControlSoftware, ActuatorElectronics, MechanicalCaliper, BrakePad, BrakeDisc, and GapSensor.
+The ControlSoftware commands the ActuatorElectronics, which drives the MechanicalCaliper to press or release the BrakePad at the BrakeDisc.
+The GapSensor is connected to the ControlSoftware.
+The canonical observables are brake clamping force, brake release time, motor supply current, and released pad clearance.
+Brake clamping force, actuator clamp load, and brake squeeze force name the same force at the BrakePad and BrakeDisc interface during the same operating instant.
+Brake release time and release latency name the same interval from acceptance of a release request to disengagement of the BrakePad.
+Motor supply current and actuator current draw name the same current at the ActuatorElectronics output under the same operating condition.
+Released pad clearance and brake gap name the same distance between the BrakePad and BrakeDisc in the fully released state.
+Within each set, all observable names are exact synonyms.
+
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+[MRS-002]
+Description: The brake release time shall be <= 300 ms.
+[MRS-003]
+Description: The released pad clearance shall be <= 1 mm.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The actuator clamp load shall be >= 6000 N.
+[ERS-002]
+Description: The motor supply current shall be <= 25 A.
+[ERS-003]
+Description: The brake gap shall be <= 2 mm.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The release latency shall be <= 350 ms.
+[SRS-002]
+Description: The actuator current draw shall be <= 30 A.
+[SRS-003]
+Description: The brake squeeze force shall be <= 6500 N.

@@ -1,8 +1,0 @@
-@startuml
-skinparam classAttributeIconSize 0
-' Auto-generated class diagram: Systems as classes; produced Observables as attributes
-class BATTERY_SYSTEM {
-}
-class STEERING_SYSTEM {
-}
-@enduml

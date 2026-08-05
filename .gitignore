@@ -80,4 +80,9 @@ output/
 input/
 inputs/
 
+# Local credentials and configuration
 api-key
+.env
+.env.*
+/config.yaml
+

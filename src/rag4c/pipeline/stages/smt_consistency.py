@@ -196,7 +196,7 @@ def _is_bnf_normalized(expr: str) -> bool:
     return True
 
 
-def process_requirements(entities_parquet: str) -> List[RequirementBNF]:
+def process_requirements(entities_parquet: str, discarded_output_dir: Optional[str] = "output/07_consistency") -> List[RequirementBNF]:
     df = pd.read_parquet(entities_parquet)
     id_col = next((c for c in df.columns if c.lower() in ("id", "entity_id")), None)
     name_col = next((c for c in df.columns if c.lower() in ("name", "title", "label")), None)
@@ -237,11 +237,13 @@ def process_requirements(entities_parquet: str) -> List[RequirementBNF]:
 
     # Save discarded report next to outputs (called from run())
     try:
-        base_dir = os.path.join("output", "06_consistency")
+        if discarded_output_dir is None:
+            return results
+        base_dir = discarded_output_dir
         os.makedirs(base_dir, exist_ok=True)
-        with open(os.path.join(base_dir, "06_requirements_bnf_discarded.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(base_dir, "07_requirements_bnf_discarded.json"), "w", encoding="utf-8") as f:
             json.dump(discarded, f, indent=2, ensure_ascii=False)
-        with open(os.path.join(base_dir, "06_requirements_bnf_discarded.txt"), "w", encoding="utf-8") as f:
+        with open(os.path.join(base_dir, "07_requirements_bnf_discarded.txt"), "w", encoding="utf-8") as f:
             for d in discarded:
                 parts = []
                 if d.get("id"): parts.append(f"id={d['id']}")
@@ -552,7 +554,8 @@ def _emit_smt_for_requirement(req: str, sym_sorts: dict) -> str:
     return f"(=> {left_s} {right_s})"
 
 
-def save_smt2(results: List[RequirementBNF], smt_path: str = "output/06_consistency.smt2") -> str:
+def save_smt2(results: List[RequirementBNF], smt_path: str = "output/07_consistency.smt2",
+              ontology_path: str = "output/05_ontologies.json") -> str:
     os.makedirs(os.path.dirname(smt_path), exist_ok=True)
     reqs = [r.requirement for r in results]
     sym_sorts, req_enums = _collect_symbols_and_enums(reqs)
@@ -631,7 +634,7 @@ def save_smt2(results: List[RequirementBNF], smt_path: str = "output/06_consiste
 
     # Inject ontology equalities: for each entry in 05_ontologies.json, assert key = value
     try:
-        with open("output/05_ontologies.json", "r", encoding="utf-8") as f:
+        with open(ontology_path, "r", encoding="utf-8") as f:
             ont = json.load(f)
         if isinstance(ont, dict) and ont:
             lines.append("")
@@ -856,7 +859,8 @@ def solve_with_z3(smt_path: str) -> Optional[dict]:
         return {"status": "error", "error": str(e)}
 
 
-def _solve_consistency_with_labels(results: List[RequirementBNF]) -> Optional[dict]:
+def _solve_consistency_with_labels(results: List[RequirementBNF],
+                                   ontology_path: str = "output/05_ontologies.json") -> Optional[dict]:
     """
     Build a Z3 solver with background constraints always-on and each requirement
     guarded by a unique Bool assumption literal corresponding to a human-readable label.
@@ -924,7 +928,7 @@ def _solve_consistency_with_labels(results: List[RequirementBNF]) -> Optional[di
     header.append("(define-fun MIN ((a Real) (b Real)) Real (ite (<= a b) a b))")
     # Ontology equalities
     try:
-        with open("output/05_ontologies.json", "r", encoding="utf-8") as f:
+        with open(ontology_path, "r", encoding="utf-8") as f:
             ont = json.load(f)
         if isinstance(ont, dict) and ont:
             for k, v in ont.items():
@@ -1012,7 +1016,9 @@ def _solve_consistency_with_labels(results: List[RequirementBNF]) -> Optional[di
     return {"status": status, "model": model_text, "unsat_core": core_names}
 
 
-def run(vector_space_json: str = "output/02_vector_space.json", output_path: str = "output/06_requirements_bnf.json") -> Tuple[str, int]:
+def run(vector_space_json: str = "output/02_vector_space.json",
+        output_path: str = "output/07_requirements_bnf.json",
+        output_root: str = "output") -> Tuple[str, int]:
     logger.info("smt_consistency: start (vector_space=%s)", vector_space_json)
     entities_parquet = load_entities_parquet_path(vector_space_json)
 
@@ -1032,17 +1038,17 @@ def run(vector_space_json: str = "output/02_vector_space.json", output_path: str
     except Exception as e:
         print("Warning: failed to load enum literals from entities.parquet:", e)
 
-    # Ensure output folder 06_consistency and file paths inside it
-    base_dir = os.path.join("output", "06_consistency")
+    # The consistency stage is step 07 after normalized specification generation.
+    base_dir = os.path.join(output_root, "07_consistency")
     os.makedirs(base_dir, exist_ok=True)
-    json_path = os.path.join(base_dir, "06_requirements_bnf.json")
-    txt_path = os.path.join(base_dir, "06_requirements_bnf.txt")
-    smt2_path = os.path.join(base_dir, "06_consistency.smt2")
+    json_path = os.path.join(base_dir, "07_requirements_bnf.json")
+    txt_path = os.path.join(base_dir, "07_requirements_bnf.txt")
+    smt2_path = os.path.join(base_dir, "07_consistency.smt2")
     report_path = os.path.join(base_dir, "report.txt")
 
-    results = process_requirements(entities_parquet)
+    results = process_requirements(entities_parquet, discarded_output_dir=base_dir)
     logger.info("smt_consistency: processed %d requirement(s)", len(results))
-    # Save requirements into the 06_consistency folder
+    # Save requirements into the 07_consistency folder
     save_requirements(results, json_path)
     # Move the txt produced by save_requirements to our desired name/location if needed
     # save_requirements already writes <json>.json and <json>.txt; since we passed json_path, it will create json_path and the adjacent txt
@@ -1055,8 +1061,8 @@ def run(vector_space_json: str = "output/02_vector_space.json", output_path: str
         except Exception:
             pass
 
-    # Save SMT2 into the 06_consistency folder
-    save_smt2(results, smt2_path)
+    # Save SMT2 into the 07_consistency folder
+    save_smt2(results, smt2_path, ontology_path=os.path.join(output_root, "05_ontologies.json"))
     logger.info("smt_consistency: wrote SMT2 to %s", smt2_path)
     # Solve and write report (prefer running Z3 on SMT2 with named cores)
     def _solve_via_process(path: str):
@@ -1109,7 +1115,9 @@ def run(vector_space_json: str = "output/02_vector_space.json", output_path: str
     z3res = _solve_via_process(smt2_path)
     if not z3res or z3res.get('status') in (None, 'unknown', 'error'):
         # Fallbacks
-        z3res = _solve_consistency_with_labels(results) or solve_with_z3(smt2_path) or {"status": "unknown"}
+        z3res = _solve_consistency_with_labels(
+            results, ontology_path=os.path.join(output_root, "05_ontologies.json")
+        ) or solve_with_z3(smt2_path) or {"status": "unknown"}
     lines = []
     lines.append(f"status: {z3res.get('status')}")
     if z3res.get('status') == 'sat':

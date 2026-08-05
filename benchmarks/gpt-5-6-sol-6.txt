@@ -1,0 +1,26 @@
+=====System Model=====
+The system is an electromechanical parking brake comprising ControlSoftware, ActuatorElectronics, MechanicalCaliper, BrakePad, and BrakeDisc.
+The ControlSoftware commands the ActuatorElectronics, which drives the MechanicalCaliper to press or release the BrakePad at the BrakeDisc.
+The benchmark uses the canonical observables brake clamping force, brake release time, and motor supply current.
+Brake clamping force and actuator clamp load name the same force at the BrakePad and BrakeDisc interface during the same operating instant.
+Brake release time and release latency name the same interval from acceptance of a release request to disengagement of the BrakePad.
+Motor supply current and actuator current draw name the same current at the ActuatorElectronics output under the same operating condition.
+Within each pair, the two observable names are exact synonyms.
+
+===Mechanical Requirements Specification (MRS)===
+[MRS-001]
+Description: The brake clamping force shall be <= 5000 N.
+[MRS-002]
+Description: The brake release time shall be <= 300 ms.
+
+===Electronic Requirements Specification (ERS)===
+[ERS-001]
+Description: The actuator clamp load shall be >= 6000 N.
+[ERS-002]
+Description: The motor supply current shall be <= 25 A.
+
+===Software Requirements Specification (SRS)===
+[SRS-001]
+Description: The release latency shall be <= 350 ms.
+[SRS-002]
+Description: The actuator current draw shall be <= 30 A.
