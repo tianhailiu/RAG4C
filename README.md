@@ -18,7 +18,7 @@ The pipeline consists of the following stages:
 
 ### Prerequisites
 
-- Python 3.11 or 3.12
+- Python 3.11 or 3.12. GraphRAG 3.3.0 requires Python below 3.14.
 - [Poetry](https://python-poetry.org/docs/#installation) (recommended) or pip
 
 ### Using Poetry
@@ -43,7 +43,7 @@ RAG4C requires API credentials for GraphRAG and semantic embeddings.
    ```bash
    cp config.example.yaml config.yaml
    ```
-2. Set `OPENAI_API_KEY` in your environment. The example uses it for both the chat and embedding models.
+2. Set `OPENAI_API_KEY` in your environment. The example uses GPT-6.2 Sol for GraphRAG and `text-embedding-3-small` for embeddings.
 3. Adjust pipeline settings or provider details in your local `config.yaml` as needed. Git ignores this file.
 
 ## Usage

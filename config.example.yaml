@@ -1,12 +1,11 @@
 api:
   chat_model_api_base: https://api.openai.com/v1
   chat_model_api_key: "${OPENAI_API_KEY}"
-  chat_model_name: gpt-4o
+  chat_model_name: gpt-6.2-sol
   chat_model_tokenizer: o200k_base
   embedding_model_api_base: https://api.openai.com/v1
   embedding_model_api_key: "${OPENAI_API_KEY}"
   embedding_model_name: text-embedding-3-small
-  embedding_model_tokenizer: o200k_base
 
 app:
   owl_namespace: "https://example.com/"

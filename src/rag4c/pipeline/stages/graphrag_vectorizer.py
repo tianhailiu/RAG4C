@@ -1,51 +1,34 @@
 from __future__ import annotations
 
-import json
+import asyncio
+import logging
 import os
 import random
 import string
-import subprocess
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-import yaml
-import asyncio
 import pandas as pd
-import logging
-
-# GraphRAG imports graspologic/hyppo, whose Numba-decorated functions may fail
-# when Poetry's site-packages tree is not writable. Keep compiled caches in a
-# writable temporary location unless the caller explicitly configured one.
-if not os.environ.get("NUMBA_CACHE_DIR"):
-    numba_cache_dir = Path("/tmp") / "rag4c-numba-cache"
-    numba_cache_dir.mkdir(parents=True, exist_ok=True)
-    os.environ["NUMBA_CACHE_DIR"] = str(numba_cache_dir)
-
-from rag4c.pipeline.utils.settings_api import update_settings_leaf
+import yaml
+from graphrag import api as graphrag_api
+from graphrag.cli.initialize import initialize_project_at
+from graphrag.config.defaults import (
+    DEFAULT_COMPLETION_MODEL,
+    DEFAULT_COMPLETION_MODEL_ID,
+    DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_EMBEDDING_MODEL_ID,
+)
+from graphrag.config.enums import IndexingMethod
+from graphrag.config.models.graph_rag_config import GraphRagConfig
+from graphrag.index.operations.extract_graph.graph_extractor import (
+    COMPLETION_DELIMITER,
+    RECORD_DELIMITER,
+    TUPLE_DELIMITER,
+)
 
 logger = logging.getLogger(__name__)
-
-try:
-    import graphrag.api as graphrag_api  # type: ignore
-    from graphrag.config.load_config import load_config  # type: ignore
-    from graphrag.config.enums import IndexingMethod, ReportingType, CacheType  # type: ignore
-    from graphrag.logger.standard_logging import init_loggers  # type: ignore
-except Exception as exc:
-    logger.warning("GraphRAG Python API import failed: %s", exc)
-    graphrag_api = None  # type: ignore
-    load_config = None  # type: ignore
-    IndexingMethod = None  # type: ignore
-    ReportingType = None  # type: ignore
-    CacheType = None  # type: ignore
-    init_loggers = None  # type: ignore
-
-try:
-    # Prefer the Python API when available
-    from graphrag.cli.initialize import initialize_project_at  # type: ignore
-except Exception:  # pragma: no cover - fallback to CLI
-    initialize_project_at = None  # type: ignore
 
 
 @dataclass
@@ -107,45 +90,6 @@ def _read_root_config(project_root: Path) -> Dict[str, Any]:
         return expand(yaml.safe_load(f) or {})
 
 
-def _configure_provider_compatibility(api_cfg: Dict[str, Any]) -> None:
-    """Remove unset and provider-incompatible parameters before API requests."""
-    bases = [
-        str((api_cfg or {}).get("chat_model_api_base", "")),
-        str((api_cfg or {}).get("embedding_model_api_base", "")),
-    ]
-    is_gemini = any("generativelanguage.googleapis.com" in base for base in bases)
-
-    try:
-        import graphrag.language_model.providers.fnllm.utils as fnllm_utils
-
-        if getattr(fnllm_utils, "_rag4c_parameter_compat", False):
-            return
-
-        original = fnllm_utils.get_openai_model_parameters_from_dict
-
-        def filtered_parameters(config: Dict[str, Any]) -> Dict[str, Any]:
-            params = original(config)
-            # GraphRAG's adapter includes optional parameters with a None
-            # value. The OpenAI API rejects null max_tokens, so omit all
-            # unset parameters instead of serializing them as JSON null.
-            params = {key: value for key, value in params.items() if value is not None}
-            model = str(config.get("model", "")).lower()
-            if model.startswith(("gpt-5", "o1", "o3", "o4")):
-                # GPT-5 and o-series reasoning models do not accept the
-                # legacy sampling controls used by GraphRAG (for example,
-                # temperature=0). Let the model use its documented defaults.
-                for key in ("temperature", "top_p", "frequency_penalty", "presence_penalty"):
-                    params.pop(key, None)
-            if is_gemini:
-                params.pop("frequency_penalty", None)
-                params.pop("presence_penalty", None)
-            return params
-
-        fnllm_utils.get_openai_model_parameters_from_dict = filtered_parameters
-        fnllm_utils._rag4c_parameter_compat = True
-        logger.info("vectorizer: enabled provider-compatible parameter filtering")
-    except Exception as exc:
-        raise RuntimeError(f"Could not configure provider compatibility: {exc}") from exc
 def _unique_run_dir(base: Path, prefix: str = "rag4c_graphrag") -> Path:
     ts = int(time.time())
     pid = os.getpid()
@@ -171,85 +115,61 @@ def _ensure_dirs(run_root: Path) -> Dict[str, Path]:
     }
 
 
-def _init_graphrag_project(run_root: Path) -> None:
-    if initialize_project_at is not None:
-        initialize_project_at(run_root, force=True)  # use API
-    else:
-        # Fallback to CLI
-        subprocess.run(
-            ["python", "-m", "graphrag", "init", "--root", str(run_root), "--force"],
-            check=True,
-            capture_output=False,
-        )
-
-
 def _merge_settings_with_config(
-    settings: Dict[str, Any], cfg: Dict[str, Any], settings_overrides: Optional[Dict[str, Any]]
+    settings: Dict[str, Any],
+    cfg: Dict[str, Any],
+    settings_overrides: Optional[Dict[str, Any]],
+    run_root: Path,
 ) -> Dict[str, Any]:
-    api_cfg = (cfg or {}).get("api", {})
-    app_cfg = (cfg or {}).get("app", {})
+    api_cfg = cfg.get("api") or {}
+    app_cfg = cfg.get("app") or {}
+    overrides = settings_overrides or {}
+    chat = settings["completion_models"][DEFAULT_COMPLETION_MODEL_ID]
+    embedding = settings["embedding_models"][DEFAULT_EMBEDDING_MODEL_ID]
 
-    models = settings.setdefault("models", {})
+    for role, model, override_name in (
+        ("chat", chat, "llm"),
+        ("embedding", embedding, "embedding"),
+    ):
+        override = overrides.get(override_name, {})
+        for field, suffix in (("model", "name"), ("api_base", "api_base"), ("api_key", "api_key")):
+            value = override.get(field) or api_cfg.get(f"{role}_model_{suffix}")
+            if value:
+                model[field] = value
+        provider = (
+            os.getenv(f"{role.upper()}_MODEL_PROVIDER")
+            or override.get("model_provider")
+            or api_cfg.get(f"{role}_model_provider")
+        )
+        if provider:
+            model["model_provider"] = "openai" if provider == "openai-compatible" else provider
+        model["rate_limit"] = {"tokens_per_period": 28000, "requests_per_period": 200}
 
-    chat = models.setdefault("default_chat_model", {})
-    emb = models.setdefault("default_embedding_model", {})
+    tokenizer = overrides.get("llm", {}).get("encoding_model") or api_cfg.get("chat_model_tokenizer")
+    if tokenizer:
+        settings["chunking"]["encoding_model"] = tokenizer
 
-    # Apply values from config.yaml if present
-    if api_cfg.get("chat_model_name"):
-        chat["model"] = api_cfg["chat_model_name"]
-    if api_cfg.get("chat_model_api_base"):
-        chat["api_base"] = api_cfg["chat_model_api_base"]
-    if api_cfg.get("chat_model_api_key"):
-        chat["api_key"] = api_cfg["chat_model_api_key"]
-    # Add tokenizer specification support
-    if api_cfg.get("chat_model_tokenizer"):
-        # Provide safe defaults; these can be overridden later
-        chat.setdefault("tokens_per_minute", 28000)
-        chat["encoding_model"] = api_cfg["chat_model_tokenizer"]
+    max_requests = app_cfg.get("max_concurrent_requests", 4)
+    if not isinstance(max_requests, int) or max_requests < 1:
+        max_requests = 4
+    clamp_disabled = os.getenv("RAG4C_DISABLE_CONCURRENCY_CLAMP", "").lower() in {"1", "true", "yes"}
+    settings["concurrent_requests"] = max_requests if clamp_disabled else min(max_requests, 4)
 
-    if api_cfg.get("embedding_model_name"):
-        emb["model"] = api_cfg["embedding_model_name"]
-    if api_cfg.get("embedding_model_api_base"):
-        emb["api_base"] = api_cfg["embedding_model_api_base"]
-    if api_cfg.get("embedding_model_api_key"):
-        emb["api_key"] = api_cfg["embedding_model_api_key"]
-
-    # Add tokenizer specification support
-    if api_cfg.get("embedding_model_tokenizer"):
-        emb.setdefault("tokens_per_minute", 28000)
-        emb["encoding_model"] = api_cfg["embedding_model_tokenizer"]
-
-    # Optional app concurrency and rate-limit overrides
-    max_req = app_cfg.get("max_concurrent_requests")
-    if isinstance(max_req, int) and max_req > 0:
-        # Clamp to a safe max to avoid 429s unless explicitly disabled via env
-        safe_max = 4
-        if os.getenv("RAG4C_DISABLE_CONCURRENCY_CLAMP", "").lower() in ("1", "true", "yes"):
-            safe_max = max_req
-        else:
-            safe_max = min(max_req, safe_max)
-        for m in (chat, emb):
-            m["concurrent_requests"] = safe_max
-
-    # Ensure base dirs align with data/ subfolders
-    input_cfg = settings.setdefault("input", {}).setdefault("storage", {})
-    input_cfg["type"] = input_cfg.get("type", "file")
-    input_cfg["base_dir"] = "input"
-
-    settings.setdefault("output", {}).setdefault("base_dir", "output")
-    settings.setdefault("cache", {}).setdefault("base_dir", "cache")
-    settings.setdefault("reporting", {}).setdefault("base_dir", "logs")
-
-    # Apply optional runtime overrides coming from the pipeline runner
-    if settings_overrides:
-        llm = settings_overrides.get("llm")
-        if llm:
-            for k, v in llm.items():
-                chat[k] = v
-        embov = settings_overrides.get("embedding")
-        if embov:
-            for k, v in embov.items():
-                emb[k] = v
+    # GraphRAG 3 resolves paths against the process directory. Use absolute
+    # paths so indexing does not change the caller's working directory.
+    for section, directory in (
+        ("input_storage", "input"),
+        ("output_storage", "output"),
+        ("reporting", "logs"),
+    ):
+        settings[section]["base_dir"] = str(run_root / directory)
+    settings["cache"]["storage"]["base_dir"] = str(run_root / "cache")
+    settings["vector_store"]["db_uri"] = str(run_root / "output" / "lancedb")
+    for section in settings.values():
+        if isinstance(section, dict):
+            for name, value in section.items():
+                if isinstance(value, str) and value.startswith("prompts/"):
+                    section[name] = str(run_root / value)
 
     return settings
 
@@ -257,38 +177,6 @@ def _merge_settings_with_config(
 def _write_yaml(path: Path, data: Dict[str, Any]) -> None:
     with path.open("w", encoding="utf-8") as f:
         yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True)
-
-
-def _update_env(env_path: Path, cfg: Dict[str, Any]) -> None:
-    api_cfg = (cfg or {}).get("api", {})
-    # Starting content: preserve existing .env keys that GraphRAG might rely on
-    existing: Dict[str, str] = {}
-    if env_path.exists():
-        for line in env_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip() or line.strip().startswith("#"):
-                continue
-            if "=" in line:
-                k, v = line.split("=", 1)
-                existing[k.strip()] = v.strip()
-
-    # Choose a best-effort API key for GRAPHRAG_API_KEY
-    graphrag_key = api_cfg.get("chat_model_api_key") or api_cfg.get("embedding_model_api_key")
-
-    existing["GRAPHRAG_API_KEY"] = graphrag_key or existing.get("GRAPHRAG_API_KEY", "")
-
-    # Also expose explicit variables that might be useful for templates or future use
-    if api_cfg.get("chat_model_api_base"):
-        existing["CHAT_MODEL_API_BASE"] = api_cfg["chat_model_api_base"]
-    if api_cfg.get("chat_model_api_key"):
-        existing["CHAT_MODEL_API_KEY"] = api_cfg["chat_model_api_key"]
-    if api_cfg.get("embedding_model_api_base"):
-        existing["EMBEDDING_MODEL_API_BASE"] = api_cfg["embedding_model_api_base"]
-    if api_cfg.get("embedding_model_api_key"):
-        existing["EMBEDDING_MODEL_API_KEY"] = api_cfg["embedding_model_api_key"]
-
-    # Write back
-    lines = [f"{k}={v}" for k, v in existing.items()]
-    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _update_prompts(prompts_dir: Path, prompts: Optional[Dict[str, str]]) -> None:
@@ -300,13 +188,17 @@ def _update_prompts(prompts_dir: Path, prompts: Optional[Dict[str, str]]) -> Non
             filename = f"{name}.txt"
         else:
             filename = name
-        (prompts_dir / filename).write_text(content or "", encoding="utf-8")
+        # GraphRAG 3 formats input and entity types but uses fixed delimiters.
+        prompt = (content or "").replace("{tuple_delimiter}", TUPLE_DELIMITER)
+        prompt = prompt.replace("{record_delimiter}", RECORD_DELIMITER)
+        prompt = prompt.replace("{completion_delimiter}", COMPLETION_DELIMITER)
+        (prompts_dir / filename).write_text(prompt, encoding="utf-8")
 
 
 def _create_custom_extract_graph_prompt() -> str:
     """
     Create a custom entity extraction prompt that preserves original casing.
-    Reads the prompt content from <project-root>/prompt/extract_graph.txt.
+    Reads the prompt content from <project-root>/prompts/extract_graph.txt.
     Raises FileNotFoundError if the file doesn't exist.
     """
     # Get the project root (4 levels up from this file)
@@ -325,7 +217,7 @@ def _create_custom_extract_graph_prompt() -> str:
 def _create_custom_extract_claims_prompt() -> str:
     """
     Create a custom claim extraction prompt that preserves original casing.
-    Reads the prompt content from prompt/extract_claims.txt.
+    Reads the prompt content from prompts/extract_claims.txt.
     Raises FileNotFoundError if the file doesn't exist.
     """
     # Get the project root (4 levels up from this file)
@@ -389,25 +281,21 @@ def build_vector_space(
     # Prepare directories
     dirs = _ensure_dirs(run_root)
 
-    # Initialize GraphRAG project
-    _init_graphrag_project(run_root)
+    initialize_project_at(
+        run_root,
+        force=True,
+        model=DEFAULT_COMPLETION_MODEL,
+        embedding_model=DEFAULT_EMBEDDING_MODEL,
+    )
 
     settings_path = run_root / "settings.yaml"
     env_path = run_root / ".env"
     prompts_dir = run_root / "prompts"
 
-    # Load defaults produced by GraphRAG
-    settings: Dict[str, Any] = {}
-    if settings_path.exists():
-        with settings_path.open("r", encoding="utf-8") as f:
-            settings = yaml.safe_load(f) or {}
-
-    # Merge with our app config and optional overrides
+    with settings_path.open(encoding="utf-8") as f:
+        settings = yaml.safe_load(f)
     root_cfg = _read_root_config(project_root)
-    _configure_provider_compatibility((root_cfg or {}).get("api", {}))
-    settings = _merge_settings_with_config(settings, root_cfg, settings_overrides)
-    _write_yaml(settings_path, settings)
-    logger.debug("vectorizer: wrote settings.yaml at %s", settings_path)
+    settings = _merge_settings_with_config(settings, root_cfg, settings_overrides, run_root)
 
     # Optionally use default GraphRAG prompts (no overrides) when requested via config/env
     # Priority: Argument use_default_prompts -> ENV RAG4C_USE_DEFAULT_GRAPHRAG_PROMPTS=true -> skip overrides
@@ -433,9 +321,8 @@ def build_vector_space(
             )
         )
 
-    # Update settings.yaml
-    update_settings_leaf(settings_path, ["extract_graph", "max_gleanings"], 0)
-    
+    settings["extract_graph"]["max_gleanings"] = 0
+
     # Use entity types from config if available, otherwise use defaults
     gr_cfg = (root_cfg or {}).get("graphrag", {})
     synonym_cfg = (root_cfg or {}).get("synonyms", {})
@@ -465,25 +352,29 @@ def build_vector_space(
             if not found:
                 entity_types.append(entity_type_from_syn)
     
-    update_settings_leaf(settings_path, ["extract_graph", "entity_types"],  entity_types)
-    update_settings_leaf(settings_path, ["embed_graph", "enabled"], "false")
-    update_settings_leaf(settings_path, ["workflows"], ["load_input_documents", "create_base_text_units", "create_final_documents", "extract_graph", "finalize_graph", "extract_covariates", "create_communities", "create_final_text_units", "create_community_reports"])
-    # Reduce LLM concurrency by default to mitigate 429s; can be overridden via config app.max_concurrent_requests
-    # Note: we also clamp config.app.max_concurrent_requests via RAG4C_DISABLE_CONCURRENCY_CLAMP env guard
-    update_settings_leaf(settings_path, ["models", "default_chat_model", "concurrent_requests"], 4)
-    update_settings_leaf(settings_path, ["models", "default_embedding_model", "concurrent_requests"], 4)
-    # Provide conservative token and request caps to activate fnllm/graphrag rate limiter
-    update_settings_leaf(settings_path, ["models", "default_chat_model", "tokens_per_minute"], 28000)
-    update_settings_leaf(settings_path, ["models", "default_chat_model", "requests_per_minute"], 200)
-    update_settings_leaf(settings_path, ["models", "default_embedding_model", "tokens_per_minute"], 28000)
-    update_settings_leaf(settings_path, ["models", "default_embedding_model", "requests_per_minute"], 200)
+    settings["extract_graph"]["entity_types"] = entity_types
+    settings["workflows"] = [
+        "load_input_documents",
+        "create_base_text_units",
+        "create_final_documents",
+        "extract_graph",
+        "finalize_graph",
+        "extract_covariates",
+        "create_communities",
+        "create_final_text_units",
+        "create_community_reports",
+    ]
+    settings["cluster_graph"].update(max_cluster_size=10, use_lcc=True, seed=0)
 
-    update_settings_leaf(settings_path, ["community_detection", "max_cluster_size"], 10)
-    update_settings_leaf(settings_path, ["community_detection", "use_lcc"], True)
-    update_settings_leaf(settings_path, ["community_detection", "seed"], 0)
-
-    # Update .env from config
-    _update_env(env_path, root_cfg)
+    # Keep credentials in the runtime settings only. The generated .env still
+    # contains GraphRAG's placeholder, so both run files can be inspected safely.
+    saved_settings = dict(settings)
+    for section in ("completion_models", "embedding_models"):
+        saved_settings[section] = {
+            name: {**model, "api_key": "${GRAPHRAG_API_KEY}"}
+            for name, model in settings[section].items()
+        }
+    _write_yaml(settings_path, saved_settings)
 
     if use_default_prompts:
         logger.info("vectorizer: using default GraphRAG prompts (no overrides)")
@@ -520,29 +411,14 @@ def build_vector_space(
     std_err = None
 
     try:
-        # Ensure .env variables are also present in process env for API runtime
-        if env_path.exists():
-            for line in env_path.read_text(encoding="utf-8").splitlines():
-                if not line.strip() or line.strip().startswith("#"):
-                    continue
-                if "=" in line:
-                    k, v = line.split("=", 1)
-                    os.environ[k.strip()] = v.strip()
-
-        if graphrag_api is None or load_config is None or init_loggers is None or IndexingMethod is None:
-            raise RuntimeError("GraphRAG Python API not available")
-
-        # Load configuration similar to CLI
-        config = load_config(run_root, None, {})
-
-        # Initialize logging (will also keep file logs under logs base dir)
-        init_loggers(
-            config=config,
-            root_dir=str(config.root_dir) if getattr(config, "root_dir", None) else None,
-            verbose=True,
-        )
-
-        # Optionally adjust cache/reporting based on settings if needed; keep defaults
+        for section in ("completion_models", "embedding_models"):
+            for model in settings[section].values():
+                if model.get("api_key") == "${GRAPHRAG_API_KEY}":
+                    model["api_key"] = os.getenv("GRAPHRAG_API_KEY") or os.getenv("OPENAI_API_KEY")
+                api_key = model.get("api_key")
+                if not api_key or api_key.startswith("$"):
+                    raise ValueError(f"Missing API credential for {section}")
+        config = GraphRagConfig(**settings)
 
         # Run indexing with basic retry/backoff to handle transient 429s from the underlying OpenAI client
         logger.info("vectorizer: invoking GraphRAG API to build index")
@@ -557,7 +433,6 @@ def build_vector_space(
                         config=config,
                         method=IndexingMethod.Standard,
                         is_update_run=False,
-                        memory_profile=False,
                     )
                 )
                 last_exc = None
@@ -577,9 +452,9 @@ def build_vector_space(
         if last_exc is not None:
             raise last_exc
 
-        encountered_errors = any(getattr(o, "errors", None) for o in (outputs or []))
-        api_success = not encountered_errors
-        api_message = "Indexing completed" if api_success else "Indexing completed with errors"
+        failed_workflow = next((result.workflow for result in outputs if result.error is not None), None)
+        api_success = failed_workflow is None
+        api_message = "Indexing completed" if api_success else f"Indexing failed in workflow {failed_workflow}"
         logger.info("vectorizer: %s", api_message)
         return_code = 0 if api_success else 1
 

@@ -89,96 +89,25 @@ def _is_stage_completed(output_dir: Path, stage: str) -> bool:
         return False
 
 
-def _infer_provider_from_api_base(api_base: str) -> str:
-    base = (api_base or "").lower()
-    if "openai.com" in base:
-        return "openai"
-    if "deepseek.com" in base:
-        return "deepseek"
-    if "bigmodel.cn" in base or "zhipu" in base:
-        return "zhipuai"
-    # Fallback for any OpenAI-compatible endpoint
-    return "openai-compatible"
-
-
 def _build_graphrag_overrides_from_api_cfg(api_cfg: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Build GraphRAG settings overrides from the YAML api config.
-    Environment variables take precedence for provider fields; if not set,
-    we use provider from config (if present) or infer it from api_base.
-    """
+    """Translate the app API configuration into GraphRAG model overrides."""
     api_cfg = api_cfg or {}
-
-    # LLM fields from config
-    chat_model_name = api_cfg.get("chat_model_name")
-    chat_model_api_base = api_cfg.get("chat_model_api_base")
-    chat_model_api_key = api_cfg.get("chat_model_api_key")
-    chat_model_provider_cfg = api_cfg.get("chat_model_provider")
-
-    # Embedding fields from config
-    emb_model_name = api_cfg.get("embedding_model_name")
-    emb_model_api_base = api_cfg.get("embedding_model_api_base")
-    emb_model_api_key = api_cfg.get("embedding_model_api_key")
-    emb_model_provider_cfg = api_cfg.get("embedding_model_provider")
-
     overrides: Dict[str, Any] = {}
-
-    # LLM override
-    llm: Dict[str, Any] = {}
-    if chat_model_name:
-        # Handle tokenizer mapping for non-OpenAI models
-        model_name = chat_model_name
-        if "deepseek" in chat_model_name.lower():
-            # DeepSeek models are generally compatible with GPT-3.5/4 tokenizers
-            llm["model"] = chat_model_name  # Use compatible model name for tokenizer
-            llm["deployment_name"] = chat_model_name  # Keep original model name for API calls
-        elif "zhipu" in chat_model_name.lower() or "glm" in chat_model_name.lower():
-            # ZhipuAI models are generally compatible with GPT tokenizers
-            llm["model"] = chat_model_name
-            llm["deployment_name"] = chat_model_name
-        else:
-            llm["model"] = chat_model_name
-
-    if chat_model_api_base:
-        llm["api_base"] = chat_model_api_base
-    if chat_model_api_key:
-        llm["api_key"] = chat_model_api_key
-    # Provider resolution for LLM
-    if not os.getenv("CHAT_MODEL_PROVIDER"):
-        provider = chat_model_provider_cfg or (
-            _infer_provider_from_api_base(chat_model_api_base) if chat_model_api_base else None
-        )
-        if provider:
-            llm["provider"] = provider
-    if llm:
-        overrides["llm"] = llm
-
-    # Embedding override
-    emb: Dict[str, Any] = {}
-    if emb_model_name:
-        # Handle tokenizer mapping for embedding models too
-        emb_model = emb_model_name
-        if "deepseek" in emb_model_name.lower() or "text-embedding" in emb_model_name.lower():
-            # Use a compatible embedding model name for tokenizer mapping
-            emb["model"] = emb_model_name
-            emb["deployment_name"] = emb_model_name
-        else:
-            emb["model"] = emb_model
-
-    if emb_model_api_base:
-        emb["api_base"] = emb_model_api_base
-    if emb_model_api_key:
-        emb["api_key"] = emb_model_api_key
-    # Provider resolution for embeddings
-    if not os.getenv("EMBEDDING_MODEL_PROVIDER"):
-        provider_e = emb_model_provider_cfg or (
-            _infer_provider_from_api_base(emb_model_api_base) if emb_model_api_base else None
-        )
-        if provider_e:
-            emb["provider"] = provider_e
-    if emb:
-        overrides["embedding"] = emb
-
+    for role, section in (("chat", "llm"), ("embedding", "embedding")):
+        model: Dict[str, Any] = {}
+        for field, suffix in (
+            ("model", "name"),
+            ("api_base", "api_base"),
+            ("api_key", "api_key"),
+            ("model_provider", "provider"),
+        ):
+            value = api_cfg.get(f"{role}_model_{suffix}")
+            if value:
+                model[field] = value
+        if role == "chat" and api_cfg.get("chat_model_tokenizer"):
+            model["encoding_model"] = api_cfg["chat_model_tokenizer"]
+        if model:
+            overrides[section] = model
     return overrides
 
 
