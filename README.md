@@ -59,6 +59,11 @@ Artifacts will be written to the specified output directory. Its existing
 contents are removed at the start of each run so artifacts cannot be mixed
 with results from an earlier run.
 
+The terminal summary, `00_pipeline_status.json`, and the consistency report
+include estimated API token costs in USD. RAG4C uses published OpenAI Standard
+rates for supported models and reports a known subtotal when it cannot price
+every response. [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
+
 ## Related Publications
 
 ```bibtex

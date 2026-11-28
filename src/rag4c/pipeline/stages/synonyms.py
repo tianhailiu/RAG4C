@@ -15,6 +15,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import silhouette_score
 import logging
 
+from ..utils.token_costs import TokenCosts
+
 logger = logging.getLogger(__name__)
 
 try:
@@ -67,7 +69,7 @@ def _tfidf_embeddings(texts: List[str]) -> np.ndarray:
     return X.toarray().astype(np.float32)
 
 
-def _semantic_embeddings(texts: List[str]) -> Optional[np.ndarray]:
+def _semantic_embeddings(texts: List[str], token_costs: TokenCosts | None = None) -> Optional[np.ndarray]:
     """
     Build semantic embeddings for input texts using OpenAI Embeddings API (or compatible).
     Environment variables used (first non-empty wins):
@@ -101,6 +103,12 @@ def _semantic_embeddings(texts: List[str]) -> Optional[np.ndarray]:
         for i in range(0, len(texts), batch_size):
             batch = texts[i : i + batch_size]
             resp = client.embeddings.create(model=model, input=batch)
+            if token_costs is not None:
+                token_costs.record(
+                    f"openai/{resp.model or model}",
+                    resp.usage.model_dump() if resp.usage else None,
+                    api_base=str(client.base_url),
+                )
             vecs = [np.asarray(d.embedding, dtype=np.float32) for d in resp.data]
             all_vecs.extend(vecs)
         if len(all_vecs) != len(texts):
@@ -275,6 +283,7 @@ def detect_synonyms(
     n_clusters: Optional[int] = None,
     distance_threshold: Optional[float] = None,
     random_state: int = 42,
+    token_costs: TokenCosts | None = None,
 ) -> List[set]:  # Changed return type
     """
     Detect synonyms by clustering semantic embeddings of entity descriptions
@@ -340,7 +349,7 @@ def detect_synonyms(
     logger.debug("detect_synonyms: prepared combined texts for %d entities", len(combined_texts))
 
     # Build embeddings from combined text via semantic model; fallback to TF-IDF
-    emb = _semantic_embeddings(combined_texts)
+    emb = _semantic_embeddings(combined_texts, token_costs)
     if emb is None:
         logger.info("detect_synonyms: semantic embeddings unavailable; falling back to TF-IDF embeddings")
         # If semantic embeddings fail, try with combined texts using TF-IDF
@@ -446,6 +455,7 @@ def build_synonyms_payload(
     n_clusters: Optional[int] = None,
     distance_threshold: Optional[float] = 0.35,
     random_state: int = 42,
+    token_costs: TokenCosts | None = None,
 ) -> List[List[str]]:
     """
     Build clusters of observables for step 04_synonym.
@@ -481,6 +491,7 @@ def build_synonyms_payload(
         n_clusters=n_clusters,
         distance_threshold=distance_threshold,
         random_state=random_state,
+        token_costs=token_costs,
     )
     logger.info("build_synonyms_payload: detect_synonyms returned %d groups", len(groups or []))
 

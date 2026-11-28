@@ -14,6 +14,7 @@ from .stages.ontology import generate_ontology
 from .stages import smt_consistency as smtgen
 from .stages.normalized_specification import generate_normalized_specification
 from .utils.io import read_text_file, write_text_file, write_json as _write_json, read_yaml
+from .utils.token_costs import TokenCosts, format_cost_report, write_cost_report
 import os
 import time
 
@@ -160,6 +161,7 @@ def run_pipeline(
     """
     _clean_output_dir(output_dir)
     cfg = config or PipelineConfig()
+    token_costs = TokenCosts()
 
     # Get workflow configuration
     workflow_config = cfg.workflow or {}
@@ -253,7 +255,8 @@ def run_pipeline(
                 cleaned,
                 settings_overrides=settings_overrides,
                 cleaned_dir=cleaned_dir,
-                use_default_prompts=cfg.use_default_prompts
+                use_default_prompts=cfg.use_default_prompts,
+                token_costs=token_costs,
             )
             _write_json(output_dir / "02_vector_space.json", vector_space)
             vec_status = (vector_space or {}).get("status", {})
@@ -348,6 +351,7 @@ def run_pipeline(
                     n_clusters=n_clusters,
                     distance_threshold=distance_threshold,
                     random_state=random_state,
+                    token_costs=token_costs,
                 )
                 # Save synonym clusters to 04_synonyms.json
                 _write_json(output_dir / "04_synonyms.json", synonyms)
@@ -524,14 +528,19 @@ def run_pipeline(
         write_json(output_dir / "00_timings.json", {k: round(v, 3) for k, v in timings.items()})
     except Exception:
         pass
-    # Also append timing summary to status file for convenience
+    cost_summary = token_costs.summary()
+    cost_report = format_cost_report(cost_summary)
+    write_cost_report(output_dir / "07_consistency" / "report.txt", cost_report)
+
     _update_pipeline_status(output_dir, "99_summary", True, "Pipeline finished",
-                            {"timings_sec": {k: round(v, 3) for k, v in timings.items()}})
+                            {"timings_sec": {k: round(v, 3) for k, v in timings.items()},
+                             "api_cost": cost_summary})
 
     # Print human-readable timing summary
     print("\nTiming summary (seconds):")
     for k in sorted(timings.keys()):
         print(f"  {k}: {timings[k]:.3f}")
+    print(f"\n{cost_report}")
 
     return PipelineArtifacts(
         cleaned_text=cleaned or "",

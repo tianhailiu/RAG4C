@@ -28,6 +28,8 @@ from graphrag.index.operations.extract_graph.graph_extractor import (
     TUPLE_DELIMITER,
 )
 
+from ..utils.token_costs import METRICS_TYPE, TokenCosts
+
 logger = logging.getLogger(__name__)
 
 
@@ -259,6 +261,7 @@ def build_vector_space(
     settings_overrides: Optional[Dict[str, Any]] = None,
     cleaned_dir: Optional[Path] = None,
     use_default_prompts: bool = True,
+    token_costs: TokenCosts | None = None,
 ) -> Dict[str, Any]:
     """
     Build the GraphRAG vector space for the provided text or a folder of cleaned .txt files.
@@ -418,6 +421,12 @@ def build_vector_space(
                 api_key = model.get("api_key")
                 if not api_key or api_key.startswith("$"):
                     raise ValueError(f"Missing API credential for {section}")
+                if token_costs is not None:
+                    model["metrics"] = {
+                        "type": METRICS_TYPE,
+                        "store": METRICS_TYPE,
+                        "token_costs": token_costs,
+                    }
         config = GraphRagConfig(**settings)
 
         # Run indexing with basic retry/backoff to handle transient 429s from the underlying OpenAI client
