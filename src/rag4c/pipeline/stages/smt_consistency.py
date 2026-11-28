@@ -65,6 +65,26 @@ class RequirementBNF:
     requirement: str
     document: Optional[str] = None
 
+
+def _requirement_labels(results: List[RequirementBNF], declared_symbols: set[str]) -> list[str]:
+    """Use requirement IDs as SMT labels, disambiguating symbol collisions."""
+    used = declared_symbols | SMT_RESERVED | RESERVED_FUNS | {"true", "false", "Bool", "Int", "Real", "Enum"}
+    labels: list[str] = []
+    for requirement in results:
+        raw_name = requirement.name or requirement.id or "REQ"
+        base = re.sub(r"[^A-Za-z0-9_-]+", "_", raw_name)
+        if not re.match(r"[A-Za-z_]", base):
+            base = f"REQ_{base}"
+        label = base
+        suffix = 2
+        while label in used:
+            label = f"{base}_{suffix}"
+            suffix += 1
+        labels.append(label)
+        used.add(label)
+    return labels
+
+
 LOGIC_MAP = {
     "implies": "IMPLIES",
     "iff": "IFF",
@@ -685,23 +705,17 @@ def save_smt2(results: List[RequirementBNF], smt_path: str = "output/07_consiste
         m = re.match(r"([A-Za-z]+)", str(name))
         return m.group(1).upper() if m else "UNKNOWN"
 
-    groups: dict[str, list[RequirementBNF]] = {}
-    group_order: list[str] = []
-    for r in results:
+    labels = _requirement_labels(results, sym_sorts.keys() | set(enum_literals))
+    groups: dict[str, list[tuple[RequirementBNF, str]]] = {}
+    for r, label in zip(results, labels):
         grp = _infer_doc_group(r.name)
-        if grp not in groups:
-            groups[grp] = []
-            group_order.append(grp)
-        groups[grp].append(r)
+        groups.setdefault(grp, []).append((r, label))
 
-    for grp in group_order:
+    for grp, requirements in groups.items():
         lines.append(f"; ===== Document: {grp} =====")
-        for r in groups[grp]:
+        for r, label in requirements:
             lines.append(f"; id={r.id or ''}, name={r.name or ''}")
             body = _emit_smt_for_requirement(r.requirement, sym_sorts)
-            # Name each assertion to enable unsat-core extraction; sanitize label
-            raw_name = r.name or r.id or "REQ"
-            label = re.sub(r"[^A-Za-z0-9_]+", "_", f"{grp}_{raw_name}")
             lines.append(f"(assert (! {body} :named {label}))")
         lines.append("")
 
@@ -863,7 +877,7 @@ def _solve_consistency_with_labels(results: List[RequirementBNF],
                                    ontology_path: str = "output/05_ontologies.json") -> Optional[dict]:
     """
     Build a Z3 solver with background constraints always-on and each requirement
-    guarded by a unique Bool assumption literal corresponding to a human-readable label.
+    tracked with the same labels as the generated SMT-LIB file.
     Returns dict with keys: status, model (if sat), unsat_core (list of labels).
     """
     try:
@@ -967,43 +981,18 @@ def _solve_consistency_with_labels(results: List[RequirementBNF],
         solver.set(unsat_core=True)  # type: ignore
     except Exception:
         pass
-    if isinstance(bg, (list, tuple)):
-        solver.add(*bg)
+    solver.add(*bg)
 
-    # Group requirements by doc to build labels
-    def _infer_doc_group(name: Optional[str]) -> str:
-        if not name:
-            return "UNKNOWN"
-        m = re.match(r"([A-Za-z]+)", str(name))
-        return m.group(1).upper() if m else "UNKNOWN"
-
-    labels = []
-    for r in results:
-        grp = _infer_doc_group(r.name)
-        raw_name = r.name or r.id or "REQ"
-        label = re.sub(r"[^A-Za-z0-9_]+", "_", f"{grp}_{raw_name}")
+    labels = _requirement_labels(results, sym_sorts.keys() | set(enum_literals))
+    for r, label in zip(results, labels):
         body = _emit_smt_for_requirement(r.requirement, sym_sorts)
-        # Build implication guarded by label; parse as SMT2 using existing declarations
-        clause_text = bg_text + f"(assert (=> {label} {body}))\n"
         try:
-            parts = parse_smt2_string(clause_text)
-            if isinstance(parts, (list, tuple)):
-                for p in parts:
-                    # add only the last assertion if any
-                    pass
-            # Add full parsed content (safe: duplicates of declares are ignored by Solver)
-            if isinstance(parts, (list, tuple)):
-                solver.add(*parts)
-            else:
-                solver.add(parts)
-            labels.append(label)
-        except Exception as e:
-            # If parsing body fails, skip this requirement
-            continue
+            assertions = parse_smt2_string(bg_text + f"(assert {body})\n")
+            solver.assert_and_track(assertions[len(assertions) - 1], Bool(label))
+        except Exception:
+            return None
 
-    # Check under assumptions corresponding to all labels
-    label_refs = [Bool(n) for n in labels]
-    res = solver.check(*label_refs) if label_refs else solver.check()
+    res = solver.check()
     status = str(res)
     model_text = str(solver.model()) if status == 'sat' else ""
     core_names: list[str] = []

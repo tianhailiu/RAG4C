@@ -76,6 +76,7 @@ Thumbs.db
 # Project outputs (optional, comment out if you want to track these)
 outputs/
 output/
+out/
 
 input/
 inputs/
