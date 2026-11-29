@@ -32,6 +32,7 @@ pandas-stubs = ">=3.0.0,<4.0.0"
 
 [tool.poetry.group.dev.dependencies]
 notebook = "^7.3.2"
+pytest = "^8"
 
 [tool.poetry.scripts]
 rag4c = "rag4c.cli:main"

@@ -8,6 +8,7 @@ import shutil
 
 from .stages.cleaning import clean_text
 from .stages.graphrag_vectorizer import build_vector_space
+from .stages.graph_reading import read_graph, write_graph_reading
 from .stages.synonyms import detect_synonyms, build_synonyms_payload
 from .stages.observables import generate_observables
 from .stages.ontology import generate_ontology
@@ -279,6 +280,30 @@ def run_pipeline(
         vector_space = _load_previous_output(output_dir, "02_vector_space.json")
         if vector_space is None:
             raise RuntimeError("Cannot proceed: No vector space data available and vectorization is disabled")
+
+    # 3) Graph reading: occurrences, system structure and statements from
+    #    GraphRAG's raw snapshot (design note §6.1.4). Deterministic.
+    if "graph_reading" in enabled_steps:
+        print("Running: Graph reading...")
+        t0 = time.perf_counter()
+        try:
+            graphrag_out = Path((vector_space or {}).get("status", {}).get("output_dir", ""))
+            reading = read_graph(graphrag_out)
+            paths = write_graph_reading(reading, output_dir)
+            issues = reading.issues()
+            timings["03_graph_reading"] = time.perf_counter() - t0
+            _update_pipeline_status(
+                output_dir, "03_graph_reading", True,
+                f"{len(reading.occurrences)} occurrences, {len(reading.requirements)} requirements, "
+                f"{len(reading.relations)} relations, {len(issues)} issues",
+                {"duration_sec": round(timings["03_graph_reading"], 3),
+                 "outputs": [str(p) for p in paths.values()], "issues": issues},
+            )
+            for issue in issues:
+                print(f"  issue: {issue}")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "03_graph_reading", False, f"Graph reading failed: {e}")
+            raise
 
     # 3) Observable extraction
     if "observable" in enabled_steps:

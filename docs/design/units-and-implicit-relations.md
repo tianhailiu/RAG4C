@@ -89,8 +89,8 @@ at once. Expected effects (to be confirmed by a run):
 
 - *all-up weight* (FCS) and *take-off mass* (SYS) will get different names, so
   their alignment becomes a real cross-document task, as intended.
-- *drone* (SYS), *X4 delivery quadcopter* (SD) and the unnamed vehicle in FCS
-  may become three entities. Entities need alignment too.
+- *drone* (SYS, FCS) and *X4 delivery quadcopter* (SD) become separate
+  entities. Entities need alignment too.
 - Unit choices made by the LLM will differ per file, so the unit-unaware false
   positive described in the paper becomes realistic.
 - GraphRAG merges entities with the same title and type across files and
@@ -123,7 +123,7 @@ inputs (*.txt)
   │
   ├─ 01 cleaning                          (unchanged)
   ├─ 02 knowledge graph (GraphRAG)        CHANGED: new prompt, raw snapshot, fewer workflows
-  ├─ 03 graph reading                     NEW, deterministic → 03_structure.json, 03_occurrences.json
+  ├─ 03 graph reading                     NEW, deterministic → 03_structure.json, 03_occurrences.json, 03_statements.json
   ├─ 03r resolution (optional)            NEW, retrieval-augmented LLM, only for unresolved items
   ├─ 04 units and dimensions              NEW → 04_units.json
   ├─ 05 alignment (entities, observables) NEW → 05_alignment.json   (replaces synonyms/ontology)
@@ -166,8 +166,9 @@ Entity        id, name, definition, parts_complete (yes|no|unknown), provenance
 Contains      whole, part, multiplicity (int | null), identical (yes|no|unknown), provenance
 Carries       carrier, load, provenance
 
-Occurrence    id, name, text_unit_id, term, kind_text, owner (Entity id | null),
-              owner_source (stated | aggregation | inferred | root),
+Occurrence    id, name, text_unit_id, term, kind_text, owner_edges [system, stated]
+              (stage 03), owner (Entity id | null) and
+              owner_source (stated | aggregation | inferred | root) (stage 05),
               statistic, aggregation, over, state, scope, symbol, unit_as_written,
               enum_type, definition, provenance
 Requirement   id, file, modality (shall|fact|test), when (formula|null), when_text,
@@ -303,8 +304,14 @@ Main changes compared with the current prompt:
    the rest of the line. Unknown keys are kept; missing required keys and
    unparseable values are reported, not guessed.
 3. Locate each evidence string in its text unit; record the span or flag it.
-4. Build occurrences: an OBSERVABLE record plus its owner from a HAS_OBSERVABLE
-   edge in the same text unit.
+4. Build occurrences: an OBSERVABLE record plus the HAS_OBSERVABLE edges to it
+   in the same text unit (`owner_edges`, with `stated`). Stage 03 does not
+   choose the owner: rules 2 and 4 of §6.3 need the structure of other files,
+   so alignment (05) applies the owner rules. Ids are `<file stem>:<name>`
+   (`fcs:drone_all_up_weight`), with `#k` after the stem if a file has several
+   text units. Closed vocabularies (statistic, aggregation, modality,
+   parts_complete, identical, stated) are checked; `over` and `enum_type` must
+   name a SYSTEM or ENUMTYPE of the same text unit.
 5. Build the system structure from SYSTEM, CONTAINS and CARRIES records.
 6. Parse `then`, `when` and `expression` with the grammar of §6.7. Symbols in
    formulas must resolve to OBSERVABLE names of the same text unit, to enum
@@ -312,14 +319,24 @@ Main changes compared with the current prompt:
    case-insensitive, because GraphRAG uppercases titles but formulas keep the
    LLM's snake_case.
 7. Deduplicate requirements that appear in two overlapping text units; if the
-   two records disagree, keep both and flag.
+   two records disagree, keep both and flag. A requirement id in two files is
+   flagged.
+8. Check that an enumeration value compared with an enumerated observable
+   (`test = ENDURANCE`) belongs to that observable's ENUMTYPE.
+
+Outputs: `03_structure.json` (systems, contains, carries, enum types),
+`03_occurrences.json`, and `03_statements.json` (requirements and stated
+relations, each formula with its normalised text and the binding of every
+name). Every record carries its provenance and its issues. Implemented in
+`stages/graph_reading.py`; runner step `graph_reading`.
 
 #### 6.1.5 Optional retrieval-augmented resolution (03r)
 
 This is the only extra LLM step. It is bounded to items stage 03 cannot
 resolve:
 
-- an observable without an owner (FCS-01's *all-up weight*),
+- an observable without an owner (none in the running example; it would be
+  an *all-up weight* in a text that does not name the vehicle),
 - a system name that matches no system-description entity,
 - a symbol without a binding.
 
@@ -329,8 +346,9 @@ from system-description files) and ask the LLM to choose one or answer
 `none`, with evidence. The answer is stored with the item and shown in reports.
 
 This step makes the "retrieval-augmented" claim concrete. It is not needed for
-the running example: the root rule (§6.3) resolves *drone* and the owner of
-*all-up weight*. Implement it after the deterministic pipeline works.
+the running example: the root rule (§6.3) resolves *drone*, and every
+observable has a stated owner. Implement it after the deterministic pipeline
+works.
 
 ### 6.2 Units and dimensions (04)
 
@@ -574,11 +592,11 @@ fixture of the raw graph (Appendix B, completed for all files) lets stages
 | rotational speed | prs | propeller (per instance) | rot. frequency, T⁻¹ | ≤ 9000 rpm | ≤ 150 s⁻¹ |
 | payload (mass) | sys | payload | mass, M | = 1.5 kg | 1.5 kg |
 | take-off mass | sys | drone → root, scope +payload | mass, M | < 4 kg | < 4 kg |
-| thrust-to-weight ratio, TWR | fcs | root (rule 4; the vehicle is not named in `fcs.txt`) | ratio, 1 | ≥ 2 | ≥ 2 |
-| total maximum static thrust, T | fcs | quadcopter (rule 2: total over propulsion_unit), max | force | – | – |
-| all-up weight, m | fcs | root (rule 4) | mass (inferred) | – | – |
+| thrust-to-weight ratio, TWR | fcs | drone → root (stated) | ratio, 1 | ≥ 2 | ≥ 2 |
+| total maximum static thrust, T | fcs | drone → root (stated; rule 2 gives the same), total over propulsion_unit, max | force | – | – |
+| all-up weight, m | fcs | drone → root (stated) | mass (inferred) | – | – |
 | number of revolutions | tst | propeller (per instance) | count, 1 | = 2400 | 2400 |
-| duration | tst | – | time, T | ≤ 15 s | ≤ 15 s |
+| duration | tst | propeller (per instance) | time, T | = 15 s | 15 s |
 
 Expected groups: {take-off mass, all-up weight}; everything else singleton.
 
@@ -606,14 +624,15 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
   PRS-02, SYS-01, FCS-01, SD-mass, FCS-01-agg, FCS-01_R1,
   ALIAS-take_off_mass-all_up_weight}. Required thrust
   ≥ 2·9.81·3.83 = 75.1446 N; available ≤ 4·17.65197 = 70.60788 N. SYS-02 is
-  not in the core. The alias is in the core because the owner of the all-up
-  weight comes from the root default (rule 4), so the merge has confidence
-  `low` and is a named equality. The report thus shows that the conflict
-  depends on treating the all-up weight as the take-off mass. If the LLM gives
-  an owner with `stated=yes` on a better input, the merge is substituted and
-  the alias disappears from the core.
+  not in the core. The alias is in the core because the merge has confidence
+  `medium`: both occurrences are masses owned by the drone, but their states
+  (*all-up*, *take-off*) and scopes (none, *+payload*) differ, so only the
+  embeddings join them. The merge is therefore a named equality, and the
+  report shows that the conflict depends on treating the all-up weight as the
+  take-off mass.
 - Conflict 2 (scenario of TST-01): core {PRS-03, TST-01, DEF-rot, DEF-mean}.
-  n̄ ≥ 2400/15 = 160 s⁻¹ > 150 s⁻¹.
+  n̄ = 2400/15 s = 160 s⁻¹ > 150 s⁻¹ (TST-01 is a reported result with an
+  exact duration).
 
 ### 7.4 Variants that must behave as stated
 
@@ -634,7 +653,7 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 |---|---|---|---|
 | 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_encoding.py` | FCS-01 and TST-01 translate completely; cores show aliases |
 | 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
-| 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` |
+| 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
 | 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass |
 | 4 | Entity and observable alignment; remove post-merge | `stages/entity_alignment.py`, `stages/observable_alignment.py` | groups as in §6.4; ablation reproduces old over-merge |
 | 5 | Relations; homogeneity check | `stages/relations/{stated,compositional,definitional}.py`, `data/extensive_kinds.yaml`, `data/definitional_relations.yaml` | table 7.2 |
@@ -655,6 +674,20 @@ so the GraphRAG part of it comes **first** (order revised 2026-11-29):
    hand-writing all of Appendix B.
 3. Phases 0, 2–6 follow offline on that fixture; phase 7 ends with the
    end-to-end run.
+
+**Phase 7a trial (2026-11-29), three runs per input version, about $0.05–0.10
+per run.** On the original wording, units, the RELATION record, FCS-01's
+`when_text`, multiplicity 4 and `parts_complete=yes` were stable, but the
+ambiguous sentences varied: the motor contained the propeller (1 of 3 runs),
+PRS-02 lost its per-unit reading (1 of 3), and the total thrust got an owner
+edge from the propulsion unit (1 of 3). After rewording the input (§10.1)
+these variations disappeared in all three runs: every observable has a stated
+owner, PRS-02 is per instance, the propulsion unit contains motor, propeller
+and speed controller, and TST-01 gives `= 15[s]`. What still varies is
+harmless: observable names, `stated=yes/no` on an edge whose owner is the same,
+and `parts_complete` of the propulsion unit (whose part masses are unknown
+anyway). The LLM once wrote a SYSTEM record without its last two keys (1 of 3
+runs); graph reading flags it.
 
 Existing code:
 
@@ -692,11 +725,27 @@ Existing code:
   as named equalities for uncertain merges.
 - §4.1: Python version (README: GraphRAG 3.3.0 requires Python < 3.14; the
   paper says 3.14).
-- Running example: the paper still says "With the *rated* payload on board"
-  in Listing 1 (FCS-01), uses `m_pl = 1.5 kg` as the guard for it in §3.4, and
-  guards FCS-01 with `(= m_pl 1.5)` in Listing 3. Align them with
-  `input/fcs.txt` ("With the payload on board"), where the condition becomes a
-  scenario, and add the alias to the core of conflict 1 (§7.3).
+- Running example: Listing 1 must follow the reworded files in `input/`
+  (unambiguous input, §10.1):
+  - SD: "… and four identical propulsion units. The quadcopter has no other
+    components. Each propulsion unit consists of a motor, a propeller, and a
+    speed controller. The payload is carried in the payload bay; it is not a
+    component of the quadcopter."
+  - PRS-02: "of *each* propulsion unit".
+  - SYS-01: "a payload *with a mass of* 1.5 kg"; SYS-02: "including *the*
+    payload".
+  - FCS-01: "With the payload on board, the thrust-to-weight ratio *of the
+    drone*, TWR = T/(m*g), shall be at least 2, where T is the total maximum
+    static thrust of all propulsion units *of the drone*, m *is* the all-up
+    weight (AUW) *of the drone*, and g = 9.81 m/s^2." ("rated" is gone.)
+  - TST: the section becomes a *Test Report*, and TST-01 says "each propeller
+    *completed* 2400 revolutions *in* 15 s", which matches ΔN = 2400 and
+    Δt = 15 s in §3.4.
+
+  The paper also uses `m_pl = 1.5 kg` as the guard for FCS-01 in §3.4 and
+  `(= m_pl 1.5)` in Listing 3; the condition is now the scenario
+  `payload_on_board`. Add the alias to the core of conflict 1 (§7.3), and
+  state the unambiguity assumption in §3 or the threats to validity.
 - Limitations section: snapshot semantics, non-additive quantities, named
   reference values (§10.2).
 
@@ -704,6 +753,30 @@ Existing code:
 
 ### 10.1 Decisions
 
+- **Assumption: the input documents are unambiguous.** Every statement has
+  exactly one reading for a careful human reader who has all documents. This
+  is a precondition of the approach, not something it repairs. In practice:
+  - the owner of every observable is named ("the all-up weight *of the
+    drone*"), and per-item versus total values are explicit ("*each*
+    propulsion unit", "the total … of all propulsion units");
+  - part lists say which item has which parts and whether the list is
+    complete ("Each propulsion unit consists of …", "no other components");
+  - a stated value is distinguishable from a capacity or a bound ("a payload
+    *with a mass of* 1.5 kg");
+  - a requirement is distinguishable from a reported result ("shall" versus a
+    test report in the past tense), and an exact duration from a bound ("in
+    15 s" versus "within 15 s").
+
+  What the approach *does* handle is variation between documents that is not
+  ambiguity: different names for the same thing (*drone* / *X4 delivery
+  quadcopter*, *all-up weight* / *take-off mass*), different units (g, kg,
+  kgf), a kind word that the context settles (*weight* used as a mass, fixed
+  by the formula of FCS-01), and relations that no document states. The first
+  extraction trial (§8) showed what ambiguous wording costs: the LLM read
+  "each a motor with propeller and speed controller" as the motor containing
+  the propeller, and dropped the per-unit reading of "the maximum static
+  thrust of *a* propulsion unit" in one of three runs. The example in `input/`
+  was reworded accordingly (2026-11-29).
 - **Rated payload.** Removed from the example: FCS-01 now says "With the
   payload on board", which becomes a scenario (§7.2).
 - **State qualifiers** ("take-off", "all-up", "empty", "maximum take-off"):
@@ -900,52 +973,57 @@ Notes on the example:
 
 Abbreviated (`|` stands for `{tuple_delimiter}`; evidence shortened). The
 remaining files (`mrs`, `ers`, `prs`, `sys`) follow the same pattern and
-complete the fixture.
+complete the fixture. The records are for the reworded, unambiguous example
+(§10.1); phase 1 freezes a real run as the fixture instead of these.
 
 `des.txt`:
 
 ```text
-("entity"|x4_delivery_quadcopter|SYSTEM|definition=Delivery quadcopter ; parts_complete=yes ; evidence=No other components are mounted.)
+("entity"|x4_delivery_quadcopter|SYSTEM|definition=Delivery quadcopter ; parts_complete=yes ; evidence=The quadcopter has no other components.)
 ("entity"|airframe|SYSTEM|definition=Airframe with an integrated payload bay ; parts_complete=unknown ; evidence=an airframe with an integrated payload bay)
 ("entity"|payload_bay|SYSTEM|definition=Payload bay integrated in the airframe ; parts_complete=unknown ; evidence=an integrated payload bay)
 ("entity"|battery_pack|SYSTEM|… ; evidence=a battery pack)
-("entity"|propulsion_unit|SYSTEM|definition=One of four identical units, each a motor with propeller and speed controller ; parts_complete=unknown ; evidence=four identical propulsion units)
+("entity"|propulsion_unit|SYSTEM|definition=One of four identical propulsion units ; parts_complete=yes ; evidence=Each propulsion unit consists of a motor, a propeller, and a speed controller.)
 ("entity"|motor|SYSTEM|…)  ("entity"|propeller|SYSTEM|…)  ("entity"|speed_controller|SYSTEM|…)
-("entity"|payload|SYSTEM|definition=Payload carried in the payload bay ; parts_complete=unknown ; evidence=The payload is carried in the payload bay.)
+("entity"|payload|SYSTEM|definition=Payload carried in the payload bay, not a component of the quadcopter ; parts_complete=unknown ; evidence=The payload is carried in the payload bay; it is not a component of the quadcopter.)
 ("relationship"|x4_delivery_quadcopter|airframe|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=…|9)
 ("relationship"|x4_delivery_quadcopter|battery_pack|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=…|9)
 ("relationship"|x4_delivery_quadcopter|propulsion_unit|CONTAINS: multiplicity=4 ; identical=yes ; evidence=four identical propulsion units|9)
 ("relationship"|airframe|payload_bay|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=an integrated payload bay|9)
 ("relationship"|propulsion_unit|motor|CONTAINS: multiplicity=1 ; …)  (same for propeller, speed_controller)
-("relationship"|payload_bay|payload|CARRIES: evidence=The payload is carried in the payload bay.|8)
+("relationship"|payload_bay|payload|CARRIES: evidence=The payload is carried in the payload bay|8)
 ```
 
 `fcs.txt`:
 
 ```text
-("entity"|propulsion_unit|SYSTEM|definition=Propulsion unit ; parts_complete=unknown ; evidence=all propulsion units)
-("entity"|thrust_to_weight_ratio|OBSERVABLE|term=thrust-to-weight ratio ; kind=ratio ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=TWR ; unit_as_written=none ; enum_type=none ; definition=… ; evidence=the thrust-to-weight ratio TWR = T/(m*g))
-("entity"|total_maximum_static_thrust|OBSERVABLE|term=total maximum static thrust of all propulsion units ; kind=force ; statistic=max ; aggregation=total ; over=propulsion_unit ; state=none ; scope=none ; symbol=T ; unit_as_written=none ; … ; evidence=T is the total maximum static thrust of all propulsion units)
-("entity"|all_up_weight|OBSERVABLE|term=all-up weight (AUW) ; kind=weight ; statistic=none ; aggregation=none ; over=none ; state=all-up ; scope=none ; symbol=m ; unit_as_written=none ; … ; evidence=m the all-up weight (AUW))
+("entity"|drone|SYSTEM|definition=Drone ; parts_complete=unknown ; evidence=the thrust-to-weight ratio of the drone)
+("entity"|propulsion_unit|SYSTEM|definition=Propulsion unit of the drone ; parts_complete=unknown ; evidence=all propulsion units of the drone)
+("entity"|thrust_to_weight_ratio|OBSERVABLE|term=thrust-to-weight ratio ; kind=ratio ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=TWR ; unit_as_written=none ; enum_type=none ; definition=… ; evidence=the thrust-to-weight ratio of the drone, TWR = T/(m*g))
+("entity"|total_maximum_static_thrust|OBSERVABLE|term=total maximum static thrust of all propulsion units ; kind=force ; statistic=max ; aggregation=total ; over=propulsion_unit ; state=none ; scope=none ; symbol=T ; unit_as_written=none ; … ; evidence=T is the total maximum static thrust of all propulsion units of the drone)
+("entity"|all_up_weight|OBSERVABLE|term=all-up weight (AUW) ; kind=weight ; statistic=none ; aggregation=none ; over=none ; state=all-up ; scope=none ; symbol=m ; unit_as_written=none ; … ; evidence=m is the all-up weight (AUW) of the drone)
 ("entity"|FCS-01|REQUIREMENT|modality=shall ; when=none ; when_text=With the payload on board ; then=thrust_to_weight_ratio >= 2 ; evidence=FCS-01: …)
-("entity"|FCS-01_R1|RELATION|expression=TWR = T/(m*g) ; symbols=TWR:thrust_to_weight_ratio, T:total_maximum_static_thrust, m:all_up_weight, g:9.81[m/s^2] ; when=none ; when_text=none ; evidence=TWR = T/(m*g) … g = 9.81 m/s^2)
+("entity"|FCS-01_R1|RELATION|expression=TWR = T/(m*g) ; symbols=TWR:thrust_to_weight_ratio, T:total_maximum_static_thrust, m:all_up_weight, g:9.81[m/s^2] ; when=none ; when_text=none ; evidence=TWR = T/(m*g))
+("relationship"|drone|thrust_to_weight_ratio|HAS_OBSERVABLE: stated=yes ; evidence=the thrust-to-weight ratio of the drone|9)
+("relationship"|drone|total_maximum_static_thrust|HAS_OBSERVABLE: stated=yes ; evidence=all propulsion units of the drone|9)
+("relationship"|drone|all_up_weight|HAS_OBSERVABLE: stated=yes ; evidence=the all-up weight (AUW) of the drone|9)
 ("relationship"|FCS-01|thrust_to_weight_ratio|COVERS: evidence=…|10)
 ```
 
-No HAS_OBSERVABLE edges: `fcs.txt` does not name the vehicle. The owner of T
-follows from rule 2 (total over propulsion_unit); TWR and m fall back to the
-root (rule 4).
+All three observables are owned by the drone (stated); entity alignment maps
+the drone to the root. For T, rule 2 (total over propulsion_unit) gives the
+same owner. There is no HAS_OBSERVABLE edge from propulsion_unit to T.
 
 `tst.txt`:
 
 ```text
 ("entity"|propeller|SYSTEM|… ; evidence=each propeller)
-("entity"|propeller_revolution_count|OBSERVABLE|term=revolutions ; kind=number of revolutions ; statistic=none ; aggregation=per_instance ; over=none ; … ; unit_as_written=none ; … ; evidence=each propeller completes 2400 revolutions)
-("entity"|revolution_interval_duration|OBSERVABLE|term=within 15 s ; kind=duration ; … ; unit_as_written=s ; … ; evidence=within 15 s)
+("entity"|propeller_revolutions|OBSERVABLE|term=revolutions ; kind=number of revolutions ; statistic=none ; aggregation=per_instance ; over=none ; … ; unit_as_written=none ; … ; evidence=each propeller completed 2400 revolutions)
+("entity"|propeller_revolution_duration|OBSERVABLE|term=none ; kind=duration ; … ; aggregation=per_instance ; … ; unit_as_written=s ; … ; evidence=completed 2400 revolutions in 15 s)
 ("entity"|test|OBSERVABLE|term=endurance test ; kind=enumeration ; … ; enum_type=test_type ; …)
-("entity"|throttle_setting|OBSERVABLE|term=full throttle ; kind=enumeration ; … ; enum_type=throttle_setting_type ; …)
-("entity"|test_type|ENUMTYPE|values=ENDURANCE_TEST ; …)  ("entity"|throttle_setting_type|ENUMTYPE|values=FULL ; …)
-("entity"|TST-01|REQUIREMENT|modality=test ; when=test = ENDURANCE_TEST AND throttle_setting = FULL ; when_text=In the endurance test at full throttle ; then=propeller_revolution_count = 2400 AND revolution_interval_duration <= 15[s] ; evidence=TST-01: …)
-("relationship"|propeller|propeller_revolution_count|HAS_OBSERVABLE: stated=yes ; evidence=each propeller completes 2400 revolutions|9)
-("relationship"|TST-01|propeller_revolution_count|COVERS: …|10)  ("relationship"|TST-01|revolution_interval_duration|COVERS: …|10)
+("entity"|throttle|OBSERVABLE|term=full throttle ; kind=enumeration ; … ; enum_type=throttle_type ; …)
+("entity"|test_type|ENUMTYPE|values=ENDURANCE ; …)  ("entity"|throttle_type|ENUMTYPE|values=FULL ; …)
+("entity"|TST-01|REQUIREMENT|modality=test ; when=test = ENDURANCE AND throttle = FULL ; when_text=In the endurance test at full throttle ; then=propeller_revolutions = 2400 AND propeller_revolution_duration = 15[s] ; evidence=TST-01: …)
+("relationship"|propeller|propeller_revolutions|HAS_OBSERVABLE: stated=yes ; evidence=each propeller completed 2400 revolutions|9)
+("relationship"|TST-01|propeller_revolutions|COVERS: …|10)  ("relationship"|TST-01|propeller_revolution_duration|COVERS: …|10)
 ```
