@@ -6,13 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from rag4c.pipeline.stages.graph_reading import (
-    RawRecord,
-    build_graph_reading,
-    parse_attributes,
-    read_graph,
-    write_graph_reading,
-)
+from rag4c.pipeline.stages.graph_reading import build_graph_reading, read_graph, write_graph_reading
+from raw_helpers import OBS
+from raw_helpers import ent as _ent
+from raw_helpers import rel as _rel
 
 FIXTURES = Path(__file__).parent / "fixtures" / "x4"
 RUNS = ["final", "v2_run1", "v2_run2", "v2_run3"]
@@ -166,24 +163,6 @@ def test_no_issues_except_known_record(run):
 
 
 # ---------------------------------------------------------------- reported problems
-
-
-def _ent(file, name, type_, attrs, unit="tu1"):
-    r = RawRecord(kind="entity", file=file, text_unit_id=unit, name=name.upper(), type=type_,
-                  description=attrs)
-    r.attributes = parse_attributes(attrs)
-    return r
-
-
-def _rel(file, src, dst, type_, attrs, unit="tu1"):
-    r = RawRecord(kind="relationship", file=file, text_unit_id=unit, source=src.upper(),
-                  target=dst.upper(), type=type_, description=f"{type_}: {attrs}")
-    r.attributes = parse_attributes(attrs)
-    return r
-
-
-OBS = ("term=x ; kind=mass ; statistic=none ; aggregation=none ; over=none ; state=none ; "
-       "scope=none ; symbol=none ; unit_as_written=kg ; enum_type=none ; definition=none ; evidence=e")
 
 
 def _issues(records):

@@ -1,0 +1,141 @@
+# Kinds of quantity used by stage 04 (units and dimensions).
+#
+# Dimensions alone cannot separate kinds of the same dimension: a count and a
+# ratio are both dimensionless, rotational frequency, frequency and angular
+# velocity are all T^-1, torque and energy are both M L^2 T^-2. Conversion
+# therefore happens only within a kind.
+#
+# kinds:
+#   <kind>:
+#     si_unit: coherent SI unit (its dimension is the kind's dimension; "1" for
+#              dimensionless kinds; none for enumerations)
+#     aliases: texts the LLM may write in the `kind` attribute (lower case)
+#     default_for_dimension: true if this kind is chosen when only the
+#              dimension is known (at most one kind per dimension)
+#
+# ambiguous: kind texts that name several kinds; the dimension decides.
+#
+# unit_aliases: unit spellings rewritten before Pint parses them, with the
+#   kind they imply. Pint defines rpm as 2*pi rad/min; ISO 80000-3 defines
+#   rotational frequency as revolutions per time, with one revolution counted
+#   as 1, so 9000 rpm = 150 s^-1.
+#
+# unit_kind_hints: units that imply a kind among several of the same dimension.
+
+kinds:
+  mass:
+    si_unit: kg
+    aliases: [mass]
+    default_for_dimension: true
+  force:
+    si_unit: N
+    aliases: [force, thrust]
+    default_for_dimension: true
+  length:
+    si_unit: m
+    aliases: [length, distance, height, width, depth, thickness, radius, diameter, altitude, range]
+    default_for_dimension: true
+  area:
+    si_unit: m^2
+    aliases: [area]
+    default_for_dimension: true
+  volume:
+    si_unit: m^3
+    aliases: [volume]
+    default_for_dimension: true
+  duration:
+    si_unit: s
+    aliases: [duration, time, time interval, period, endurance, flight time, response time]
+    default_for_dimension: true
+  speed:
+    si_unit: m/s
+    aliases: [speed, velocity]
+    default_for_dimension: true
+  acceleration:
+    si_unit: m/s^2
+    aliases: [acceleration]
+    default_for_dimension: true
+  rotational frequency:
+    si_unit: 1/s
+    aliases: [rotational frequency, rotational speed, rotation speed, revolution rate, rotation rate]
+    default_for_dimension: false
+  frequency:
+    si_unit: Hz
+    aliases: [frequency]
+    default_for_dimension: true
+  angular velocity:
+    si_unit: rad/s
+    aliases: [angular velocity, angular speed]
+    default_for_dimension: false
+  angle:
+    si_unit: rad
+    aliases: [angle, plane angle]
+    default_for_dimension: false
+  count:
+    si_unit: "1"
+    aliases: [count, number, number of revolutions, number of cycles, number of items, quantity of items]
+    default_for_dimension: false
+  ratio:
+    si_unit: "1"
+    aliases: [ratio, fraction, efficiency, proportion, percentage]
+    default_for_dimension: false
+  voltage:
+    si_unit: V
+    aliases: [voltage, electric potential difference, potential difference]
+    default_for_dimension: true
+  electric current:
+    si_unit: A
+    aliases: [electric current, current]
+    default_for_dimension: true
+  electric charge:
+    si_unit: C
+    aliases: [electric charge, charge, battery capacity, capacity]
+    default_for_dimension: true
+  power:
+    si_unit: W
+    aliases: [power]
+    default_for_dimension: true
+  energy:
+    si_unit: J
+    aliases: [energy, work]
+    default_for_dimension: true
+  torque:
+    si_unit: N*m
+    aliases: [torque, moment of force]
+    default_for_dimension: false
+  pressure:
+    si_unit: Pa
+    aliases: [pressure]
+    default_for_dimension: true
+  temperature:
+    si_unit: K
+    aliases: [temperature, thermodynamic temperature]
+    default_for_dimension: true
+  enumeration:
+    si_unit: none
+    aliases: [enumeration]
+    default_for_dimension: false
+
+ambiguous:
+  weight: [mass, force]
+
+unit_aliases:
+  rpm: {pint: 1/min, kind: rotational frequency}
+  r/min: {pint: 1/min, kind: rotational frequency}
+  rev/min: {pint: 1/min, kind: rotational frequency}
+  rps: {pint: 1/s, kind: rotational frequency}
+  r/s: {pint: 1/s, kind: rotational frequency}
+  rev/s: {pint: 1/s, kind: rotational frequency}
+  rev: {pint: dimensionless, kind: count}
+  revolution: {pint: dimensionless, kind: count}
+  revolutions: {pint: dimensionless, kind: count}
+  "%": {pint: percent, kind: ratio}
+
+unit_kind_hints:
+  Hz: frequency
+  rad/s: angular velocity
+  rad: angle
+  deg: angle
+  °: angle
+  N*m: torque
+  N·m: torque

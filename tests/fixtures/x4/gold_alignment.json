@@ -1,0 +1,4 @@
+{
+  "note": "Gold observable groups with more than one member for the x4 example; all other occurrences are single. Ids are stable across the fixture runs.",
+  "groups": [["fcs:drone_all_up_weight", "sys:drone_take_off_mass"]]
+}

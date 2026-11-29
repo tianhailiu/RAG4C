@@ -346,7 +346,7 @@ from system-description files) and ask the LLM to choose one or answer
 `none`, with evidence. The answer is stored with the item and shown in reports.
 
 This step makes the "retrieval-augmented" claim concrete. It is not needed for
-the running example: the root rule (§6.3) resolves *drone*, and every
+the running example: the structure rule (§6.3) resolves *drone*, and every
 observable has a stated owner. Implement it after the deterministic pipeline
 works.
 
@@ -371,6 +371,25 @@ works.
 - Occurrences whose dimension stays unknown get no dimension constraint in
   alignment and are flagged.
 
+Implementation notes (`stages/units.py`, `pipeline/data/quantity_kinds.yaml`):
+
+- Pint runs with `non_int_type=Fraction`, so factors are exact (g = 1/1000,
+  kgf = 196133/20000, km/h = 5/18). Offsets are kept (°C: factor 1, offset
+  273.15); `si = factor·value + offset`.
+- Pint defines `rpm` as 2π rad/min. The kind table rewrites `rpm` to `1/min`
+  before Pint sees it, with the kind *rotational frequency*, so that one
+  revolution counts as 1 (ISO 80000-3) and 9000 rpm = 150 s⁻¹. Angular
+  velocity (rad/s) is a different kind and is never converted to it.
+- `Nm` is nanometre in Pint, not newton metre; it is not rewritten. Under the
+  unambiguity assumption (§10.1) documents write `N·m` or `N*m`.
+- Sources are recorded per occurrence: `dimension_source` is `unit`, `kind`,
+  or `inferred from <statement> <part>`; `kind_source` says whether the kind
+  came from the kind text, a unit hint, the dimension (resolving *weight*), or
+  the default kind of a dimension. Every equation is logged as consistent,
+  conflict or underdetermined in `04_units.json`.
+- A bare number compared with a dimensional observable (`box_mass <= 2`) is a
+  dimension conflict and is reported.
+
 ### 6.3 Entity alignment (05, level 1)
 
 Observables are properties of entities, so entities are aligned first.
@@ -380,8 +399,16 @@ Observables are properties of entities, so entities are aligned first.
   normalised name (`propulsion_unit` in PRS and SD); (2) the 03r answer, if
   available; (3) embedding similarity of name and definition above a strict
   threshold.
-- **Root rule.** Vehicle-level words (drone, aircraft, vehicle, "the system")
-  map to the root of the CONTAINS tree if the tree has a single root.
+- **Structure rule** (implemented instead of a list of vehicle words, which
+  would be a domain list). A system that contains a part must be a proper
+  ancestor of that part; a system that carries a load must be the load's
+  carrier or contain it. Systems with the same name in several files are one
+  group, and the constraints of all its records are intersected: in `fcs.txt`
+  the drone contains the propulsion units (→ the quadcopter only), in
+  `sys.txt` it carries the payload (→ payload bay, airframe or quadcopter).
+  If several anchors remain, embedding similarity chooses among them; with no
+  structural evidence it must pass a strict threshold and margin. A group that
+  maps to nothing stays a system of its own and is reported.
 - **Owner of an observable**, in this order:
   1. a HAS_OBSERVABLE edge with `stated=yes`;
   2. for `aggregation=total ; over=X`: the whole that contains X (CONTAINS).
@@ -392,7 +419,13 @@ Observables are properties of entities, so entities are aligned first.
 
   Rules 3 and 4 are flagged, and groups that depend on them get confidence
   `low` (§6.4), so their merges appear as named aliases in cores.
+  Enumerated observables (scenario variables such as the test and the
+  throttle setting) have no owner.
 - Every rule application is recorded.
+- System-description files are named in the config
+  (`alignment.system_descriptions`). Without the setting, a file with part-of
+  relations and no requirements counts as one; this fallback is fragile (any
+  such file becomes a source of anchors).
 
 ### 6.4 Observable alignment (05, level 2)
 
@@ -404,11 +437,11 @@ aggregation, state, scope). Alignment is constrained clustering.
 | Rule | Source of the constraint | Example |
 |---|---|---|
 | CL1 dimension differs | units, dimension inference | thrust (N) vs. TWR (1) |
-| CL2 kind differs | kind table | number of revolutions vs. ratio |
+| CL2 kind differs | kind table; for enumerations, disjoint value sets | number of revolutions vs. ratio; test vs. throttle setting |
 | CL3 owner groups differ | entity alignment | airframe mass vs. battery-pack mass |
 | CL4 part–whole owners | CONTAINS (transitive) | propulsion-unit mass vs. take-off mass |
 | CL5 statistic differs | `statistic` | maximum thrust vs. nominal thrust |
-| CL6 aggregation differs | `aggregation` | per-unit thrust vs. total thrust |
+| CL6 total vs. not total | `aggregation` | per-unit thrust vs. total thrust (per_instance and none are not separated: the owner already says whether a value is per item) |
 | CL7 distinct symbols of one formula | relation symbol table | T vs. m in FCS-01 |
 | CL8 related as different terms | relations of §6.6 (feedback) | whole vs. part in a composition |
 
@@ -419,8 +452,12 @@ similarity ("all-up" ≈ "take-off" must be found by the embeddings).
 
 | Rule | Source | Example |
 |---|---|---|
-| ML1 explicit definition | symbol table, apposition in `term` | m = "all-up weight (AUW)" |
-| ML2 explicit synonym statement | existing `_context_synonym_groups` | "A and B name the same force" |
+| ML1 same observable in overlapping text units | same name, same file | a requirement repeated by chunk overlap |
+| ML2 explicit synonym statement | (not implemented yet) | "A and B name the same force" |
+
+An apposition such as "m the all-up weight (AUW)" yields a single OBSERVABLE
+record, so it needs no must-link. ML2 is not needed for the running example;
+a stated equality between two observables is a relation for the solver.
 
 **Algorithm:**
 
@@ -444,6 +481,40 @@ similarity ("all-up" ≈ "take-off" must be found by the embeddings).
 Expected for the running example: one merge, *take-off mass* (SYS-02) ≡
 *all-up weight* (FCS-01), both owned by the root, both mass. Everything else
 is a singleton.
+
+**Result (2026-11-29, `stages/alignment.py`, text-embedding-3-small,
+τ = 0.35).** Exactly this, in all four fixture runs and in a fresh end-to-end
+run: one group {all-up weight, take-off mass}, cosine distance 0.19,
+confidence `medium` (state and scope differ); 13 observables in total. 13
+pairs are closer than τ but cannot-linked, e.g. propulsion-unit mass vs.
+payload mass (0.20, CL3) and per-unit vs. total maximum static thrust (0.26,
+CL4 and CL6). With all cannot-link rules off, the old over-merging returns:
+{airframe, battery, propulsion-unit, payload mass}, {TWR, total thrust,
+all-up weight, take-off mass} and {rotational speed, number of revolutions}.
+With only the owner rules off, the four component masses merge; with only
+the dimension and kind rules off, rotational speed and revolutions merge.
+
+**Embedding text (ablation, `alignment.embedding_text`).** Four modes:
+`term` (the term as written), `signature` (term + aligned owner + kind from
+stage 04 + state; default), `signature+definition`, and `definition` (the
+LLM's definition alone). `scripts/ablation_alignment.py` compares them on the
+fixture runs against `tests/fixtures/x4/gold_alignment.json` (means over the
+four runs, τ = 0.35):
+
+| embedding text | F1, constraints on | F1, off | gold distance | closest wrong pair | margin |
+|---|---|---|---|---|---|
+| term | 1.00 | 0.25 | 0.302 | 0.000 | −0.302 |
+| signature | 1.00 | 0.15 | 0.193 | 0.195 | +0.003 |
+| signature+definition | 1.00 | 0.14 | 0.238 | 0.192 | −0.047 |
+| definition | 1.00 | 0.18 | 0.291 | 0.175 | −0.116 |
+
+Only the signature text puts the gold pair closer than every wrong pair, and
+only barely; the definition adds the original wording back ("weight", "AUW",
+"Mass of …") and pulls wrong pairs together. With the term alone, the three
+occurrences called "mass" are identical (distance 0). In every mode, the
+constraints are what makes the result correct; embeddings only rank the
+remaining candidates. The example is small, so these numbers motivate the
+ablation on the synthetic benchmarks; they do not replace it.
 
 ### 6.5 Normalisation (06)
 
@@ -644,6 +715,7 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 | 1000 g ↔ 1 kg, 0.85 kg ↔ 850 g, 1.8 kgf ↔ 17.65197 N | same verdicts and cores |
 | ablation: units off | false positive on SYS-02 (1000 + 0.85 + 480 + 1.5 = 1482.35 > 4) |
 | ablation: structure-aware alignment off | masses and thrusts merge again; spurious cores |
+| ablation: embedding text (`term`, `signature`, `signature+definition`, `definition`) | same groups with constraints; without them all modes over-merge; `signature` has the largest margin (§6.4) |
 | ablation: relations off | both conflicts missed |
 | all files concatenated into one input | same verdicts (alignment then partly done by the LLM, which the raw records still show) |
 
@@ -654,8 +726,8 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 | 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_encoding.py` | FCS-01 and TST-01 translate completely; cores show aliases |
 | 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
 | 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
-| 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass |
-| 4 | Entity and observable alignment; remove post-merge | `stages/entity_alignment.py`, `stages/observable_alignment.py` | groups as in §6.4; ablation reproduces old over-merge |
+| 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
+| 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old synonym stages are still in place until stage 08 replaces the pipeline end) |
 | 5 | Relations; homogeneity check | `stages/relations/{stated,compositional,definitional}.py`, `data/extensive_kinds.yaml`, `data/definitional_relations.yaml` | table 7.2 |
 | 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_encoding.py`, `stages/report.py` | §7.3 and §7.4 pass offline |
 | 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |

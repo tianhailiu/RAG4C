@@ -1,12 +1,13 @@
-"""Run cleaning, GraphRAG extraction and graph reading (stage 03), then dump the raw records.
+"""Run cleaning, GraphRAG extraction and stages 03-05 (graph reading, units, alignment), then dump the raw records.
 
 Usage:
     python scripts/run_extraction.py <out_dir> [--input input] [--config config.yaml] [--runs N]
 
 With --runs N > 1 the extraction is repeated into <out_dir>/run1 ... runN, to
 see how stable the LLM output is. Each run directory gets raw_records.md and
-raw_records.json (see scripts/dump_raw_graph.py), next to the 03_*.json files
-of graph reading. Later pipeline stages are not run.
+raw_records.json (see scripts/dump_raw_graph.py), next to the output files of
+stages 03-05. Later pipeline stages are not run. Alignment calls the
+embedding API for texts not yet in 05_embeddings.json.
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ def main() -> None:
     run_dirs = [args.out_dir] if args.runs == 1 else [args.out_dir / f"run{i}" for i in range(1, args.runs + 1)]
     for run_dir in run_dirs:
         cfg = _load_config(args.config)
-        cfg.workflow = {"steps": ["cleaning", "vectorization", "graph_reading"], "skip_completed": False}
+        cfg.workflow = {"steps": ["cleaning", "vectorization", "graph_reading", "units", "alignment"], "skip_completed": False}
         print(f"=== extraction -> {run_dir}")
         run_pipeline(input_dir_path=args.input, output_dir=run_dir, config=cfg)
         dump = subprocess.run(

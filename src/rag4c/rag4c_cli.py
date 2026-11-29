@@ -101,6 +101,7 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
         api=api_cfg,
         workflow=workflow_cfg,
         synonyms=synonyms_cfg,
+        alignment=(yml or {}).get("alignment", {}) or {},
     )
 
 

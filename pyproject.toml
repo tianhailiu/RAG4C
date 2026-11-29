@@ -29,6 +29,7 @@ z3-solver = "^5.4.1.0"
 plantuml = ">=0.3.0,<1.0.0"
 poetry-core = ">=2.0.0"
 pandas-stubs = ">=3.0.0,<4.0.0"
+pint = "^0.25"
 
 [tool.poetry.group.dev.dependencies]
 notebook = "^7.3.2"

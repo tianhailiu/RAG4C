@@ -35,3 +35,21 @@ synonyms:
   distance_threshold: 0.35
   random_state: 42
   entity_type: observable
+
+# Alignment of systems and observables (stage 05)
+alignment:
+  # Files whose systems are the anchors (the system description). Empty: a file
+  # with part-of relations and no requirements counts as a system description.
+  system_descriptions: [des.txt]
+  # Cosine distance below which compatible observable occurrences are merged.
+  distance_threshold: 0.35
+  # Fallback for mapping systems by name and definition only.
+  entity_similarity: 0.80
+  entity_margin: 0.05
+  # Rules switched off for ablations, e.g. [CL3, CL4].
+  disabled_rules: []
+  # What is embedded per observable occurrence (ablation): term | signature |
+  # signature+definition | definition. signature = term + aligned owner + kind + state.
+  embedding_text: signature
+  # Embedding cache; default: 05_embeddings.json in the output directory.
+  # embedding_cache: tests/fixtures/x4/embeddings.json

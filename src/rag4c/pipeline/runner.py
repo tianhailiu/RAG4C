@@ -9,6 +9,9 @@ import shutil
 from .stages.cleaning import clean_text
 from .stages.graphrag_vectorizer import build_vector_space
 from .stages.graph_reading import read_graph, write_graph_reading
+from .stages.units import analyse_units, write_units
+from .stages.alignment import AlignmentConfig, align, write_alignment
+from .utils.embeddings import EmbeddingCache, openai_backend
 from .stages.synonyms import detect_synonyms, build_synonyms_payload
 from .stages.observables import generate_observables
 from .stages.ontology import generate_ontology
@@ -127,6 +130,7 @@ class PipelineConfig:
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
     synonyms: Dict[str, Any] = field(default_factory=dict)  # synonyms settings from YAML
+    alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
 
 
 @dataclass
@@ -283,6 +287,8 @@ def run_pipeline(
 
     # 3) Graph reading: occurrences, system structure and statements from
     #    GraphRAG's raw snapshot (design note §6.1.4). Deterministic.
+    reading = None
+    units_result = None
     if "graph_reading" in enabled_steps:
         print("Running: Graph reading...")
         t0 = time.perf_counter()
@@ -303,6 +309,60 @@ def run_pipeline(
                 print(f"  issue: {issue}")
         except Exception as e:
             _update_pipeline_status(output_dir, "03_graph_reading", False, f"Graph reading failed: {e}")
+            raise
+
+    # 4) Units, kinds of quantity and dimensions (design note §6.2). Deterministic.
+    if "units" in enabled_steps:
+        print("Running: Units and dimensions...")
+        t0 = time.perf_counter()
+        try:
+            if reading is None:
+                raise RuntimeError("the units stage needs graph_reading in the same run")
+            units_result = analyse_units(reading)
+            path = write_units(units_result, output_dir)
+            issues = units_result.issues()
+            timings["04_units"] = time.perf_counter() - t0
+            _update_pipeline_status(
+                output_dir, "04_units", True,
+                f"{len(units_result.occurrences)} occurrences, {len(units_result.units)} units, "
+                f"{len(issues)} issues",
+                {"duration_sec": round(timings["04_units"], 3), "output": str(path), "issues": issues},
+            )
+            for issue in issues:
+                print(f"  issue: {issue}")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "04_units", False, f"Units stage failed: {e}")
+            raise
+
+    # 5) Alignment of systems and observables (design note §6.3, §6.4).
+    if "alignment" in enabled_steps:
+        print("Running: Alignment...")
+        t0 = time.perf_counter()
+        try:
+            if reading is None or units_result is None:
+                raise RuntimeError("the alignment stage needs graph_reading and units in the same run")
+            align_cfg = AlignmentConfig.from_dict(cfg.alignment)
+            api = cfg.api or {}
+            model = api.get("embedding_model_name") or "text-embedding-3-small"
+            cache_path = Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json")
+            embedder = EmbeddingCache(cache_path, model, openai_backend(
+                model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
+            alignment = align(reading, units_result, embedder, align_cfg)
+            path = write_alignment(alignment, output_dir)
+            issues = alignment.issues
+            merged = [g for g in alignment.observables if len(g["members"]) > 1]
+            timings["05_alignment"] = time.perf_counter() - t0
+            _update_pipeline_status(
+                output_dir, "05_alignment", True,
+                f"{len(alignment.observables)} observables from {len(alignment.owners)} occurrences, "
+                f"{len(merged)} merged groups, {len(issues)} issues",
+                {"duration_sec": round(timings["05_alignment"], 3), "output": str(path), "issues": issues,
+                 "merged": [{"members": g["members"], "confidence": g["confidence"]} for g in merged]},
+            )
+            for issue in issues:
+                print(f"  issue: {issue}")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "05_alignment", False, f"Alignment failed: {e}")
             raise
 
     # 3) Observable extraction
