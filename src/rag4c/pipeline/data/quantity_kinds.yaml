@@ -12,6 +12,8 @@
 #     aliases: texts the LLM may write in the `kind` attribute (lower case)
 #     default_for_dimension: true if this kind is chosen when only the
 #              dimension is known (at most one kind per dimension)
+#     extensive: true if the quantity of a whole is the sum over its parts
+#              (used for compositional relations, stage 07)
 #
 # ambiguous: kind texts that name several kinds; the dimension decides.
 #
@@ -27,6 +29,7 @@ kinds:
     si_unit: kg
     aliases: [mass]
     default_for_dimension: true
+    extensive: true
   force:
     si_unit: N
     aliases: [force, thrust]
@@ -43,6 +46,7 @@ kinds:
     si_unit: m^3
     aliases: [volume]
     default_for_dimension: true
+    extensive: true
   duration:
     si_unit: s
     aliases: [duration, time, time interval, period, endurance, flight time, response time]
@@ -73,7 +77,12 @@ kinds:
     default_for_dimension: false
   count:
     si_unit: "1"
-    aliases: [count, number, number of revolutions, number of cycles, number of items, quantity of items]
+    aliases: [count, number, number of cycles, number of items, quantity of items]
+    default_for_dimension: false
+  number of revolutions:
+    # ISO 80000-3: number of revolutions N; rotational frequency n = dN/dt
+    si_unit: "1"
+    aliases: [number of revolutions, revolutions, revolution count]
     default_for_dimension: false
   ratio:
     si_unit: "1"
@@ -91,6 +100,7 @@ kinds:
     si_unit: C
     aliases: [electric charge, charge, battery capacity, capacity]
     default_for_dimension: true
+    extensive: true
   power:
     si_unit: W
     aliases: [power]
@@ -99,6 +109,7 @@ kinds:
     si_unit: J
     aliases: [energy, work]
     default_for_dimension: true
+    extensive: true
   torque:
     si_unit: N*m
     aliases: [torque, moment of force]
@@ -126,9 +137,9 @@ unit_aliases:
   rps: {pint: 1/s, kind: rotational frequency}
   r/s: {pint: 1/s, kind: rotational frequency}
   rev/s: {pint: 1/s, kind: rotational frequency}
-  rev: {pint: dimensionless, kind: count}
-  revolution: {pint: dimensionless, kind: count}
-  revolutions: {pint: dimensionless, kind: count}
+  rev: {pint: dimensionless, kind: number of revolutions}
+  revolution: {pint: dimensionless, kind: number of revolutions}
+  revolutions: {pint: dimensionless, kind: number of revolutions}
   "%": {pint: percent, kind: ratio}
 
 unit_kind_hints:

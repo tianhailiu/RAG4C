@@ -1,0 +1,40 @@
+# Defining equations of ISO/IEC 80000 in mean-value form, used by stage 07.
+#
+# A rate is the derivative of an accumulated quantity with respect to time
+# (rotational frequency n = dN/dt). Over an interval, the mean rate is
+#     mean_rate * interval = accumulated
+# The relation is instantiated when a statement gives the accumulated
+# quantity and the interval of one owner, and some observable of the rate kind
+# has the same owner (design note §6.6).
+#
+#   id:           short name, used in labels (DEF-<id>-<statement>)
+#   rate_kind:    kind of the rate observable
+#   amount_kind:  kind of the accumulated quantity
+#   interval_kind: kind of the interval
+#   source:       where the defining equation comes from
+
+relations:
+  - id: rot
+    name: mean rotational frequency
+    rate_kind: rotational frequency
+    amount_kind: number of revolutions
+    interval_kind: duration
+    source: "ISO 80000-3: rotational frequency n = dN/dt"
+  - id: speed
+    name: mean speed
+    rate_kind: speed
+    amount_kind: length
+    interval_kind: duration
+    source: "ISO 80000-3: speed v = ds/dt"
+  - id: current
+    name: mean electric current
+    rate_kind: electric current
+    amount_kind: electric charge
+    interval_kind: duration
+    source: "IEC 80000-6: electric current I = dQ/dt"
+  - id: power
+    name: mean power
+    rate_kind: power
+    amount_kind: energy
+    interval_kind: duration
+    source: "ISO 80000-5: power P = dE/dt"

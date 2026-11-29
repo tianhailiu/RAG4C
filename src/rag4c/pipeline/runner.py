@@ -11,6 +11,8 @@ from .stages.graphrag_vectorizer import build_vector_space
 from .stages.graph_reading import read_graph, write_graph_reading
 from .stages.units import analyse_units, write_units
 from .stages.alignment import AlignmentConfig, align, write_alignment
+from .stages.normalisation import normalise, write_normalised
+from .stages.relations import build_relations, write_relations
 from .utils.embeddings import EmbeddingCache, openai_backend
 from .stages.synonyms import detect_synonyms, build_synonyms_payload
 from .stages.observables import generate_observables
@@ -289,6 +291,8 @@ def run_pipeline(
     #    GraphRAG's raw snapshot (design note §6.1.4). Deterministic.
     reading = None
     units_result = None
+    alignment = None
+    constraints = None
     if "graph_reading" in enabled_steps:
         print("Running: Graph reading...")
         t0 = time.perf_counter()
@@ -363,6 +367,51 @@ def run_pipeline(
                 print(f"  issue: {issue}")
         except Exception as e:
             _update_pipeline_status(output_dir, "05_alignment", False, f"Alignment failed: {e}")
+            raise
+
+    # 6) Solver variables and literals in exact SI (design note §6.5).
+    if "constraints" in enabled_steps:
+        print("Running: Constraints in SI...")
+        t0 = time.perf_counter()
+        try:
+            if alignment is None:
+                raise RuntimeError("the constraints stage needs alignment in the same run")
+            constraints = normalise(reading, units_result, alignment)
+            path = write_normalised(constraints, output_dir)
+            timings["06_constraints"] = time.perf_counter() - t0
+            _update_pipeline_status(
+                output_dir, "06_constraints", True,
+                f"{len(constraints.variables)} variables, {len(constraints.aliases)} aliases, "
+                f"{len(constraints.scenarios)} scenarios, {len(constraints.issues)} issues",
+                {"duration_sec": round(timings["06_constraints"], 3), "output": str(path),
+                 "issues": constraints.issues},
+            )
+            for issue in constraints.issues:
+                print(f"  issue: {issue}")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "06_constraints", False, f"Constraints stage failed: {e}")
+            raise
+
+    # 7) Stated, aggregation, compositional and definitional relations (design note §6.6).
+    if "relations" in enabled_steps:
+        print("Running: Relations...")
+        t0 = time.perf_counter()
+        try:
+            if constraints is None:
+                raise RuntimeError("the relations stage needs constraints in the same run")
+            rels = build_relations(reading, units_result, alignment, constraints)
+            path = write_relations(rels, output_dir)
+            timings["07_relations"] = time.perf_counter() - t0
+            _update_pipeline_status(
+                output_dir, "07_relations", True,
+                f"{len(rels.relations)} relations, {len(rels.axioms)} domain axioms, {len(rels.issues)} issues",
+                {"duration_sec": round(timings["07_relations"], 3), "output": str(path), "issues": rels.issues,
+                 "relations": [r["id"] for r in rels.relations]},
+            )
+            for issue in rels.issues:
+                print(f"  issue: {issue}")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "07_relations", False, f"Relations stage failed: {e}")
             raise
 
     # 3) Observable extraction

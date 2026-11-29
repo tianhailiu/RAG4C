@@ -64,7 +64,7 @@ def test_kinds_and_dimensions(final):
         "fcs:drone_thrust_to_weight_ratio": ("ratio", "1", "1"),
         "fcs:drone_propulsion_unit_total_maximum_static_thrust": ("force", "L M T^-2", "N"),
         "fcs:drone_all_up_weight": ("mass", "M", "kg"),
-        "tst:propeller_revolutions": ("count", "1", "1"),
+        "tst:propeller_revolutions": ("number of revolutions", "1", "1"),
         "tst:propeller_revolution_duration": ("duration", "T", "s"),
         "tst:test": ("enumeration", None, None),
         "tst:throttle": ("enumeration", None, None),

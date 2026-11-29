@@ -292,7 +292,16 @@ Main changes compared with the current prompt:
    `none`/`unknown` when the text does not state them. Remaining defaults are
    applied by the pipeline and flagged (§6.3).
 8. **The few-shot example comes from a different domain** (an electric cart),
-   so it does not leak the drone benchmarks.
+   so it does not leak the drone benchmarks. **The key descriptions use
+   neutral examples too** (pumps, heaters, `250[mm]`, `3.5[bar]`). An earlier
+   draft illustrated the keys with the benchmark's own phrases and values
+   ("maximum static thrust", "each propulsion unit", "including payload",
+   *take-off*/*all-up* as states, `1.8[kgf]`, `9000[rpm]`, "2400
+   revolutions") and listed *weight* as a kind; found and removed on
+   2026-11-30. An ambiguous kind word is now described generally ("load",
+   "capacity"), so the treatment of *all-up weight* is a real test. The
+   prompt must contain no word or value of any benchmark; check this with a
+   grep before each evaluation.
 
 #### 6.1.4 Graph reading (03, deterministic)
 
@@ -504,9 +513,11 @@ four runs, τ = 0.35):
 | embedding text | F1, constraints on | F1, off | gold distance | closest wrong pair | margin |
 |---|---|---|---|---|---|
 | term | 1.00 | 0.25 | 0.302 | 0.000 | −0.302 |
-| signature | 1.00 | 0.15 | 0.193 | 0.195 | +0.003 |
-| signature+definition | 1.00 | 0.14 | 0.238 | 0.192 | −0.047 |
+| signature | 1.00 | 0.15 | 0.192 | 0.195 | +0.004 |
+| signature+definition | 1.00 | 0.14 | 0.238 | 0.188 | −0.050 |
 | definition | 1.00 | 0.18 | 0.291 | 0.175 | −0.116 |
+
+(Refreshed 2026-11-30 after *number of revolutions* became its own kind.)
 
 Only the signature text puts the gold pair closer than every wrong pair, and
 only barely; the definition adds the original wording back ("weight", "AUW",
@@ -526,6 +537,23 @@ ablation on the synthetic benchmarks; they do not replace it.
 - A literal whose unit conflicts with its observable's dimension is an error in
   the report and is not converted.
 - The original value and unit are kept for the report and the witness.
+
+Implementation notes (`stages/normalisation.py`, runner step `constraints`,
+output `06_constraints.json`):
+
+- Variables: one per single occurrence or `high` group (substitution); one
+  per member plus `ALIAS-<a>-<b>` for `medium`/`low` groups; enumerations get
+  a variable over their values. Names are the occurrence ids with `:` → `__`
+  (`sys__drone_take_off_mass`), so formulas stay in the syntax of §6.1.3.
+- Numbers are exact: a terminating decimal (`17.65197`) or a quotient
+  (`1 / 60`). Each literal keeps `as_written` next to its SI value.
+- A literal whose unit implies another kind than the observable it is
+  compared with (`100[rad/s]` against a rotational frequency) is reported and
+  not converted; an offset unit (°C) is converted only when compared directly
+  with an observable.
+- A condition given only as text becomes a scenario name: leading
+  preposition and articles removed (`With the payload on board` →
+  `payload_on_board`).
 
 ### 6.6 Relation construction (07)
 
@@ -583,6 +611,46 @@ Running example: `m_to = m_af + m_bat + 4·m_pu + m_pl`.
 
 Running example: `DEF-rot: n̄·Δt = N` and `DEF-mean: n̄ ≤ n_max`, guarded by
 the TST-01 scenario.
+
+Implementation notes (`stages/relations.py`, `data/definitional_relations.yaml`,
+`extensive: true` in `data/quantity_kinds.yaml`; runner step `relations`,
+output `07_relations.json`):
+
+- Divisions are kept (Z3's real division is exact); every variable in a
+  divisor gets `DOM-pos-<var>: x > 0`. Extensive kinds, counts, numbers of
+  revolutions and durations get `DOM-nonneg-<var>: x >= 0`.
+- **Scope not stated** (`scope=none`, as for the *all-up weight*): the
+  composition is a lower bound without the carried loads, because the text
+  does not say whether they are included. An equality without the payload
+  would contradict the alias with the take-off mass and create a spurious
+  conflict. With `+payload` the loads are added; with `-payload` they are
+  excluded.
+- A composition whose terms are all fresh variables constrains nothing and
+  is left out (airframe ⊃ payload bay; propulsion unit = motor + propeller +
+  speed controller, none of which has a mass in the example).
+- Compositions skip observables with a statistic or `aggregation=total`
+  (a maximum is not the sum of the parts' values).
+- *Number of revolutions* is its own kind (ISO 80000-3), separate from a
+  generic count, so the definitional relation cannot fire on, say, a count of
+  battery cells.
+- **Bound transfer** is a relation with `requires: [PRS-03]`. Stage 08
+  encodes it as `PRS-03 ⇒ (DEF-mean ⇒ n̄ ≤ 150)` with tracking literals, so
+  PRS-03 appears in the core together with DEF-mean (otherwise the core would
+  show the copied bound but not the requirement it comes from).
+- Labels: `<statement>-agg` when one statement uses the total (`FCS-01-agg`),
+  `SD-<kind>-<variable>` for compositions, `DEF-<id>-<statement>` and
+  `DEF-mean-<bound>-<statement>` for definitional relations.
+
+**Preview of stage 08 (2026-11-30, a throw-away Z3 script over the stage 06
+and 07 output of the final fixture run).** Φ is satisfiable (witness:
+take-off mass 3.83 kg, total thrust 70.60788 N). Φ ∧ `payload_on_board` is
+unsat with core {MRS-01, ERS-01, PRS-01, PRS-02, SYS-01, FCS-01,
+SD-mass-sys__drone_take_off_mass, FCS-01-agg, FCS-01_R1,
+ALIAS-fcs__drone_all_up_weight-sys__drone_take_off_mass}; Φ ∧ TST-01 scenario
+is unsat with core {PRS-03, TST-01, DEF-rot-TST-01, DEF-mean-PRS-03-TST-01}.
+This is §7.3. The preview also showed that **every enumeration needs an extra
+value** (`OTHER`): the documents name only `ENDURANCE` and `FULL`, so without
+it the solver cannot make the test scenario false and Φ itself becomes unsat.
 
 ### 6.7 SMT encoding and checking (08)
 
@@ -675,12 +743,13 @@ Expected groups: {take-off mass, all-up weight}; everything else singleton.
 
 | Id | Type | Relation | Guard | Provenance |
 |---|---|---|---|---|
-| SD-mass | compositional | m_to = m_af + m_bat + 4·m_pu + m_pl | true | des (complete, ×4, CARRIES), sys (+payload) |
+| SD-mass (`SD-mass-sys__drone_take_off_mass`) | compositional | m_to = m_af + m_bat + 4·m_pu + m_pl | true | des (complete, ×4, CARRIES), sys (+payload) |
+| `SD-mass-fcs__drone_all_up_weight` | compositional | m_auw ≥ m_af + m_bat + 4·m_pu | true | des; fcs (scope not stated: lower bound) |
 | FCS-01-agg | stated aggregation | T = 4·T_pu | true | fcs (total over propulsion_unit), des (×4) |
 | FCS-01_R1 | stated | TWR·m_to·g = T, g = 9.81 | true | fcs |
-| DEF-rot | definitional | n̄·Δt = N | scenario of TST-01 | ISO 80000-3, tst |
-| DEF-mean | definitional | n̄ ≤ n_max | scenario of TST-01 | prs (unconditional) |
-| DOM-* | domain | masses ≥ 0, m_to > 0, Δt > 0 | true | — |
+| DEF-rot (`DEF-rot-TST-01`) | definitional | n̄·Δt = N | scenario of TST-01 | ISO 80000-3, tst |
+| DEF-mean (`DEF-mean-PRS-03-TST-01`) | definitional | n̄ ≤ n_max, requires PRS-03 | scenario of TST-01 | prs (unconditional) |
+| DOM-* | domain | masses, counts, durations ≥ 0; divisors (m_auw, Δt) > 0 | true | — |
 
 FCS-01 itself is `payload_on_board ⇒ TWR ≥ 2`. Its condition "With the
 payload on board" has no formula over observables in `fcs.txt`, so it becomes
@@ -728,7 +797,7 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 | 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
 | 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
 | 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old synonym stages are still in place until stage 08 replaces the pipeline end) |
-| 5 | Relations; homogeneity check | `stages/relations/{stated,compositional,definitional}.py`, `data/extensive_kinds.yaml`, `data/definitional_relations.yaml` | table 7.2 |
+| 5 | Relations; homogeneity check | `stages/normalisation.py`, `stages/relations.py`, `data/definitional_relations.yaml` (extensive kinds in `quantity_kinds.yaml`) | table 7.2 (**done** 2026-11-30, with phase-3 conversion; homogeneity is checked by stage 04's equation log) |
 | 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_encoding.py`, `stages/report.py` | §7.3 and §7.4 pass offline |
 | 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |
 | 8 | Optional 03r resolution | `stages/resolution.py` | unresolved owners and symbols drop on harder inputs |
@@ -924,10 +993,10 @@ Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{
 <attributes> is a single line of key=value pairs separated by " ; ". Write every listed key, in the listed order; write none for an unknown or absent value. The key evidence is always last; its value is the exact sentence or phrase from the text that supports the record, copied verbatim. Never use line breaks inside a record.
 
 -Entity types-
-SYSTEM: a system, subsystem, component, or a physical item that is carried or handled (for example a payload).
+SYSTEM: a system, subsystem, component, or a physical item that is carried or handled (for example a tool or a container).
   keys: definition ; parts_complete ; evidence
   parts_complete = yes only if the text states that the listed parts are all of its parts (for example "no other components"); no if the text says the list is not exhaustive ("includes", "such as"); otherwise unknown.
-OBSERVABLE: a property whose value a statement constrains, measures, or defines. It is either numerical (mass, thrust, speed, duration, count, ratio) or enumerated (mode, test, phase).
+OBSERVABLE: a property whose value a statement constrains, measures, or defines. It is either numerical (mass, force, speed, duration, count, ratio) or enumerated (mode, test, phase).
   keys: term ; kind ; statistic ; aggregation ; over ; state ; scope ; symbol ; unit_as_written ; enum_type ; definition ; evidence
 REQUIREMENT: a numbered statement: a requirement, a stated fact, or a reported test result. Its name is its identifier exactly as written.
   keys: modality ; when ; when_text ; then ; evidence
@@ -938,14 +1007,14 @@ ENUMTYPE: the set of named values of an enumerated observable.
 
 -Observable keys-
 term: the noun phrase that names the observable in the text, as written.
-kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, rotational frequency, number of revolutions, ratio, voltage, temperature, weight, enumeration.
-statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum static thrust" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
-aggregation: per_instance if the value holds for each of several identical items ("each propulsion unit"); total if the value is a sum over several items ("total thrust of all units"); otherwise none.
+kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, frequency, count, ratio, voltage, electric current, pressure, energy, temperature, enumeration. Write only what the text determines: if the name is a word that can denote several kinds of quantity (for example "load", which can be a mass or a force, or "capacity", which can be a charge or a volume) and the text does not say which, write that word as the kind.
+statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum operating pressure" gives max, "peak current" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
+aggregation: per_instance if the value holds for each one of several items ("each pump"); total if the value is the sum over several items ("the combined power of all heaters"); otherwise none.
 over: for aggregation=total, the name of the item that is summed over; otherwise none.
-state: a condition that is part of the name, for example take-off, empty, all-up; otherwise none.
-scope: items the text explicitly includes or excludes, written +item or -item ("including payload" gives +payload); otherwise none.
+state: a condition or phase that is part of the name, for example idle, cold-start, fully charged; otherwise none.
+scope: items that the text explicitly says are included in or excluded from the value, written +item or -item ("including the cables" gives +cables, "without packaging" gives -packaging); otherwise none.
 symbol: the symbol the text uses for the observable, for example T or m; otherwise none.
-unit_as_written: the unit used with this observable in the text, exactly as written (g, kgf, rpm, km/h, N·m); none if no unit is written.
+unit_as_written: the unit used with this observable in the text, exactly as written (mm, bar, psi, mA·h, km/h, °C); none if no unit is written.
 enum_type: for an enumerated observable, the name of its ENUMTYPE; otherwise none.
 
 -Requirement keys-
@@ -959,8 +1028,8 @@ expression: the formula exactly as written; for a relation stated in words, a fo
 symbols: a comma-separated list of symbol:binding, where binding is the name of an OBSERVABLE record from this text, or a constant value with its unit in square brackets (g:9.81[m/s^2]).
 
 -Formulas-
-Operands are observable names; numbers; numbers with a unit, written value[unit] with the unit exactly as in the text (1000[g], 1.8[kgf], 9000[rpm], 15[s]); and enumeration values in UPPER_SNAKE_CASE.
-A number written without a unit stays a bare number. Counts are bare numbers: "2400 revolutions" gives 2400, and the counted thing goes into the kind of the observable.
+Operands are observable names; numbers; numbers with a unit, written value[unit] with the unit exactly as in the text (250[mm], 3.5[bar], 120[km/h], 30[min]); and enumeration values in UPPER_SNAKE_CASE.
+A number written without a unit stays a bare number. Counts are bare numbers: "500 cycles" gives 500, and the counted thing goes into the kind of the observable.
 Operators: AND, OR, NOT, IMPLIES, IFF; <, <=, >, >=, =, !=; +, -, *, /, ^; parentheses.
 "at least" gives >=; "at most" and "shall not exceed" give <=; "less than" gives <; "between a and b" gives >= a AND <= b.
 
@@ -973,9 +1042,9 @@ PRODUCES: system -> signal or flow it outputs. keys: evidence
 CONSUMES: system -> signal or flow it takes as input. keys: evidence
 
 -Naming rules-
-Names are in snake_case and built from the words of this text (airframe_mass, all_up_weight).
+Names are in snake_case and built from the words of this text (tank_volume, idle_current).
 Do not rename an observable to match terms that other documents might use, and do not merge observables that this text names differently.
-Include the system in an observable name if the text names it (propulsion_unit_mass).
+Include the system in an observable name if the text names it (pump_flow_rate).
 Write one OBSERVABLE record per distinct observable in this text, even if several statements mention it.
 Use requirement identifiers exactly as written; never invent identifiers.
 
