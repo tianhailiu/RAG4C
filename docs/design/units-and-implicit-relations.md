@@ -1,0 +1,951 @@
+# Design note: unit- and system-aware constraint construction
+
+Status: draft for discussion, revised 2026-11-28.
+Scope: the RAG4C pipeline (`src/rag4c/pipeline`) and the approach described in
+`paper/main.tex` (ImpliCon). Existing benchmarks and evaluation scripts are out
+of scope; new synthetic benchmarks and a real benchmark will follow.
+Input for the running example: the split files in `input/` (`des.txt`,
+`mrs.txt`, `ers.txt`, `prs.txt`, `sys.txt`, `fcs.txt`, `tst.txt`).
+
+## 0. Terminology
+
+This note, the code and the paper use **observable** for a property of the
+system whose value the documents constrain, measure or define, as in RAG4C.
+
+- A **numerical observable** is a quantity in the sense of the VIM: it has a
+  dimension, and its values are numbers with units. Mass, thrust, rotational
+  frequency, duration, number of revolutions and thrust-to-weight ratio are
+  numerical observables.
+- An **enumerated observable** takes named values (operating mode, test
+  phase). Enumerated observables express scenarios and applicability
+  conditions.
+- An **observable occurrence** is one OBSERVABLE record extracted from one
+  text unit; it covers every place where that text refers to the observable.
+  Alignment maps occurrences to observables: α : Occ → Obs.
+- "Quantity" is kept only in standard terms: *kind of quantity*, *extensive
+  quantity*, *International System of Quantities*, *defining equation of a
+  quantity*.
+
+## 1. Purpose
+
+The paper claims four capabilities that the implementation does not have yet:
+
+1. dimension-aware alignment of observable occurrences,
+2. deterministic unit normalisation to coherent SI,
+3. relation construction (stated, compositional, definitional) with guards,
+4. traceable SMT checking, where unsatisfiable cores name requirements and relations.
+
+The central idea of this design is that units and the system structure are
+used to *construct* constraints, not only to check them, in two places:
+
+- **Alignment constraints.** Units (dimension, kind of quantity) and the system
+  structure (owner, part–whole relations, multiplicity, aggregation) yield
+  cannot-link and must-link constraints for grouping observable occurrences. This
+  is what fixes synonym precision.
+- **Relations for the solver.** The same information yields the implicit
+  equations and inequalities (compositional and definitional relations) that
+  are added to the SMT problem.
+
+## 2. Current state and why it fails
+
+### 2.1 What the pipeline does
+
+| Stage | Code | Behaviour |
+|---|---|---|
+| Extraction | `prompts/extract_graph.txt`, `stages/graphrag_vectorizer.py` | GraphRAG with a custom prompt. Requirements become one formula string each. The prompt forbids units: "Requirement expressions MUST NOT contain units". |
+| Observables | `stages/observables.py` | Observable entities (name, description) from the *merged and summarised* `entities.parquet`. Units only appear as free text ("Unit: kg."). |
+| Synonyms | `stages/synonyms.py` | Regex for explicit synonym statements; agglomerative clustering of embeddings of "name + description" (cosine, average linkage, τ = 0.35); a post-merge step that attaches singletons to their best match if a TF-IDF score is ≥ 0.6, or if descriptions are similar (≥ 0.4) and the names share one token. |
+| Ontology | `stages/ontology.py` | First member of each group becomes the representative. |
+| SMT | `stages/smt_consistency.py` | Token-based translation; every synonym pair becomes an *unnamed* equality; Z3. |
+
+### 2.2 Observed failures (earlier single-file run, `out/example/`)
+
+- **Units are lost or converted invisibly.** The LLM converted some literals
+  (1000 g → 1, 1.8 kgf → 17.65197) and left others (9000 rpm stayed 9000).
+  Original units are not recorded and conversions are not checked.
+- **Over-merging.** All five masses form one group; per-unit thrust, total
+  thrust and thrust-to-weight ratio form another; rotational speed and
+  revolution count a third. All 13 observables are distinct, so all 14 merged
+  pairs are wrong. The post-merge heuristic alone already merges the masses
+  and the thrusts.
+- **Lossy formula translation.** `_emit_smt_for_requirement` splits only at the
+  first logical operator. FCS-01 loses `TWR = T/(m*g)` and `TWR >= 2`; TST-01
+  loses its whole consequent. Enum literals are declared `Real`.
+- **Wrong conflict, invisible cause.** `unsat` with core {MRS-01, ERS-01},
+  caused by the unnamed alias `battery_pack_mass = airframe_mass`.
+
+### 2.3 Why dimensions alone are not enough
+
+Of the 14 wrong pairs, only 3 have different dimensions. The other 11 differ
+only by **owner** (airframe vs. battery vs. drone) or **aggregation** (per
+propulsion unit vs. total). Alignment therefore has to be *dimension-aware and
+structure-aware*. The paper's example in §3.3 ("take-off mass" vs. "maximum
+take-off mass") has the same issue: both are masses; they differ by statistic.
+
+### 2.4 What changes with multi-file input
+
+Each file is now extracted separately, so the LLM no longer sees all documents
+at once. Expected effects (to be confirmed by a run):
+
+- *all-up weight* (FCS) and *take-off mass* (SYS) will get different names, so
+  their alignment becomes a real cross-document task, as intended.
+- *drone* (SYS), *X4 delivery quadcopter* (SD) and the unnamed vehicle in FCS
+  may become three entities. Entities need alignment too.
+- Unit choices made by the LLM will differ per file, so the unit-unaware false
+  positive described in the paper becomes realistic.
+- GraphRAG merges entities with the same title and type across files and
+  summarises their descriptions with an LLM (§6.1.1). This loses provenance
+  and structured attributes, and conflates different observables that happen
+  to get the same name.
+
+## 3. Goals and non-goals
+
+- **G1 Traceability.** Every constraint, alias and relation in the SMT problem
+  has a name and points to source text.
+- **G2 Deterministic units.** Units are parsed and converted by code (Pint),
+  never by the LLM.
+- **G3 Soundness of inferred relations.** Relations inferred without explicit
+  text must never cause a false alarm on correct documents. When unsure,
+  weaken (lower bound, fresh variable) or omit and report.
+- **G4 Precision first in alignment.** Hard constraints block wrong merges;
+  missed merges are reported for review.
+- **G5 Offline testability.** Everything after LLM extraction runs on fixtures
+  without API calls. This also gives the paper's "oracle extraction" setting.
+- **G6 Ablations.** Each capability can be switched off to reproduce baselines.
+
+Non-goals for now: temporal behaviour beyond scenario guards; differences of
+affine quantities (°C); vector sums other than those stated in the text.
+
+## 4. Architecture
+
+```
+inputs (*.txt)
+  │
+  ├─ 01 cleaning                          (unchanged)
+  ├─ 02 knowledge graph (GraphRAG)        CHANGED: new prompt, raw snapshot, fewer workflows
+  ├─ 03 graph reading                     NEW, deterministic → 03_structure.json, 03_occurrences.json
+  ├─ 03r resolution (optional)            NEW, retrieval-augmented LLM, only for unresolved items
+  ├─ 04 units and dimensions              NEW → 04_units.json
+  ├─ 05 alignment (entities, observables) NEW → 05_alignment.json   (replaces synonyms/ontology)
+  ├─ 06 normalisation to SI               NEW → 06_constraints.json
+  ├─ 07 relation construction             NEW → 07_relations.json
+  ├─ 08 SMT encoding and checking         REWRITE → 08_consistency/{problem.smt2, report.txt, report.json}
+  └─ 09 visualisation                     (unchanged, reads the merged graph)
+```
+
+There is **one** LLM extraction pass: GraphRAG's `extract_graph`, with a new
+prompt. Stages 03–08 are deterministic, except the embedding similarity in
+05 and the optional 03r.
+
+Who does what:
+
+| Step | What happens | Done by | Output |
+|---|---|---|---|
+| 1 Preprocessing | one file per document; cleaning; system-description files named in the config | user (manual) and code | `01_cleaned/` |
+| 2 Extraction | systems and their structure (CONTAINS, CARRIES, completeness); observables with attributes and owners; requirement constraints (`when`/`then`, units as written); formulas stated in any document (RELATION) | LLM, through GraphRAG and the prompt | raw graph |
+| 3 Graph reading | parse attributes, formulas and evidence | code | `03_*.json` |
+| 4 Units | dimension, kind and SI factor of every unit; dimension of unitless symbols inferred from formulas | code (Pint) | `04_units.json` |
+| 5 Alignment | entities first, then observables; cannot-link and must-link constraints from units and structure; constrained clustering | code and embeddings | `05_alignment.json` (the "ontology") |
+| 6 Normalisation | literals converted to SI | code (Pint) | `06_constraints.json` |
+| 7 Relations | stated (bind formulas to observables), compositional (from structure), definitional (ISO library) | code | `07_relations.json` |
+| 8 SMT | encode, check per scenario, cores and witness | code (Z3) | `08_consistency/` |
+| 9 Diagram | system component diagram | code (PlantUML) | `09_visualization/` |
+
+Relations (step 7) come after alignment because they are built over aligned
+observables: the composition `m_to = m_af + …` needs to know which occurrences in
+different files denote the airframe mass, the battery mass, and so on.
+
+## 5. Data model
+
+All records carry `provenance = {file, text_unit_id, evidence, span?}`. The
+evidence is copied verbatim by the LLM; stage 03 locates it in the text unit to
+get the span, and flags it if it cannot be found.
+
+```text
+Entity        id, name, definition, parts_complete (yes|no|unknown), provenance
+Contains      whole, part, multiplicity (int | null), identical (yes|no|unknown), provenance
+Carries       carrier, load, provenance
+
+Occurrence    id, name, text_unit_id, term, kind_text, owner (Entity id | null),
+              owner_source (stated | aggregation | inferred | root),
+              statistic, aggregation, over, state, scope, symbol, unit_as_written,
+              enum_type, definition, provenance
+Requirement   id, file, modality (shall|fact|test), when (formula|null), when_text,
+              then (formula), provenance
+StatedRel     id, requirement?, expression, symbols {symbol → occurrence | constant},
+              when, when_text, provenance
+EnumType      name, values[], provenance
+
+UnitInfo      unit text → pint unit, dimension ∈ Z^7, kind, exact SI factor, offset
+Observable    id (group), members [Occurrence ids], owner group, kind, dimension, SI unit,
+              qualifiers, confidence, flags
+Relation      id, type (stated|compositional|definitional), expression over Observable ids,
+              guard, provenance, assumptions
+```
+
+Formulas use the syntax of §6.1.3: numbers carry their unit as written,
+`1000[g]`. Units are therefore never stripped from formulas and never need to
+be re-attached.
+
+## 6. Stage designs
+
+### 6.1 Knowledge-graph extraction with GraphRAG (02) and graph reading (03)
+
+#### 6.1.1 What GraphRAG does with the extraction output (GraphRAG 3.3)
+
+From `graphrag/index/operations/extract_graph/` and `index/workflows/extract_graph.py`:
+
+1. The input is split into text units (default 1200 tokens, overlap 100); each
+   input file is a document, so a text unit never spans two files.
+2. For each text unit, the prompt is filled with `prompt.format(input_text=…,
+   entity_types=…)` and sent to the LLM.
+3. The response is split at `##`; each record at `<|>`. Only two record types
+   are parsed:
+   - `"entity"` with ≥ 4 fields → `title` (uppercased), `type` (uppercased),
+     `description`. Further fields are **ignored**.
+   - `"relationship"` with ≥ 5 fields → `source`, `target`, `description`
+     (field 3), `weight` (last field). Fields in between are **ignored**.
+   - Any other record type is **silently dropped**.
+4. `clean_str` removes control characters, including line breaks.
+5. Entities are merged by `(title, type)` across all text units; relationships
+   by `(source, target)`. Lists of descriptions are summarised by an LLM
+   (`summarize_descriptions`). Relationships whose endpoints are not entities
+   are dropped.
+6. If `snapshots.raw_graph` is true, the records are also written *before*
+   summarisation to `raw_entities.parquet` and `raw_relationships.parquet`.
+   They are already grouped (entities by `(title, type)`, relationships by
+   `(source, target)`), but each row keeps two aligned lists: `description`
+   (one unsummarised description per record) and `text_unit_ids` (the text
+   unit of each record). Exploding the two lists together gives back one
+   record per text unit. Only the relationship weight is summed. Relationships
+   whose endpoints are not entities are already dropped.
+
+Consequences for the design:
+
+- Structured attributes must be encoded in the **description field**, on one
+  line.
+- The prompt must not contain literal `{` or `}` other than the placeholders
+  (`str.format`), so attributes use a `key=value ; …` syntax, not JSON.
+- The pipeline must read the **raw** snapshot and explode its lists. The
+  final `entities.parquet` has summarised descriptions, has lost the
+  per-occurrence attributes, and has merged different observables that share
+  a name.
+
+#### 6.1.2 Changes to the GraphRAG configuration (`graphrag_vectorizer.py`)
+
+| Setting | Now | New | Why |
+|---|---|---|---|
+| `snapshots.raw_graph` | false | **true** | per-text-unit records with provenance, before merging and summarising |
+| prompt `extract_graph` | `prompts/extract_graph.txt` (units forbidden) | new prompt, Appendix A | structured attributes, units as written |
+| workflows | … `extract_covariates`, `create_communities`, `create_community_reports` | drop `extract_covariates` and `create_community_reports`; keep `create_communities` only for diagnostics | covariates and community reports are never read by RAG4C and cost LLM calls |
+| `extract_graph.entity_types` | config `observable` (a single string, inconsistent with the prompt) | `[SYSTEM, OBSERVABLE, REQUIREMENT, RELATION, ENUMTYPE]` | consistency with the prompt; the prompt lists the types itself |
+| `max_gleanings` | 0 | 0 (try 1 later) | gleaning may improve recall but duplicates records |
+| chunking | 1200 tokens / 100 overlap | unchanged for now | overlap can duplicate a requirement in two text units; stage 03 deduplicates by requirement id and flags disagreement. Long documents may later need chunking at requirement boundaries. |
+
+The merged graph (`entities.parquet`, `relationships.parquet`) is still
+produced and used for visualisation and for retrieval in 03r.
+
+#### 6.1.3 The new prompt in brief
+
+The full draft is in Appendix A. Its design:
+
+| Record | Encodes | Main attributes |
+|---|---|---|
+| `SYSTEM` entity | systems, components, carried items (payload) | `definition`, `parts_complete` |
+| `OBSERVABLE` entity | one record per distinct observable per text unit | `term`, `kind`, `statistic`, `aggregation`, `over`, `state`, `scope`, `symbol`, `unit_as_written`, `enum_type`, `definition` |
+| `REQUIREMENT` entity | one record per numbered statement | `modality`, `when`, `when_text`, `then` |
+| `RELATION` entity | a numerical relation stated as a formula or in words | `expression`, `symbols`, `when`, `when_text` |
+| `ENUMTYPE` entity | values of an enumerated observable | `values` |
+| `CONTAINS` relationship | whole → part | `multiplicity`, `identical` |
+| `CARRIES` relationship | carrier → carried item | — |
+| `HAS_OBSERVABLE` relationship | system → observable it is a property of | `stated` (yes: the text says so; no: inferred from context) |
+| `COVERS` relationship | requirement → observable it constrains | — |
+| `PRODUCES` / `CONSUMES` | system → signal or flow (kept for visualisation) | — |
+
+Every record ends with `evidence=<verbatim text>`.
+
+Main changes compared with the current prompt:
+
+1. **Units are kept exactly as written**, inside formulas (`1000[g]`) and as
+   `unit_as_written` on observables. The LLM never converts or computes.
+2. **Systems become structured.** Multiplicity and "identical" go on
+   CONTAINS, completeness on the whole (`parts_complete`), carried loads on
+   CARRIES, and owners on HAS_OBSERVABLE. Before, these were free text or
+   missing (the masses had no link to their system).
+3. **Observables get a signature.** Kind, statistic, aggregation, state, scope
+   and symbol are what alignment (§6.4) and relation construction (§6.6) need.
+4. **Requirements separate condition and constraint** (`when`/`then`), and
+   carry a modality. This enables scenario checks (§6.7). `modality=test`
+   marks reported test results, whose scenario is assumed to happen.
+5. **Stated relations get their own records** with a symbol table. The
+   requirement's `then` contains only the constraint. The current prompt lets
+   the LLM inline formulas and even aggregations (`total = 4 * pu`) into the
+   requirement formula.
+6. **Names come from the text's own wording.** The LLM must not rename
+   observables to match terms it expects in other documents. Alignment is the
+   pipeline's job, so that it is traceable and can be evaluated.
+7. **Inferred owners are marked; nothing else is guessed.** The LLM may infer
+   the owner of an observable from context when the text names the system but
+   does not link it explicitly; the HAS_OBSERVABLE edge then carries
+   `stated=no`. Conditions, multiplicities and completeness are left
+   `none`/`unknown` when the text does not state them. Remaining defaults are
+   applied by the pipeline and flagged (§6.3).
+8. **The few-shot example comes from a different domain** (an electric cart),
+   so it does not leak the drone benchmarks.
+
+#### 6.1.4 Graph reading (03, deterministic)
+
+1. Read `raw_entities.parquet`, `raw_relationships.parquet`,
+   `text_units.parquet` and `documents.parquet`; explode the aligned
+   `description` and `text_unit_ids` lists into one record per text unit, and
+   map each record to its text unit and file.
+2. Parse the `key=value ; …` attributes. The key `evidence` is last and takes
+   the rest of the line. Unknown keys are kept; missing required keys and
+   unparseable values are reported, not guessed.
+3. Locate each evidence string in its text unit; record the span or flag it.
+4. Build occurrences: an OBSERVABLE record plus its owner from a HAS_OBSERVABLE
+   edge in the same text unit.
+5. Build the system structure from SYSTEM, CONTAINS and CARRIES records.
+6. Parse `then`, `when` and `expression` with the grammar of §6.7. Symbols in
+   formulas must resolve to OBSERVABLE names of the same text unit, to enum
+   values, or to constants in the symbol table; otherwise report. Matching is
+   case-insensitive, because GraphRAG uppercases titles but formulas keep the
+   LLM's snake_case.
+7. Deduplicate requirements that appear in two overlapping text units; if the
+   two records disagree, keep both and flag.
+
+#### 6.1.5 Optional retrieval-augmented resolution (03r)
+
+This is the only extra LLM step. It is bounded to items stage 03 cannot
+resolve:
+
+- an observable without an owner (FCS-01's *all-up weight*),
+- a system name that matches no system-description entity,
+- a symbol without a binding.
+
+For each item, retrieve the top-k candidates from the merged graph (embedding
+similarity over entity names and definitions, restricted to SYSTEM entities
+from system-description files) and ask the LLM to choose one or answer
+`none`, with evidence. The answer is stored with the item and shown in reports.
+
+This step makes the "retrieval-augmented" claim concrete. It is not needed for
+the running example: the root rule (§6.3) resolves *drone* and the owner of
+*all-up weight*. Implement it after the deterministic pipeline works.
+
+### 6.2 Units and dimensions (04)
+
+- Parse units with Pint into a dimension vector over the seven SI base
+  dimensions and an exact SI factor (`Fraction` or `Decimal`). Pint knows
+  `kgf` (9.80665 N) and `rpm`. Normalise spellings before parsing (`N·m` →
+  `N*m`, `m/s^2` → `m/s**2`).
+- **Kinds of quantity.** Dimensions cannot separate dimensionless observables
+  (count, ratio, angle) or observables of equal dimension (torque vs. energy).
+  A small table (`data/quantity_kinds.yaml`) maps units and `kind` texts to
+  kinds: `rpm`, "rotational speed" → rotational frequency; "number of
+  revolutions" → count; "ratio" → ratio; "weight" → ambiguous {mass, force}.
+  Conversion happens only within a kind. For rotational frequency,
+  9000 rpm = 150 s⁻¹, not 942.5 rad/s.
+- **Dimension inference.** Each occurrence without a unit gets a dimension
+  variable; each stated relation gives linear equations over Z⁷, solved by
+  propagation. In FCS-01, TWR is a ratio, T a force (kind; total of a thrust
+  given in kgf), g an acceleration, so dim(m) = dim(T) − dim(g) = M: the
+  *all-up weight* is a mass. This also resolves the ambiguous kind "weight".
+- Occurrences whose dimension stays unknown get no dimension constraint in
+  alignment and are flagged.
+
+### 6.3 Entity alignment (05, level 1)
+
+Observables are properties of entities, so entities are aligned first.
+
+- Anchors are the SYSTEM entities extracted from system-description files.
+- A SYSTEM record from another file maps to an anchor by: (1) the same
+  normalised name (`propulsion_unit` in PRS and SD); (2) the 03r answer, if
+  available; (3) embedding similarity of name and definition above a strict
+  threshold.
+- **Root rule.** Vehicle-level words (drone, aircraft, vehicle, "the system")
+  map to the root of the CONTAINS tree if the tree has a single root.
+- **Owner of an observable**, in this order:
+  1. a HAS_OBSERVABLE edge with `stated=yes`;
+  2. for `aggregation=total ; over=X`: the whole that contains X (CONTAINS).
+     FCS-01's total thrust belongs to the quadcopter because the quadcopter
+     contains the propulsion units;
+  3. a HAS_OBSERVABLE edge with `stated=no` (inferred by the LLM);
+  4. otherwise the root.
+
+  Rules 3 and 4 are flagged, and groups that depend on them get confidence
+  `low` (§6.4), so their merges appear as named aliases in cores.
+- Every rule application is recorded.
+
+### 6.4 Observable alignment (05, level 2)
+
+Each occurrence gets a **signature**: (owner group, kind, dimension, statistic,
+aggregation, state, scope). Alignment is constrained clustering.
+
+**Cannot-link (hard), when both values are known:**
+
+| Rule | Source of the constraint | Example |
+|---|---|---|
+| CL1 dimension differs | units, dimension inference | thrust (N) vs. TWR (1) |
+| CL2 kind differs | kind table | number of revolutions vs. ratio |
+| CL3 owner groups differ | entity alignment | airframe mass vs. battery-pack mass |
+| CL4 part–whole owners | CONTAINS (transitive) | propulsion-unit mass vs. take-off mass |
+| CL5 statistic differs | `statistic` | maximum thrust vs. nominal thrust |
+| CL6 aggregation differs | `aggregation` | per-unit thrust vs. total thrust |
+| CL7 distinct symbols of one formula | relation symbol table | T vs. m in FCS-01 |
+| CL8 related as different terms | relations of §6.6 (feedback) | whole vs. part in a composition |
+
+`state` is open vocabulary, so it gives no hard constraint. It only enters the
+similarity ("all-up" ≈ "take-off" must be found by the embeddings).
+
+**Must-link (hard):**
+
+| Rule | Source | Example |
+|---|---|---|
+| ML1 explicit definition | symbol table, apposition in `term` | m = "all-up weight (AUW)" |
+| ML2 explicit synonym statement | existing `_context_synonym_groups` | "A and B name the same force" |
+
+**Algorithm:**
+
+1. Union-find over must-links. A must-link group containing a cannot-link pair
+   is an *alignment conflict*: do not merge, report.
+2. Similarity: embed `term + owner name + kind + state`, not the description
+   template ("Mass of X. Unit: kg."), which dominated the old embeddings.
+3. Precomputed distance matrix. Cannot-link pairs get a large constant (e.g.
+   10⁶, not `inf`, which sklearn rejects); must-link groups are pre-merged.
+4. Agglomerative clustering, average linkage, threshold τ. Any cluster pair
+   containing a cannot-link pair has an average distance above τ, so it is
+   never merged.
+5. Post-check that no cluster contains a cannot-link pair.
+6. Delete the old post-merge heuristic. It ignores all constraints and is the
+   main source of wrong groups.
+7. Confidence per group: `high` (all signature fields known and equal),
+   `medium`, `low` (an owner from rule 3 or 4 of §6.3, or an unknown
+   dimension). Low and medium merges are
+   flagged and kept as named aliases in the SMT problem (§6.7).
+
+Expected for the running example: one merge, *take-off mass* (SYS-02) ≡
+*all-up weight* (FCS-01), both owned by the root, both mass. Everything else
+is a singleton.
+
+### 6.5 Normalisation (06)
+
+- Each observable gets the coherent SI unit of its dimension and kind.
+- Literals are converted exactly: 1000 g → 1 kg; 1.8 kgf → 17.65197 N;
+  9000 rpm → 150 s⁻¹. SMT literals are exact decimals or rationals.
+- Constants are normalised the same way and used as written (g = 9.81 m/s²,
+  not standard gravity).
+- A literal whose unit conflicts with its observable's dimension is an error in
+  the report and is not converted.
+- The original value and unit are kept for the report and the witness.
+
+### 6.6 Relation construction (07)
+
+Every relation has an id, a type, a guard, provenance, and the assumptions it
+rests on. After binding, every relation is checked for dimensional homogeneity
+and rejected (and reported) if it fails.
+
+**Stated relations** (RELATION records).
+
+- Bind each symbol to the observable of the occurrence it names (the symbol table
+  is local to the text unit, so this binding is reliable), or to a constant.
+- Rewrite divisions into multiplications (`TWR = T/(m*g)` → `TWR·m·g = T`) and
+  add `m > 0`, `g > 0` as domain axioms.
+- **Aggregations.** An occurrence with `aggregation=total ; over=propulsion_unit`
+  is an explicit sum over instances. With multiplicity 4 from CONTAINS this
+  gives `T = 4·T_pu`, where `T_pu` is the observable owned by the propulsion
+  unit with the same kind and statistic and `aggregation=per_instance`. Thrust
+  is a force and not additive in general, so this relation comes from the
+  stated aggregation, not from the composition rule.
+
+**Compositional relations.**
+
+- For a whole `s` with direct parts `p_i` (multiplicity `k_i`) and an
+  extensive kind `K` (`data/extensive_kinds.yaml`: mass, volume, energy,
+  electric charge, amount of substance):
+  - `parts_complete = yes`: `x_K(s) = Σ k_i · x_K(p_i)`
+  - otherwise: `x_K(s) ≥ Σ k_i · x_K(p_i)`
+- Only direct parts are summed. Nested parts contribute through their parent
+  (the payload bay is inside the airframe).
+- **Scope.** If the whole's observable has `scope=+payload`, loads carried by
+  `s` or any of its parts (CARRIES) are added.
+- **Missing part observables.** If a part has no observable of kind `K`, use a
+  fresh variable with `x_K(p) ≥ 0`. This is sound and stronger than omitting
+  the relation.
+- Instantiate only if the whole has an observable of kind `K` that some
+  requirement constrains.
+
+Running example: `m_to = m_af + m_bat + 4·m_pu + m_pl`.
+
+**Definitional relations.**
+
+- A fixed library (`data/definitional_relations.yaml`) of ISO/IEC 80000
+  defining equations in mean-value form: rotational frequency `n̄ = ΔN/Δt`;
+  speed `v̄ = Δs/Δt`; current `Ī = ΔQ/Δt`; power `P̄ = ΔE/Δt`.
+- Instantiate only if: (i) dimensions and kinds match; (ii) the counted
+  observable (N) and the rate observable (n) have the same owner group; (iii)
+  the interval Δt occurs in the same statement as ΔN, whose condition becomes
+  the guard. Condition (iii) refines the paper's "same entity", since the
+  test duration has no owner.
+- **Derived observable.** The mean `n̄` over the interval is a new observable
+  owned by (propeller, scenario). No document mentions it.
+- **Bound transfer.** A bound on the instantaneous observable that applies at
+  all times (PRS-03, unconditional, `statistic=none`) also bounds its mean
+  over any interval: `n̄ ≤ n_max`.
+
+Running example: `DEF-rot: n̄·Δt = N` and `DEF-mean: n̄ ≤ n_max`, guarded by
+the TST-01 scenario.
+
+### 6.7 SMT encoding and checking (08)
+
+**Expression grammar**, for `then`, `when` and `expression` (Lark with Earley,
+or hand-written recursive descent with backtracking):
+
+```ebnf
+formula    := iff
+iff        := implies ("IFF" implies)*
+implies    := or ("IMPLIES" implies)?          (* right associative *)
+or         := and ("OR" and)*
+and        := not ("AND" not)*
+not        := "NOT" not | atom
+atom       := "(" formula ")" | comparison | "TRUE" | "FALSE"
+comparison := expr cmp expr (cmp expr)?        (* allows 2 <= x <= 16 *)
+expr       := term (("+" | "-") term)*
+term       := factor (("*" | "/") factor)*
+factor     := "-" factor | power
+power      := primary ("^" INT)?
+primary    := quantity | ID | ID "(" expr ("," expr)* ")" | "(" expr ")"
+quantity   := NUMBER ("[" UNIT "]")?
+cmp        := "<=" | ">=" | "<" | ">" | "=" | "!="
+```
+
+Unparseable input is an error in the report, never a silent truncation.
+
+**Encoding.**
+
+- One Real per numerical observable (SI). Enumerated observables get an SMT
+  datatype whose constructors are the enum *values*.
+- Every assertion is named: requirements by id, relations by id (`SD-mass`,
+  `FCS-01_R1`, `DEF-rot`), domain axioms (`DOM-…`).
+- **Aliases.** High-confidence groups use substitution (one variable, the
+  paper's α). Medium- and low-confidence merges become named equalities
+  `ALIAS-<a>-<b>`, so a conflict that depends on an uncertain merge shows it in
+  the core.
+- `QF_NRA` if products of variables occur, otherwise `QF_LRA`.
+
+**Scenario realisability.** If TST-01 is encoded as `scenario ⇒ …`, the solver
+can make the scenario false and conflict 2 disappears. Therefore:
+
+1. check Φ (all constraints and relations);
+2. for each scenario `S` in a guard, check `Φ ∧ S`. A requirement with
+   `modality=test` or `fact` states that its scenario happens; for `shall`
+   requirements, the scenario is assumed possible;
+3. report "inconsistent under scenario S" with the core.
+
+A condition without a formula (`when=none`, `when_text` given) becomes a named
+Boolean scenario variable, and conflicts depending on it are reported as
+conditional.
+
+**Cores.** Minimise cores (`smt.core.minimize=true`). Enumerate several minimal
+cores, by re-checking with each core requirement removed or with a MARCO-style
+enumerator. The report maps each label to its provenance: requirement text,
+relation with assumptions, alias with similarity evidence.
+
+### 6.8 Feedback between alignment and solving (later)
+
+- A composition relation is evidence against merging the whole with a part
+  (CL8): compute relations from the structure, then re-run alignment with CL8.
+- If a core contains `ALIAS-*` labels, re-check without them. If the conflict
+  disappears, report it as depending on a synonym decision.
+
+## 7. Acceptance test: the running example
+
+The split example in `input/` is the first acceptance test. A hand-written
+fixture of the raw graph (Appendix B, completed for all files) lets stages
+03–08 be tested without the LLM.
+
+### 7.1 Expected occurrences and normalisation
+
+| Occurrence | File | Owner | Kind / dim | As written | SI |
+|---|---|---|---|---|---|
+| airframe mass | mrs | airframe | mass, M | ≥ 1000 g | ≥ 1 kg |
+| battery pack mass | ers | battery_pack | mass, M | = 0.85 kg | 0.85 kg |
+| propulsion unit mass | prs | propulsion_unit (per instance) | mass, M | = 120 g | 0.12 kg |
+| maximum static thrust | prs | propulsion_unit (per instance, max) | force, LMT⁻² | ≤ 1.8 kgf | ≤ 17.65197 N |
+| rotational speed | prs | propeller (per instance) | rot. frequency, T⁻¹ | ≤ 9000 rpm | ≤ 150 s⁻¹ |
+| payload (mass) | sys | payload | mass, M | = 1.5 kg | 1.5 kg |
+| take-off mass | sys | drone → root, scope +payload | mass, M | < 4 kg | < 4 kg |
+| thrust-to-weight ratio, TWR | fcs | root (rule 4; the vehicle is not named in `fcs.txt`) | ratio, 1 | ≥ 2 | ≥ 2 |
+| total maximum static thrust, T | fcs | quadcopter (rule 2: total over propulsion_unit), max | force | – | – |
+| all-up weight, m | fcs | root (rule 4) | mass (inferred) | – | – |
+| number of revolutions | tst | propeller (per instance) | count, 1 | = 2400 | 2400 |
+| duration | tst | – | time, T | ≤ 15 s | ≤ 15 s |
+
+Expected groups: {take-off mass, all-up weight}; everything else singleton.
+
+### 7.2 Expected relations
+
+| Id | Type | Relation | Guard | Provenance |
+|---|---|---|---|---|
+| SD-mass | compositional | m_to = m_af + m_bat + 4·m_pu + m_pl | true | des (complete, ×4, CARRIES), sys (+payload) |
+| FCS-01-agg | stated aggregation | T = 4·T_pu | true | fcs (total over propulsion_unit), des (×4) |
+| FCS-01_R1 | stated | TWR·m_to·g = T, g = 9.81 | true | fcs |
+| DEF-rot | definitional | n̄·Δt = N | scenario of TST-01 | ISO 80000-3, tst |
+| DEF-mean | definitional | n̄ ≤ n_max | scenario of TST-01 | prs (unconditional) |
+| DOM-* | domain | masses ≥ 0, m_to > 0, Δt > 0 | true | — |
+
+FCS-01 itself is `payload_on_board ⇒ TWR ≥ 2`. Its condition "With the
+payload on board" has no formula over observables in `fcs.txt`, so it becomes
+the named scenario `payload_on_board`. If the LLM writes it as
+`payload_mass > 0` instead, the result is the same, because SYS-01 fixes the
+payload mass. Without the per-scenario check of §6.7, the solver would make
+`payload_on_board` false and miss conflict 1.
+
+### 7.3 Expected verdicts
+
+- Conflict 1 (scenario `payload_on_board`): core {MRS-01, ERS-01, PRS-01,
+  PRS-02, SYS-01, FCS-01, SD-mass, FCS-01-agg, FCS-01_R1,
+  ALIAS-take_off_mass-all_up_weight}. Required thrust
+  ≥ 2·9.81·3.83 = 75.1446 N; available ≤ 4·17.65197 = 70.60788 N. SYS-02 is
+  not in the core. The alias is in the core because the owner of the all-up
+  weight comes from the root default (rule 4), so the merge has confidence
+  `low` and is a named equality. The report thus shows that the conflict
+  depends on treating the all-up weight as the take-off mass. If the LLM gives
+  an owner with `stated=yes` on a better input, the merge is substituted and
+  the alias disappears from the core.
+- Conflict 2 (scenario of TST-01): core {PRS-03, TST-01, DEF-rot, DEF-mean}.
+  n̄ ≥ 2400/15 = 160 s⁻¹ > 150 s⁻¹.
+
+### 7.4 Variants that must behave as stated
+
+| Variant | Expected |
+|---|---|
+| PRS-02 = 2.0 kgf | conflict 1 disappears (T ≤ 78.4532 N ≥ 75.1446 N; m_to ∈ [3.83, 4) satisfies SYS-02) |
+| PRS-03 "in cruise flight" | conflict 2 disappears (scenarios do not overlap) |
+| "No other components" removed | SD-mass becomes ≥; conflict 1 remains |
+| 1000 g ↔ 1 kg, 0.85 kg ↔ 850 g, 1.8 kgf ↔ 17.65197 N | same verdicts and cores |
+| ablation: units off | false positive on SYS-02 (1000 + 0.85 + 480 + 1.5 = 1482.35 > 4) |
+| ablation: structure-aware alignment off | masses and thrusts merge again; spurious cores |
+| ablation: relations off | both conflicts missed |
+| all files concatenated into one input | same verdicts (alignment then partly done by the LLM, which the raw records still show) |
+
+## 8. Implementation plan
+
+| Phase | Work | Modules (proposed) | Done when |
+|---|---|---|---|
+| 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_encoding.py` | FCS-01 and TST-01 translate completely; cores show aliases |
+| 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
+| 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` |
+| 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass |
+| 4 | Entity and observable alignment; remove post-merge | `stages/entity_alignment.py`, `stages/observable_alignment.py` | groups as in §6.4; ablation reproduces old over-merge |
+| 5 | Relations; homogeneity check | `stages/relations/{stated,compositional,definitional}.py`, `data/extensive_kinds.yaml`, `data/definitional_relations.yaml` | table 7.2 |
+| 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_encoding.py`, `stages/report.py` | §7.3 and §7.4 pass offline |
+| 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |
+| 8 | Optional 03r resolution | `stages/resolution.py` | unresolved owners and symbols drop on harder inputs |
+| 9 | Ablation switches | `runner.py`, `config.example.yaml` | each row of §7.4 reproducible by config |
+
+Phases 0–6 need no API calls. Phase 7 is where the main empirical risk lies,
+so the GraphRAG part of it comes **first** (order revised 2026-11-29):
+
+1. Phase 7a: new prompt and GraphRAG settings; run cleaning and extraction
+   only (`scripts/run_extraction.py`, optionally several runs); read the raw
+   records per file (`scripts/dump_raw_graph.py`, built on the first part of
+   stage 03 in `stages/graph_reading.py`). Compare with Appendix B and adjust
+   the prompt.
+2. Phase 1 then freezes one real raw output as the fixture, instead of
+   hand-writing all of Appendix B.
+3. Phases 0, 2–6 follow offline on that fixture; phase 7 ends with the
+   end-to-end run.
+
+Existing code:
+
+- `observables.py`, `ontology.py`: replaced by stages 03 and 05.
+- `synonyms.py`: keep `_context_synonym_groups` as the ML2 source; remove the
+  post-merge heuristic and the description-based embedding text.
+- `smt_consistency.py`, `normalized_specification.py`: replaced by the parser
+  and encoder; keep the Z3 invocation and report writing where useful.
+- `smt_equivalence.py`: out of scope; adapt later.
+- `visualization.py`: unchanged; it reads the merged graph and the relation
+  type prefix in the description, both of which the new prompt keeps.
+
+## 9. Consequences for the paper
+
+- **Terminology:** use "observable" throughout (§0), define it once via the
+  VIM, and drop the footnote that equates quantities with RAG4C's observables.
+  Keep "quantity" only in standard terms (kind of quantity, extensive
+  quantity, ISQ, defining equation). "Observable" also covers enumerated
+  observables, which express scenarios; "quantity" would not. Readers from
+  control engineering may associate "observable" with observability, so the
+  definition should come early (introduction or §3.1). "Quantity mention"
+  becomes **observable occurrence**, and the alignment α : M → Q becomes
+  α : Occ → Obs (§3.1 and §3.3 of the paper).
+- §3.2 (extraction): one GraphRAG pass with structured records, units as
+  written, raw per-chunk records for provenance; optional retrieval-augmented
+  resolution. Listing 2 should show the new record types (shortened Appendix A).
+- §3.3: alignment is **dimension- and structure-aware** (owner, part–whole,
+  aggregation, statistic), with entities aligned first; replace the "take-off
+  mass" vs. "maximum take-off mass" example (it is separated by the statistic,
+  not the dimension).
+- §3.4: the grammar actually used; fresh non-negative variables for parts
+  without an observable; scope and carried loads; the refined condition (iii)
+  for definitional relations.
+- §3.4/§3.5: scenario realisability (checking Φ ∧ S per scenario); aliases kept
+  as named equalities for uncertain merges.
+- §4.1: Python version (README: GraphRAG 3.3.0 requires Python < 3.14; the
+  paper says 3.14).
+- Running example: the paper still says "With the *rated* payload on board"
+  in Listing 1 (FCS-01), uses `m_pl = 1.5 kg` as the guard for it in §3.4, and
+  guards FCS-01 with `(= m_pl 1.5)` in Listing 3. Align them with
+  `input/fcs.txt` ("With the payload on board"), where the condition becomes a
+  scenario, and add the alias to the core of conflict 1 (§7.3).
+- Limitations section: snapshot semantics, non-additive quantities, named
+  reference values (§10.2).
+
+## 10. Decisions, limitations and remaining risks
+
+### 10.1 Decisions
+
+- **Rated payload.** Removed from the example: FCS-01 now says "With the
+  payload on board", which becomes a scenario (§7.2).
+- **State qualifiers** ("take-off", "all-up", "empty", "maximum take-off"):
+  decided by the embeddings only. No domain list.
+- **Owners.** Taken from the text where stated, from the structure for totals,
+  from the LLM's inference otherwise, and from the root as the last resort
+  (§6.3).
+
+### 10.2 Limitations (to state in the paper)
+
+- **Non-additive quantities.** Forces, voltages, pressures and temperatures
+  are summed only when the text states the sum ("total thrust of all
+  propulsion units"), never by the composition rule.
+- **Named reference values.** Values that a document defines by name and
+  another document uses by that name ("rated payload", "nominal load") are not
+  resolved.
+- **Snapshot semantics.** Each observable is one variable in the SMT problem,
+  so each check describes one moment in one scenario (Φ ∧ S, §6.7).
+  Requirements on the same observable in different scenarios are fine:
+  "voltage ≥ 12 V in cruise" and "voltage ≤ 10 V at the end of the mission"
+  are checked in separate scenarios and do not conflict. Statements that
+  relate values at *different* moments cannot be expressed: "the voltage drops
+  by at most 2 V during the test", "the speed is reached within 5 s after
+  take-off". The one exception is the mean over an interval, which the
+  definitional relations handle with a derived observable (conflict 2). The
+  synthetic benchmarks should avoid such statements, or include a few as known
+  limitations.
+- **Affine quantities.** Differences of temperatures in °C are not supported.
+
+### 10.3 Remaining risks
+
+- **Extraction reliability.** Everything after step 2 is only as good as the
+  attributes the LLM writes, and we do not yet know how reliably current LLMs
+  fill them. Each mistake has a specific effect:
+  - CONTAINS without `multiplicity=4`: the composition counts one propulsion
+    unit instead of four, and conflict 1 may be missed.
+  - `parts_complete=yes` for an open list ("includes"): the composition
+    becomes an equality instead of a lower bound and may cause a false alarm.
+  - `statistic=max` missing on "maximum static thrust": nothing separates it
+    from a nominal thrust of the same unit, so the two may be merged.
+  - A missing owner: the root default applies, and the occurrence may be merged
+    with a root-level observable of the same kind (shown as a named alias in
+    cores).
+
+  Mitigation: the few-shot example, closed vocabularies, confidence flags,
+  early trial runs of the prompt (phase 7), and measuring extraction accuracy
+  separately in the evaluation (RQ1).
+- **Dependence on GraphRAG internals.** GraphRAG stores only name, type and
+  description for an entity. The design puts all attributes into the
+  description text and reads them from the raw snapshot. This works with
+  GraphRAG 3.3: its parser and the few-shot example were checked for this note.
+  A later version could change the parser, drop the raw snapshot, or rewrite
+  descriptions, and attributes would then be lost without an error.
+  `pyproject.toml` allows any 3.x (`>=3.3.0,<4.0.0`); `poetry.lock` pins the
+  exact version. Pin GraphRAG to 3.3.x, and add a test that parses the prompt's
+  own example with GraphRAG's parser. Fallback: call the LLM directly with the
+  same prompt and parse the response ourselves.
+
+## Appendix A. Draft prompt for `prompts/extract_graph.txt`
+
+Placeholders: `{tuple_delimiter}`, `{record_delimiter}` and
+`{completion_delimiter}` are replaced by `graphrag_vectorizer._update_prompts`;
+`{input_text}` is filled by GraphRAG. The prompt must contain no other braces.
+
+```text
+-Goal-
+Extract a knowledge graph from one section of an engineering specification (system descriptions, requirements, test specifications). The graph is used to check whether the numerical requirements of different documents can be satisfied together.
+Extract only what the text states. Never convert units, never compute or simplify values, and never add knowledge that is not in the text.
+
+-Record format-
+Entity:       ("entity"{tuple_delimiter}<name>{tuple_delimiter}<type>{tuple_delimiter}<attributes>)
+Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{tuple_delimiter}<TYPE>: <attributes>{tuple_delimiter}<strength 1-10>)
+<attributes> is a single line of key=value pairs separated by " ; ". Write every listed key, in the listed order; write none for an unknown or absent value. The key evidence is always last; its value is the exact sentence or phrase from the text that supports the record, copied verbatim. Never use line breaks inside a record.
+
+-Entity types-
+SYSTEM: a system, subsystem, component, or a physical item that is carried or handled (for example a payload).
+  keys: definition ; parts_complete ; evidence
+  parts_complete = yes only if the text states that the listed parts are all of its parts (for example "no other components"); no if the text says the list is not exhaustive ("includes", "such as"); otherwise unknown.
+OBSERVABLE: a property whose value a statement constrains, measures, or defines. It is either numerical (mass, thrust, speed, duration, count, ratio) or enumerated (mode, test, phase).
+  keys: term ; kind ; statistic ; aggregation ; over ; state ; scope ; symbol ; unit_as_written ; enum_type ; definition ; evidence
+REQUIREMENT: a numbered statement: a requirement, a stated fact, or a reported test result. Its name is its identifier exactly as written.
+  keys: modality ; when ; when_text ; then ; evidence
+RELATION: a numerical relation between observables that the text states, as a formula or in words. Its name is <statement identifier>_R<n>, or <document abbreviation>_R<n> if there is no identifier.
+  keys: expression ; symbols ; when ; when_text ; evidence
+ENUMTYPE: the set of named values of an enumerated observable.
+  keys: values ; evidence
+
+-Observable keys-
+term: the noun phrase that names the observable in the text, as written.
+kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, rotational frequency, number of revolutions, ratio, voltage, temperature, weight, enumeration.
+statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum static thrust" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
+aggregation: per_instance if the value holds for each of several identical items ("each propulsion unit"); total if the value is a sum over several items ("total thrust of all units"); otherwise none.
+over: for aggregation=total, the name of the item that is summed over; otherwise none.
+state: a condition that is part of the name, for example take-off, empty, all-up; otherwise none.
+scope: items the text explicitly includes or excludes, written +item or -item ("including payload" gives +payload); otherwise none.
+symbol: the symbol the text uses for the observable, for example T or m; otherwise none.
+unit_as_written: the unit used with this observable in the text, exactly as written (g, kgf, rpm, km/h, N·m); none if no unit is written.
+enum_type: for an enumerated observable, the name of its ENUMTYPE; otherwise none.
+
+-Requirement keys-
+modality: shall for an obligation; fact for a stated value ("has a mass of"); test for a reported test result or measurement.
+when: the applicability condition as a formula over observables, if it can be expressed that way; otherwise none.
+when_text: the applicability condition as written; none if the statement is unconditional.
+then: the constraint as a formula. Write only the constraint itself. A formula that relates observables goes into a RELATION record. A sum over several items is expressed by an observable with aggregation=total; do not write it out and do not multiply by a number of items.
+
+-Relation keys-
+expression: the formula exactly as written; for a relation stated in words, a formula over symbols that says the same.
+symbols: a comma-separated list of symbol:binding, where binding is the name of an OBSERVABLE record from this text, or a constant value with its unit in square brackets (g:9.81[m/s^2]).
+
+-Formulas-
+Operands are observable names; numbers; numbers with a unit, written value[unit] with the unit exactly as in the text (1000[g], 1.8[kgf], 9000[rpm], 15[s]); and enumeration values in UPPER_SNAKE_CASE.
+A number written without a unit stays a bare number. Counts are bare numbers: "2400 revolutions" gives 2400, and the counted thing goes into the kind of the observable.
+Operators: AND, OR, NOT, IMPLIES, IFF; <, <=, >, >=, =, !=; +, -, *, /, ^; parentheses.
+"at least" gives >=; "at most" and "shall not exceed" give <=; "less than" gives <; "between a and b" gives >= a AND <= b.
+
+-Relationship types-
+CONTAINS: whole -> part. keys: multiplicity ; identical ; evidence. multiplicity is the number of such parts, or none; identical is yes, no or unknown.
+CARRIES: carrier -> carried item. keys: evidence
+HAS_OBSERVABLE: system -> observable that is a property of this system. keys: stated ; evidence. stated=yes if the text says explicitly that the observable belongs to this system; stated=no if the text names the system but you infer from the context that the observable belongs to it. If the system is not named in this text, or you cannot tell, omit the relationship.
+COVERS: requirement -> observable that the requirement constrains. keys: evidence
+PRODUCES: system -> signal or flow it outputs. keys: evidence
+CONSUMES: system -> signal or flow it takes as input. keys: evidence
+
+-Naming rules-
+Names are in snake_case and built from the words of this text (airframe_mass, all_up_weight).
+Do not rename an observable to match terms that other documents might use, and do not merge observables that this text names differently.
+Include the system in an observable name if the text names it (propulsion_unit_mass).
+Write one OBSERVABLE record per distinct observable in this text, even if several statements mention it.
+Use requirement identifiers exactly as written; never invent identifiers.
+
+-Steps-
+1. Output all entities, then all relationships.
+2. Use {record_delimiter} between records.
+3. End with {completion_delimiter}.
+
+-Example-
+Input:
+=== Vehicle Description ===
+The cart consists of a chassis, a battery, two identical drive motors, and four identical wheels. No other parts are fitted. Loads are carried on the chassis.
+=== Drive Requirements (DRV) ===
+DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.
+DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.
+DRV-09: The total mass of both drive motors shall not exceed 7 kg.
+
+Output:
+("entity"{tuple_delimiter}cart{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Vehicle with a chassis, a battery, two drive motors and four wheels ; parts_complete=yes ; evidence=No other parts are fitted.){record_delimiter}
+("entity"{tuple_delimiter}chassis{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Frame of the cart on which loads are carried ; parts_complete=unknown ; evidence=The cart consists of a chassis){record_delimiter}
+("entity"{tuple_delimiter}battery{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Battery of the cart ; parts_complete=unknown ; evidence=a battery){record_delimiter}
+("entity"{tuple_delimiter}drive_motor{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of two identical motors that drive the cart ; parts_complete=unknown ; evidence=two identical drive motors){record_delimiter}
+("entity"{tuple_delimiter}wheel{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of four identical wheels of the cart ; parts_complete=unknown ; evidence=four identical wheels){record_delimiter}
+("entity"{tuple_delimiter}load{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Items carried on the chassis ; parts_complete=unknown ; evidence=Loads are carried on the chassis.){record_delimiter}
+("entity"{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=rated torque ; kind=torque ; statistic=rated ; aggregation=per_instance ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=N·m ; enum_type=none ; definition=Rated torque of each drive motor ; evidence=Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
+("entity"{tuple_delimiter}cart_speed{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=cart speed ; kind=speed ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=v ; unit_as_written=km/h ; enum_type=none ; definition=Speed of the cart ; evidence=the cart speed v = omega * r shall not exceed 6 km/h){record_delimiter}
+("entity"{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=wheel angular velocity ; kind=angular velocity ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=omega ; unit_as_written=none ; enum_type=none ; definition=Angular velocity of the wheel ; evidence=omega is the wheel angular velocity){record_delimiter}
+("entity"{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=total mass of both drive motors ; kind=mass ; statistic=none ; aggregation=total ; over=drive_motor ; state=none ; scope=none ; symbol=none ; unit_as_written=kg ; enum_type=none ; definition=Sum of the masses of the drive motors ; evidence=The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
+("entity"{tuple_delimiter}operating_mode{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=mode ; kind=enumeration ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=none ; enum_type=operating_mode_type ; definition=Current operating mode ; evidence=In normal mode){record_delimiter}
+("entity"{tuple_delimiter}operating_mode_type{tuple_delimiter}ENUMTYPE{tuple_delimiter}values=NORMAL ; evidence=In normal mode){record_delimiter}
+("entity"{tuple_delimiter}DRV-04{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_rated_torque >= 12[N·m] ; evidence=DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
+("entity"{tuple_delimiter}DRV-07{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=operating_mode = NORMAL ; when_text=In normal mode ; then=cart_speed <= 6[km/h] ; evidence=DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.){record_delimiter}
+("entity"{tuple_delimiter}DRV-07_R1{tuple_delimiter}RELATION{tuple_delimiter}expression=v = omega * r ; symbols=v:cart_speed, omega:wheel_angular_velocity, r:0.15[m] ; when=none ; when_text=none ; evidence=v = omega * r){record_delimiter}
+("entity"{tuple_delimiter}DRV-09{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_total_mass <= 7[kg] ; evidence=DRV-09: The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}chassis{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=The cart consists of a chassis{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}battery{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=a battery{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}drive_motor{tuple_delimiter}CONTAINS: multiplicity=2 ; identical=yes ; evidence=two identical drive motors{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}wheel{tuple_delimiter}CONTAINS: multiplicity=4 ; identical=yes ; evidence=four identical wheels{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}chassis{tuple_delimiter}load{tuple_delimiter}CARRIES: evidence=Loads are carried on the chassis.{tuple_delimiter}8){record_delimiter}
+("relationship"{tuple_delimiter}drive_motor{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=Each drive motor shall provide a rated torque{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}cart_speed{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the cart speed{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}wheel{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the wheel angular velocity{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}operating_mode{tuple_delimiter}HAS_OBSERVABLE: stated=no ; evidence=In normal mode, the cart speed{tuple_delimiter}5){record_delimiter}
+("relationship"{tuple_delimiter}DRV-04{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}COVERS: evidence=Each drive motor shall provide a rated torque of at least 12 N·m.{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}cart_speed{tuple_delimiter}COVERS: evidence=the cart speed v = omega * r shall not exceed 6 km/h{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}operating_mode{tuple_delimiter}COVERS: evidence=In normal mode{tuple_delimiter}6){record_delimiter}
+("relationship"{tuple_delimiter}DRV-09{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}COVERS: evidence=The total mass of both drive motors shall not exceed 7 kg.{tuple_delimiter}10)
+{completion_delimiter}
+
+-Real Data-
+Text: {input_text}
+Output:
+```
+
+Notes on the example:
+
+- `operating_mode` gets an inferred owner (`stated=no`): the text names the
+  cart but does not say whose mode it is.
+- `drive_motor_total_mass` gets no HAS_OBSERVABLE edge. As a total over the
+  drive motors, its owner follows from CONTAINS (§6.3, rule 2).
+- DRV-07 keeps the mode condition in the requirement. The formula `v = omega *
+  r` is an unconditional relation; the condition belongs to the bound.
+- DRV-09 says "total … of both drive motors" and is written as an aggregation;
+  the formula is not expanded to `2 * …`.
+
+## Appendix B. Expected raw records for the tricky files
+
+Abbreviated (`|` stands for `{tuple_delimiter}`; evidence shortened). The
+remaining files (`mrs`, `ers`, `prs`, `sys`) follow the same pattern and
+complete the fixture.
+
+`des.txt`:
+
+```text
+("entity"|x4_delivery_quadcopter|SYSTEM|definition=Delivery quadcopter ; parts_complete=yes ; evidence=No other components are mounted.)
+("entity"|airframe|SYSTEM|definition=Airframe with an integrated payload bay ; parts_complete=unknown ; evidence=an airframe with an integrated payload bay)
+("entity"|payload_bay|SYSTEM|definition=Payload bay integrated in the airframe ; parts_complete=unknown ; evidence=an integrated payload bay)
+("entity"|battery_pack|SYSTEM|… ; evidence=a battery pack)
+("entity"|propulsion_unit|SYSTEM|definition=One of four identical units, each a motor with propeller and speed controller ; parts_complete=unknown ; evidence=four identical propulsion units)
+("entity"|motor|SYSTEM|…)  ("entity"|propeller|SYSTEM|…)  ("entity"|speed_controller|SYSTEM|…)
+("entity"|payload|SYSTEM|definition=Payload carried in the payload bay ; parts_complete=unknown ; evidence=The payload is carried in the payload bay.)
+("relationship"|x4_delivery_quadcopter|airframe|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=…|9)
+("relationship"|x4_delivery_quadcopter|battery_pack|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=…|9)
+("relationship"|x4_delivery_quadcopter|propulsion_unit|CONTAINS: multiplicity=4 ; identical=yes ; evidence=four identical propulsion units|9)
+("relationship"|airframe|payload_bay|CONTAINS: multiplicity=1 ; identical=unknown ; evidence=an integrated payload bay|9)
+("relationship"|propulsion_unit|motor|CONTAINS: multiplicity=1 ; …)  (same for propeller, speed_controller)
+("relationship"|payload_bay|payload|CARRIES: evidence=The payload is carried in the payload bay.|8)
+```
+
+`fcs.txt`:
+
+```text
+("entity"|propulsion_unit|SYSTEM|definition=Propulsion unit ; parts_complete=unknown ; evidence=all propulsion units)
+("entity"|thrust_to_weight_ratio|OBSERVABLE|term=thrust-to-weight ratio ; kind=ratio ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=TWR ; unit_as_written=none ; enum_type=none ; definition=… ; evidence=the thrust-to-weight ratio TWR = T/(m*g))
+("entity"|total_maximum_static_thrust|OBSERVABLE|term=total maximum static thrust of all propulsion units ; kind=force ; statistic=max ; aggregation=total ; over=propulsion_unit ; state=none ; scope=none ; symbol=T ; unit_as_written=none ; … ; evidence=T is the total maximum static thrust of all propulsion units)
+("entity"|all_up_weight|OBSERVABLE|term=all-up weight (AUW) ; kind=weight ; statistic=none ; aggregation=none ; over=none ; state=all-up ; scope=none ; symbol=m ; unit_as_written=none ; … ; evidence=m the all-up weight (AUW))
+("entity"|FCS-01|REQUIREMENT|modality=shall ; when=none ; when_text=With the payload on board ; then=thrust_to_weight_ratio >= 2 ; evidence=FCS-01: …)
+("entity"|FCS-01_R1|RELATION|expression=TWR = T/(m*g) ; symbols=TWR:thrust_to_weight_ratio, T:total_maximum_static_thrust, m:all_up_weight, g:9.81[m/s^2] ; when=none ; when_text=none ; evidence=TWR = T/(m*g) … g = 9.81 m/s^2)
+("relationship"|FCS-01|thrust_to_weight_ratio|COVERS: evidence=…|10)
+```
+
+No HAS_OBSERVABLE edges: `fcs.txt` does not name the vehicle. The owner of T
+follows from rule 2 (total over propulsion_unit); TWR and m fall back to the
+root (rule 4).
+
+`tst.txt`:
+
+```text
+("entity"|propeller|SYSTEM|… ; evidence=each propeller)
+("entity"|propeller_revolution_count|OBSERVABLE|term=revolutions ; kind=number of revolutions ; statistic=none ; aggregation=per_instance ; over=none ; … ; unit_as_written=none ; … ; evidence=each propeller completes 2400 revolutions)
+("entity"|revolution_interval_duration|OBSERVABLE|term=within 15 s ; kind=duration ; … ; unit_as_written=s ; … ; evidence=within 15 s)
+("entity"|test|OBSERVABLE|term=endurance test ; kind=enumeration ; … ; enum_type=test_type ; …)
+("entity"|throttle_setting|OBSERVABLE|term=full throttle ; kind=enumeration ; … ; enum_type=throttle_setting_type ; …)
+("entity"|test_type|ENUMTYPE|values=ENDURANCE_TEST ; …)  ("entity"|throttle_setting_type|ENUMTYPE|values=FULL ; …)
+("entity"|TST-01|REQUIREMENT|modality=test ; when=test = ENDURANCE_TEST AND throttle_setting = FULL ; when_text=In the endurance test at full throttle ; then=propeller_revolution_count = 2400 AND revolution_interval_duration <= 15[s] ; evidence=TST-01: …)
+("relationship"|propeller|propeller_revolution_count|HAS_OBSERVABLE: stated=yes ; evidence=each propeller completes 2400 revolutions|9)
+("relationship"|TST-01|propeller_revolution_count|COVERS: …|10)  ("relationship"|TST-01|revolution_interval_duration|COVERS: …|10)
+```

@@ -335,8 +335,8 @@ def build_vector_space(
         if entity_types and isinstance(entity_types, str):
             entity_types = [entity_types]
         else:
-            # default RAG4C types
-            entity_types = ["System", "Observable", "Requirement", "EnumType"]
+            # default RAG4C types, as listed in prompts/extract_graph.txt
+            entity_types = ["SYSTEM", "OBSERVABLE", "REQUIREMENT", "RELATION", "ENUMTYPE"]
 
     # When using default prompts, we must ensure synonyms.entity_type is included 
     # so GraphRAG extracts it for the downstream synonym stage.
@@ -356,16 +356,21 @@ def build_vector_space(
                 entity_types.append(entity_type_from_syn)
     
     settings["extract_graph"]["entity_types"] = entity_types
+    # Keep the per-text-unit records before GraphRAG merges entities by
+    # (title, type) and summarises their descriptions. Graph reading uses
+    # raw_entities.parquet and raw_relationships.parquet: they keep the
+    # attributes of every observable occurrence and its text unit.
+    settings.setdefault("snapshots", {})["raw_graph"] = True
+    # Covariates (claims) and community reports are never read by RAG4C and
+    # each costs LLM calls. Communities are kept for diagnostics only.
     settings["workflows"] = [
         "load_input_documents",
         "create_base_text_units",
         "create_final_documents",
         "extract_graph",
         "finalize_graph",
-        "extract_covariates",
         "create_communities",
         "create_final_text_units",
-        "create_community_reports",
     ]
     settings["cluster_graph"].update(max_cluster_size=10, use_lcc=True, seed=0)
 

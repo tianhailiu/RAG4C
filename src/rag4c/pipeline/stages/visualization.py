@@ -15,8 +15,9 @@ def _load_parquet_paths(vector_space_json: str) -> Tuple[str, str]:
     with open(vector_space_json, "r", encoding="utf-8") as f:
         data = json.load(f)
     pq = data.get("artifacts", {}).get("parquet_files", [])
-    entities = next((p for p in pq if p.endswith("entities.parquet")), None)
-    rels = next((p for p in pq if p.endswith("relationships.parquet")), None)
+    # Match the exact file name: the raw snapshot adds raw_entities.parquet.
+    entities = next((p for p in pq if Path(p).name == "entities.parquet"), None)
+    rels = next((p for p in pq if Path(p).name == "relationships.parquet"), None)
     if not entities or not rels:
         raise FileNotFoundError("entities.parquet or relationships.parquet not found in 02_vector_space.json")
     return entities, rels

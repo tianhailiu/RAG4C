@@ -28,7 +28,7 @@ workflow:
 
 graphrag:
   use_default_prompts: false
-  entity_types: observable
+  entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION, ENUMTYPE]
 
 synonyms:
   algorithm: agglomerative

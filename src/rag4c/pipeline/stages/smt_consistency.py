@@ -2,6 +2,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List, Optional, Tuple
 
 import pandas as pd
@@ -101,7 +102,7 @@ def load_entities_parquet_path(vector_space_json: str) -> str:
         data = json.load(f)
     parquet_files = data.get("artifacts", {}).get("parquet_files", [])
     for p in parquet_files:
-        if p.endswith("entities.parquet"):
+        if Path(p).name == "entities.parquet":
             return p
     raise FileNotFoundError("entities.parquet path not found in 02_vector_space.json")
 
