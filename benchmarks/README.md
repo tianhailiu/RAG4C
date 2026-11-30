@@ -76,8 +76,11 @@ value with them.
 4. Report in-scope and stretch conflicts separately.
 5. Compared approaches (RQ3), all on the same benchmarks and scored the same
    way:
-   - **RAG4C**, the earlier pipeline (git history before the removal of the
-     old stages), run on the same inputs;
+   - **RAG4C**, the earlier pipeline (tag `rag4c-baseline`), run from a git
+     worktree with `scripts/run_rag4c_baseline.sh` and converted with
+     `scripts/rag4c_to_report.py` (it checks all requirements once, without
+     scenarios; `score_benchmark.py --lenient-global` also credits a global
+     core that matches a conflict);
    - **RAG4C + units**: our pipeline with unit normalisation and the
      definitional relations derived from units, without the structural
      relations (`smt.exclude_relation_types: [compositional, aggregation]`;

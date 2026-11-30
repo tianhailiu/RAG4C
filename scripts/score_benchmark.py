@@ -28,7 +28,9 @@ def _norm(text: Optional[str]) -> str:
     return re.sub(r"\W+", " ", str(text or "").lower()).strip()
 
 
-def score_run(gt: Dict[str, object], report: Dict[str, object]) -> Dict[str, object]:
+def score_run(gt: Dict[str, object], report: Dict[str, object], lenient_global: bool = False) -> Dict[str, object]:
+    """``lenient_global``: for a tool without scenarios, a conflict whose scenario
+    is not reported counts as "found (global)" if Phi is unsat with a matching core."""
     by_text = {_norm(c.get("scenario_text")): c for c in report.get("checks", []) if c.get("scenario")}
     phi = next((c for c in report.get("checks", []) if c.get("scenario") is None), None)
 
@@ -51,10 +53,12 @@ def score_run(gt: Dict[str, object], report: Dict[str, object]) -> Dict[str, obj
             out["scenarios_missing"].append(name)
     for c in gt["conflicts"]:
         check = check_of(c["scenario"])
-        if check is None or check["result"] != "unsat":
+        listed = {frozenset(core["statements"]) for core in c["cores"]}
+        if check is None and lenient_global and phi is not None and phi["result"] == "unsat":
+            status = "found (global)" if listed & set(core_ids(phi)) else "missed"
+        elif check is None or check["result"] != "unsat":
             status = "missed"
         else:
-            listed = {frozenset(core["statements"]) for core in c["cores"]}
             status = "found" if listed & set(core_ids(check)) else "other core"
         out["conflicts"][c["id"]] = {"status": status, "in_scope": c["in_scope"], "scenario": c["scenario"]}
     for name, expected in gt["expected"].items():
@@ -69,9 +73,11 @@ def score_run(gt: Dict[str, object], report: Dict[str, object]) -> Dict[str, obj
 
 
 def main(argv: List[str]) -> int:
+    lenient = "--lenient-global" in argv
+    argv = [a for a in argv if a != "--lenient-global"]
     bench, runs = Path(argv[0]), [Path(a) for a in argv[1:]]
     gt = yaml.safe_load((bench / "ground_truth.yaml").read_text(encoding="utf-8"))
-    results = {r.name: score_run(gt, json.loads((r / "08_smt" / "report.json").read_text(encoding="utf-8")))
+    results = {r.name: score_run(gt, json.loads((r / "08_smt" / "report.json").read_text(encoding="utf-8")), lenient)
                for r in runs}
     ids = [c["id"] for c in gt["conflicts"]] + [d["id"] for d in gt.get("decoys") or []]
     print(f"{bench.name}: " + ", ".join(f"{c['id']} {'in scope' if c['in_scope'] else 'stretch'} "
@@ -82,7 +88,7 @@ def main(argv: List[str]) -> int:
         cells += [res["decoys"][d["id"]] for d in gt.get("decoys") or []]
         fp = ", ".join(res["false_positives"]) or "-"
         miss = f"  (scenarios not reported: {', '.join(res['scenarios_missing'])})" if res["scenarios_missing"] else ""
-        print(run.ljust(8) + "".join(c.ljust(12) for c in cells) + fp + miss)
+        print(run.ljust(8) + "".join(c.ljust(16 if lenient else 12) for c in cells) + fp + miss)
     for c in gt["conflicts"]:
         n = sum(res["conflicts"][c["id"]]["status"] == "found" for res in results.values())
         print(f"  {c['id']}: found {n}/{len(results)}")

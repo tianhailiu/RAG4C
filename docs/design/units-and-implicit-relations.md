@@ -1169,7 +1169,19 @@ conflict that needs the system structure is missed. Without unit conversion
 so no scenario result means anything. Without the glossary the verdicts are
 the same on these benchmarks, because the documents use the same terms; the
 drone's conflict 1 then rests on an ALIAS (medium confidence) instead of a
-glossary entry. RAG4C itself still needs its own runs.
+glossary entry.
+
+**RAG4C** (the earlier pipeline, tag `rag4c-baseline` = commit `ae5daef`, the
+last before the redesign; run from a git worktree with
+`scripts/run_rag4c_baseline.sh`, converted by `scripts/rag4c_to_report.py`,
+three runs per benchmark, `out/rag4c_<name>`, $0.09–0.13 per run): no
+conflict found in any run, even when a global core that matches a conflict
+is credited (`--lenient-global`), and a false alarm in every run, the same in
+all three runs: Φ unsat with core {MRS-01, PRS-01} (drone: airframe mass and
+propulsion unit mass), {ECS-04, VIS-01} (automotive: BMS mass and module
+mass), {ACT-01, MEC-03} (medical: an actuator's force and its mass). Without
+units and owners its synonym clustering merges different quantities, even
+a force with a mass, and it has no scenarios for the conditional conflicts.
 
 **LLM alone** (`scripts/llm_only.py`, the same chat model, one request per
 run with one message per document, three runs per benchmark,
