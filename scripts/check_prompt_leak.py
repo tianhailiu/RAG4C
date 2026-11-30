@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "rag4c" / "pipeline" / "data"
 HERE = Path(__file__).resolve().parent
 
-_WORD = re.compile(r"[a-z][a-z0-9]*")
+_WORD = re.compile(r"[a-z][a-z0-9]*|\d+(?:\.\d+)?")
 # A number followed by a unit, in text ("9.81 m/s^2") or prompt notation ("9.81[m/s^2]").
 _QUANTITY = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*\[?\s*((?:[a-zA-Zµ°%]|·)[\w/^·*°%.-]*)\]?")
 # A decimal with at least three significant digits is distinctive without a unit.
@@ -56,11 +56,13 @@ _DECIMAL = re.compile(r"(?<![\w.])(\d+\.\d+)(?![\w.])")
 
 
 def words(text: str) -> List[str]:
-    return _WORD.findall(text.lower().replace("_", " "))
+    """Lower-case words; a number becomes the separator ``#`` (numbers are checked as quantities)."""
+    return ["#" if t[0].isdigit() else t for t in _WORD.findall(text.lower().replace("_", " "))]
 
 
 def ngrams(tokens: List[str], n: int) -> Set[str]:
-    return {" ".join(tokens[i:i + n]) for i in range(len(tokens) - n + 1)}
+    grams = (tokens[i:i + n] for i in range(len(tokens) - n + 1))
+    return {" ".join(g) for g in grams if "#" not in g}
 
 
 def quantities(text: str) -> Set[str]:

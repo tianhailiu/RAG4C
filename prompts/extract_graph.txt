@@ -10,7 +10,7 @@ Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{
 -Entity types-
 SYSTEM: a system, subsystem, component, or a physical item that is carried or handled (for example a tool or a container).
   keys: definition ; parts_complete ; evidence
-  parts_complete = yes only if the text states that the listed parts are all of its parts (for example "no other components"); no if the text says the list is not exhaustive ("includes", "such as"); otherwise unknown.
+  parts_complete = yes only if the text states that the listed parts are all of its parts (for example "it has no further parts"); no if the text says the list is not exhaustive ("includes", "such as"); otherwise unknown.
 OBSERVABLE: a property whose value a statement constrains, measures, or defines. It is either numerical (mass, force, speed, duration, count, ratio) or enumerated (mode, test, phase).
   keys: term ; kind ; statistic ; aggregation ; over ; state ; scope ; symbol ; unit_as_written ; enum_type ; definition ; evidence
 REQUIREMENT: a numbered statement: a requirement, a stated fact, or a reported test result. Its name is its identifier exactly as written.
@@ -33,14 +33,14 @@ unit_as_written: the unit used with this observable in the text, exactly as writ
 enum_type: for an enumerated observable, the name of its ENUMTYPE; otherwise none.
 
 -Requirement keys-
-modality: shall for an obligation; fact for a stated value ("has a mass of"); test for a reported test result or measurement.
+modality: shall for an obligation; fact for a stated value ("it weighs", "it is rated at"); test for a reported test result or measurement.
 when: the applicability condition as a formula over observables, if it can be expressed that way; otherwise none.
 when_text: the applicability condition as written; none if the statement is unconditional.
 then: the constraint as a formula. Write only the constraint itself. A formula that relates observables goes into a RELATION record. A sum over several items is expressed by an observable with aggregation=total; do not write it out and do not multiply by a number of items.
 
 -Relation keys-
 expression: the formula exactly as written; for a relation stated in words, a formula over symbols that says the same.
-symbols: a comma-separated list of symbol:binding, where binding is the name of an OBSERVABLE record from this text, or a constant value with its unit in square brackets (g:9.81[m/s^2]).
+symbols: a comma-separated list of symbol:binding, where binding is the name of an OBSERVABLE record from this text, or a constant value with its unit in square brackets (U:230[V]).
 
 -Formulas-
 Operands are observable names; numbers; numbers with a unit, written value[unit] with the unit exactly as in the text (250[mm], 3.5[bar], 120[km/h], 30[min]); and enumeration values in UPPER_SNAKE_CASE.
@@ -57,9 +57,9 @@ PRODUCES: system -> signal or flow it outputs. keys: evidence
 CONSUMES: system -> signal or flow it takes as input. keys: evidence
 
 -Naming rules-
-Names are in snake_case and built from the words of this text (tank_volume, idle_current).
+Names are in snake_case and built from the words of this text (chamber_volume, standby_current).
 Do not rename an observable to match terms that other documents might use, and do not merge observables that this text names differently.
-Include the system in an observable name if the text names it (pump_flow_rate).
+Include the system in an observable name if the text names it (heating_element_rated_power).
 Write one OBSERVABLE record per distinct observable in this text, even if several statements mention it.
 Use requirement identifiers exactly as written; never invent identifiers.
 
@@ -70,43 +70,41 @@ Use requirement identifiers exactly as written; never invent identifiers.
 
 -Example-
 Input:
-=== Vehicle Description ===
-The cart consists of a chassis, a battery, two identical drive motors, and four identical wheels. No other parts are fitted. Loads are carried on the chassis.
-=== Drive Requirements (DRV) ===
-DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.
-DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.
-DRV-09: The total mass of both drive motors shall not exceed 7 kg.
+=== Kiln Description ===
+The kiln is made up of a firing chamber, a lid and three identical heating elements. It has no further parts. Ware is placed in the firing chamber.
+=== Heating Requirements (HTR) ===
+HTR-02: Each heating element shall have a rated power of at least 2.5 kW.
+HTR-05: In glaze firing, the element power P = U * I shall not exceed 3.2 kW, where I is the element current and U = 230 V is the supply voltage.
+HTR-08: The combined power of all three heating elements shall not exceed 9 kW.
 
 Output:
-("entity"{tuple_delimiter}cart{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Vehicle with a chassis, a battery, two drive motors and four wheels ; parts_complete=yes ; evidence=No other parts are fitted.){record_delimiter}
-("entity"{tuple_delimiter}chassis{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Frame of the cart on which loads are carried ; parts_complete=unknown ; evidence=The cart consists of a chassis){record_delimiter}
-("entity"{tuple_delimiter}battery{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Battery of the cart ; parts_complete=unknown ; evidence=a battery){record_delimiter}
-("entity"{tuple_delimiter}drive_motor{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of two identical motors that drive the cart ; parts_complete=unknown ; evidence=two identical drive motors){record_delimiter}
-("entity"{tuple_delimiter}wheel{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of four identical wheels of the cart ; parts_complete=unknown ; evidence=four identical wheels){record_delimiter}
-("entity"{tuple_delimiter}load{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Items carried on the chassis ; parts_complete=unknown ; evidence=Loads are carried on the chassis.){record_delimiter}
-("entity"{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=rated torque ; kind=torque ; statistic=rated ; aggregation=per_instance ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=N·m ; enum_type=none ; definition=Rated torque of each drive motor ; evidence=Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
-("entity"{tuple_delimiter}cart_speed{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=cart speed ; kind=speed ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=v ; unit_as_written=km/h ; enum_type=none ; definition=Speed of the cart ; evidence=the cart speed v = omega * r shall not exceed 6 km/h){record_delimiter}
-("entity"{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=wheel angular velocity ; kind=angular velocity ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=omega ; unit_as_written=none ; enum_type=none ; definition=Angular velocity of the wheel ; evidence=omega is the wheel angular velocity){record_delimiter}
-("entity"{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=total mass of both drive motors ; kind=mass ; statistic=none ; aggregation=total ; over=drive_motor ; state=none ; scope=none ; symbol=none ; unit_as_written=kg ; enum_type=none ; definition=Sum of the masses of the drive motors ; evidence=The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
-("entity"{tuple_delimiter}operating_mode{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=mode ; kind=enumeration ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=none ; enum_type=operating_mode_type ; definition=Current operating mode ; evidence=In normal mode){record_delimiter}
-("entity"{tuple_delimiter}operating_mode_type{tuple_delimiter}ENUMTYPE{tuple_delimiter}values=NORMAL ; evidence=In normal mode){record_delimiter}
-("entity"{tuple_delimiter}DRV-04{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_rated_torque >= 12[N·m] ; evidence=DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
-("entity"{tuple_delimiter}DRV-07{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=operating_mode = NORMAL ; when_text=In normal mode ; then=cart_speed <= 6[km/h] ; evidence=DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.){record_delimiter}
-("entity"{tuple_delimiter}DRV-07_R1{tuple_delimiter}RELATION{tuple_delimiter}expression=v = omega * r ; symbols=v:cart_speed, omega:wheel_angular_velocity, r:0.15[m] ; when=none ; when_text=none ; evidence=v = omega * r){record_delimiter}
-("entity"{tuple_delimiter}DRV-09{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_total_mass <= 7[kg] ; evidence=DRV-09: The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}chassis{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=The cart consists of a chassis{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}battery{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=a battery{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}drive_motor{tuple_delimiter}CONTAINS: multiplicity=2 ; identical=yes ; evidence=two identical drive motors{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}wheel{tuple_delimiter}CONTAINS: multiplicity=4 ; identical=yes ; evidence=four identical wheels{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}chassis{tuple_delimiter}load{tuple_delimiter}CARRIES: evidence=Loads are carried on the chassis.{tuple_delimiter}8){record_delimiter}
-("relationship"{tuple_delimiter}drive_motor{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=Each drive motor shall provide a rated torque{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}cart_speed{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the cart speed{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}wheel{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the wheel angular velocity{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}cart{tuple_delimiter}operating_mode{tuple_delimiter}HAS_OBSERVABLE: stated=no ; evidence=In normal mode, the cart speed{tuple_delimiter}5){record_delimiter}
-("relationship"{tuple_delimiter}DRV-04{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}COVERS: evidence=Each drive motor shall provide a rated torque of at least 12 N·m.{tuple_delimiter}10){record_delimiter}
-("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}cart_speed{tuple_delimiter}COVERS: evidence=the cart speed v = omega * r shall not exceed 6 km/h{tuple_delimiter}10){record_delimiter}
-("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}operating_mode{tuple_delimiter}COVERS: evidence=In normal mode{tuple_delimiter}6){record_delimiter}
-("relationship"{tuple_delimiter}DRV-09{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}COVERS: evidence=The total mass of both drive motors shall not exceed 7 kg.{tuple_delimiter}10)
+("entity"{tuple_delimiter}kiln{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Kiln with a firing chamber, a lid and three heating elements ; parts_complete=yes ; evidence=It has no further parts.){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Chamber of the kiln in which ware is placed ; parts_complete=unknown ; evidence=The kiln is made up of a firing chamber){record_delimiter}
+("entity"{tuple_delimiter}lid{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Lid of the kiln ; parts_complete=unknown ; evidence=a lid){record_delimiter}
+("entity"{tuple_delimiter}heating_element{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of three identical heating elements of the kiln ; parts_complete=unknown ; evidence=three identical heating elements){record_delimiter}
+("entity"{tuple_delimiter}ware{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Items placed in the firing chamber ; parts_complete=unknown ; evidence=Ware is placed in the firing chamber.){record_delimiter}
+("entity"{tuple_delimiter}heating_element_rated_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=rated power ; kind=power ; statistic=rated ; aggregation=per_instance ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=kW ; enum_type=none ; definition=Rated power of each heating element ; evidence=Each heating element shall have a rated power of at least 2.5 kW.){record_delimiter}
+("entity"{tuple_delimiter}heating_element_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=element power ; kind=power ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=P ; unit_as_written=kW ; enum_type=none ; definition=Power drawn by a heating element ; evidence=the element power P = U * I shall not exceed 3.2 kW){record_delimiter}
+("entity"{tuple_delimiter}heating_element_current{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=element current ; kind=electric current ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=I ; unit_as_written=none ; enum_type=none ; definition=Electric current through a heating element ; evidence=I is the element current){record_delimiter}
+("entity"{tuple_delimiter}heating_element_total_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=combined power of all three heating elements ; kind=power ; statistic=none ; aggregation=total ; over=heating_element ; state=none ; scope=none ; symbol=none ; unit_as_written=kW ; enum_type=none ; definition=Sum of the powers of the heating elements ; evidence=The combined power of all three heating elements shall not exceed 9 kW.){record_delimiter}
+("entity"{tuple_delimiter}firing_mode{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=firing ; kind=enumeration ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=none ; enum_type=firing_type ; definition=Current kind of firing ; evidence=In glaze firing){record_delimiter}
+("entity"{tuple_delimiter}firing_type{tuple_delimiter}ENUMTYPE{tuple_delimiter}values=GLAZE ; evidence=In glaze firing){record_delimiter}
+("entity"{tuple_delimiter}HTR-02{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=heating_element_rated_power >= 2.5[kW] ; evidence=HTR-02: Each heating element shall have a rated power of at least 2.5 kW.){record_delimiter}
+("entity"{tuple_delimiter}HTR-05{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=firing_mode = GLAZE ; when_text=In glaze firing ; then=heating_element_power <= 3.2[kW] ; evidence=HTR-05: In glaze firing, the element power P = U * I shall not exceed 3.2 kW, where I is the element current and U = 230 V is the supply voltage.){record_delimiter}
+("entity"{tuple_delimiter}HTR-05_R1{tuple_delimiter}RELATION{tuple_delimiter}expression=P = U * I ; symbols=P:heating_element_power, U:230[V], I:heating_element_current ; when=none ; when_text=none ; evidence=P = U * I){record_delimiter}
+("entity"{tuple_delimiter}HTR-08{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=heating_element_total_power <= 9[kW] ; evidence=HTR-08: The combined power of all three heating elements shall not exceed 9 kW.){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}firing_chamber{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=The kiln is made up of a firing chamber{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}lid{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=a lid{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}heating_element{tuple_delimiter}CONTAINS: multiplicity=3 ; identical=yes ; evidence=three identical heating elements{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}ware{tuple_delimiter}CARRIES: evidence=Ware is placed in the firing chamber.{tuple_delimiter}8){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_rated_power{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=Each heating element shall have a rated power{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_power{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the element power{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_current{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the element current{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}firing_mode{tuple_delimiter}HAS_OBSERVABLE: stated=no ; evidence=In glaze firing, the element power{tuple_delimiter}5){record_delimiter}
+("relationship"{tuple_delimiter}HTR-02{tuple_delimiter}heating_element_rated_power{tuple_delimiter}COVERS: evidence=Each heating element shall have a rated power of at least 2.5 kW.{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}HTR-05{tuple_delimiter}heating_element_power{tuple_delimiter}COVERS: evidence=the element power P = U * I shall not exceed 3.2 kW{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}HTR-05{tuple_delimiter}firing_mode{tuple_delimiter}COVERS: evidence=In glaze firing{tuple_delimiter}6){record_delimiter}
+("relationship"{tuple_delimiter}HTR-08{tuple_delimiter}heating_element_total_power{tuple_delimiter}COVERS: evidence=The combined power of all three heating elements shall not exceed 9 kW.{tuple_delimiter}10)
 {completion_delimiter}
 
 -Real Data-

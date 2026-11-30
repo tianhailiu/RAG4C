@@ -1,3 +1,12 @@
 # Hits of scripts/check_prompt_leak.py that were reviewed and accepted.
 # One per line: <n-gram or number with unit>  # <reason it is generic>
 # A line without a reason is an error.
+shall not exceed  # requirement English: the standard phrase for an upper bound
+shall have a  # requirement English
+the supply voltage  # generic electrical term for the voltage a device is supplied with
+placed in the  # generic English
+the number of  # generic English
+the set of  # generic English
+the system is  # generic English
+if the system  # generic English
+a and b  # formula placeholders in "between a and b"
