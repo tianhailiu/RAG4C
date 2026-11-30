@@ -1148,6 +1148,38 @@ passed. Upwards and downwards travel (and their durations) are still merged
 by the embeddings with confidence high: harmless here, since each test is
 its own scenario, but silent (§10.2).
 
+### 7.6 Compared configurations and ablations (offline, 2026-11-30)
+
+On the fresh runs of §7.5 at commit `bf3cff9`, rerun offline
+(`scripts/rerun_stages.py --set ...`, outputs `out/cmp_<config>_<name>`),
+scored by `scripts/score_benchmark.py`; in-scope conflicts found over three
+runs (two in-scope conflicts per benchmark):
+
+| configuration | drone | automotive | medical | stretch (auto / med) | false alarms |
+|---|---|---|---|---|---|
+| ours | 6/6 | 6/6 | 6/6 | 3/3 / 0/3 | none |
+| RAG4C + units (no compositional, no aggregation relations) | 3/6 | 3/6 | 0/6 | 0/3 / 0/3 | none |
+| ours without definitional relations | 3/6 | 3/6 | 6/6 | 3/3 / 0/3 | none |
+| ours without unit conversion | Φ unsat | Φ unsat, D1 D2 | Φ unsat, D1 | – | every run |
+| ours without glossary | 6/6 | 6/6 | 6/6 | 3/3 / 0/3 | none |
+
+RAG4C + units finds only the test-report conflicts (definitional); every
+conflict that needs the system structure is missed. Without unit conversion
+Φ itself is unsatisfiable in every run (the decoys and the mixed g/kg sums),
+so no scenario result means anything. Without the glossary the verdicts are
+the same on these benchmarks, because the documents use the same terms; the
+drone's conflict 1 then rests on an ALIAS (medium confidence) instead of a
+glossary entry. RAG4C itself and the LLM alone still need their own runs.
+
+RQ1/RQ2 on the fresh runs (`scripts/score_annotation.py` against the
+reviewed annotations; identical in all runs): drone and automotive perfect
+(grouping B-cubed 1.00/1.00, every quantity exact, kinds and units 1.00,
+all conditions, constraints, relations and bindings correct, no wrong
+relation; one sound redundant lower bound in the drone); medical grouping
+precision 0.88 and 12/16 quantities exact (upwards and downwards travel and
+their durations merged), TST-01's constraint consequently wrong, relations
+2/2 with no wrong relation, the four stretch definitional relations missed.
+
 ## 8. Implementation plan
 
 | Phase | Work | Modules (proposed) | Done when |
