@@ -6,8 +6,6 @@ from typing import Dict, Set, Tuple
 import pandas as pd
 import logging
 
-from .smt_consistency import load_entities_parquet_path
-
 logger = logging.getLogger(__name__)
 
 

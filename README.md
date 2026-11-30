@@ -1,18 +1,42 @@
-# rag4c - AI Ontology and Constraints Generation Tool
+# rag4c - consistency checking of requirement documents
 
-RAG4C is an AI-powered tool for processing requirement documents through a multi-stage pipeline to extract observables, detect synonyms, generate ontologies, and validate architectural constraints. It leverages GraphRAG for deep semantic understanding of the source text.
+RAG4C checks natural-language requirement documents for consistency. An LLM
+(through GraphRAG) extracts the systems, observable occurrences, requirements
+and stated relations of each document; deterministic stages then align them
+across documents, normalise units, add the relations implied by units and by
+the system's composition, and check the result with Z3. A conflict is reported
+with the requirements and assumptions that cause it (a minimal unsatisfiable
+core). The approach is described in `docs/design/units-and-implicit-relations.md`.
+
+Input assumption: the documents are unambiguous (each statement has one
+reading); one of them is a system description with the system's parts.
 
 ## Pipeline Stages
 
-The pipeline consists of the following stages:
+Each stage writes its output under the output directory:
 
-1. **Text Cleaning**: Normalizes input text files, stripping BOM, and standardizing whitespace.
-2. **Vectorization (GraphRAG)**: Processes cleaned text through GraphRAG to build a semantic vector space, extracting entities and relationships.
-3. **Observable Extraction**: Identifies and extracts "observables" (system variables/states) from the GraphRAG entities.
-4. **Synonym Detection**: Clusters extracted observables using various algorithms (Agglomerative, FAISS, K-Means) to identify semantically equivalent terms.
-5. **Ontology Generation**: Maps synonym clusters to a unified ontology, providing a canonical representation for each term.
-6. **Consistency & Equivalence (SMT)**: Translates requirements into SMT-LIB format and uses Z3 to check for logical consistency and document equivalence.
-7. **Visualization**: Generates PlantUML class diagrams showing systems, their compositions, and the observables they produce or consume.
+1. **cleaning** (`01_cleaned/`): normalises the input text files.
+2. **vectorization** (`02_vector_space.json`, GraphRAG output): extracts
+   entities and relationships with the prompt in `prompts/extract_graph.txt`,
+   keeping GraphRAG's raw (unmerged) snapshot.
+3. **graph_reading** (`03_*.json`): observable occurrences, the system
+   structure, requirements and stated relations, each with its source
+   sentence; formulas are parsed and their names resolved.
+4. **units** (`04_units.json`): units, kinds of quantity and dimensions; the
+   dimension of an occurrence without a unit is inferred from the formulas.
+5. **alignment** (`05_alignment.json`): maps systems to the system
+   description and groups occurrences that denote the same quantity
+   (embeddings plus must-link and cannot-link rules).
+6. **constraints** (`06_constraints.json`): solver variables and all literals
+   in exact SI.
+7. **relations** (`07_relations.json`): stated relations plus the implied
+   ones: aggregation over identical parts, composition of extensive
+   quantities over the parts list, definitional relations of ISO 80000.
+8. **smt_check** (`08_smt/`): Z3 checks per scenario; minimal cores, the
+   source of each core label, and a witness in the units as written.
+
+Optional: **visualization** (`09_visualization/`) draws GraphRAG's merged graph
+as a PlantUML class diagram (it uses the public PlantUML server).
 
 ## Installation
 
@@ -60,7 +84,7 @@ contents are removed at the start of each run so artifacts cannot be mixed
 with results from an earlier run.
 
 The terminal summary, `00_pipeline_status.json`, and the consistency report
-include estimated API token costs in USD. RAG4C uses published OpenAI Standard
+(`08_smt/report.txt`) include estimated API token costs in USD. RAG4C uses published OpenAI Standard
 rates for supported models and reports a known subtotal when it cannot price
 every response. [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
 

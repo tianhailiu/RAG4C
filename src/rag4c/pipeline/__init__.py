@@ -1,7 +1,8 @@
 """
 Pipeline package exposing orchestrator and stages for the rag4c tool.
 
-All implementations are placeholders; concrete logic should be filled in by the user.
+Stages 01-02 call GraphRAG; stages 03-08 are deterministic (design note
+docs/design/units-and-implicit-relations.md).
 """
 from .runner import run_pipeline, PipelineConfig, PipelineArtifacts
 

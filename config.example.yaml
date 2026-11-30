@@ -8,7 +8,6 @@ api:
   embedding_model_name: text-embedding-3-small
 
 app:
-  owl_namespace: "https://example.com/"
   max_concurrent_requests: 25
   doc_language: en
   use_openai_vision_for_ocr: false
@@ -18,23 +17,17 @@ workflow:
   steps:
     - cleaning
     - vectorization
-    - observable
-    - synonym
-    - ontology
-    - normalization
-    - consistency
-    - visualization
+    - graph_reading   # 03: occurrences, systems, statements from the raw snapshot
+    - units           # 04: units, kinds, dimensions
+    - alignment       # 05: systems and observables (embeddings)
+    - constraints     # 06: solver variables, literals in exact SI
+    - relations       # 07: stated, aggregation, compositional, definitional
+    - smt_check       # 08: Z3 per scenario, minimal cores
   force_rerun: []
 
 graphrag:
-  use_default_prompts: false
+  use_default_prompts: false  # stages 03-08 need the RAG4C prompt
   entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION, ENUMTYPE]
-
-synonyms:
-  algorithm: agglomerative
-  distance_threshold: 0.35
-  random_state: 42
-  entity_type: observable
 
 # Alignment of systems and observables (stage 05)
 alignment:

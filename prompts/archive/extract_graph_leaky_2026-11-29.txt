@@ -1,0 +1,114 @@
+-Goal-
+Extract a knowledge graph from one section of an engineering specification (system descriptions, requirements, test specifications). The graph is used to check whether the numerical requirements of different documents can be satisfied together.
+Extract only what the text states. Never convert units, never compute or simplify values, and never add knowledge that is not in the text.
+
+-Record format-
+Entity:       ("entity"{tuple_delimiter}<name>{tuple_delimiter}<type>{tuple_delimiter}<attributes>)
+Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{tuple_delimiter}<TYPE>: <attributes>{tuple_delimiter}<strength 1-10>)
+<attributes> is a single line of key=value pairs separated by " ; ". Write every listed key, in the listed order; write none for an unknown or absent value. The key evidence is always last; its value is the exact sentence or phrase from the text that supports the record, copied verbatim. Never use line breaks inside a record.
+
+-Entity types-
+SYSTEM: a system, subsystem, component, or a physical item that is carried or handled (for example a payload).
+  keys: definition ; parts_complete ; evidence
+  parts_complete = yes only if the text states that the listed parts are all of its parts (for example "no other components"); no if the text says the list is not exhaustive ("includes", "such as"); otherwise unknown.
+OBSERVABLE: a property whose value a statement constrains, measures, or defines. It is either numerical (mass, thrust, speed, duration, count, ratio) or enumerated (mode, test, phase).
+  keys: term ; kind ; statistic ; aggregation ; over ; state ; scope ; symbol ; unit_as_written ; enum_type ; definition ; evidence
+REQUIREMENT: a numbered statement: a requirement, a stated fact, or a reported test result. Its name is its identifier exactly as written.
+  keys: modality ; when ; when_text ; then ; evidence
+RELATION: a numerical relation between observables that the text states, as a formula or in words. Its name is <statement identifier>_R<n>, or <document abbreviation>_R<n> if there is no identifier.
+  keys: expression ; symbols ; when ; when_text ; evidence
+ENUMTYPE: the set of named values of an enumerated observable.
+  keys: values ; evidence
+
+-Observable keys-
+term: the noun phrase that names the observable in the text, as written.
+kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, rotational frequency, number of revolutions, ratio, voltage, temperature, weight, enumeration.
+statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum static thrust" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
+aggregation: per_instance if the value holds for each of several identical items ("each propulsion unit"); total if the value is a sum over several items ("total thrust of all units"); otherwise none.
+over: for aggregation=total, the name of the item that is summed over; otherwise none.
+state: a condition that is part of the name, for example take-off, empty, all-up; otherwise none.
+scope: items the text explicitly includes or excludes, written +item or -item ("including payload" gives +payload); otherwise none.
+symbol: the symbol the text uses for the observable, for example T or m; otherwise none.
+unit_as_written: the unit used with this observable in the text, exactly as written (g, kgf, rpm, km/h, N·m); none if no unit is written.
+enum_type: for an enumerated observable, the name of its ENUMTYPE; otherwise none.
+
+-Requirement keys-
+modality: shall for an obligation; fact for a stated value ("has a mass of"); test for a reported test result or measurement.
+when: the applicability condition as a formula over observables, if it can be expressed that way; otherwise none.
+when_text: the applicability condition as written; none if the statement is unconditional.
+then: the constraint as a formula. Write only the constraint itself. A formula that relates observables goes into a RELATION record. A sum over several items is expressed by an observable with aggregation=total; do not write it out and do not multiply by a number of items.
+
+-Relation keys-
+expression: the formula exactly as written; for a relation stated in words, a formula over symbols that says the same.
+symbols: a comma-separated list of symbol:binding, where binding is the name of an OBSERVABLE record from this text, or a constant value with its unit in square brackets (g:9.81[m/s^2]).
+
+-Formulas-
+Operands are observable names; numbers; numbers with a unit, written value[unit] with the unit exactly as in the text (1000[g], 1.8[kgf], 9000[rpm], 15[s]); and enumeration values in UPPER_SNAKE_CASE.
+A number written without a unit stays a bare number. Counts are bare numbers: "2400 revolutions" gives 2400, and the counted thing goes into the kind of the observable.
+Operators: AND, OR, NOT, IMPLIES, IFF; <, <=, >, >=, =, !=; +, -, *, /, ^; parentheses.
+"at least" gives >=; "at most" and "shall not exceed" give <=; "less than" gives <; "between a and b" gives >= a AND <= b.
+
+-Relationship types-
+CONTAINS: whole -> part. keys: multiplicity ; identical ; evidence. multiplicity is the number of such parts, or none; identical is yes, no or unknown.
+CARRIES: carrier -> carried item. keys: evidence
+HAS_OBSERVABLE: system -> observable that is a property of this system. keys: stated ; evidence. stated=yes if the text says explicitly that the observable belongs to this system; stated=no if the text names the system but you infer from the context that the observable belongs to it. If the system is not named in this text, or you cannot tell, omit the relationship.
+COVERS: requirement -> observable that the requirement constrains. keys: evidence
+PRODUCES: system -> signal or flow it outputs. keys: evidence
+CONSUMES: system -> signal or flow it takes as input. keys: evidence
+
+-Naming rules-
+Names are in snake_case and built from the words of this text (airframe_mass, all_up_weight).
+Do not rename an observable to match terms that other documents might use, and do not merge observables that this text names differently.
+Include the system in an observable name if the text names it (propulsion_unit_mass).
+Write one OBSERVABLE record per distinct observable in this text, even if several statements mention it.
+Use requirement identifiers exactly as written; never invent identifiers.
+
+-Steps-
+1. Output all entities, then all relationships.
+2. Use {record_delimiter} between records.
+3. End with {completion_delimiter}.
+
+-Example-
+Input:
+=== Vehicle Description ===
+The cart consists of a chassis, a battery, two identical drive motors, and four identical wheels. No other parts are fitted. Loads are carried on the chassis.
+=== Drive Requirements (DRV) ===
+DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.
+DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.
+DRV-09: The total mass of both drive motors shall not exceed 7 kg.
+
+Output:
+("entity"{tuple_delimiter}cart{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Vehicle with a chassis, a battery, two drive motors and four wheels ; parts_complete=yes ; evidence=No other parts are fitted.){record_delimiter}
+("entity"{tuple_delimiter}chassis{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Frame of the cart on which loads are carried ; parts_complete=unknown ; evidence=The cart consists of a chassis){record_delimiter}
+("entity"{tuple_delimiter}battery{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Battery of the cart ; parts_complete=unknown ; evidence=a battery){record_delimiter}
+("entity"{tuple_delimiter}drive_motor{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of two identical motors that drive the cart ; parts_complete=unknown ; evidence=two identical drive motors){record_delimiter}
+("entity"{tuple_delimiter}wheel{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of four identical wheels of the cart ; parts_complete=unknown ; evidence=four identical wheels){record_delimiter}
+("entity"{tuple_delimiter}load{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Items carried on the chassis ; parts_complete=unknown ; evidence=Loads are carried on the chassis.){record_delimiter}
+("entity"{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=rated torque ; kind=torque ; statistic=rated ; aggregation=per_instance ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=N·m ; enum_type=none ; definition=Rated torque of each drive motor ; evidence=Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
+("entity"{tuple_delimiter}cart_speed{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=cart speed ; kind=speed ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=v ; unit_as_written=km/h ; enum_type=none ; definition=Speed of the cart ; evidence=the cart speed v = omega * r shall not exceed 6 km/h){record_delimiter}
+("entity"{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=wheel angular velocity ; kind=angular velocity ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=omega ; unit_as_written=none ; enum_type=none ; definition=Angular velocity of the wheel ; evidence=omega is the wheel angular velocity){record_delimiter}
+("entity"{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=total mass of both drive motors ; kind=mass ; statistic=none ; aggregation=total ; over=drive_motor ; state=none ; scope=none ; symbol=none ; unit_as_written=kg ; enum_type=none ; definition=Sum of the masses of the drive motors ; evidence=The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
+("entity"{tuple_delimiter}operating_mode{tuple_delimiter}OBSERVABLE{tuple_delimiter}term=mode ; kind=enumeration ; statistic=none ; aggregation=none ; over=none ; state=none ; scope=none ; symbol=none ; unit_as_written=none ; enum_type=operating_mode_type ; definition=Current operating mode ; evidence=In normal mode){record_delimiter}
+("entity"{tuple_delimiter}operating_mode_type{tuple_delimiter}ENUMTYPE{tuple_delimiter}values=NORMAL ; evidence=In normal mode){record_delimiter}
+("entity"{tuple_delimiter}DRV-04{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_rated_torque >= 12[N·m] ; evidence=DRV-04: Each drive motor shall provide a rated torque of at least 12 N·m.){record_delimiter}
+("entity"{tuple_delimiter}DRV-07{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=operating_mode = NORMAL ; when_text=In normal mode ; then=cart_speed <= 6[km/h] ; evidence=DRV-07: In normal mode, the cart speed v = omega * r shall not exceed 6 km/h, where omega is the wheel angular velocity and r = 0.15 m is the wheel radius.){record_delimiter}
+("entity"{tuple_delimiter}DRV-07_R1{tuple_delimiter}RELATION{tuple_delimiter}expression=v = omega * r ; symbols=v:cart_speed, omega:wheel_angular_velocity, r:0.15[m] ; when=none ; when_text=none ; evidence=v = omega * r){record_delimiter}
+("entity"{tuple_delimiter}DRV-09{tuple_delimiter}REQUIREMENT{tuple_delimiter}modality=shall ; when=none ; when_text=none ; then=drive_motor_total_mass <= 7[kg] ; evidence=DRV-09: The total mass of both drive motors shall not exceed 7 kg.){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}chassis{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=The cart consists of a chassis{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}battery{tuple_delimiter}CONTAINS: multiplicity=1 ; identical=unknown ; evidence=a battery{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}drive_motor{tuple_delimiter}CONTAINS: multiplicity=2 ; identical=yes ; evidence=two identical drive motors{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}wheel{tuple_delimiter}CONTAINS: multiplicity=4 ; identical=yes ; evidence=four identical wheels{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}chassis{tuple_delimiter}load{tuple_delimiter}CARRIES: evidence=Loads are carried on the chassis.{tuple_delimiter}8){record_delimiter}
+("relationship"{tuple_delimiter}drive_motor{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=Each drive motor shall provide a rated torque{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}cart_speed{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the cart speed{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}wheel{tuple_delimiter}wheel_angular_velocity{tuple_delimiter}HAS_OBSERVABLE: stated=yes ; evidence=the wheel angular velocity{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}cart{tuple_delimiter}operating_mode{tuple_delimiter}HAS_OBSERVABLE: stated=no ; evidence=In normal mode, the cart speed{tuple_delimiter}5){record_delimiter}
+("relationship"{tuple_delimiter}DRV-04{tuple_delimiter}drive_motor_rated_torque{tuple_delimiter}COVERS: evidence=Each drive motor shall provide a rated torque of at least 12 N·m.{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}cart_speed{tuple_delimiter}COVERS: evidence=the cart speed v = omega * r shall not exceed 6 km/h{tuple_delimiter}10){record_delimiter}
+("relationship"{tuple_delimiter}DRV-07{tuple_delimiter}operating_mode{tuple_delimiter}COVERS: evidence=In normal mode{tuple_delimiter}6){record_delimiter}
+("relationship"{tuple_delimiter}DRV-09{tuple_delimiter}drive_motor_total_mass{tuple_delimiter}COVERS: evidence=The total mass of both drive motors shall not exceed 7 kg.{tuple_delimiter}10)
+{completion_delimiter}
+
+-Real Data-
+Text: {input_text}
+Output:

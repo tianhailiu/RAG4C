@@ -15,15 +15,12 @@ from .stages.normalisation import normalise, write_normalised
 from .stages.relations import build_relations, write_relations
 from .stages.smt_check import SmtConfig, check as smt_check, write_report as write_smt_report
 from .utils.embeddings import EmbeddingCache, openai_backend
-from .stages.synonyms import detect_synonyms, build_synonyms_payload
-from .stages.observables import generate_observables
-from .stages.ontology import generate_ontology
-from .stages import smt_consistency as smtgen
-from .stages.normalized_specification import generate_normalized_specification
-from .utils.io import read_text_file, write_text_file, write_json as _write_json, read_yaml
+from .utils.io import read_text_file, write_text_file, write_json as _write_json
 from .utils.token_costs import TokenCosts, format_cost_report, write_cost_report
-import os
 import time
+
+DEFAULT_STEPS = ["cleaning", "vectorization", "graph_reading", "units", "alignment",
+                 "constraints", "relations", "smt_check"]
 
 
 def _clean_output_dir(output_dir: Path) -> None:
@@ -127,12 +124,10 @@ class PipelineConfig:
     from a YAML file in the CLI layer.
     """
 
-    owl_namespace: str = "https://example.com/"
     language: str = "en"
     use_default_prompts: bool = False
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
-    synonyms: Dict[str, Any] = field(default_factory=dict)  # synonyms settings from YAML
     alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
     normalisation: Dict[str, Any] = field(default_factory=dict)  # stage 06 settings from YAML
     smt: Dict[str, Any] = field(default_factory=dict)  # stage 08 settings from YAML
@@ -144,11 +139,8 @@ class PipelineArtifacts:
 
     cleaned_text: str
     vector_space_info: Dict[str, Any]
-    synonyms: Dict[str, Any]
-    ontology_ttl: str
-    constraints_ttl: str
-    validation_report: Dict[str, Any]
     files_processed: int = 0
+    checks: Dict[str, str] = field(default_factory=dict)  # stage 08: scenario -> sat | unsat | unknown
 
 
 def run_pipeline(
@@ -157,13 +149,15 @@ def run_pipeline(
         config: Optional[PipelineConfig] = None,
 ) -> PipelineArtifacts:
     """
-    Run the full pipeline using placeholder implementations.
+    Run the pipeline: cleaning, GraphRAG extraction (raw snapshot), then the
+    deterministic stages 03-08 of the design note (graph reading, units,
+    alignment, constraints in SI, relations, SMT check).
     Starts each invocation with a clean output directory and applies the
     configured workflow stages.
     Measures and reports time spent per step and total according to workflow config.
 
     Parameters
-    - input_text_path: path to the input .txt file
+    - input_dir_path: directory with the input .txt files
     - output_dir: directory where outputs will be written
     - config: optional PipelineConfig
 
@@ -178,10 +172,7 @@ def run_pipeline(
     explicit_steps = "steps" in workflow_config
     # If steps are explicitly defined in config, default behavior is to rerun them regardless of previous success
     skip_completed = workflow_config.get("skip_completed", False if explicit_steps else True)
-    enabled_steps = workflow_config.get("steps", [
-        "cleaning", "vectorization", "observable", "synonym", "ontology",
-        "normalization", "consistency", "equivalence", "visualization"
-    ])
+    enabled_steps = workflow_config.get("steps", DEFAULT_STEPS)
     force_rerun = workflow_config.get("force_rerun", [])
 
     print(f"Pipeline configuration:")
@@ -196,10 +187,7 @@ def run_pipeline(
     # Initialize variables for all artifacts
     cleaned = None
     vector_space = None
-    synonyms = None
-    ontology_ttl = None
-    constraints_ttl = None
-    validation = None
+    summary: Dict[str, str] = {}
 
     # 1) Text cleaning for multiple input files
     cleaned_dir = output_dir / "01_cleaned"
@@ -443,224 +431,7 @@ def run_pipeline(
             _update_pipeline_status(output_dir, "08_smt", False, f"SMT check failed: {e}")
             raise
 
-    # 3) Observable extraction
-    if "observable" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "03_observable")
-        should_run = not skip_completed or not stage_completed or "observable" in force_rerun
-
-        if should_run:
-            print("Running: Observable extraction...")
-            t0 = time.perf_counter()
-            try:
-                observables = generate_observables(vector_space, entity_type="observable")
-                _write_json(output_dir / "03_observables.json", observables)
-                timings["03_observable"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "03_observable", True, "Observables extracted", {"duration_sec": round(timings["03_observable"], 3), "output": str(output_dir / "03_observables.json")})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "03_observable", False, f"Stage 03 failed: {e}")
-                raise
-        else:
-            print("Skipping: Observable extraction (already completed)")
-    else:
-        print("Skipping: Observable extraction (disabled in workflow)")
-
-    # 4) Synonym clustering to build ontology names
-    synonyms = None
-    observables_cached = _load_previous_output(output_dir, "03_observables.json")
-    if "synonym" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "04_synonym")
-        should_run = not skip_completed or not stage_completed or "synonym" in force_rerun
-
-        if should_run:
-            print("Running: Synonym clustering...")
-            t0 = time.perf_counter()
-            try:
-                # Propagate embedding API settings from config to environment if not already set
-                try:
-                    api_cfg = cfg.api or {}
-                    # Prefer specific EMBEDDING_*; also set OPENAI_* for OpenAI-compatible clients
-                    emb_key = api_cfg.get("embedding_model_api_key") or api_cfg.get("chat_model_api_key")
-                    emb_base = api_cfg.get("embedding_model_api_base") or api_cfg.get("chat_model_api_base")
-                    emb_name = api_cfg.get("embedding_model_name")
-                    if emb_key and not os.getenv("EMBEDDING_MODEL_API_KEY"):
-                        os.environ["EMBEDDING_MODEL_API_KEY"] = str(emb_key)
-                    if emb_base and not os.getenv("EMBEDDING_MODEL_API_BASE"):
-                        os.environ["EMBEDDING_MODEL_API_BASE"] = str(emb_base)
-                    if emb_name and not os.getenv("EMBEDDING_MODEL_NAME"):
-                        os.environ["EMBEDDING_MODEL_NAME"] = str(emb_name)
-                    # OpenAI-compatible fallbacks
-                    if emb_key and not os.getenv("OPENAI_API_KEY"):
-                        os.environ["OPENAI_API_KEY"] = str(emb_key)
-                    if emb_base and not os.getenv("OPENAI_BASE_URL"):
-                        os.environ["OPENAI_BASE_URL"] = str(emb_base)
-                except Exception:
-                    pass
-
-                if observables_cached is None:
-                    observables_cached = generate_observables(vector_space, entity_type="observable")
-                # Read synonyms configuration from YAML (top-level 'synonyms' or app.synonyms)
-                syn_cfg = cfg.synonyms or {}
-                algorithm = syn_cfg.get("algorithm", "agglomerative")
-                n_clusters = syn_cfg.get("n_clusters")
-                distance_threshold = syn_cfg.get("distance_threshold", 1)
-                random_state = syn_cfg.get("random_state", 42)
-                print(f"Synonyms settings: algorithm={algorithm}, n_clusters={n_clusters}, distance_threshold={distance_threshold}, random_state={random_state}")
-                synonyms = build_synonyms_payload(
-                    vector_space,
-                    observables_cached or [],
-                    context_text=cleaned,
-                    entity_type=syn_cfg.get("entity_type", "observable"),
-                    algorithm=algorithm,
-                    n_clusters=n_clusters,
-                    distance_threshold=distance_threshold,
-                    random_state=random_state,
-                    token_costs=token_costs,
-                )
-                # Save synonym clusters to 04_synonyms.json
-                _write_json(output_dir / "04_synonyms.json", synonyms)
-
-                # Also extract and save GraphRAG's default clusters
-                try:
-                    from rag4c.pipeline.stages.synonyms import extract_graphrag_clusters_from_csv
-                    print(f"run_pipeline: extracting GraphRAG default clusters...")
-                    graphrag_clusters = extract_graphrag_clusters_from_csv(
-                        vector_space,
-                        entity_type=None,
-                    )
-                    _write_json(output_dir / "04_synonyms_graphrag.json", graphrag_clusters)
-                    print(f"run_pipeline: saved GraphRAG clusters to 04_synonyms_graphrag.json")
-                except Exception as e:
-                    print(f"run_pipeline: failed to extract GraphRAG clusters: %s", e)
-                timings["04_synonym"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "04_synonym", True, "Synonym clustering completed", {"duration_sec": round(timings["04_synonym"], 3), "output": str(output_dir / "04_synonyms.json")})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "04_synonym", False, f"Stage 04 failed: {e}")
-                raise
-        else:
-            print("Skipping: Synonym clustering (already completed)")
-            synonyms = _load_previous_output(output_dir, "04_synonyms.json")
-            if synonyms is None:
-                raise RuntimeError("Cannot proceed: No 04_synonyms.json data available and synonym step is disabled/completed")
-    else:
-        print("Skipping: Synonym clustering (disabled in workflow)")
-        synonyms = _load_previous_output(output_dir, "04_synonyms.json")
-
-    # 5) Ontology generation
-    if "ontology" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "05_ontology")
-        should_run = not skip_completed or not stage_completed or "ontology" in force_rerun
-
-        if should_run:
-            print("Running: Ontology generation...")
-            t0 = time.perf_counter()
-            try:
-                ontology_map = generate_ontology(synonyms or [], namespace=cfg.owl_namespace)
-                # Save mapping as JSON
-                from .utils.io import write_json
-                write_json(output_dir / "05_ontologies.json", ontology_map)
-                timings["05_ontology"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "05_ontology", True, "Ontology mapping generation completed", {"duration_sec": round(timings["05_ontology"], 3), "output": str(output_dir / "05_ontologies.json")})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "05_ontology", False, f"Ontology generation failed: {e}")
-                raise
-        else:
-            print("Skipping: Ontology generation (already completed)")
-            ontology_map = _load_previous_output(output_dir, "05_ontologies.json")
-            if ontology_map is None:
-                raise RuntimeError(
-                    "Cannot proceed: No ontology data available and ontology generation is disabled/completed")
-    else:
-        print("Skipping: Ontology generation (disabled in workflow)")
-        ontology_map = _load_previous_output(output_dir, "05_ontologies.json")
-
-    # 6) Normalized natural-language specification
-    if "normalization" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "06_normalized_specification")
-        should_run = not skip_completed or not stage_completed or "normalization" in force_rerun
-
-        if should_run:
-            print("Running: Normalized natural-language specification...")
-            t0 = time.perf_counter()
-            try:
-                normalized_path = output_dir / "06_normalized_specification.txt"
-                count = generate_normalized_specification(
-                    vector_space_json=str(output_dir / "02_vector_space.json"),
-                    ontology=ontology_map or {},
-                    output_path=normalized_path,
-                )
-                timings["06_normalized_specification"] = time.perf_counter() - t0
-                _update_pipeline_status(
-                    output_dir,
-                    "06_normalized_specification",
-                    True,
-                    f"Normalized specification generated for {count} requirements",
-                    {"requirements": count, "output": str(normalized_path),
-                     "duration_sec": round(timings["06_normalized_specification"], 3)},
-                )
-            except Exception as e:
-                _update_pipeline_status(output_dir, "06_normalized_specification", False,
-                                        f"Normalized specification generation failed: {e}")
-                raise
-        else:
-            print("Skipping: Normalized natural-language specification (already completed)")
-    else:
-        print("Skipping: Normalized natural-language specification (disabled in workflow)")
-
-    # 7) Consistency checking (SMT generator & Z3)
-    if "consistency" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "07_consistency")
-        should_run = not skip_completed or not stage_completed or "consistency" in force_rerun
-
-        if should_run:
-            print("Running: Consistency checking (SMT generation + Z3 solving)...")
-            t0 = time.perf_counter()
-            try:
-                # smt_consistency.run will read output/02_vector_space.json by default and write outputs under output/
-                out_path, n = smtgen.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                          output_path=str(output_dir / "07_requirements_bnf.json"),
-                                          output_root=str(output_dir))
-                timings["07_consistency"] = time.perf_counter() - t0
-                bnf_json = str(output_dir / "07_consistency" / "07_requirements_bnf.json")
-                bnf_txt = str(output_dir / "07_consistency" / "07_requirements_bnf.txt")
-                smt2_p = str(output_dir / "07_consistency" / "07_consistency.smt2")
-                report_p = str(output_dir / "07_consistency" / "report.txt")
-                _update_pipeline_status(output_dir, "07_consistency", True,
-                                        f"Consistency check completed: {n} requirements processed",
-                                        {"requirements": n, "bnf_path": bnf_json, "bnf_txt": bnf_txt, "smt2": smt2_p, "report": report_p, "duration_sec": round(timings["07_consistency"], 3)})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "07_consistency", False, f"Consistency checking failed: {e}")
-                raise
-        else:
-            print("Skipping: Consistency checking (already completed)")
-    else:
-        print("Skipping: Consistency checking (disabled in workflow)")
-
-    # 8) Document-wise negation checks
-    if "equivalence" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "08_equivalence")
-        should_run = not skip_completed or not stage_completed or "equivalence" in force_rerun
-        if should_run:
-            print("Running: Document-wise negation checks (SMT + Z3)...")
-            t0 = time.perf_counter()
-            try:
-                from .stages import smt_equivalence as smtneg
-                out_dir, k = smtneg.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                        bnf_path=str(output_dir / "07_consistency" / "07_requirements_bnf.json"),
-                                        out_dir=str(output_dir / "08_equivalence"),
-                                        ontology_path=str(output_dir / "05_ontologies.json"))
-                timings["08_equivalence"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "08_equivalence", True,
-                                        f"Doc-negation checks completed for {k} documents",
-                                        {"documents": k, "out_dir": out_dir, "duration_sec": round(timings["08_equivalence"], 3)})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "08_equivalence", False, f"Doc-negation stage failed: {e}")
-                raise
-        else:
-            print("Skipping: Document-wise negation checks (already completed)")
-    else:
-        print("Skipping: Document-wise negation checks (disabled in workflow)")
-
-    # 9) Class diagram visualization (PlantUML)
+    # 9) Class diagram of GraphRAG's merged graph (PlantUML, optional)
     if "visualization" in enabled_steps:
         stage_completed = _is_stage_completed(output_dir, "09_visualization")
         should_run = not skip_completed or not stage_completed or "visualization" in force_rerun
@@ -688,12 +459,12 @@ def run_pipeline(
     timings["total"] = total_time
     # Persist timing report alongside pipeline status
     try:
-        write_json(output_dir / "00_timings.json", {k: round(v, 3) for k, v in timings.items()})
+        _write_json(output_dir / "00_timings.json", {k: round(v, 3) for k, v in timings.items()})
     except Exception:
         pass
     cost_summary = token_costs.summary()
     cost_report = format_cost_report(cost_summary)
-    write_cost_report(output_dir / "07_consistency" / "report.txt", cost_report)
+    write_cost_report(output_dir / "08_smt" / "report.txt", cost_report)  # appended if the report exists
 
     _update_pipeline_status(output_dir, "99_summary", True, "Pipeline finished",
                             {"timings_sec": {k: round(v, 3) for k, v in timings.items()},
@@ -708,9 +479,6 @@ def run_pipeline(
     return PipelineArtifacts(
         cleaned_text=cleaned or "",
         vector_space_info=vector_space or {},
-        synonyms=synonyms or {},
-        ontology_ttl=ontology_ttl or "",
-        constraints_ttl=constraints_ttl or "",
-        validation_report=validation or {},
         files_processed=files_processed,
+        checks=summary,
     )

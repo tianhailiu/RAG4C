@@ -840,12 +840,24 @@ all rows below behave as expected; the extra row "payload 1.0 kg" was added.
 | 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
 | 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
 | 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
-| 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old synonym stages are still in place until stage 08 replaces the pipeline end) |
+| 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old stages were removed on 2026-11-30, see below) |
 | 5 | Relations; homogeneity check | `stages/normalisation.py`, `stages/relations.py`, `data/definitional_relations.yaml` (extensive kinds in `quantity_kinds.yaml`) | table 7.2 (**done** 2026-11-30, with phase-3 conversion; homogeneity is checked by stage 04's equation log) |
 | 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_check.py` | §7.3 and §7.4 pass offline (**done** 2026-11-30; the "all files concatenated" row needs an LLM run) |
 | 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |
 | 8 | Optional 03r resolution | `stages/resolution.py` | unresolved owners and symbols drop on harder inputs |
 | 9 | Ablation switches | `runner.py`, `config.example.yaml` | each row of §7.4 reproducible by config |
+| 10 | Remove the old pipeline end | `runner.py`, configs, README | default steps are stages 01–08 (**done** 2026-11-30) |
+
+Phase 10 (2026-11-30): the stages observable, synonym, ontology,
+normalization (natural-language rewriting), consistency and equivalence are
+removed (`stages/observables.py`, `synonyms.py`, `ontology.py`,
+`normalized_specification.py`, `smt_consistency.py`, `smt_equivalence.py`,
+the `synonyms` config section, `scripts/loadObservablesFromJson.py`). They are
+in git history (commit 24212da and earlier) for the comparison with the
+earlier paper. The default steps are cleaning, vectorization, graph_reading,
+units, alignment, constraints, relations, smt_check; visualization (PlantUML
+diagram of GraphRAG's merged graph) stays as an optional step. The API cost
+report is appended to `08_smt/report.txt`.
 
 Phases 0–6 need no API calls. Phase 7 is where the main empirical risk lies,
 so the GraphRAG part of it comes **first** (order revised 2026-11-29):

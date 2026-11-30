@@ -1,0 +1,34 @@
+# Words that are not benchmark-specific, used by scripts/check_prompt_leak.py
+# in addition to spaCy's English stop words. An n-gram made only of stop words
+# is not reported. Add a word only if it is generic: plain technical English,
+# a quantity name of ISO 80000, or a unit symbol. Never add a word because a
+# check failed on it without that justification; the report lists which stop
+# words suppressed a hit.
+
+# --- requirement and specification English
+shall must exceed exceeds least most
+requirement requirements specification specifications statement statements
+document documents description descriptions text section
+test tests condition conditions applicability
+
+# --- generic technical English (composition, quantities)
+system systems subsystem subsystems component components part parts item items
+consists consist contains contain includes include including included excluded
+carried carry carries handled identical total combined maximum minimum max min
+mean nominal rated peak value values number numbers unit units kind type types
+property properties quantity quantities state mode phase operating normal
+measured measures measurement defines definition rate count
+
+# --- ISO 80000 quantity names (parts 3-6, 9) and common words for them
+mass force length distance width height radius area volume time duration
+speed velocity acceleration frequency rotational angular angle revolution
+revolutions pressure energy power work torque temperature charge current
+voltage resistance capacity density flow ratio efficiency
+
+# --- unit symbols and names (SI, SI-accepted, common engineering units)
+m s g kg n j w v a h min km mm cm bar pa kpa hz rpm c k percent
+mah kwh wh newton newtons kilogram kilograms gram grams metre metres meter
+meters second seconds hour hours minute minutes
+
+# --- single letters: formula symbols (m, t, v, r, ...)
+a b c d e f g h i j k l m n o p q r s t u v w x y z

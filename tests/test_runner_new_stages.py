@@ -1,4 +1,4 @@
-"""The runner calls graph reading after GraphRAG (GraphRAG replaced by a fixture)."""
+"""The runner runs stages 03-08 after GraphRAG (GraphRAG replaced by a fixture)."""
 
 import json
 from pathlib import Path
@@ -14,13 +14,13 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
                 "artifacts": {}}
 
     monkeypatch.setattr(runner, "build_vector_space", fake_build_vector_space)
+    # No workflow.steps: the default steps are the new chain.
     cfg = runner.PipelineConfig(
-        workflow={"steps": ["cleaning", "vectorization", "graph_reading", "units", "alignment", "constraints", "relations", "smt_check"]},
         api={"embedding_model_name": "text-embedding-3-small"},
         alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(FIXTURES / "embeddings.json")},
     )
     out = tmp_path / "out"
-    runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
+    artifacts = runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
 
     for name in ("03_structure.json", "03_occurrences.json", "03_statements.json", "04_units.json",
                  "05_alignment.json", "06_constraints.json", "07_relations.json",
@@ -42,3 +42,6 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
         "DEF-rot-TST-01", "DEF-mean-PRS-03-TST-01"]
     assert status["stages"]["08_smt"]["checks"] == {
         "all": "sat", "payload_on_board": "unsat", "endurance_test_at_full_throttle": "unsat"}
+    assert artifacts.checks == status["stages"]["08_smt"]["checks"]
+    assert set(status["stages"]) == {"01_cleaning", "02_vector_space", "03_graph_reading", "04_units",
+                                     "05_alignment", "06_constraints", "07_relations", "08_smt", "99_summary"}

@@ -328,8 +328,6 @@ def build_vector_space(
 
     # Use entity types from config if available, otherwise use defaults
     gr_cfg = (root_cfg or {}).get("graphrag", {})
-    synonym_cfg = (root_cfg or {}).get("synonyms", {})
-    
     entity_types = gr_cfg.get("entity_types")
     if not isinstance(entity_types, list):
         if entity_types and isinstance(entity_types, str):
@@ -338,23 +336,6 @@ def build_vector_space(
             # default RAG4C types, as listed in prompts/extract_graph.txt
             entity_types = ["SYSTEM", "OBSERVABLE", "REQUIREMENT", "RELATION", "ENUMTYPE"]
 
-    # When using default prompts, we must ensure synonyms.entity_type is included 
-    # so GraphRAG extracts it for the downstream synonym stage.
-    # When using RAG4C prompts (use_default_prompts=False), they are hardcoded in the prompt file,
-    # and we only override entity_types in settings.yaml if explicitly provided in config.
-    if use_default_prompts:
-        entity_type_from_syn = synonym_cfg.get("entity_type")
-        if entity_type_from_syn and isinstance(entity_type_from_syn, str):
-            # Ensure it's in the list, respecting user's casing if it matches case-insensitively
-            found = False
-            for i, et in enumerate(entity_types):
-                if et.lower() == entity_type_from_syn.lower():
-                    entity_types[i] = entity_type_from_syn
-                    found = True
-                    break
-            if not found:
-                entity_types.append(entity_type_from_syn)
-    
     settings["extract_graph"]["entity_types"] = entity_types
     # Keep the per-text-unit records before GraphRAG merges entities by
     # (title, type) and summarises their descriptions. Graph reading uses

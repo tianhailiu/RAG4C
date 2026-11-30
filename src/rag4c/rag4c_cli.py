@@ -31,7 +31,7 @@ def _expand_environment_variables(value):
               help="Console log level for pipeline run (or set RAG4C_LOG_LEVEL env var).")
 def main(log_level: str):
     """
-    GraphRAG-driven AI Ontology and Constraints Generation Tool.
+    Consistency checking of natural-language requirement documents (GraphRAG + Z3).
     """
     # Configure root logging to print to stdout once
     if not logging.getLogger().handlers:
@@ -64,6 +64,8 @@ def run(input_path: Path, output_dir: Path, config_path: Optional[Path], use_def
     click.echo("Pipeline completed.")
     click.echo(f"Processed {artifacts.files_processed} files")
     click.echo(f"Total cleaned text length: {len(artifacts.cleaned_text)} chars")
+    if artifacts.checks:
+        click.echo("Consistency: " + ", ".join(f"{k}: {v}" for k, v in artifacts.checks.items()))
     click.echo(f"Outputs written under: {output_dir}")
 
 
@@ -90,17 +92,14 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
     api_cfg = (yml or {}).get("api", {})
     workflow_cfg = (yml or {}).get("workflow", {})
     gr_cfg = (yml or {}).get("graphrag", {})
-    synonyms_cfg = (yml or {}).get("synonyms", {}) or (app_cfg.get("synonyms", {}) if isinstance(app_cfg, dict) else {})
     
     use_default_prompts = gr_cfg.get("use_default_prompts", app_cfg.get("use_default_graphrag_prompts", False))
 
     return PipelineConfig(
-        owl_namespace=app_cfg.get("owl_namespace", "https://example.com/"),
         language=app_cfg.get("doc_language", "en"),
         use_default_prompts=use_default_prompts,
         api=api_cfg,
         workflow=workflow_cfg,
-        synonyms=synonyms_cfg,
         alignment=(yml or {}).get("alignment", {}) or {},
         normalisation=(yml or {}).get("normalisation", {}) or {},
         smt=(yml or {}).get("smt", {}) or {},

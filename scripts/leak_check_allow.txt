@@ -1,0 +1,3 @@
+# Hits of scripts/check_prompt_leak.py that were reviewed and accepted.
+# One per line: <n-gram or number with unit>  # <reason it is generic>
+# A line without a reason is an error.
