@@ -1096,6 +1096,25 @@ total = 4 · actuator force); no false positives; all decoys passed. These
 numbers come after looking at the frozen results and must be reported as
 such; fresh extraction runs on the fixed code are the next check.
 
+**Fresh runs at commit `bbf524d`** (three new extraction runs per benchmark,
+`out/fresh_<name>/run1..3`, $1.07):
+
+| benchmark | in-scope conflicts | stretch conflict | false positives / decoys |
+|---|---|---|---|
+| drone_x4 | C1 3/3, C2 3/3 | – | none / passed |
+| automotive_ev_battery | C1 3/3, C2 3/3 | C3 3/3 | none / passed |
+| medical_hospital_bed | C1 3/3, C3 3/3 | C2 3/3 | none / passed |
+
+All cores as listed in the ground truth; aggregations 72 · cell energy and
+4 · actuator force in every run; no relation issues. Remaining noise in the
+reports: systems that only glossary definitions mention (castor, nut,
+charging station) are reported as unmapped, enumerations in glossaries as
+not used, and the glossary term *travel* also matches the occurrences
+*upwards travel duration* by phrase containment, so a glossary–document
+conflict is reported where the cannot-link rules correctly keep them apart.
+Candidate fix: match a glossary term only at the head of an occurrence's
+term (at its end, or before "of …").
+
 ## 8. Implementation plan
 
 | Phase | Work | Modules (proposed) | Done when |
