@@ -1115,6 +1115,39 @@ conflict is reported where the cannot-link rules correctly keep them apart.
 Candidate fix: match a glossary term only at the head of an occurrence's
 term (at its end, or before "of …").
 
+**Correction (2026-11-30): medical C2 was not genuinely found.** A closer look
+at the fresh medical runs showed two wrong merges in all three runs: the
+generic glossary term *Travel* matched *upwards travel*, *downwards travel*
+and both *travel durations* by phrase containment, which merged the two
+travels and the two durations (confidence high, no label); and the
+embeddings merged *lifting speed* with *lowering speed* (ALIAS), although
+they match different glossary entries. Stage 07 also instantiated the speed
+relation of each test for *every* speed observable of the platform, so the
+lifting test asserted a mean lowering speed of 18 mm/s too (and two
+assertions shared the label `DEF-speed-TST-01`). The verdict and the
+statement ids of C2 matched only because both limits are 15 mm/s; with a
+lower lowering limit the core would have cited ACT-03. Fixes, under the
+assumption that the glossary is good enough (§10.1):
+
+- G1, glossary matching is exact: an occurrence matches a term if its term
+  or name equals it after removing system names and a trailing
+  "of/for …" phrase (and an abbreviation in parentheses); a more specific
+  term ("upwards travel", "travel duration") does not match a general entry.
+- G2, CL-G: occurrences that match different glossary terms are never
+  merged (lifting speed ≠ lowering speed).
+- Definitional relations are not guessed: if the owner of the measured
+  amount has several observables of the rate kind, the relation is not
+  instantiated and the ambiguity is reported. Relation labels are unique
+  (a repeated label is renamed and reported).
+
+Rerun offline on the fresh runs (`out/fresh_<name>_g`): drone C1, C2 3/3;
+automotive C1, C2, C3 3/3; medical C1, C3 3/3 and the stretch C2 **0/3**,
+reported as "several speed observables of the mattress platform; the rate
+that TST-01 measures is not determined"; no false positives, all decoys
+passed. Upwards and downwards travel (and their durations) are still merged
+by the embeddings with confidence high: harmless here, since each test is
+its own scenario, but silent (§10.2).
+
 ## 8. Implementation plan
 
 | Phase | Work | Modules (proposed) | Done when |
@@ -1309,6 +1342,12 @@ the "all-up weight" example of §3.1 is stale. The prompt's example is a kiln
   synthetic benchmarks should avoid such statements, or include a few as known
   limitations.
 - **Affine quantities.** Differences of temperatures in °C are not supported.
+- **Qualifiers of direction or phase** ("upwards" / "downwards" travel, the
+  lifting / lowering test) are not distinguished unless the glossary names
+  the quantities separately: two such occurrences with the same owner, kind
+  and statistic may be merged by the embeddings (with confidence high, so
+  without a label in cores), and a test cannot be tied to one of several rate
+  observables of the same system (medical stretch conflict C2).
 - **Charge is not always additive.** `quantity_kinds.yaml` marks electric
   charge as extensive, which holds for cells in parallel but not in series
   (series cells share the charge, their energies add). The benchmarks use

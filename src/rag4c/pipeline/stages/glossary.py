@@ -6,14 +6,20 @@ system, so they are taken out of the document reading before stage 04
 (``alignment.glossaries`` names the files):
 
 - An OBSERVABLE record of a glossary is a *term*. It never becomes a solver
-  variable. A document occurrence matches a term if the term appears as a
-  phrase in the occurrence's term or name (lower case, hyphens and
-  underscores as spaces, plurals reduced to the singular; no fuzzy match);
-  the longest such term wins, and a tie is reported, not resolved.
-  Occurrences that match the same term are merged in stage 05 (must-link
-  ``ML-G``, still subject to the cannot-link rules), and their equality is the
-  named assertion ``GLOSS-<term>-...`` in the SMT problem, so a core shows
-  which glossary entry it uses.
+  variable. A document occurrence matches a term if its term or name *equals*
+  the glossary term (lower case, hyphens and underscores as spaces, plurals
+  reduced to the singular, an abbreviation in parentheses removed), after
+  removing names of systems ("drone", "battery pack") and a trailing
+  "of ..."/"for ..." phrase ("take-off mass of the drone" matches "take-off
+  mass"). A more specific term does not match a general entry ("upwards
+  travel" is not "travel", "travel duration" is not "travel"). The longest
+  matching term wins; a tie is reported, not resolved. The glossary is
+  assumed to be good enough (design note §10.1): occurrences that match the
+  same term are merged in stage 05 (must-link ``ML-G``, still subject to the
+  cannot-link rules), occurrences that match different terms are never
+  merged (``CL-G``), and the equality of a merge is the named assertion
+  ``GLOSS-<term>-...`` in the SMT problem, so a core shows which glossary
+  entry it uses.
 - The kind of a term is used in stage 04 only when a matching occurrence's
   own kind text is not in the kind table.
 - A RELATION record of a glossary (a definition written as a formula) is kept
@@ -31,6 +37,7 @@ system, so they are taken out of the document reading before stage 04
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -44,8 +51,30 @@ def normalise_phrase(text: Optional[str]) -> str:
     return phrase(text)
 
 
-def _contains_phrase(text: str, phrase: str) -> bool:
-    return bool(phrase) and f" {phrase} " in f" {text} "
+def _without_parentheses(text: Optional[str]) -> str:
+    return re.sub(r"\([^)]*\)", " ", str(text or ""))
+
+
+def _remove(text: str, part: str) -> str:
+    return " ".join(f" {text} ".replace(f" {part} ", " ").split())
+
+
+def term_forms(text: Optional[str], system_names: Sequence[str]) -> List[str]:
+    """The phrase of an occurrence's term or name, and its forms without a
+    trailing "of/for ..." phrase and without names of systems."""
+    t = phrase(_without_parentheses(text))
+    words = t.split()
+    forms = {t}
+    for i, w in enumerate(words):
+        if w in ("of", "for") and i > 0:
+            forms.add(" ".join(words[:i]))
+    for f in list(forms):
+        g = f
+        for name in sorted(system_names, key=lambda n: -len(n.split())):
+            g = _remove(g, name)
+        forms.add(g)
+    forms = {" ".join(w for w in f.split() if w not in ("the", "a", "an")) for f in forms}
+    return sorted(f for f in forms if f)
 
 
 @dataclass
@@ -102,19 +131,19 @@ def separate_glossary(reading: GraphReading, files: Sequence[str]) -> Tuple[Grap
         if o.get("enum_type") or str(o.get("kind") or "").lower() == "enumeration":
             issues.append(f"{o['id']}: enumerated observable in a glossary; not used")
             continue
-        phrase = normalise_phrase(o.get("term") or str(o["name"]).replace("_", " "))
-        terms[str(o["id"])] = {**o, "phrase": phrase, "label": phrase.replace(" ", "_")}
+        p_ = phrase(_without_parentheses(o.get("term") or str(o["name"]).replace("_", " ")))
+        terms[str(o["id"])] = {**o, "phrase": p_, "label": p_.replace(" ", "_")}
     for kind, records in (("requirement", reading.requirements), ("enumeration type", reading.enum_types)):
         for r in records:
             if is_gls(r):
                 issues.append(f"{r['id']}: {kind} in a glossary; not used")
 
     docs = [o for o in reading.occurrences if not is_gls(o)]
+    system_names = sorted({phrase(str(s["name"])) for s in reading.systems})
     matches: Dict[str, str] = {}
     for o in docs:
-        texts = {normalise_phrase(o.get("term")), normalise_phrase(str(o["name"]))}
-        found = [(len(t["phrase"].split()), tid) for tid, t in terms.items()
-                 if any(_contains_phrase(x, str(t["phrase"])) for x in texts)]
+        forms = set(term_forms(o.get("term"), system_names)) | set(term_forms(str(o["name"]), system_names))
+        found = [(len(t["phrase"].split()), tid) for tid, t in terms.items() if t["phrase"] in forms]
         if not found:
             continue
         longest = max(n for n, _ in found)

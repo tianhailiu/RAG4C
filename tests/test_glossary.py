@@ -82,19 +82,32 @@ def test_glossary_records_leave_the_document_reading():
     assert gls.unused() == ["gls:greenhouse_air_volume", "gls:heater_rated_power"]
 
 
-def test_longest_term_wins_and_a_tie_is_reported():
-    extra = [*_owned("gls.txt", "heater", "heater_power", term="Power", kind="power", unit="none"),
-             *_owned("gls.txt", "heater", "heater_power_2", term="power demand", kind="power", unit="none"),
-             *_owned("gls.txt", "heater", "heater_demand", term="heat demand peak", kind="power", unit="none")]
-    c = [_sys("c.txt", "heater"), *_owned("c.txt", "heater", "heater_rated_power", term="rated power", kind="power")]
-    d = [*_owned("d.txt", "heater", "x", term="power demand heat demand peak", kind="power")]
-    _, gls = separate_glossary(build_graph_reading(SD + GLS + extra + c + d), ["gls.txt"])
-    assert gls.matches["c:heater_rated_power"] == "gls:heater_rated_power"  # not "Power"
-    assert gls.matches["d:x"] == "gls:heater_demand"  # three words beat two
-    _, gls = separate_glossary(build_graph_reading(
-        SD + GLS + extra + [*_owned("e.txt", "heater", "y", term="power demand or rated power", kind="power")]),
-        ["gls.txt"])
-    assert "e:y" not in gls.matches
+def test_term_forms():
+    from rag4c.pipeline.stages.glossary import term_forms
+    assert "take off mass" in term_forms("take-off mass of the drone", ["drone"])
+    assert "total maximum static thrust" in term_forms("drone_total_maximum_static_thrust", ["drone"])
+    assert "thrust to weight ratio" in term_forms("Thrust-to-weight ratio (TWR)", [])
+    assert "number of revolution" in term_forms("number of revolutions of a propeller", ["propeller"])
+
+
+def test_matching_is_exact_not_containment():
+    extra = [*_owned("gls.txt", "heater", "heater_power", term="Power", kind="power", unit="none")]
+    c = [_sys("c.txt", "heater"),
+         *_owned("c.txt", "heater", "heater_rated_power", term="rated power", kind="power"),
+         *_owned("c.txt", "heater", "heater_power", term="power of the heater", kind="power"),
+         *_owned("c.txt", "heater", "heater_power_duration", term="power duration", kind="duration")]
+    _, gls = separate_glossary(build_graph_reading(SD + GLS + extra + c), ["gls.txt"])
+    assert gls.matches["c:heater_rated_power"] == "gls:heater_rated_power"  # not the general "Power"
+    assert gls.matches["c:heater_power"] == "gls:heater_power"  # "of the heater" and the system name removed
+    assert "c:heater_power_duration" not in gls.matches  # a more specific term is not the entry
+
+
+def test_a_tie_is_reported():
+    twins = [*_owned("gls.txt", "heater", "heater_load", term="load", kind="power", unit="none"),
+             *_owned("gls.txt", "greenhouse", "greenhouse_load", term="Load", kind="power", unit="none")]
+    c = [*_owned("c.txt", "heater", "x", term="load", kind="power")]
+    _, gls = separate_glossary(build_graph_reading(SD + GLS + twins + c), ["gls.txt"])
+    assert "c:x" not in gls.matches
     assert any("several glossary terms of equal length" in i for i in gls.issues)
 
 
@@ -162,3 +175,24 @@ def test_glossary_structure_is_compared_with_the_system_description():
     assert "glossary: E:greenhouse contains 4 E:heater; the system description says 3" in al.issues
     assert any(i.startswith("glossary: gls:greenhouse contains gls:fan, but they are not both systems") for i in al.issues)
     assert any(i.startswith("system fan (gls:fan) maps to no anchor") for i in al.issues)
+
+
+def test_different_glossary_terms_are_never_merged():
+    # Same owner, kind and unit; fake embeddings that put everything at distance 0.
+    from raw_helpers import obs as _obs
+    same = EmbeddingCache(None, "fake", lambda texts: [np.ones(4, dtype=np.float32) for _ in texts])
+    gls = [_sys("gls.txt", "heater"),
+           *_owned("gls.txt", "heater", "heater_heating_power", term="Heating power", kind="power", unit="none"),
+           *_owned("gls.txt", "heater", "heater_standby_power", term="Standby power", kind="power", unit="none")]
+    docs = [_sys("c.txt", "heater"),
+            *_owned("c.txt", "heater", "heating_power", term="heating power", kind="power", unit="W"),
+            *_owned("c.txt", "heater", "standby_power", term="standby power", kind="power", unit="W")]
+    reading, g = separate_glossary(build_graph_reading(SD + gls + docs), ["gls.txt"])
+    units = analyse_units(reading, g.kind_hints())
+    al = align(reading, units, same, AlignmentConfig(system_descriptions=["sd.txt"]), glossary=g)
+    assert all(len(x["members"]) == 1 for x in al.observables)
+    (pair,) = [p for p in al.pairs if {p["a"], p["b"]} == {"c:heating_power", "c:standby_power"}]
+    assert "CL-G" in pair["cannot_link"]
+    al = align(reading, units, same, AlignmentConfig(system_descriptions=["sd.txt"], disabled_rules=("CL-G",)),
+               glossary=g)
+    assert any(len(x["members"]) == 2 for x in al.observables)  # without CL-G the embeddings merge them

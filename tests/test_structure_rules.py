@@ -167,3 +167,50 @@ def test_cycle_across_files_stops():
     other = [_sys("c.txt", "tray"), _sys("c.txt", "rack"), _contains("c.txt", "tray", "rack", 1)]
     with pytest.raises(StructureError, match="part-of cycle in the documents.*c.txt: tray has rack"):
         _run(SD + TRAY + other)
+
+
+# ---------------------------------------------------------------- definitional relations: no guessing
+
+
+def _orthogonal():
+    axes = {}
+
+    def backend(texts):
+        out = []
+        for t in texts:
+            v = np.zeros(64, dtype=np.float32)
+            v[axes.setdefault(t, len(axes))] = 1.0
+            out.append(v)
+        return out
+    return EmbeddingCache(None, "fake", backend)
+
+
+def _lift(two_speeds):
+    sd = [_sys("sd.txt", "lift", "yes"), _sys("sd.txt", "platform"), _contains("sd.txt", "lift", "platform", 1)]
+    req_ = [_sys("a.txt", "platform"),
+            *_owned("a.txt", "platform", "up_speed", term="up speed", kind="speed", unit="mm/s"),
+            req("A-1", "up_speed <= 15[mm/s]", file="a.txt")]
+    if two_speeds:
+        req_ += [*_owned("a.txt", "platform", "down_speed", term="down speed", kind="speed", unit="mm/s"),
+                 req("A-2", "down_speed <= 15[mm/s]", file="a.txt")]
+    test = [_sys("t.txt", "platform"),
+            *_owned("t.txt", "platform", "travel", term="travel", kind="length", unit="mm"),
+            *_owned("t.txt", "platform", "travel_time", term="travel time", kind="duration", unit="s"),
+            req("T-1", "travel = 360[mm] AND travel_time = 20[s]", modality="test", file="t.txt")]
+    reading = build_graph_reading(sd + req_ + test)
+    units = analyse_units(reading)
+    al = align(reading, units, _orthogonal(), AlignmentConfig(system_descriptions=["sd.txt"]))
+    norm = normalise(reading, units, al)
+    return build_relations(reading, units, al, norm)
+
+
+def test_definitional_relation_with_one_rate():
+    rels = _lift(two_speeds=False)
+    assert [r["id"] for r in rels.relations if r["type"] == "definitional"] == ["DEF-speed-T-1", "DEF-mean-A-1-T-1"]
+
+
+def test_definitional_relation_with_several_rates_is_not_guessed():
+    rels = _lift(two_speeds=True)
+    assert [r for r in rels.relations if r["type"] == "definitional"] == []
+    assert any(i.startswith("DEF-speed-T-1: several speed observables of E:platform") and "not instantiated" in i
+               for i in rels.issues)

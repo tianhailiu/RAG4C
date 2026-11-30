@@ -35,7 +35,8 @@ state) under hard constraints:
 
 - cannot-link: CL1 dimension differs, CL2 kind differs, CL3 owners differ
   (CL4 when one owner contains the other), CL5 statistic differs, CL6 total
-  vs. not total, CL7 distinct symbols of one formula;
+  vs. not total, CL7 distinct symbols of one formula, CL-G different
+  glossary terms (the glossary is assumed to be good enough);
 - must-link: ML1 the same name in overlapping text units of one file; ML-G
   the same glossary term (see :mod:`.glossary`). A must-link that a
   cannot-link forbids is not applied and is reported (for ML-G: a conflict
@@ -70,7 +71,7 @@ FAR = 1e6  # distance of a cannot-link pair (sklearn rejects inf)
 
 class StructureError(ValueError):
     """The input's part-of relation is contradictory (a cycle); the pipeline stops."""
-RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "ML1", "ML-G")
+RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "CL-G", "ML1", "ML-G")
 
 
 @dataclass
@@ -588,6 +589,9 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
     reasons: Dict[Tuple[int, int], List[str]] = {}
     for i, j in combinations(range(n), 2):
         r = _cannot_link(items[i], items[j], systems, symbol_pairs, disabled)
+        ta, tb = links.get(items[i]["id"]), links.get(items[j]["id"])
+        if ta and tb and ta != tb and "CL-G" not in disabled:
+            r = r + ["CL-G"]
         if r:
             reasons[(i, j)] = r
 

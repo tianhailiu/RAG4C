@@ -125,6 +125,12 @@ class _Builder:
                 "scope": {(s["sign"], s["item"]) for s in o["scope"]}}
 
     def add(self, rel: Dict[str, object]) -> None:
+        if any(r["id"] == rel["id"] for r in self.relations):  # labels name assertions: keep them unique
+            k = 2
+            while any(r["id"] == f"{rel['id']}-{k}" for r in self.relations):
+                k += 1
+            self.issues.append(f"relation label {rel['id']} used twice; renamed to {rel['id']}-{k}")
+            rel["id"] = f"{rel['id']}-{k}"
         rel.setdefault("guard", {"formula": None, "scenarios": []})
         rel.setdefault("requires", [])
         rel.setdefault("assumptions", [])
@@ -345,8 +351,15 @@ class _Builder:
                     if not rates or len(same) != 1:
                         continue
                     interval = same[0]
-                    for rate in rates:
-                        self._instantiate(entry, r, amount, interval, rate)
+                    if len(rates) > 1:
+                        # The statement does not say which rate it measures (lifting or
+                        # lowering speed of the same platform): no guess.
+                        self.issues.append(
+                            f"DEF-{entry['id']}-{_label(str(r['id']))}: several {entry['rate_kind']} observables "
+                            f"of {amount.owner} ({', '.join(v.name for v in rates)}); the rate that {r['id']} "
+                            "measures is not determined, relation not instantiated")
+                        continue
+                    self._instantiate(entry, r, amount, interval, rates[0])
 
     def _instantiate(self, entry, req, amount: Variable, interval: Variable, rate: Variable) -> None:
         stmt = _label(str(req["id"]))
