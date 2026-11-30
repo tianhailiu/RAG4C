@@ -82,10 +82,13 @@ value with them.
      definitional relations derived from units, without the structural
      relations (`smt.exclude_relation_types: [compositional, aggregation]`;
      offline on our runs);
-   - **LLM alone**: one prompt with all documents of a benchmark, asking per
-     condition whether the statements can hold together and which
-     requirements conflict; JSON output (scenario text, verdict, requirement
-     ids), three runs, the same chat model as our extraction;
+   - **LLM alone** (`scripts/llm_only.py`): one request with all documents
+     of a benchmark (one message per document), three runs, the same chat
+     model as our extraction, in two variants: `guided` (names units, parts
+     and physical relations, and asks for each condition separately) and
+     `plain` ("Is this specification consistent? If not, which statements
+     conflict, and under which conditions?"); JSON output scored by
+     `score_benchmark.py`;
    - **ours**: units and structure.
    Ablations of ours, offline on the same runs: without definitional
    relations, without unit conversion, without the glossary.
@@ -97,6 +100,14 @@ and units, stretch items, and a machine-checked ground truth. A stronger
 check is a benchmark written independently (by another person, or by a
 separate model session given only this specification and no access to the
 code or prompt).
+
+## Large synthesized benchmarks (planned)
+
+A size ladder: the planted conflicts of each field benchmark embedded in
+specifications of growing size (e.g. 50, 200, 1000 statements), padded with
+consistent statements that the oracle also covers, so the ground truth stays
+machine-checked. It tests whether accuracy holds as specifications grow,
+for our approach and for the LLM alone.
 
 ## Industrial benchmark (later, scalability only)
 

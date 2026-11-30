@@ -1169,7 +1169,27 @@ conflict that needs the system structure is missed. Without unit conversion
 so no scenario result means anything. Without the glossary the verdicts are
 the same on these benchmarks, because the documents use the same terms; the
 drone's conflict 1 then rests on an ALIAS (medium confidence) instead of a
-glossary entry. RAG4C itself and the LLM alone still need their own runs.
+glossary entry. RAG4C itself still needs its own runs.
+
+**LLM alone** (`scripts/llm_only.py`, the same chat model, one request per
+run with one message per document, three runs per benchmark,
+`out/llm_<name>`, `out/llmplain_<name>`):
+
+| prompt | drone | automotive | medical | stretch (auto / med) | false alarms | time, cost per run |
+|---|---|---|---|---|---|---|
+| guided (units, parts, physical relations; each condition separately) | 6/6 | 6/6 | 6/6 | 3/3 / 3/3 | none | 7–14 s, $0.006–0.012 |
+| plain ("Is this specification consistent? …") | 6/6 | 6/6 | 6/6 | 3/3 / 3/3 | none | 5–8 s, $0.004–0.006 |
+
+The explanations contain the right arithmetic (260 A, 20.16 kWh, 290.9 kg,
+18 mm/s, 75.14 N against 70.61 N) and tie the lifting test to the lifting
+speed. On benchmarks of this size (9–15 statements, about 500 words,
+unambiguous, one term per thing) a current LLM given all documents solves
+the task, faster and about 20 times cheaper than our pipeline, so these
+benchmarks do not separate the approaches; the paper must say so. What our
+approach adds here is verifiability (a solver-checked minimal core, exact SI
+arithmetic, provenance per label), not accuracy. Whether it adds accuracy
+must be tested where LLMs are known to degrade: long specifications (phase
+14, size ladder).
 
 RQ1/RQ2 on the fresh runs (`scripts/score_annotation.py` against the
 reviewed annotations; identical in all runs): drone and automotive perfect
@@ -1198,6 +1218,7 @@ their durations merged), TST-01's constraint consequently wrong, relations
 | 11 | Glossary as input document | `stages/glossary.py`, stages 04–08, `input/gls.txt` | §6.4a; GLOSS labels in cores (**done** 2026-11-30) |
 | 12 | Prompt leak check; kind words (closed list, fallback rules, table review) | `scripts/check_prompt_leak.py`, `stages/units.py`, `quantity_kinds.yaml` | leak check passes for prompt and YAML; §6.2.1 (**done** 2026-11-30) |
 | 13 | Robust owners of totals and system mapping without glossary (task steps 2, 3) | `stages/alignment.py` | open; not needed on the current input |
+| 14 | Large synthesized benchmarks (size ladder) | `scripts/` (generator), `benchmarks/` | the planted conflicts of each benchmark embedded in specifications of growing size (e.g. 50, 200, 1000 statements) padded with consistent statements; ground truth checked by the oracle; LLM alone (both prompts) and ours compared on accuracy, time and cost against size |
 
 Phase 10 (2026-11-30): the stages observable, synonym, ontology,
 normalization (natural-language rewriting), consistency and equivalence are

@@ -29,13 +29,18 @@ def _norm(text: Optional[str]) -> str:
 
 
 def score_run(gt: Dict[str, object], report: Dict[str, object]) -> Dict[str, object]:
-    by_text = {_norm(c.get("scenario_text")): c for c in report["checks"] if c.get("scenario")}
-    phi = next(c for c in report["checks"] if c.get("scenario") is None)
+    by_text = {_norm(c.get("scenario_text")): c for c in report.get("checks", []) if c.get("scenario")}
+    phi = next((c for c in report.get("checks", []) if c.get("scenario") is None), None)
 
     def check_of(scenario: Optional[str]):
         if scenario in (None, "all"):
             return phi
-        return by_text.get(_norm(gt["scenarios"][scenario]))
+        want = _norm(gt["scenarios"][scenario])
+        if want in by_text:
+            return by_text[want]
+        # A condition copied slightly shorter or longer (e.g. without "In the").
+        near = [c for t, c in by_text.items() if t and (t in want or want in t)]
+        return near[0] if len(near) == 1 else None
 
     def core_ids(check) -> List[frozenset]:
         return [frozenset(l for l in core["labels"] if _STATEMENT.match(l)) for core in check.get("cores", [])]
