@@ -1,0 +1,169 @@
+# Gold annotation of the drone benchmark for RQ1 (relations, bindings,
+# conditions) and RQ2 (grouping of occurrences, units). Draft for review.
+#
+# Independent of the pipeline's ids: quantities have gold ids (q_*), and every
+# occurrence is tied to the text by file, statement id and the phrase as
+# written. The glossary is not a source of occurrences (it defines terms).
+# Formulas are over quantity ids and use SI values.
+#
+# Conventions (reviewed 2026-11-30, apply to all benchmarks):
+# - A relation that is sound but redundant (e.g. a lower bound implied by an
+#   annotated equality) counts neither for nor against a tool; only wrong
+#   relations count as false positives.
+# - Quantities of a test belong to the item measured ("each propeller ...").
+# - The constraints of the statements (`requirements`) are scored as their own
+#   row in RQ1, next to the relations.
+# - One quantity measured in several tests (different conditions) is one
+#   quantity if its term is the same; a qualifier such as "upwards" /
+#   "downwards" makes different quantities.
+# - Parts without any observable of a kind give no expected relation for that
+#   kind (a composition over unknowns only is vacuous).
+benchmark: drone_x4
+status: reviewed 2026-11-30   # by the author
+
+# ---------------------------------------------------------------- RQ2: quantities (gold groups) and units
+
+quantities:
+  q_m_af:
+    name: airframe mass
+    owner: airframe
+    kind: mass
+    occurrences:
+      - {file: mrs.txt, statement: MRS-01, text: "The airframe mass"}
+  q_m_bat:
+    name: battery pack mass
+    owner: battery pack
+    kind: mass
+    occurrences:
+      - {file: ers.txt, statement: ERS-01, text: "The battery pack has a mass of"}
+  q_m_pu:
+    name: propulsion unit mass (per unit)
+    owner: propulsion unit
+    kind: mass
+    per_instance: true
+    occurrences:
+      - {file: prs.txt, statement: PRS-01, text: "Each propulsion unit has a mass of"}
+  q_T_pu:
+    name: maximum static thrust (per unit)
+    owner: propulsion unit
+    kind: force
+    statistic: max
+    per_instance: true
+    occurrences:
+      - {file: prs.txt, statement: PRS-02, text: "The maximum static thrust of each propulsion unit"}
+  q_n:
+    name: rotational speed (per propeller)
+    owner: propeller
+    kind: rotational frequency
+    per_instance: true
+    occurrences:
+      - {file: prs.txt, statement: PRS-03, text: "The rotational speed of each propeller"}
+  q_m_pl:
+    name: payload mass
+    owner: payload
+    kind: mass
+    occurrences:
+      - {file: sys.txt, statement: SYS-01, text: "a payload with a mass of"}
+  q_m_to:
+    name: take-off mass of the drone
+    owner: drone
+    kind: mass
+    occurrences:     # one quantity: the glossary term "take-off mass"
+      - {file: sys.txt, statement: SYS-02, text: "The take-off mass of the drone, including the payload", scope: [+payload]}
+      - {file: fcs.txt, statement: FCS-01, text: "m is the take-off mass of the drone", symbol: m}
+  q_TWR:
+    name: thrust-to-weight ratio of the drone
+    owner: drone
+    kind: ratio
+    occurrences:
+      - {file: fcs.txt, statement: FCS-01, text: "the thrust-to-weight ratio of the drone, TWR", symbol: TWR}
+  q_T:
+    name: total maximum static thrust of all propulsion units
+    owner: drone
+    kind: force
+    statistic: max
+    total_over: propulsion unit
+    occurrences:
+      - {file: fcs.txt, statement: FCS-01, text: "T is the total maximum static thrust of all propulsion units of the drone", symbol: T}
+  q_N:
+    name: number of revolutions of each propeller in the test
+    owner: propeller
+    kind: number of revolutions
+    per_instance: true
+    occurrences:
+      - {file: tst.txt, statement: TST-01, text: "each propeller completed 2400 revolutions"}
+  q_dt:
+    name: duration of the test interval
+    owner: propeller
+    kind: duration
+    occurrences:
+      - {file: tst.txt, statement: TST-01, text: "in 15 s"}
+
+# Literals as written and in coherent SI (exact).
+units:
+  - {statement: MRS-01, as_written: "1000 g", si: "1 kg"}
+  - {statement: ERS-01, as_written: "0.85 kg", si: "0.85 kg"}
+  - {statement: PRS-01, as_written: "120 g", si: "0.12 kg"}
+  - {statement: PRS-02, as_written: "1.8 kgf", si: "17.65197 N"}
+  - {statement: PRS-03, as_written: "9000 rpm", si: "150 s^-1"}
+  - {statement: SYS-01, as_written: "1.5 kg", si: "1.5 kg"}
+  - {statement: SYS-02, as_written: "4 kg", si: "4 kg"}
+  - {statement: FCS-01, as_written: "2", si: "2"}
+  - {statement: FCS-01, as_written: "9.81 m/s^2", si: "9.81 m/s^2", note: "constant g"}
+  - {statement: TST-01, as_written: "2400 revolutions", si: "2400"}
+  - {statement: TST-01, as_written: "15 s", si: "15 s"}
+
+# ---------------------------------------------------------------- RQ1: conditions, relations, bindings
+
+conditions:              # statements that hold only under a condition (all others: unconditional)
+  FCS-01: "With the payload on board"
+  TST-01: "In the endurance test at full throttle"
+
+requirements:            # the constraint of each statement, over quantity ids, SI
+  MRS-01: "q_m_af >= 1"
+  ERS-01: "q_m_bat = 0.85"
+  PRS-01: "q_m_pu = 0.12"
+  PRS-02: "q_T_pu <= 17.65197"
+  PRS-03: "q_n <= 150"
+  SYS-01: "q_m_pl = 1.5"
+  SYS-02: "q_m_to < 4"
+  FCS-01: "q_TWR >= 2"
+  TST-01: "q_N = 2400 AND q_dt = 15"
+
+relations:
+  stated:
+    - id: FCS-01_R1
+      statement: FCS-01
+      formula: "q_TWR = q_T / (q_m_to * 9.81)"
+      bindings: {TWR: q_TWR, T: q_T, m: q_m_to, g: "9.81 m/s^2"}
+      condition: none    # the formula is a definition; the condition belongs to the bound
+  compositional:
+    - whole: drone
+      kind: mass
+      quantity: q_m_to
+      formula: "q_m_to = q_m_af + q_m_bat + 4 * q_m_pu + q_m_pl"
+      op: "="            # parts list complete ("no other components")
+      loads: [+payload]  # SYS-02 "including the payload"; the payload is carried, not a component
+      evidence: [des.txt, sys.txt]
+  aggregation:
+    - total: q_T
+      part_quantity: q_T_pu
+      multiplicity: 4
+      formula: "q_T = 4 * q_T_pu"
+      evidence: [fcs.txt, des.txt]
+  definitional:
+    - statement: TST-01
+      rate: q_n
+      amount: q_N
+      interval: q_dt
+      formula: "mean(q_n) * q_dt = q_N"
+      source: "ISO 80000-3, n = dN/dt"
+    - statement: TST-01
+      bound_from: PRS-03
+      formula: "mean(q_n) <= 150"
+      note: "an unconditional maximum also bounds the mean over any interval"
+
+# Not expected (a correct tool does not produce these):
+not_expected:
+  - "a compositional relation for any non-extensive kind (force, ratio, rotational frequency)"
+  - "a definitional relation for the per-unit thrust or masses"

@@ -73,9 +73,22 @@ value with them.
    relations are compared by type). An unsat scenario without a matching core,
    or an unsat check where the ground truth says sat, is a false positive.
    A decoy is passed if no reported core contains all its statements.
-4. Report in-scope and stretch conflicts separately, and the ablations
-   (units off, relations off, glossary off) on the same runs
-   (`scripts/rerun_stages.py --set ...`, no LLM calls).
+4. Report in-scope and stretch conflicts separately.
+5. Compared approaches (RQ3), all on the same benchmarks and scored the same
+   way:
+   - **RAG4C**, the earlier pipeline (git history before the removal of the
+     old stages), run on the same inputs;
+   - **RAG4C + units**: our pipeline with unit normalisation and the
+     definitional relations derived from units, without the structural
+     relations (`smt.exclude_relation_types: [compositional, aggregation]`;
+     offline on our runs);
+   - **LLM alone**: one prompt with all documents of a benchmark, asking per
+     condition whether the statements can hold together and which
+     requirements conflict; JSON output (scenario text, verdict, requirement
+     ids), three runs, the same chat model as our extraction;
+   - **ours**: units and structure.
+   Ablations of ours, offline on the same runs: without definitional
+   relations, without unit conversion, without the glossary.
 
 Threat to validity: these benchmarks were written by Claude in the same
 working session in which the pipeline was developed, from the specification

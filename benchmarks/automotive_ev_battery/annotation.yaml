@@ -1,0 +1,186 @@
+# Gold annotation of the automotive benchmark for RQ1 (relations, bindings,
+# conditions) and RQ2 (grouping of occurrences, units). Conventions: see
+# benchmarks/drone_x4/annotation.yaml. Formulas over quantity ids, SI values.
+benchmark: automotive_ev_battery
+status: reviewed 2026-11-30   # by the author
+
+# ---------------------------------------------------------------- RQ2: quantities (gold groups) and units
+
+quantities:
+  q_m_housing:
+    name: pack housing mass
+    owner: pack housing
+    kind: mass
+    occurrences:
+      - {file: mcs.txt, statement: MCS-01, text: "The pack housing has a mass of"}
+  q_m_frame:
+    name: module frame mass (per frame)
+    owner: module frame
+    kind: mass
+    per_instance: true
+    occurrences:
+      - {file: mcs.txt, statement: MCS-02, text: "The mass of each module frame"}
+  q_m_plate:
+    name: cooling plate mass
+    owner: cooling plate
+    kind: mass
+    occurrences:
+      - {file: mcs.txt, statement: MCS-03, text: "The mass of the cooling plate"}
+  q_m_cell:
+    name: cell mass (per cell)
+    owner: cell
+    kind: mass
+    per_instance: true
+    occurrences:
+      - {file: ecs.txt, statement: ECS-01, text: "Each cell has a mass of"}
+  q_E_cell:
+    name: nominal energy of each cell
+    owner: cell
+    kind: energy
+    statistic: nominal
+    per_instance: true
+    occurrences:
+      - {file: ecs.txt, statement: ECS-02, text: "The nominal energy of each cell"}
+  q_m_bms:
+    name: battery management system mass
+    owner: battery management system
+    kind: mass
+    occurrences:     # one quantity, two statements of the same file
+      - {file: ecs.txt, statement: ECS-03, text: "The battery management system has a mass of"}
+      - {file: ecs.txt, statement: ECS-04, text: "The mass of the battery management system"}
+  q_I:
+    name: charging current of the battery pack
+    owner: battery pack
+    kind: electric current
+    occurrences:
+      - {file: ecs.txt, statement: ECS-05, text: "The charging current of the battery pack"}
+  q_m_module:
+    name: battery module mass (per module)
+    owner: battery module
+    kind: mass
+    per_instance: true
+    occurrences:
+      - {file: vis.txt, statement: VIS-01, text: "Each battery module has a mass of"}
+  q_m_coolant:
+    name: coolant mass
+    owner: coolant
+    kind: mass
+    occurrences:
+      - {file: vis.txt, statement: VIS-02, text: "The coolant has a mass of"}
+  q_m_pack:
+    name: mass of the battery pack
+    owner: battery pack
+    kind: mass
+    occurrences:
+      - {file: vis.txt, statement: VIS-03, text: "the mass of the battery pack, including the coolant", scope: [+coolant]}
+  q_E_total:
+    name: total nominal energy of all cells of the battery pack
+    owner: battery pack
+    kind: energy
+    statistic: nominal
+    total_over: cell
+    occurrences:
+      - {file: vis.txt, statement: VIS-04, text: "the total nominal energy of all cells of the battery pack"}
+  q_Q:
+    name: electric charge taken up by the battery pack in a charging test
+    owner: battery pack
+    kind: electric charge
+    occurrences:     # one quantity (glossary term "Electric charge taken up"), one value per test
+      - {file: tst.txt, statement: TST-01, text: "the battery pack took up an electric charge of 52 Ah"}
+      - {file: tst.txt, statement: TST-02, text: "the battery pack took up an electric charge of 16000 mAh"}
+  q_dt:
+    name: duration of the charging test interval
+    owner: battery pack
+    kind: duration
+    occurrences:
+      - {file: tst.txt, statement: TST-01, text: "in 12 min"}
+      - {file: tst.txt, statement: TST-02, text: "in 8 min"}
+
+units:
+  - {statement: MCS-01, as_written: "34 kg", si: "34 kg"}
+  - {statement: MCS-02, as_written: "900 g", si: "0.9 kg"}
+  - {statement: MCS-03, as_written: "4.5 kg", si: "4.5 kg"}
+  - {statement: ECS-01, as_written: "1.15 kg", si: "1.15 kg"}
+  - {statement: ECS-02, as_written: "280 Wh", si: "1008000 J"}
+  - {statement: ECS-03, as_written: "1800 g", si: "1.8 kg"}
+  - {statement: ECS-04, as_written: "2.5 kg", si: "2.5 kg"}
+  - {statement: ECS-05, as_written: "250 A", si: "250 A"}
+  - {statement: VIS-01, as_written: "14.2 kg", si: "14.2 kg"}
+  - {statement: VIS-02, as_written: "2.8 kg", si: "2.8 kg"}
+  - {statement: VIS-03, as_written: "127 kg", si: "127 kg"}
+  - {statement: VIS-04, as_written: "21 kWh", si: "75600000 J"}
+  - {statement: TST-01, as_written: "52 Ah", si: "187200 C"}
+  - {statement: TST-01, as_written: "12 min", si: "720 s"}
+  - {statement: TST-02, as_written: "16000 mAh", si: "57600 C"}
+  - {statement: TST-02, as_written: "8 min", si: "480 s"}
+
+# ---------------------------------------------------------------- RQ1: conditions, relations, bindings
+
+conditions:
+  VIS-03: "In the operating state"
+  VIS-04: "For the long-range variant"
+  TST-01: "In the fast-charging test"
+  TST-02: "In the standard charging test"
+
+requirements:
+  MCS-01: "q_m_housing = 34"
+  MCS-02: "q_m_frame <= 0.9"
+  MCS-03: "q_m_plate >= 4.5"
+  ECS-01: "q_m_cell = 1.15"
+  ECS-02: "q_E_cell <= 1008000"
+  ECS-03: "q_m_bms = 1.8"
+  ECS-04: "q_m_bms <= 2.5"
+  ECS-05: "q_I <= 250"
+  VIS-01: "q_m_module = 14.2"
+  VIS-02: "q_m_coolant = 2.8"
+  VIS-03: "q_m_pack < 127"
+  VIS-04: "q_E_total >= 75600000"
+  TST-01: "q_Q = 187200 AND q_dt = 720"
+  TST-02: "q_Q = 57600 AND q_dt = 480"
+
+relations:
+  stated: []             # no document states a formula
+  compositional:
+    - whole: battery pack
+      kind: mass
+      quantity: q_m_pack
+      formula: "q_m_pack = q_m_housing + q_m_bms + q_m_plate + 6 * q_m_module + q_m_coolant"
+      op: "="            # "The battery pack has no further components"
+      loads: [+coolant]  # VIS-03 "including the coolant"; carried in the cooling plate, not a component
+      evidence: [des.txt, vis.txt]
+    - whole: battery module
+      kind: mass
+      quantity: q_m_module
+      formula: "q_m_module = q_m_frame + 12 * q_m_cell"
+      op: "="            # "The battery module has no further components"
+      evidence: [des.txt]
+  aggregation:
+    - total: q_E_total
+      part_quantity: q_E_cell
+      multiplicity: 72   # 6 modules x 12 cells, two levels
+      formula: "q_E_total = 72 * q_E_cell"
+      evidence: [vis.txt, des.txt]
+  definitional:
+    - statement: TST-01
+      rate: q_I
+      amount: q_Q
+      interval: q_dt
+      formula: "mean(q_I) * q_dt = q_Q"
+      source: "ISO 80000-6, I = dQ/dt"
+    - statement: TST-01
+      bound_from: ECS-05
+      formula: "mean(q_I) <= 250"
+    - statement: TST-02
+      rate: q_I
+      amount: q_Q
+      interval: q_dt
+      formula: "mean(q_I) * q_dt = q_Q"
+      source: "ISO 80000-6, I = dQ/dt"
+    - statement: TST-02
+      bound_from: ECS-05
+      formula: "mean(q_I) <= 250"
+
+not_expected:
+  - "a compositional relation for electric charge (the charge of cells in series does not add up)"
+  - "a compositional relation for the nominal energy of the pack (no pack energy observable; the total over cells is an aggregation)"
+  - "a definitional relation for masses or energies"

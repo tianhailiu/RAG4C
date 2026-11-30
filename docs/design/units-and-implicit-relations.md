@@ -1342,6 +1342,14 @@ the "all-up weight" example of §3.1 is stale. The prompt's example is a kiln
   synthetic benchmarks should avoid such statements, or include a few as known
   limitations.
 - **Affine quantities.** Differences of temperatures in °C are not supported.
+- **Combinations of conditions are not checked.** Each scenario is checked on
+  its own (Φ ∧ S, §6.7): this keeps conditional requirements from being
+  satisfied vacuously and keeps the values of different tests apart, but a
+  conflict that arises only when two conditions hold together (an operating
+  state and a vehicle variant) is missed. Tests exclude each other; states
+  and variants may combine. A pairwise check would need to know which
+  conditions can co-occur (from the documents, or a rule such as "tests are
+  exclusive").
 - **Qualifiers of direction or phase** ("upwards" / "downwards" travel, the
   lifting / lowering test) are not distinguished unless the glossary names
   the quantities separately: two such occurrences with the same owner, kind

@@ -110,11 +110,55 @@ def check(bench: Path) -> List[str]:
     return errors
 
 
+_Q = re.compile(r"\bq_[A-Za-z0-9_]+")
+
+
+def check_annotation(bench: Path) -> List[str]:
+    """The gold annotation (annotation.yaml) is consistent with the input files."""
+    path = bench / "annotation.yaml"
+    if not path.exists():
+        return []
+    ann = yaml.safe_load(path.read_text(encoding="utf-8"))
+    errors: List[str] = []
+    files = {f.name: f.read_text(encoding="utf-8") for f in (bench / "input").glob("*.txt")}
+    lines = {m.group(1): line for text in files.values() for line in text.splitlines()
+             for m in [_ID.match(line)] if m}
+    quantities = ann.get("quantities") or {}
+    if set(ann.get("requirements") or {}) != set(lines):
+        errors.append(f"annotation: requirements differ from the statements: "
+                      f"{sorted(set(ann.get('requirements') or {}) ^ set(lines))}")
+    for qid, q in quantities.items():
+        for occ in q.get("occurrences") or []:
+            line = lines.get(occ["statement"], "")
+            if occ["file"] not in files or occ["statement"] not in files[occ["file"]]:
+                errors.append(f"annotation: {qid}: statement {occ['statement']} not in {occ['file']}")
+            elif occ["text"] not in line:
+                errors.append(f"annotation: {qid}: {occ['text']!r} not verbatim in {occ['statement']}")
+    for u in ann.get("units") or []:
+        if u["as_written"] not in lines.get(u["statement"], ""):
+            errors.append(f"annotation: unit {u['as_written']!r} not in {u['statement']}")
+    formulas = list((ann.get("requirements") or {}).values())
+    for kind, rels in (ann.get("relations") or {}).items():
+        for r in rels or []:
+            formulas.append(r["formula"])
+            for k in ("quantity", "total", "part_quantity", "rate", "amount", "interval"):
+                if k in r and r[k] not in quantities:
+                    errors.append(f"annotation: {kind} relation names unknown quantity {r[k]!r}")
+    for f in formulas:
+        for q in _Q.findall(f):
+            if q not in quantities:
+                errors.append(f"annotation: unknown quantity {q!r} in {f!r}")
+    for cid in ann.get("conditions") or {}:
+        if cid not in lines:
+            errors.append(f"annotation: condition of unknown statement {cid}")
+    return errors
+
+
 def main(argv: List[str]) -> int:
     benches = [Path(a) for a in argv] or sorted(p.parent for p in (ROOT / "benchmarks").glob("*/ground_truth.yaml"))
     failed = 0
     for b in benches:
-        errors = check(b)
+        errors = check(b) + check_annotation(b)
         gt = yaml.safe_load((b / "ground_truth.yaml").read_text(encoding="utf-8"))
         n_c, n_d = len(gt.get("conflicts") or []), len(gt.get("decoys") or [])
         print(f"{b.name}: {'OK' if not errors else 'FAILED'} ({gt['statements']} statements, "
