@@ -297,11 +297,32 @@ Main changes compared with the current prompt:
    draft illustrated the keys with the benchmark's own phrases and values
    ("maximum static thrust", "each propulsion unit", "including payload",
    *take-off*/*all-up* as states, `1.8[kgf]`, `9000[rpm]`, "2400
-   revolutions") and listed *weight* as a kind; found and removed on
-   2026-11-30. An ambiguous kind word is now described generally ("load",
-   "capacity"), so the treatment of *all-up weight* is a real test. The
-   prompt must contain no word or value of any benchmark; check this with a
-   grep before each evaluation.
+   revolutions") and listed *weight* as a kind; found on 2026-11-30. The
+   neutral version (Appendix A) describes an ambiguous kind word generally
+   ("load", "capacity"). The prompt must contain no word or value of any
+   benchmark; check this with a grep before each evaluation.
+
+   **Status (2026-11-30): `prompts/extract_graph.txt` is the earlier version
+   with the benchmark's examples, pending a review of the prompt; Appendix A
+   shows the neutral version.** Trial, three runs each, same code:
+
+   | prompt | conflict 1 found | conflict 2 found |
+   |---|---|---|
+   | earlier version (benchmark examples) | 3/3 | 3/3 |
+   | neutral version (Appendix A) | 0/3 | 2/3 |
+
+   Causes with the neutral version: (a) an owner edge *propulsion unit → total
+   thrust* marked stated (2 runs), so the total belongs to one propulsion unit
+   and `T = 4·T_pu` is skipped; (b) the system "selected battery pack" (2
+   runs) maps to no anchor (similarity 0.67 to *battery pack*, below the
+   untuned 0.80 threshold, next anchor 0.41), so the battery mass drops out of
+   the composition; (c) the kind word "count of revolutions" (1 run) is not
+   in the kind table, so no definitional relation. Weight was inferred as
+   mass in all runs; the take-off mass / all-up weight merge was found in all
+   runs. Candidate general fixes (not implemented): a total over X is never
+   owned by X; relative-margin system mapping on name and definition;
+   closed kind list in the prompt with an embedding fallback that leaves
+   ambiguous words to the dimension inference.
 
 #### 6.1.4 Graph reading (03, deterministic)
 
@@ -707,6 +728,24 @@ cores, by re-checking with each core requirement removed or with a MARCO-style
 enumerator. The report maps each label to its provenance: requirement text,
 relation with assumptions, alias with similarity evidence.
 
+Implementation notes (`stages/smt_check.py`, runner step `smt_check`,
+outputs `08_smt/{problem.smt2, report.json, report.txt}`):
+
+- Every assertion is `label ⇒ body` with the labels passed as assumptions;
+  cores are sets of labels. Guards: `label ⇒ (guard ⇒ body)`. A relation with
+  `requires` (bound transfer): `label ⇒ (required labels ⇒ body)`.
+- Enumerations get one extra value `OTHER__<var>` (see the stage 06/07
+  preview). Each check uses its own Z3 context.
+- Scenarios are the distinct guards of encoded statements; a guard given only
+  as text is reported as *conditional*.
+- Further cores: leave out one label of a known core at a time (up to
+  `smt.max_cores`). Alias feedback (§6.8): a core with `ALIAS-*` labels is
+  re-checked without them; the report says whether the conflict disappears.
+- Witness: each variable in SI and, where the documents gave a unit, in that
+  unit.
+- Ablation switches: `normalisation.convert_units: false` (unit-unaware),
+  `smt.exclude_relation_types`, `smt.exclude_aliases`.
+
 ### 6.8 Feedback between alignment and solving (later)
 
 - A composition relation is evidence against merging the whole with a part
@@ -776,10 +815,15 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 
 ### 7.4 Variants that must behave as stated
 
+Results (2026-11-30, `tests/test_smt_check.py`, oracle extraction: the final
+fixture run with the extracted formula, condition or completeness changed):
+all rows below behave as expected; the extra row "payload 1.0 kg" was added.
+
 | Variant | Expected |
 |---|---|
 | PRS-02 = 2.0 kgf | conflict 1 disappears (T ≤ 78.4532 N ≥ 75.1446 N; m_to ∈ [3.83, 4) satisfies SYS-02) |
 | PRS-03 "in cruise flight" | conflict 2 disappears (scenarios do not overlap) |
+| SYS-01 payload 1.0 kg | conflict 1 disappears (m_to ≥ 3.33 kg, 65.33 N ≤ 70.61 N) |
 | "No other components" removed | SD-mass becomes ≥; conflict 1 remains |
 | 1000 g ↔ 1 kg, 0.85 kg ↔ 850 g, 1.8 kgf ↔ 17.65197 N | same verdicts and cores |
 | ablation: units off | false positive on SYS-02 (1000 + 0.85 + 480 + 1.5 = 1482.35 > 4) |
@@ -792,13 +836,13 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 
 | Phase | Work | Modules (proposed) | Done when |
 |---|---|---|---|
-| 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_encoding.py` | FCS-01 and TST-01 translate completely; cores show aliases |
+| 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_check.py` | FCS-01 and TST-01 translate completely; cores show aliases (**done** 2026-11-30) |
 | 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
 | 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
 | 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
 | 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old synonym stages are still in place until stage 08 replaces the pipeline end) |
 | 5 | Relations; homogeneity check | `stages/normalisation.py`, `stages/relations.py`, `data/definitional_relations.yaml` (extensive kinds in `quantity_kinds.yaml`) | table 7.2 (**done** 2026-11-30, with phase-3 conversion; homogeneity is checked by stage 04's equation log) |
-| 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_encoding.py`, `stages/report.py` | §7.3 and §7.4 pass offline |
+| 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_check.py` | §7.3 and §7.4 pass offline (**done** 2026-11-30; the "all files concatenated" row needs an LLM run) |
 | 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |
 | 8 | Optional 03r resolution | `stages/resolution.py` | unresolved owners and symbols drop on harder inputs |
 | 9 | Ablation switches | `runner.py`, `config.example.yaml` | each row of §7.4 reproducible by config |

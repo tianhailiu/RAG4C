@@ -180,7 +180,9 @@ def _variables(reading: GraphReading, units: UnitsResult, alignment: AlignmentRe
 
 
 class _Normaliser:
-    def __init__(self, units: UnitsResult, occ_var: Dict[str, str], variables: Dict[str, Variable]):
+    def __init__(self, units: UnitsResult, occ_var: Dict[str, str], variables: Dict[str, Variable],
+                 convert_units: bool = True):
+        self.convert_units = convert_units
         self.units = units
         self.occ_var = occ_var
         self.variables = variables
@@ -192,6 +194,9 @@ class _Normaliser:
                 literals: List[Dict[str, object]], where: str) -> Expr:
         if num.unit is None:
             return num
+        if not self.convert_units:  # ablation: the number as written, unit ignored
+            literals.append({"as_written": str(num), "si": num.value, "unit_ignored": True})
+            return Num(num.value)
         u = self.unit(num.unit)
         if u.factor is None:
             issues.append(f"{where}: unit {num.unit!r} cannot be parsed; {num} is not converted")
@@ -266,9 +271,11 @@ class _Normaliser:
         return {"text": text, "formula": str(out) if ok[0] else None, "literals": literals}
 
 
-def normalise(reading: GraphReading, units: UnitsResult, alignment: AlignmentResult) -> Normalised:
+def normalise(reading: GraphReading, units: UnitsResult, alignment: AlignmentResult,
+              convert_units: bool = True) -> Normalised:
+    """``convert_units=False`` is the unit-unaware ablation: numbers are used as written."""
     variables, occ_var, aliases = _variables(reading, units, alignment)
-    n = _Normaliser(units, occ_var, variables)
+    n = _Normaliser(units, occ_var, variables, convert_units)
     issues: List[str] = []
     scenarios: Dict[str, Dict[str, object]] = {}
 

@@ -15,7 +15,7 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
 
     monkeypatch.setattr(runner, "build_vector_space", fake_build_vector_space)
     cfg = runner.PipelineConfig(
-        workflow={"steps": ["cleaning", "vectorization", "graph_reading", "units", "alignment", "constraints", "relations"]},
+        workflow={"steps": ["cleaning", "vectorization", "graph_reading", "units", "alignment", "constraints", "relations", "smt_check"]},
         api={"embedding_model_name": "text-embedding-3-small"},
         alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(FIXTURES / "embeddings.json")},
     )
@@ -23,7 +23,8 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
     runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
 
     for name in ("03_structure.json", "03_occurrences.json", "03_statements.json", "04_units.json",
-                 "05_alignment.json", "06_constraints.json", "07_relations.json"):
+                 "05_alignment.json", "06_constraints.json", "07_relations.json",
+                 "08_smt/report.txt"):
         assert (out / name).exists()
     status = json.loads((out / "00_pipeline_status.json").read_text(encoding="utf-8"))
     stage = status["stages"]["03_graph_reading"]
@@ -39,3 +40,5 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
     assert status["stages"]["07_relations"]["relations"] == [
         "FCS-01_R1", "FCS-01-agg", "SD-mass-fcs__drone_all_up_weight", "SD-mass-sys__drone_take_off_mass",
         "DEF-rot-TST-01", "DEF-mean-PRS-03-TST-01"]
+    assert status["stages"]["08_smt"]["checks"] == {
+        "all": "sat", "payload_on_board": "unsat", "endurance_test_at_full_throttle": "unsat"}

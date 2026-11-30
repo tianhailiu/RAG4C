@@ -53,3 +53,17 @@ alignment:
   embedding_text: signature
   # Embedding cache; default: 05_embeddings.json in the output directory.
   # embedding_cache: tests/fixtures/x4/embeddings.json
+
+# Stage 06: solver variables and SI normalisation
+normalisation:
+  # false = unit-unaware ablation: numbers are used as written, units ignored.
+  convert_units: true
+
+# Stage 08: SMT checking
+smt:
+  max_cores: 3          # minimal cores reported per unsatisfiable check
+  timeout_ms: 60000     # per solver call
+  # Ablations: leave out relation types (stated, aggregation, compositional,
+  # definitional) or the synonym equalities of uncertain merges.
+  exclude_relation_types: []
+  exclude_aliases: false

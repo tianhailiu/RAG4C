@@ -13,6 +13,7 @@ from .stages.units import analyse_units, write_units
 from .stages.alignment import AlignmentConfig, align, write_alignment
 from .stages.normalisation import normalise, write_normalised
 from .stages.relations import build_relations, write_relations
+from .stages.smt_check import SmtConfig, check as smt_check, write_report as write_smt_report
 from .utils.embeddings import EmbeddingCache, openai_backend
 from .stages.synonyms import detect_synonyms, build_synonyms_payload
 from .stages.observables import generate_observables
@@ -133,6 +134,8 @@ class PipelineConfig:
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
     synonyms: Dict[str, Any] = field(default_factory=dict)  # synonyms settings from YAML
     alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
+    normalisation: Dict[str, Any] = field(default_factory=dict)  # stage 06 settings from YAML
+    smt: Dict[str, Any] = field(default_factory=dict)  # stage 08 settings from YAML
 
 
 @dataclass
@@ -293,6 +296,7 @@ def run_pipeline(
     units_result = None
     alignment = None
     constraints = None
+    rels = None
     if "graph_reading" in enabled_steps:
         print("Running: Graph reading...")
         t0 = time.perf_counter()
@@ -376,7 +380,8 @@ def run_pipeline(
         try:
             if alignment is None:
                 raise RuntimeError("the constraints stage needs alignment in the same run")
-            constraints = normalise(reading, units_result, alignment)
+            constraints = normalise(reading, units_result, alignment,
+                                    convert_units=bool(cfg.normalisation.get("convert_units", True)))
             path = write_normalised(constraints, output_dir)
             timings["06_constraints"] = time.perf_counter() - t0
             _update_pipeline_status(
@@ -412,6 +417,30 @@ def run_pipeline(
                 print(f"  issue: {issue}")
         except Exception as e:
             _update_pipeline_status(output_dir, "07_relations", False, f"Relations stage failed: {e}")
+            raise
+
+    # 8) SMT encoding and checking per scenario, with cores (design note §6.7).
+    if "smt_check" in enabled_steps:
+        print("Running: SMT check...")
+        t0 = time.perf_counter()
+        try:
+            if rels is None:
+                raise RuntimeError("the smt_check stage needs relations in the same run")
+            report = smt_check(reading, units_result, constraints, rels, SmtConfig.from_dict(cfg.smt))
+            paths = write_smt_report(report, output_dir)
+            timings["08_smt"] = time.perf_counter() - t0
+            summary = {(c["scenario"] or "all"): c["result"] for c in report.checks}
+            _update_pipeline_status(
+                output_dir, "08_smt", not report.issues,
+                ", ".join(f"{k}: {v}" for k, v in summary.items()),
+                {"duration_sec": round(timings["08_smt"], 3), "outputs": [str(p) for p in paths.values()],
+                 "checks": summary, "not_encoded": report.not_encoded, "issues": report.issues,
+                 "cores": {(c["scenario"] or "all"): [k["labels"] for k in c.get("cores", [])]
+                           for c in report.checks if c["result"] == "unsat"}},
+            )
+            print(f"  {', '.join(f'{k}: {v}' for k, v in summary.items())} (see {paths['text']})")
+        except Exception as e:
+            _update_pipeline_status(output_dir, "08_smt", False, f"SMT check failed: {e}")
             raise
 
     # 3) Observable extraction

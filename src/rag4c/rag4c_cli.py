@@ -102,6 +102,8 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
         workflow=workflow_cfg,
         synonyms=synonyms_cfg,
         alignment=(yml or {}).get("alignment", {}) or {},
+        normalisation=(yml or {}).get("normalisation", {}) or {},
+        smt=(yml or {}).get("smt", {}) or {},
     )
 
 
