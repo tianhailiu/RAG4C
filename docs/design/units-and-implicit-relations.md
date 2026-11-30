@@ -1272,6 +1272,13 @@ the "all-up weight" example of §3.1 is stale. The prompt's example is a kiln
   handled by the alignment (ALIAS, §6.4), but it is not what the running
   example tests. The glossary is read by GraphRAG like every other file; its
   records only define terms (§6.4a).
+  **The glossary is assumed to be good enough** (decision 2026-11-30): it
+  covers the terms the documents use and its definitions are correct. Its
+  checks (unmapped glossary systems, glossary structure versus the system
+  description, glossary–document conflicts) are diagnostics in the report,
+  not part of what is evaluated, and are not made more robust. Known noise
+  of this kind: systems that only definitions mention (castor, nut) and the
+  phrase match of *travel* inside *travel duration* (§7.5).
 - **Closed list of kind names in the prompt**, generated from
   `quantity_kinds.yaml`, with `other:` for the rest (§6.2.1).
 - **Rated payload.** Removed from the example: FCS-01 now says "With the
