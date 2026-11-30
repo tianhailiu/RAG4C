@@ -14,10 +14,19 @@ whole system. A system named in another file maps to an anchor by
 Systems with the same name in several files are one group. A group that maps
 to no anchor stays a system of its own and is reported.
 
+The part-of relation must be acyclic: a system that contains itself, directly
+or through other systems, in the system description or in any other file, is
+reported and stops the pipeline (:class:`StructureError`).
+
 Then every observable occurrence gets its owner, in this order: (1) a
-HAS_OBSERVABLE edge with stated=yes; (2) for aggregation=total over X, the
-whole that contains X; (3) a HAS_OBSERVABLE edge with stated=no; (4) the root.
-Rules 3 and 4 are flagged. Enumerated observables (scenario variables) have no
+HAS_OBSERVABLE edge with stated=yes; (2) for aggregation=total over X, a
+HAS_OBSERVABLE edge with stated=no to a system that contains X (directly or
+further up), else the one system containing X whose name appears in the
+occurrence's term, else the whole that directly contains X if that is the
+only system above X; if X is nested deeper and nothing names the owner, the
+owner stays unknown (no guess, flagged); (3) a HAS_OBSERVABLE edge with
+stated=no; (4) the root. For a total over X, an edge to X or to a part of X
+contradicts the total and is dropped. Rules 3 and 4 are flagged. Enumerated observables (scenario variables) have no
 owner.
 
 Level 2, observables. Occurrences are grouped by agglomerative clustering
@@ -49,9 +58,18 @@ import numpy as np
 
 from ..utils.embeddings import EmbeddingCache, cosine_distances
 from .graph_reading import GraphReading
+from ..utils.text import phrase
 from .units import UnitsResult, dim_text
 
+
+def _contains_phrase(text: str, part: str) -> bool:
+    return bool(part) and f" {part} " in f" {text} "
+
 FAR = 1e6  # distance of a cannot-link pair (sklearn rejects inf)
+
+
+class StructureError(ValueError):
+    """The input's part-of relation is contradictory (a cycle); the pipeline stops."""
 RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "ML1", "ML-G")
 
 
@@ -166,6 +184,7 @@ def align_systems(reading: GraphReading, cfg: AlignmentConfig, embedder: Optiona
             issues.append(f"{part} is a part of both {parent[part][0]} and {whole}")
             continue
         parent[part] = (whole, c["multiplicity"], str(c["identical"]))
+    _check_cycles({p: [w] for p, (w, _, _) in parent.items()}, "the system description")
     wholes = {w for w, _, _ in parent.values()}
     roots = sorted(w for w in wholes if w not in parent)
     root = roots[0] if len(roots) == 1 else None
@@ -208,7 +227,41 @@ def align_systems(reading: GraphReading, cfg: AlignmentConfig, embedder: Optiona
             why = (f"structure allows {sorted(candidates)}" if candidates
                    else "no name match, no structural evidence, no similar anchor")
             issues.append(f"system {name} ({', '.join(ids)}) maps to no anchor: {why}")
+
+    # Every file's CONTAINS edges, on the mapped systems, must be acyclic too.
+    edges: Dict[str, List[str]] = {}
+    evidence: Dict[Tuple[str, str], str] = {}
+    for c in reading.contains:
+        whole, part = systems.entity_of(str(c["whole"])), systems.entity_of(str(c["part"]))
+        if whole and part:
+            edges.setdefault(part, []).append(whole)
+            evidence.setdefault((part, whole), f"{_file_of(c)}: {c['provenance'].get('evidence')}")
+    _check_cycles(edges, "the documents", evidence)
     return systems
+
+
+def _check_cycles(part_of: Dict[str, List[str]], where: str,
+                  evidence: Optional[Dict[Tuple[str, str], str]] = None) -> None:
+    """Raise StructureError if some system contains itself (part -> wholes graph)."""
+    state: Dict[str, int] = {}  # 1 on the current path, 2 done
+
+    def visit(node: str, path: List[str]) -> None:
+        state[node] = 1
+        for whole in part_of.get(node, []):
+            if state.get(whole) == 1:
+                cycle = path[path.index(whole):] + [whole] if whole in path else [node, whole]
+                steps = [f"{w} contains {p}" for p, w in zip(cycle, cycle[1:])]
+                why = [evidence[(p, w)] for p, w in zip(cycle, cycle[1:]) if evidence and (p, w) in evidence]
+                raise StructureError(f"part-of cycle in {where}: {'; '.join(reversed(steps))}"
+                                     + (f" (evidence: {' | '.join(why)})" if why else "")
+                                     + "; a system cannot contain itself")
+            if state.get(whole) != 2:
+                visit(whole, path + [whole])
+        state[node] = 2
+
+    for n in sorted(part_of):
+        if n not in state:
+            visit(n, [n])
 
 
 def _map(systems: Systems, ids: Iterable[str], entity: str, rule: str, evidence) -> None:
@@ -275,6 +328,16 @@ def resolve_owners(reading: GraphReading, units: UnitsResult, systems: Systems) 
             owners[oid] = {"owner": None, "owner_source": "scenario", "flags": []}
             continue
         edges = o["owner_edges"]
+        total_over = systems.entity_of(str(o["over"])) if o["aggregation"] == "total" and o["over"] else None
+        if total_over:
+            kept = []
+            for e in edges:
+                ent = systems.entity_of(e["system"])
+                if ent and (ent == total_over or total_over in systems.ancestors(ent)):
+                    flags.append(f"owner edge to {ent} contradicts the total over {total_over}; dropped")
+                else:
+                    kept.append(e)
+            edges = kept
         stated = [systems.entity_of(e["system"]) for e in edges if e["stated"] == "yes"]
         inferred = [systems.entity_of(e["system"]) for e in edges if e["stated"] == "no"]
         owner, source = None, None
@@ -283,15 +346,29 @@ def resolve_owners(reading: GraphReading, units: UnitsResult, systems: Systems) 
             if len(set(stated)) > 1:
                 flags.append(f"several stated owners: {sorted(set(stated))}")
         elif o["aggregation"] == "total" and o["over"]:
-            over = systems.entity_of(str(o["over"]))
-            if over and over in systems.parent:
-                owner, source = systems.parent[over][0], "aggregation"
+            over = total_over
+            ancestors = systems.ancestors(over) if over else []
+            above = next((x for x in inferred if x in ancestors), None)
+            term = phrase(o.get("term"))
+            named = [a for a in ancestors if _contains_phrase(term, phrase(systems.anchors[a]["name"]))]
+            if above:
+                owner, source = above, "aggregation"
+                flags.append(f"owner {above} from the text (stated=no); it contains {over}")
+            elif len(named) == 1:
+                owner, source = named[0], "aggregation"
+                flags.append(f"owner {named[0]} named in the term; it contains {over}")
+            elif len(ancestors) == 1:
+                owner, source = ancestors[0], "aggregation"
+            elif ancestors:
+                source = "unknown"
+                flags.append(f"total over {over}: owner not named, and {over} is inside "
+                             f"{', '.join(ancestors)}; no owner guessed")
             else:
                 flags.append(f"total over {o['over']}, which has no whole in the part-of tree")
-        if owner is None and inferred:
+        if owner is None and inferred and source != "unknown":
             owner, source = inferred[0], "inferred"
             flags.append("owner inferred by the LLM (stated=no)")
-        if owner is None:
+        if owner is None and source != "unknown":
             owner, source = systems.root, "root"
             flags.append("no owner in the text: root default" if systems.root
                          else "no owner in the text and no root")
@@ -589,7 +666,7 @@ def _group(members: List[int], items, dist) -> Dict[str, object]:
     sigs = [items[i]["sig"] for i in members]
     if len(members) == 1:
         confidence = "single"
-    elif any(s["owner_source"] in {"inferred", "root"}
+    elif any(s["owner_source"] in {"inferred", "root", "unknown"}
              or (s["dimension"] is None and s["kind"] != "enumeration") for s in sigs):
         confidence = "low"
     elif all(s == {**sigs[0], "owner_source": s["owner_source"]} for s in sigs) and all(

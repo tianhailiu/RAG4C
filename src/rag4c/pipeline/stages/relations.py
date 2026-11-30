@@ -169,17 +169,27 @@ class _Builder:
             if part not in self.systems.parent:
                 self.issues.append(f"{label}: {o['over']} has no whole in the part-of tree; aggregation skipped")
                 continue
-            whole, mult, identical = self.systems.parent[part]
             owner = self.norm.variables[total].owner
-            if owner != whole:
-                self.issues.append(f"{label}: the total is owned by {owner}, but {part} is a part of {whole}")
+            path = self._part_path(part, owner)
+            if path is None:
+                self.issues.append(f"{label}: the total is owned by {owner}, but {part} is a part of "
+                                   f"{self.systems.parent[part][0]}, not of {owner}")
                 continue
-            if mult is None:
-                self.issues.append(f"{label}: multiplicity of {part} unknown; aggregation skipped")
-                continue
-            if identical != "yes" and mult > 1:
-                self.issues.append(f"{label}: the {mult} parts {part} are not stated to be identical; "
-                                   "aggregation skipped")
+            # Multiplicities multiply along the part-of path (cells in modules in the pack).
+            mult, levels, ok = 1, [], True
+            for p, whole, m, identical in path:
+                if m is None:
+                    self.issues.append(f"{label}: multiplicity of {p} unknown; aggregation skipped")
+                    ok = False
+                    break
+                if identical != "yes" and m > 1:
+                    self.issues.append(f"{label}: the {m} parts {p} are not stated to be identical; "
+                                       "aggregation skipped")
+                    ok = False
+                    break
+                mult *= m
+                levels.append(f"{m} identical {p.split(':', 1)[1]} ({self._contains_evidence(p)})")
+            if not ok:
                 continue
             kind = self.norm.variables[total].kind
             if kind is None:
@@ -188,7 +198,7 @@ class _Builder:
                 continue
             candidates =[v for v in self.variables_of(part, kind)
                           if self.sig(v)["statistic"] == o["statistic"] and self.sig(v)["aggregation"] != "total"]
-            assumptions = [f"{mult} identical {part.split(':', 1)[1]} ({self._contains_evidence(part)})"]
+            assumptions = levels + ([f"{mult} {part.split(':', 1)[1]} in all"] if len(levels) > 1 else [])
             if len(candidates) == 1:
                 item = candidates[0].name
             else:
@@ -200,6 +210,18 @@ class _Builder:
                 "id": label, "type": "aggregation", "formula": f"{total} = {mult} * {item}",
                 "provenance": [o["provenance"]], "assumptions": assumptions,
             })
+
+    def _part_path(self, part: str, owner: Optional[str]):
+        """[(part, whole, multiplicity, identical), ...] from ``part`` up to ``owner``; None if not above."""
+        path, e, seen = [], part, set()
+        while e in self.systems.parent and e not in seen:
+            seen.add(e)
+            whole, m, identical = self.systems.parent[e]
+            path.append((e, whole, m, identical))
+            if whole == owner:
+                return path
+            e = whole
+        return None
 
     def _contains_evidence(self, part: str) -> str:
         for c in self.reading.contains:

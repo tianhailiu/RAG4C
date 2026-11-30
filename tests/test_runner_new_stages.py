@@ -45,3 +45,29 @@ def test_runner_writes_stage_03(tmp_path, monkeypatch):
     assert artifacts.checks == status["stages"]["08_smt"]["checks"]
     assert set(status["stages"]) == {"01_cleaning", "02_vector_space", "03_graph_reading", "04_units",
                                      "05_alignment", "06_constraints", "07_relations", "08_smt", "99_summary"}
+
+
+def test_part_of_cycle_stops_the_pipeline(tmp_path, monkeypatch):
+    import pytest
+    from raw_helpers import ent, rel
+    from rag4c.pipeline.stages.alignment import StructureError
+    from rag4c.pipeline.stages.graph_reading import build_graph_reading
+
+    def system(name):
+        return ent("des.txt", name, "SYSTEM", f"definition={name} ; parts_complete=yes ; evidence=e")
+
+    def contains(whole, part):
+        return rel("des.txt", whole, part, "CONTAINS", "multiplicity=1 ; identical=unknown ; evidence=e")
+
+    reading = build_graph_reading([system("rack"), system("shelf"), contains("rack", "shelf"), contains("shelf", "rack")])
+    monkeypatch.setattr(runner, "build_vector_space", lambda *a, **k: {"status": {"success": True, "output_dir": "x"}})
+    monkeypatch.setattr(runner, "read_graph", lambda _: reading)
+    cfg = runner.PipelineConfig(alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(tmp_path / "e.json")},
+                                units={"kind_embedding": False})
+    out = tmp_path / "out"
+    with pytest.raises(StructureError, match="part-of cycle"):
+        runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
+    status = json.loads((out / "00_pipeline_status.json").read_text(encoding="utf-8"))
+    assert status["stages"]["05_alignment"]["success"] is False
+    assert "cannot contain itself" in status["stages"]["05_alignment"]["message"]
+    assert "06_constraints" not in status["stages"]

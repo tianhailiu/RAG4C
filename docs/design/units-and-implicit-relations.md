@@ -523,6 +523,9 @@ map to the list.
 
 ### 6.3 Entity alignment (05, level 1)
 
+(Update 2026-11-30: owner rules for totals and the part-of cycle check, see
+§7.5 "Fixes"; `stages/alignment.py` docstring has the current order.)
+
 Observables are properties of entities, so entities are aligned first.
 
 - Anchors are the SYSTEM entities extracted from system-description files.
@@ -1026,6 +1029,73 @@ rows use `tests/fixtures/x4_gls`, `x4_v3` and the runs of §6.4a.
 | glossary read as an ordinary document (no glossary handling) | misses: a word in a definition becomes a second per-unit force, a glossary occurrence decides a group's kind (§6.4a; verified on `out/x4_glossary`) |
 | kind fallback rules only, open kind wording, no glossary | conflict 2 3/3; conflict 1 0/3 ("thrust" unresolved, "selected battery pack" unmapped) (§6.2.1; verified) |
 
+### 7.5 Field benchmarks: first run at frozen code (2026-11-30)
+
+Benchmarks `benchmarks/automotive_ev_battery` and `benchmarks/medical_hospital_bed`
+(ground truth checked by `scripts/check_benchmarks.py`), code and prompt
+frozen at commit `dba0ff6`, three extraction runs each
+(`out/bench_<name>/run1..3`, $0.82), scored by `scripts/score_benchmark.py`:
+
+| benchmark | in-scope conflicts | stretch conflict | false positives / decoys |
+|---|---|---|---|
+| drone_x4 (`out/x4_closed_kinds`) | C1 3/3, C2 3/3 | – | none / passed |
+| automotive_ev_battery | C1 0/3, C2 0/3 | C3 1/3 (wrong reason) | none / passed |
+| medical_hospital_bed | C1 0/3, C3 1/3 | C2 3/3 | none / passed |
+
+Error analysis (after the frozen run):
+
+1. **Several units in `unit_as_written`.** When one file uses an observable
+   with two units (decoys: 1800 g and 2.5 kg; 52 Ah and 16000 mAh; 3200 g and
+   4 kg), the LLM writes `unit_as_written=g, kg`, and Pint reads the comma as
+   a product (dimension M²). The occurrence then has no valid dimension, drops
+   out of the composition or the definitional relation, and the conflict is
+   missed (automotive C1, C2; medical C1). Probe (in-memory, first unit only,
+   same GraphRAG outputs): all three found 3/3. Fix: read a list of units, all
+   of one dimension, and report a list with different dimensions.
+2. **Owner edge from the part to a total over that part** (medical C3, runs 2
+   and 3: `HAS_OBSERVABLE lifting_actuator -> total maximum lifting force`,
+   stated=yes): the aggregation is skipped. This is task step 2 (a total over
+   X is never owned by X), so far seen only with the cart-draft prompt.
+3. **Nested totals** (automotive C3, stretch): "the total nominal energy of
+   all cells of the battery pack" is a total over cells two levels down
+   (6 × 12). In run 1 the owner from the text was only inferred (stated=no),
+   so the aggregation rule took the cell's immediate whole, the module, and
+   built *total = 12 · cell energy*: the verdict and the statement ids match
+   the ground truth, but for the wrong reason (3.36 kWh instead of
+   20.16 kWh); with a limit below 20.16 kWh it would be a false alarm. Fix:
+   when the owner named in the text is an ancestor of X, use it, and multiply
+   the multiplicities along the part-of path (all levels identical).
+
+The medical stretch conflict C2 (lifting versus lowering speed of the same
+platform) was found 3/3 with the expected core.
+
+**Fixes after the error analysis** (general rules, none mentions a benchmark):
+
+- F1, stage 04: `unit_as_written` is a list of units (separated by commas,
+  semicolons, "and", "or"); all must have one dimension, which they then
+  give; different dimensions or different kind hints are reported.
+- F2, stage 05: for a total over X, an owner edge to X or to a part of X is
+  dropped and flagged (task step 2).
+- F3, stages 05/07: the owner of a total over X is, after a stated edge, an
+  inferred edge to a system above X, else the one system above X named in
+  the occurrence's term, else the direct whole if it is the only system
+  above X; if X is nested deeper and nothing names the owner, no owner is
+  guessed (flagged; no aggregation). The aggregation follows the part-of
+  path from X to the owner and multiplies the multiplicities (every level
+  must be identical parts with a known number).
+- Part-of cycles: a system that contains itself, directly or through other
+  systems, in the system description or across the documents' CONTAINS
+  records, raises `StructureError`; stage 05 reports it and the pipeline
+  stops.
+
+Rerun offline on the same GraphRAG outputs (`out/bench_<name>_fixed`,
+`out/x4_closed_kinds_fixed`): every conflict found 3/3 in all three
+benchmarks, in scope and stretch, with the expected cores and the right
+arithmetic (automotive C3: total = 72 · cell energy in all runs; medical C3:
+total = 4 · actuator force); no false positives; all decoys passed. These
+numbers come after looking at the frozen results and must be reported as
+such; fresh extraction runs on the fixed code are the next check.
+
 ## 8. Implementation plan
 
 | Phase | Work | Modules (proposed) | Done when |
@@ -1213,6 +1283,10 @@ the "all-up weight" example of §3.1 is stale. The prompt's example is a kiln
   synthetic benchmarks should avoid such statements, or include a few as known
   limitations.
 - **Affine quantities.** Differences of temperatures in °C are not supported.
+- **Charge is not always additive.** `quantity_kinds.yaml` marks electric
+  charge as extensive, which holds for cells in parallel but not in series
+  (series cells share the charge, their energies add). The benchmarks use
+  energy; the table entry needs a condition or removal.
 - **Rules found on one benchmark.** The count patterns, the head rule, the
   glossary matching and the table review were written while inspecting X4
   runs, although each is stated in general terms and checked by the leak

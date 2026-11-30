@@ -46,7 +46,7 @@ from ..utils.expr_parser import Arith, Compare, Expr, Logic, Name, Neg, Not, Num
 from .graph_reading import GraphReading
 from .normalisation import Normalised, scenario_name
 from .relations import Relations
-from .units import UnitsResult
+from .units import unit_list, UnitsResult
 
 _ARITH = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
 _CMP = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge, "=": operator.eq,
@@ -326,8 +326,9 @@ def check(reading: GraphReading, units: UnitsResult, norm: Normalised, rels: Rel
 def _written_unit(reading: GraphReading, units: UnitsResult, occurrences: List[str]) -> Optional[str]:
     for oid in occurrences:
         o = units.occurrences.get(oid)
-        if o and o.unit_as_written and o.unit_as_written in units.units:
-            return o.unit_as_written
+        for u in unit_list(o.unit_as_written if o else None):
+            if u in units.units:
+                return u
     return None
 
 

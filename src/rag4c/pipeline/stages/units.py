@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
@@ -376,6 +376,38 @@ def _unit(units: Dict[str, UnitInfo], text: str) -> UnitInfo:
     return units[text]
 
 
+_UNIT_LIST = re.compile(r"\s*(?:,|;|\band\b|\bor\b)\s*")
+
+
+def unit_list(text: Optional[str]) -> List[str]:
+    """``unit_as_written`` may list several units of one observable (``g, kg``)."""
+    if not text or str(text).strip().lower() == "none":
+        return []
+    return [u for u in _UNIT_LIST.split(str(text).strip()) if u]
+
+
+def _unit_of_occurrence(r: "OccurrenceUnits", units: Dict[str, UnitInfo]) -> Optional[UnitInfo]:
+    """One unit for the dimension: the first of the list, if all have its dimension."""
+    texts = unit_list(r.unit_as_written)
+    if not texts:
+        return None
+    infos = [_unit(units, t) for t in texts]
+    if len(infos) == 1:
+        return infos[0]
+    dims = {i.dimension for i in infos}
+    if None in dims or len(dims) > 1:
+        r.issues.append(f"units {r.unit_as_written!r} do not have one dimension "
+                        f"({', '.join(f'{t}: {dim_text(i.dimension)}' for t, i in zip(texts, infos))}); "
+                        "the units give no dimension")
+        return None
+    hints = {i.kind_hint for i in infos} - {None}
+    first = infos[0]
+    if len(hints) > 1:  # e.g. Hz and rpm: same dimension, different kinds
+        r.issues.append(f"units {r.unit_as_written!r} imply different kinds {sorted(hints)}; no kind hint")
+        return replace(first, kind_hint=None)
+    return replace(first, kind_hint=hints.pop() if hints else None)
+
+
 def _initial(o: Dict[str, object], units: Dict[str, UnitInfo], glossary_kind: Optional[str] = None,
              embedder=None, margin: float = 0.05) -> OccurrenceUnits:
     """Kind and dimension from the kind text and the unit as written.
@@ -401,7 +433,7 @@ def _initial(o: Dict[str, object], units: Dict[str, UnitInfo], glossary_kind: Op
         r.kind, r.kind_source = "enumeration", "kind" if cands == ["enumeration"] else "enum_type"
         return r
     r.candidates = cands
-    unit = _unit(units, r.unit_as_written) if r.unit_as_written else None
+    unit = _unit_of_occurrence(r, units)
     if unit and unit.dimension is not None:
         r.dimension, r.dimension_source = unit.dimension, "unit"
         _choose_kind(r, unit.kind_hint, "unit")
