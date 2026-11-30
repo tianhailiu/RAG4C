@@ -23,7 +23,7 @@ def rel(file, src, dst, type_, attrs, unit=None):
 def obs(name, kind="mass", unit="kg", file="a.txt", **extra):
     attrs = OBS.replace("kind=mass", f"kind={kind}").replace("unit_as_written=kg", f"unit_as_written={unit}")
     for k, v in extra.items():
-        attrs = attrs.replace(f"{k}=none", f"{k}={v}")
+        attrs = attrs.replace("term=x", f"term={v}") if k == "term" else attrs.replace(f"{k}=none", f"{k}={v}")
     return ent(file, name, "OBSERVABLE", attrs)
 
 

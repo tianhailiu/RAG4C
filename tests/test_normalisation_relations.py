@@ -239,6 +239,16 @@ def test_aggregation_needs_identical_parts():
     assert rels.issues == ["A-1-agg: the 4 parts E:wheel are not stated to be identical; aggregation skipped"]
 
 
+def test_aggregation_with_unknown_kind_is_skipped_and_reported():
+    # Kind text not in the table, no unit, no formula: the kind stays unknown.
+    total = _owned("a.txt", "cart", "wheels_heft", kind="heft", unit="none", aggregation="total", over="wheel")
+    total += [_sys("a.txt", "wheel")]
+    item = _owned("b.txt", "wheel", "wheel_load", kind="force", unit="N")
+    _, rels = _run(_sd() + total + item)
+    assert [r for r in rels.relations if r["type"] == "aggregation"] == []
+    assert any("kind of a__wheels_heft unknown" in i and "aggregation skipped" in i for i in rels.issues)
+
+
 def test_bound_transfer_only_from_unconditional_bounds():
     def records(bound_when):
         return _sd() + [

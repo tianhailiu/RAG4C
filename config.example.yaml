@@ -34,6 +34,11 @@ alignment:
   # Files whose systems are the anchors (the system description). Empty: a file
   # with part-of relations and no requirements counts as a system description.
   system_descriptions: [des.txt]
+  # Glossary files: definitions of the terms the documents use. Their records
+  # match document occurrences by term; occurrences with the same term are
+  # merged (GLOSS-<term> in cores). use_glossary: false ignores them (ablation).
+  glossaries: [gls.txt]
+  use_glossary: true
   # Cosine distance below which compatible observable occurrences are merged.
   distance_threshold: 0.35
   # Fallback for mapping systems by name and definition only.

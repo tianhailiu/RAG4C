@@ -9,7 +9,11 @@ with the requirements and assumptions that cause it (a minimal unsatisfiable
 core). The approach is described in `docs/design/units-and-implicit-relations.md`.
 
 Input assumption: the documents are unambiguous (each statement has one
-reading); one of them is a system description with the system's parts.
+reading); one of them is a system description with the system's parts
+(`alignment.system_descriptions`), and a glossary defines the terms the
+documents use (`alignment.glossaries`; optional). Both are read by GraphRAG
+like the other files; the glossary's records only define terms, so
+occurrences of the same term are merged and cited as `GLOSS-...` in conflicts.
 
 ## Pipeline Stages
 

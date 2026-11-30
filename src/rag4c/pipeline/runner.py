@@ -9,6 +9,7 @@ import shutil
 from .stages.cleaning import clean_text
 from .stages.graphrag_vectorizer import build_vector_space
 from .stages.graph_reading import read_graph, write_graph_reading
+from .stages.glossary import separate_glossary, write_glossary
 from .stages.units import analyse_units, write_units
 from .stages.alignment import AlignmentConfig, align, write_alignment
 from .stages.normalisation import normalise, write_normalised
@@ -285,6 +286,7 @@ def run_pipeline(
     alignment = None
     constraints = None
     rels = None
+    glossary = None  # used by stages 04-06 only if alignment.use_glossary
     if "graph_reading" in enabled_steps:
         print("Running: Graph reading...")
         t0 = time.perf_counter()
@@ -293,6 +295,14 @@ def run_pipeline(
             reading = read_graph(graphrag_out)
             paths = write_graph_reading(reading, output_dir)
             issues = reading.issues()
+            gls_files = list(cfg.alignment.get("glossaries") or [])
+            if gls_files:
+                # A glossary defines terms; its records are not statements about the system.
+                reading, gls = separate_glossary(reading, gls_files)
+                paths["glossary"] = write_glossary(gls, output_dir)
+                issues += [f"glossary: {i}" for i in gls.issues]
+                if cfg.alignment.get("use_glossary", True):
+                    glossary = gls
             timings["03_graph_reading"] = time.perf_counter() - t0
             _update_pipeline_status(
                 output_dir, "03_graph_reading", True,
@@ -314,7 +324,7 @@ def run_pipeline(
         try:
             if reading is None:
                 raise RuntimeError("the units stage needs graph_reading in the same run")
-            units_result = analyse_units(reading)
+            units_result = analyse_units(reading, glossary.kind_hints() if glossary else None)
             path = write_units(units_result, output_dir)
             issues = units_result.issues()
             timings["04_units"] = time.perf_counter() - t0
@@ -343,7 +353,7 @@ def run_pipeline(
             cache_path = Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json")
             embedder = EmbeddingCache(cache_path, model, openai_backend(
                 model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
-            alignment = align(reading, units_result, embedder, align_cfg)
+            alignment = align(reading, units_result, embedder, align_cfg, glossary=glossary)
             path = write_alignment(alignment, output_dir)
             issues = alignment.issues
             merged = [g for g in alignment.observables if len(g["members"]) > 1]
@@ -369,7 +379,8 @@ def run_pipeline(
             if alignment is None:
                 raise RuntimeError("the constraints stage needs alignment in the same run")
             constraints = normalise(reading, units_result, alignment,
-                                    convert_units=bool(cfg.normalisation.get("convert_units", True)))
+                                    convert_units=bool(cfg.normalisation.get("convert_units", True)),
+                                    glossary=glossary)
             path = write_normalised(constraints, output_dir)
             timings["06_constraints"] = time.perf_counter() - t0
             _update_pipeline_status(

@@ -182,7 +182,11 @@ class _Builder:
                                    "aggregation skipped")
                 continue
             kind = self.norm.variables[total].kind
-            candidates = [v for v in self.variables_of(part, kind)
+            if kind is None:
+                self.issues.append(f"{label}: kind of {total} unknown, so the per-item observable of {part} "
+                                   "cannot be matched; aggregation skipped")
+                continue
+            candidates =[v for v in self.variables_of(part, kind)
                           if self.sig(v)["statistic"] == o["statistic"] and self.sig(v)["aggregation"] != "total"]
             assumptions = [f"{mult} identical {part.split(':', 1)[1]} ({self._contains_evidence(part)})"]
             if len(candidates) == 1:

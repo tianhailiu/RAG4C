@@ -10,3 +10,13 @@ the set of  # generic English
 the system is  # generic English
 if the system  # generic English
 a and b  # formula placeholders in "between a and b"
+sum of the  # generic English; also the prompt's definition of aggregation=total (in the prompt before gls.txt existed)
+the sum  # generic English (as above)
+to check  # generic English; the prompt's goal statement
+complete  # generic English (parts_complete key)
+electric  # generic physics word (electric current, electric charge: ISO 80000-6 names)
+load  # generic engineering word; the prompt's example of an ambiguous kind word
+produces  # generic English; PRODUCES relationship type of the prompt
+sum of  # generic English (as "sum of the")
+check  # generic English (as "to check")
+sum  # generic English (as "sum of the")

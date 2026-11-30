@@ -58,7 +58,7 @@ class SmtConfig:
     max_cores: int = 3  # per unsatisfiable check
     timeout_ms: int = 60000  # per solver call
     exclude_relation_types: Tuple[str, ...] = ()  # ablation, e.g. ("compositional", "definitional")
-    exclude_aliases: bool = False  # ablation: no synonym equalities
+    exclude_aliases: bool = False  # ablation: no synonym equalities of the alignment (glossary ones stay)
 
     @classmethod
     def from_dict(cls, d: Optional[Dict[str, object]]) -> "SmtConfig":
@@ -199,11 +199,15 @@ def check(reading: GraphReading, units: UnitsResult, norm: Normalised, rels: Rel
                 "requires": rel["requires"], "assumptions": rel["assumptions"],
                 "provenance": [{"file": p.get("file"), "evidence": p.get("evidence")} for p in rel["provenance"]]}
         pending.append((str(rel["id"]), info, rel["formula"], rel["guard"], list(rel["requires"])))
-    if not cfg.exclude_aliases:
-        for a in norm.aliases:
+    for a in norm.aliases:
+        if a.get("source") == "glossary":
+            info = {"kind": "glossary", "formula": a["formula"], "term": a["term"], **a["evidence"]}
+        elif cfg.exclude_aliases:
+            continue
+        else:
             info = {"kind": "alias", "formula": a["formula"], "confidence": a["confidence"],
                     "distance": a["distance"], "signature_differs_in": a["signature_differs_in"]}
-            pending.append((str(a["id"]), info, a["formula"], None, []))
+        pending.append((str(a["id"]), info, a["formula"], None, []))
     for ax in rels.axioms:
         pending.append((str(ax["id"]), {"kind": "domain", "formula": ax["formula"], "reason": ax["reason"]},
                         ax["formula"], None, []))
@@ -362,6 +366,8 @@ def _describe(label: str, info: Dict[str, object]) -> str:
         extra = f"; assumes {', '.join(info['assumptions'])}" if info["assumptions"] else ""
         req = f"; requires {', '.join(info['requires'])}" if info["requires"] else ""
         return f"{info['type']} relation {info['formula']}{req}{extra}"
+    if kind == "glossary":
+        return f"glossary entry: {info['formula']} ([{info['file']}] {info['text']})"
     if kind == "alias":
         return (f"synonym decision {info['formula']} (confidence {info['confidence']}, embedding distance "
                 f"{info['distance']}, differs in {', '.join(info['signature_differs_in']) or 'nothing'})")

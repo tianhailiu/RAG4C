@@ -9,7 +9,9 @@ Variables. Every observable group of stage 05 becomes solver variables:
   all members (the paper's alignment α by substitution);
 - a group with confidence ``medium`` or ``low``: one variable per member and a
   named equality ``ALIAS-<a>-<b>`` per further member, so that a conflict that
-  depends on the merge shows it in the unsatisfiable core;
+  depends on the merge shows it in the unsatisfiable core; if both members
+  match the same glossary term, the equality is ``GLOSS-<term>-<b>`` instead
+  (the merge rests on the glossary, not on the alignment's judgement);
 - enumerated observables: one variable over the values of their enumeration.
 
 A condition without a formula (``when=none``, ``when_text`` given) becomes a
@@ -138,7 +140,7 @@ class Normalised:
         }
 
 
-def _variables(reading: GraphReading, units: UnitsResult, alignment: AlignmentResult):
+def _variables(reading: GraphReading, units: UnitsResult, alignment: AlignmentResult, glossary=None):
     variables: Dict[str, Variable] = {}
     occ_var: Dict[str, str] = {}
     aliases: List[Dict[str, object]] = []
@@ -166,16 +168,29 @@ def _variables(reading: GraphReading, units: UnitsResult, alignment: AlignmentRe
             else:
                 occ_var[m] = name
         if not substitute:
+            terms = g.get("glossary_terms") or {}
+            placed = [members[0]]
             for other in members[1:]:
-                a, b = var_name(members[0]), var_name(other)
-                aliases.append({
-                    "id": f"ALIAS-{a}-{b}",
+                # Prefer an equality backed by the glossary: a placed member with the same term.
+                same = next((m for m in placed if terms.get(m) and terms.get(m) == terms.get(other)), None)
+                first = same or members[0]
+                a, b = var_name(first), var_name(other)
+                entry = {
                     "formula": f"{a} = {b}",
                     "group": g["id"],
                     "confidence": g["confidence"],
-                    "distance": pair_distance.get(frozenset((members[0], other))),
+                    "distance": pair_distance.get(frozenset((first, other))),
                     "signature_differs_in": g["signature_differs_in"],
-                })
+                }
+                if same and glossary is not None:
+                    t = glossary.terms[terms[other]]
+                    entry.update({"id": f"GLOSS-{glossary.label(terms[other])}-{b}", "source": "glossary",
+                                  "term": terms[other],
+                                  "evidence": {"file": t["provenance"]["file"], "text": t["provenance"]["evidence"]}})
+                else:
+                    entry.update({"id": f"ALIAS-{a}-{b}", "source": "alignment"})
+                aliases.append(entry)
+                placed.append(other)
     return variables, occ_var, aliases
 
 
@@ -272,9 +287,9 @@ class _Normaliser:
 
 
 def normalise(reading: GraphReading, units: UnitsResult, alignment: AlignmentResult,
-              convert_units: bool = True) -> Normalised:
+              convert_units: bool = True, glossary=None) -> Normalised:
     """``convert_units=False`` is the unit-unaware ablation: numbers are used as written."""
-    variables, occ_var, aliases = _variables(reading, units, alignment)
+    variables, occ_var, aliases = _variables(reading, units, alignment, glossary)
     n = _Normaliser(units, occ_var, variables, convert_units)
     issues: List[str] = []
     scenarios: Dict[str, Dict[str, object]] = {}

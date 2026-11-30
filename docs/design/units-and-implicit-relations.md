@@ -342,6 +342,28 @@ Main changes compared with the current prompt:
    closed kind list in the prompt with an embedding fallback that leaves
    ambiguous words to the dimension inference.
 
+   **Kiln prompt trial (2026-11-30), three runs, `out/x4_kiln_prompt/run1..3`
+   ($0.23):**
+
+   | run | conflict 1 | conflict 2 | cause of a miss |
+   |---|---|---|---|
+   | 1 | missed | missed | (b) "selected battery pack" maps to no anchor; (c) kind "count of revolutions" |
+   | 2 | found, core as §7.3 | missed | (c) kind "count of revolutions" |
+   | 3 | found, core as §7.3 | found, core as §7.3 | — |
+
+   The total thrust has `aggregation=total, over=propulsion_unit` in all
+   runs, with an owner edge to the drone (none to the propulsion unit this
+   time). The hits depend on two kind aliases that were added after
+   inspecting X4 runs: runs 2 and 3 write `kind=thrust` (alias of force) and
+   run 3 writes `revolution count` (alias of number of revolutions). Re-run
+   offline without these two aliases, runs 2 and 3 find neither conflict:
+   without a dimension for the total thrust, FCS-01's formula no longer
+   determines that the all-up weight is a mass, so both the aggregation and
+   the mass composition drop out. This is the case for the kind-word fallback
+   (task step 4); the aliases themselves go to the review of
+   `quantity_kinds.yaml`. The re-run also exposed a crash in stage 07 when a
+   total has no kind; it now skips the aggregation with an issue.
+
 #### 6.1.4 Graph reading (03, deterministic)
 
 1. Read `raw_entities.parquet`, `raw_relationships.parquet`,
@@ -565,6 +587,61 @@ occurrences called "mass" are identical (distance 0). In every mode, the
 constraints are what makes the result correct; embeddings only rank the
 remaining candidates. The example is small, so these numbers motivate the
 ablation on the synthetic benchmarks; they do not replace it.
+
+### 6.4a Glossary (input document; stages 03–08)
+
+Assumption: the input contains a glossary (`gls.txt`) of the terms the
+documents use, as requirements specifications usually do (ISO/IEC/IEEE 29148,
+"definitions, acronyms and abbreviations"), and the documents use these
+terms. The glossary goes through GraphRAG with the same prompt as every other
+file; `alignment.glossaries` names it, like `system_descriptions` names the
+system description. Its records are definitions, not statements about the
+system, so `stages/glossary.py` takes them out of the document reading right
+after stage 03 (`03_glossary.json`):
+
+1. **Terms.** A glossary OBSERVABLE record is a term; it never becomes a
+   solver variable. A document occurrence matches a term if the term appears
+   as a phrase in the occurrence's term or name (lower case, hyphens and
+   underscores as spaces, regular plurals reduced; no fuzzy match); the
+   longest term wins, a tie is reported and not resolved.
+2. **Kinds (04).** A term's kind is used only if the occurrence's own kind
+   text is missing or not in the kind table (`kind_source: glossary kind`).
+3. **Merges (05).** Occurrences that match the same term are must-linked
+   (ML-G). A match whose owner, total-ness or statistic contradicts the
+   glossary entry is not linked, and an ML-G pair that a cannot-link forbids
+   is not merged; both are reported as glossary–document conflicts.
+4. **Assertions (06/08).** An equality between occurrences of the same term is
+   `GLOSS-<term>-<var>` instead of `ALIAS-…`; the report quotes the glossary
+   sentence. GLOSS labels are not synonym decisions of the method, so the
+   alias re-check of §6.7 does not apply to them.
+5. **Formulas.** A glossary RELATION is kept only if every symbol is a term
+   that some document occurrence matches (its symbols are then bound to
+   those occurrences); otherwise it is dropped and reported.
+6. **Structure.** Glossary CONTAINS/CARRIES records do not change the part-of
+   tree; they are compared with the system description and differences are
+   reported. Glossary SYSTEM records are mapped like any other system, so a
+   system the system description lacks is reported.
+7. Requirements and enumerations in a glossary are dropped and reported.
+   `alignment.use_glossary: false` is the ablation (the glossary records are
+   still taken out of the reading, but not used).
+
+Trial (2026-11-30). With the glossary in `input/` but read as an ordinary
+document (`out/x4_glossary/run1..3`, $0.40), the glossary itself caused two
+misses: a word in a definition ("thrust") became a second per-unit force, so
+the aggregation fell back to a fresh variable (run 1, conflict 1), and a
+glossary occurrence decided a group's kind ("count of propeller revolutions",
+run 2, conflict 2). Rerun offline with the handling above
+(`scripts/rerun_stages.py`, `out/x4_glossary_offline`): conflict 1 found 3/3,
+conflict 2 found 2/3 (run 1: the test report's own kind word "count of
+revolutions", not in the table; §6.1.3 cause c). Conflict 1's core is that of
+§7.3 with `GLOSS-take_off_mass-sys__drone_take_off_mass` in place of the
+ALIAS label. Without the glossary (`use_glossary: false`) the verdicts are
+the same, because the documents now use the same terms; the merge then rests
+on the alignment (`ALIAS-…`, medium confidence) and the report says the
+conflict depends on that decision. The checks reported the stray system
+`rotor` that an earlier glossary wording ("an aircraft with four rotors")
+introduced, and the two glossary formulas `TWR = T/W` and `S = N/t`, whose
+symbols W, N, t are not terms the documents use.
 
 ### 6.5 Normalisation (06)
 

@@ -27,7 +27,10 @@ state) under hard constraints:
 - cannot-link: CL1 dimension differs, CL2 kind differs, CL3 owners differ
   (CL4 when one owner contains the other), CL5 statistic differs, CL6 total
   vs. not total, CL7 distinct symbols of one formula;
-- must-link: ML1 the same name in overlapping text units of one file.
+- must-link: ML1 the same name in overlapping text units of one file; ML-G
+  the same glossary term (see :mod:`.glossary`). A must-link that a
+  cannot-link forbids is not applied and is reported (for ML-G: a conflict
+  between the glossary and the documents).
 
 Cannot-link pairs get a large distance, so average linkage never merges them.
 Each group gets a confidence: high (all signature fields known and equal),
@@ -49,7 +52,7 @@ from .graph_reading import GraphReading
 from .units import UnitsResult, dim_text
 
 FAR = 1e6  # distance of a cannot-link pair (sklearn rejects inf)
-RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "ML1")
+RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "ML1", "ML-G")
 
 
 @dataclass
@@ -60,6 +63,8 @@ class AlignmentConfig:
     entity_margin: float = 0.05  # best minus second best, for rule 3 of systems
     disabled_rules: Tuple[str, ...] = ()  # for ablations, e.g. ("CL3", "CL4")
     embedding_text: str = "signature"  # one of EMBEDDING_TEXTS, for ablations
+    glossaries: Tuple[str, ...] = ()  # glossary files (see .glossary)
+    use_glossary: bool = True  # ablation: ignore the glossary in stages 04-08
 
     @classmethod
     def from_dict(cls, d: Optional[Dict[str, object]]) -> "AlignmentConfig":
@@ -71,6 +76,8 @@ class AlignmentConfig:
             entity_margin=float(d.get("entity_margin", 0.05)),
             disabled_rules=tuple(d.get("disabled_rules") or ()),
             embedding_text=str(d.get("embedding_text") or "signature"),
+            glossaries=tuple(d.get("glossaries") or ()),
+            use_glossary=bool(d.get("use_glossary", True)),
         )
 
 
@@ -395,6 +402,7 @@ class AlignmentResult:
     observables: List[Dict[str, object]]
     pairs: List[Dict[str, object]]
     issues: List[str]
+    glossary_links: Dict[str, str] = field(default_factory=dict)  # occurrence id -> glossary term id
 
     def group_of(self, occurrence_id: str) -> Optional[Dict[str, object]]:
         return next((g for g in self.observables if occurrence_id in g["members"]), None)
@@ -414,13 +422,66 @@ class AlignmentResult:
             },
             "owners": self.owners,
             "observables": self.observables,
+            "glossary_links": self.glossary_links,
             "pairs": self.pairs,
             "issues": self.issues,
         }
 
 
+def _glossary_owner(term: Dict[str, object], systems: Systems) -> Optional[str]:
+    edges = term.get("owner_edges") or []
+    for stated in ("yes", "no"):
+        for e in edges:
+            if e.get("stated") == stated and systems.entity_of(str(e["system"])):
+                return systems.entity_of(str(e["system"]))
+    return None
+
+
+def _glossary_links(glossary, reading: GraphReading, owners, systems: Systems, issues: List[str]) -> Dict[str, str]:
+    """Matches of stage 03 that the documents do not contradict."""
+    occ = {str(o["id"]): o for o in reading.occurrences}
+    links: Dict[str, str] = {}
+    for oid, tid in sorted(glossary.matches.items()):
+        if oid not in occ:
+            continue
+        t, o = glossary.terms[tid], occ[oid]
+        why = []
+        towner, oowner = _glossary_owner(t, systems), owners[oid]["owner"]
+        if towner and oowner and towner != oowner:
+            why.append(f"owner {towner} in the glossary, {oowner} in the document")
+        if (t.get("aggregation") == "total") != (o.get("aggregation") == "total"):
+            why.append("total in one, not in the other")
+        if t.get("statistic") and t.get("statistic") != o.get("statistic"):
+            why.append(f"statistic {t['statistic']} in the glossary, {o.get('statistic')} in the document")
+        if why:
+            issues.append(f"glossary entry {glossary.label(tid)} ({tid}) contradicts {oid}: {'; '.join(why)}; not linked")
+        else:
+            links[oid] = tid
+    return links
+
+
+def _check_glossary_structure(glossary, systems: Systems, issues: List[str]) -> None:
+    """Glossary CONTAINS / CARRIES edges against the system description."""
+    for c in glossary.contains:
+        whole, part = systems.entity_of(str(c["whole"])), systems.entity_of(str(c["part"]))
+        if whole not in systems.anchors or part not in systems.anchors:
+            issues.append(f"glossary: {c['whole']} contains {c['part']}, but they are not both systems of the "
+                          "system description")
+        elif systems.parent.get(part, (None,))[0] != whole:
+            issues.append(f"glossary: {whole} contains {part}; the system description does not say so")
+        elif c.get("multiplicity") not in (None, systems.parent[part][1]):
+            issues.append(f"glossary: {whole} contains {c['multiplicity']} {part}; the system description "
+                          f"says {systems.parent[part][1]}")
+    for c in glossary.carries:
+        carrier, load = systems.entity_of(str(c["carrier"])), systems.entity_of(str(c["load"]))
+        allowed = {x for k in systems.carriers.get(load, []) for x in (k, *systems.ancestors(k))}
+        if carrier not in allowed:
+            issues.append(f"glossary: {c['carrier']} carries {c['load']}; the system description does not say so")
+
+
 def align(reading: GraphReading, units: UnitsResult, embedder: Optional[EmbeddingCache],
-          cfg: Optional[AlignmentConfig] = None) -> AlignmentResult:
+          cfg: Optional[AlignmentConfig] = None, glossary=None) -> AlignmentResult:
+    """``glossary``: a :class:`.glossary.Glossary` (its records are not in ``reading``)."""
     cfg = cfg or AlignmentConfig()
     if cfg.embedding_text not in EMBEDDING_TEXTS:
         raise ValueError(f"alignment.embedding_text must be one of {EMBEDDING_TEXTS}, not {cfg.embedding_text!r}")
@@ -428,6 +489,10 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
     systems = align_systems(reading, cfg, embedder)
     owners = resolve_owners(reading, units, systems)
     issues = list(systems.issues)
+    links: Dict[str, str] = {}
+    if glossary is not None and cfg.use_glossary:
+        links = _glossary_links(glossary, reading, owners, systems, issues)
+        _check_glossary_structure(glossary, systems, issues)
 
     enum_values = {str(e["id"]): list(e["values"]) for e in reading.enum_types}
     items = []
@@ -437,7 +502,7 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
                       "text": _embedding_text(o, sig, systems, cfg.embedding_text)})
     n = len(items)
     if n == 0:
-        return AlignmentResult(systems, owners, [], [], issues)
+        return AlignmentResult(systems, owners, [], [], issues, links)
     if embedder is None:
         raise ValueError("observable alignment needs embeddings")
     dist = cosine_distances(embedder.embed([it["text"] for it in items])).astype(float)
@@ -458,6 +523,16 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
                     and a["occ"]["provenance"]["file"] == b["occ"]["provenance"]["file"]):
                 if (i, j) in reasons:
                     issues.append(f"must-link {a['id']} = {b['id']} contradicts {reasons[(i, j)]}; not merged")
+                else:
+                    uf.union(a["id"], b["id"])
+    # ML-G: the same glossary term.
+    if "ML-G" not in disabled:
+        for i, j in combinations(range(n), 2):
+            a, b = items[i], items[j]
+            if links.get(a["id"]) and links.get(a["id"]) == links.get(b["id"]):
+                if (i, j) in reasons:
+                    issues.append(f"glossary entry {glossary.label(links[a['id']])} contradicts the documents: "
+                                  f"{a['id']} and {b['id']} differ ({', '.join(reasons[(i, j)])}); not merged")
                 else:
                     uf.union(a["id"], b["id"])
 
@@ -490,7 +565,9 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
                for i, j in combinations(members, 2) if (min(i, j), max(i, j)) in reasons]
         if bad:
             issues.append(f"cluster contains cannot-link pairs: {bad}")
-        observables.append(_group(members, items, dist))
+        g = _group(members, items, dist)
+        g["glossary_terms"] = {items[i]["id"]: links[items[i]["id"]] for i in members if items[i]["id"] in links}
+        observables.append(g)
     observables.sort(key=lambda g: g["id"])
 
     pairs = []
@@ -501,7 +578,7 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
             pairs.append({"a": items[i]["id"], "b": items[j]["id"], "distance": round(float(dist[i, j]), 4),
                           "cannot_link": r, "merged": same})
     pairs.sort(key=lambda p: p["distance"])
-    return AlignmentResult(systems, owners, observables, pairs, issues)
+    return AlignmentResult(systems, owners, observables, pairs, issues, links)
 
 
 def _node_index(nodes: List[List[int]], i: int) -> int:

@@ -241,14 +241,17 @@ class OccurrenceUnits:
     unit_as_written: Optional[str] = None
     si_unit: Optional[str] = None
     candidates: Optional[List[str]] = None
+    glossary_kind_text: Optional[str] = None  # used because kind_text is not in the kind table
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
         return {
             "id": self.id,
             "kind_text": self.kind_text,
+            **({"glossary_kind_text": self.glossary_kind_text} if self.glossary_kind_text else {}),
             "kind": self.kind,
-            "kind_source": self.kind_source,
+            "kind_source": (f"glossary {self.kind_source}" if self.glossary_kind_text and self.kind_source
+                            and self.kind_source.startswith("kind") else self.kind_source),
             "dimension": dim_dict(self.dimension),
             "dimension_text": dim_text(self.dimension),
             "dimension_source": self.dimension_source,
@@ -286,11 +289,17 @@ def _unit(units: Dict[str, UnitInfo], text: str) -> UnitInfo:
     return units[text]
 
 
-def _initial(o: Dict[str, object], units: Dict[str, UnitInfo]) -> OccurrenceUnits:
-    """Kind and dimension from the kind text and the unit as written."""
+def _initial(o: Dict[str, object], units: Dict[str, UnitInfo], glossary_kind: Optional[str] = None) -> OccurrenceUnits:
+    """Kind and dimension from the kind text and the unit as written.
+
+    ``glossary_kind`` is the kind text of the occurrence's glossary term; it is
+    used only if the occurrence's own kind text is missing or not in the table.
+    """
     r = OccurrenceUnits(id=str(o["id"]), kind_text=o.get("kind"), unit_as_written=o.get("unit_as_written"))
     cands = kind_candidates(r.kind_text)
-    if r.kind_text and cands is None:
+    if cands is None and glossary_kind and kind_candidates(glossary_kind) is not None:
+        cands, r.glossary_kind_text = kind_candidates(glossary_kind), glossary_kind
+    elif r.kind_text and cands is None:
         r.issues.append(f"kind {r.kind_text!r} is not in the kind table")
     if cands == ["enumeration"] or o.get("enum_type"):
         r.kind, r.kind_source = "enumeration", "kind" if cands == ["enumeration"] else "enum_type"
@@ -416,9 +425,11 @@ def _formulas(reading: GraphReading):
                 yield f"{r['id']} {part}", r[part]
 
 
-def analyse_units(reading: GraphReading) -> UnitsResult:
+def analyse_units(reading: GraphReading, kind_hints: Optional[Dict[str, str]] = None) -> UnitsResult:
+    """``kind_hints``: occurrence id -> kind text of its glossary term (see :mod:`.glossary`)."""
     units: Dict[str, UnitInfo] = {}
-    occ = {str(o["id"]): _initial(o, units) for o in reading.occurrences}
+    hints = kind_hints or {}
+    occ = {str(o["id"]): _initial(o, units, hints.get(str(o["id"]))) for o in reading.occurrences}
 
     equations: List[_Equation] = []
     skipped: List[Tuple[str, str]] = []
