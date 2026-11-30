@@ -4,7 +4,9 @@ Reports every word n-gram (n = 1..4) and every number with a unit that occurs
 both in a benchmark text and in a checked target:
 
 - benchmark texts: ``input/*.txt`` (or ``tests/fixtures/x4/input`` when
-  ``input/`` is absent), ``evaluation/datasets/**/*.txt``;
+  ``input/`` is absent), ``evaluation/datasets/**/*.txt``, and the inputs of
+  the field benchmarks ``benchmarks/*/input/*.txt`` (``drone_x4`` is a copy of
+  ``input/``);
 - targets: ``prompts/extract_graph.txt``, the aliases, ambiguous words and
   unit spellings of ``quantity_kinds.yaml``, and the names and kinds of
   ``definitional_relations.yaml`` (not their ``source`` citations).
@@ -101,7 +103,9 @@ def benchmark_texts(root: Path = ROOT) -> Tuple[Dict[str, str], Dict[str, str]]:
     if not any(inp.glob("*.txt")):
         inp = root / "tests" / "fixtures" / "x4" / "input"
     read = lambda fs: {str(f.relative_to(root)): f.read_text(encoding="utf-8", errors="ignore") for f in fs}
-    return read(sorted(inp.glob("*.txt"))), read(sorted((root / "evaluation" / "datasets").rglob("*.txt")))
+    others = sorted((root / "evaluation" / "datasets").rglob("*.txt"))
+    others += sorted(f for f in (root / "benchmarks").glob("*/input/*.txt") if f.parent.parent.name != "drone_x4")
+    return read(sorted(inp.glob("*.txt"))), read(others)
 
 
 def filled_prompt(path: Path) -> str:

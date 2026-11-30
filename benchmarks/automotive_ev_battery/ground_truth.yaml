@@ -1,0 +1,88 @@
+# Ground truth of the automotive benchmark (battery pack of an electric vehicle).
+# Format: benchmarks/README.md. Checked by scripts/check_benchmarks.py.
+benchmark: automotive_ev_battery
+field: automotive
+system_description: des.txt
+glossary: gls.txt
+statements: 14
+
+scenarios:
+  operating_state: "In the operating state"
+  long_range_variant: "For the long-range variant"
+  fast_charging_test: "In the fast-charging test"
+  standard_charging_test: "In the standard charging test"
+
+expected:                    # verdict of Phi alone and of Phi with each scenario
+  all: sat
+  operating_state: unsat
+  long_range_variant: unsat
+  fast_charging_test: unsat
+  standard_charging_test: sat
+
+conflicts:
+  - id: C1
+    scenario: operating_state
+    in_scope: true
+    cores:                   # minimal cores: statement ids and implicit relations
+      - statements: [VIS-03, VIS-02, VIS-01, MCS-01, MCS-03, ECS-03]
+        implicit: [SD-mass-pack]
+    needs: [composition over the parts list (complete), carried load included by scope, unit conversion g/kg]
+    arithmetic: >
+      m_pack = 34 + 1.8 + m_plate + 6*14.2 + 2.8 with m_plate >= 4.5, so
+      m_pack >= 128.3 kg, not < 127 kg. Without the coolant 125.5 kg would fit;
+      every listed statement is needed.
+  - id: C2
+    scenario: fast_charging_test
+    in_scope: true
+    cores:
+      - statements: [ECS-05, TST-01]
+        implicit: [DEF-current-TST-01, DEF-mean-TST-01]
+    needs: [definitional relation Q = mean(I) * t (ISO 80000-6), bound of the maximum carried over to the mean, unit conversion Ah/min]
+    arithmetic: "mean current = 52 Ah / 12 min = 187200 C / 720 s = 260 A > 250 A"
+  - id: C3
+    scenario: long_range_variant
+    in_scope: false          # stretch: the multiplicity is 6 modules x 12 cells, over two levels
+    cores:
+      - statements: [VIS-04, ECS-02]
+        implicit: [AGG-energy]
+    needs: [aggregation over identical parts two levels down (multiplicities multiply), unit conversion Wh/kWh]
+    arithmetic: "total <= 72 * 280 Wh = 20.16 kWh < 21 kWh"
+
+decoys:                      # consistent; a checker that ignores units would report them
+  - id: D1
+    statements: [ECS-03, ECS-04]
+    trap: unit-unaware
+    arithmetic: "1800 g = 1.8 kg <= 2.5 kg (unit-unaware: 1800 > 2.5)"
+    naive: ["m_bms == 1800", "m_bms <= 2.5"]
+  - id: D2
+    scenario: standard_charging_test
+    statements: [ECS-05, TST-02]
+    trap: unit-unaware
+    arithmetic: "16000 mAh / 8 min = 57600 C / 480 s = 120 A <= 250 A (unit-unaware: 16000 / 8 = 2000 > 250)"
+    naive: ["Q2 == 16000", "t2 == 8", "Q2 == I2 * t2", "I2 <= I_max", "I_max <= 250"]
+
+oracle:                      # SI values; Python syntax over real variables
+  statements:
+    MCS-01: "m_housing == 34"
+    MCS-02: "m_frame <= 0.9"
+    MCS-03: "m_plate >= 4.5"
+    ECS-01: "m_cell == 1.15"
+    ECS-02: "E_cell <= 280 * 3600"
+    ECS-03: "m_bms == 1.8"
+    ECS-04: "m_bms <= 2.5"
+    ECS-05: "I_max <= 250"
+    VIS-01: "m_module == 14.2"
+    VIS-02: "m_coolant == 2.8"
+    VIS-03: {formula: "m_pack < 127", scenario: operating_state}
+    VIS-04: {formula: "E_total >= 21 * 3600000", scenario: long_range_variant}
+    TST-01: {formula: "And(Q1 == 52 * 3600, t1 == 720)", scenario: fast_charging_test}
+    TST-02: {formula: "And(Q2 == 16000 * 3.6, t2 == 480)", scenario: standard_charging_test}
+  implicit:
+    SD-mass-pack: "m_pack == m_housing + m_bms + m_plate + 6 * m_module + m_coolant"
+    SD-mass-module: "m_module == m_frame + 12 * m_cell"
+    AGG-energy: "E_total == 72 * E_cell"
+    DEF-current-TST-01: "Q1 == I1 * t1"
+    DEF-mean-TST-01: "I1 <= I_max"
+    DEF-current-TST-02: "Q2 == I2 * t2"
+    DEF-mean-TST-02: "I2 <= I_max"
+    DOM: "And(m_frame >= 0, m_plate >= 0, m_cell >= 0, m_bms >= 0, m_module >= 0, m_coolant >= 0, t1 > 0, t2 > 0)"

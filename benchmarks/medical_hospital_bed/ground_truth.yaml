@@ -1,0 +1,89 @@
+# Ground truth of the medical benchmark (electrically adjustable hospital bed,
+# a medical device in the sense of IEC 60601-2-52).
+# Format: benchmarks/README.md. Checked by scripts/check_benchmarks.py.
+benchmark: medical_hospital_bed
+field: medical
+system_description: des.txt
+glossary: gls.txt
+statements: 15
+
+scenarios:
+  patient_in_bed: "When the patient is in the bed"
+  bariatric_variant: "For the bariatric variant"
+  lifting_test: "In the lifting test"
+  lowering_test: "In the lowering test"
+
+expected:
+  all: sat
+  patient_in_bed: unsat
+  bariatric_variant: unsat
+  lifting_test: unsat
+  lowering_test: sat
+
+conflicts:
+  - id: C1
+    scenario: patient_in_bed
+    in_scope: true
+    cores:
+      - statements: [SYS-03, SYS-02, SYS-01, MEC-01, MEC-02, MEC-03, ELE-01, ELE-02]
+        implicit: [SD-mass-bed]
+    needs: [composition over the parts list (complete) with multiplicity 4, two carried loads included by scope, unit conversion g/kg]
+    arithmetic: >
+      m_bed = 61 + 18.5 + 1.6 + 3.2 + 4*2.4 + 12 + 185 = 290.9 kg > 290 kg.
+      Leaving out any statement (the smallest, the control box with 1.6 kg,
+      gives 289.3 kg) or counting one actuator (283.7 kg) makes it fit.
+  - id: C2
+    scenario: lifting_test
+    in_scope: false          # stretch: two speed observables of the mattress platform (lifting, lowering)
+    cores:
+      - statements: [ACT-02, TST-01]
+        implicit: [DEF-speed-TST-01, DEF-mean-TST-01]
+    needs: [definitional relation s = mean(v) * t (ISO 80000-3), choosing the lifting speed (not the lowering speed) for an upward travel, unit conversion mm/s]
+    arithmetic: "mean speed = 360 mm / 20 s = 18 mm/s > 15 mm/s"
+  - id: C3
+    scenario: bariatric_variant
+    in_scope: true
+    cores:
+      - statements: [SYS-04, ACT-01]
+        implicit: [AGG-force]
+    needs: [aggregation of a stated total over identical parts (multiplicity 4), unit conversion kN]
+    arithmetic: "total <= 4 * 0.8 kN = 3.2 kN < 3.5 kN"
+
+decoys:
+  - id: D1
+    statements: [ELE-02, ELE-03]
+    trap: unit-unaware
+    arithmetic: "3200 g = 3.2 kg <= 4 kg (unit-unaware: 3200 > 4)"
+    naive: ["m_battery == 3200", "m_battery <= 4"]
+  - id: D2
+    scenario: lowering_test
+    statements: [ACT-03, TST-02]
+    trap: unit-unaware
+    arithmetic: "240 mm / 0.5 min = 0.24 m / 30 s = 8 mm/s <= 15 mm/s (unit-unaware: 240 / 0.5 = 480 > 15)"
+    naive: ["s2 == 240", "t2 == 0.5", "s2 == v2 * t2", "v2 <= v_low_max", "v_low_max <= 15"]
+
+oracle:
+  statements:
+    MEC-01: "m_frame == 61"
+    MEC-02: "m_platform == 18.5"
+    MEC-03: "m_actuator == 2.4"
+    ELE-01: "m_control == 1.6"
+    ELE-02: "m_battery == 3.2"
+    ELE-03: "m_battery <= 4"
+    ACT-01: "F_actuator <= 800"
+    ACT-02: "v_lift_max <= 0.015"
+    ACT-03: "v_low_max <= 0.015"
+    SYS-01: "m_mattress == 12"
+    SYS-02: "m_patient == 185"
+    SYS-03: {formula: "m_bed <= 290", scenario: patient_in_bed}
+    SYS-04: {formula: "F_total >= 3500", scenario: bariatric_variant}
+    TST-01: {formula: "And(s1 == 0.36, t1 == 20)", scenario: lifting_test}
+    TST-02: {formula: "And(s2 == 0.24, t2 == 30)", scenario: lowering_test}
+  implicit:
+    SD-mass-bed: "m_bed == m_frame + m_platform + m_control + m_battery + 4 * m_actuator + m_mattress + m_patient"
+    AGG-force: "F_total == 4 * F_actuator"
+    DEF-speed-TST-01: "s1 == v1 * t1"
+    DEF-mean-TST-01: "v1 <= v_lift_max"
+    DEF-speed-TST-02: "s2 == v2 * t2"
+    DEF-mean-TST-02: "v2 <= v_low_max"
+    DOM: "And(m_frame >= 0, m_platform >= 0, m_actuator >= 0, m_control >= 0, m_battery >= 0, m_mattress >= 0, m_patient >= 0, t1 > 0, t2 > 0)"

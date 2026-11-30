@@ -1,0 +1,66 @@
+# Ground truth of the drone benchmark: the running example of the paper
+# (design note section 7). Format: benchmarks/README.md.
+benchmark: drone_x4
+field: aerospace (unmanned aircraft)
+system_description: des.txt
+glossary: gls.txt
+statements: 9
+
+scenarios:
+  payload_on_board: "With the payload on board"
+  endurance_test_at_full_throttle: "In the endurance test at full throttle"
+
+expected:
+  all: sat
+  payload_on_board: unsat
+  endurance_test_at_full_throttle: unsat
+
+conflicts:
+  - id: C1
+    scenario: payload_on_board
+    in_scope: true
+    cores:
+      - statements: [MRS-01, ERS-01, PRS-01, PRS-02, SYS-01, FCS-01]
+        implicit: [SD-mass-sys, FCS-01-agg, FCS-01_R1, GLOSS-take_off_mass]
+    needs: [composition over the parts list (complete) with multiplicity 4, carried load included by scope, aggregation of a stated total over identical parts, glossary term shared by two documents, unit conversion g/kg/kgf]
+    arithmetic: >
+      m >= 1 + 0.85 + 4*0.12 + 1.5 = 3.83 kg; required thrust >= 2 * 9.81 * 3.83
+      = 75.1446 N; available <= 4 * 1.8 kgf = 70.60788 N.
+  - id: C2
+    scenario: endurance_test_at_full_throttle
+    in_scope: true
+    cores:
+      - statements: [PRS-03, TST-01]
+        implicit: [DEF-rot-TST-01, DEF-mean-TST-01]
+    needs: [definitional relation N = mean(n) * t (ISO 80000-3), bound of the maximum carried over to the mean, unit conversion rpm]
+    arithmetic: "mean rotational frequency = 2400 / 15 s = 160 s^-1 > 9000 rpm = 150 s^-1"
+
+decoys:
+  - id: D1
+    statements: [MRS-01, ERS-01, PRS-01, SYS-01, SYS-02]
+    implicit: [SD-mass-sys]
+    trap: unit-unaware
+    arithmetic: "m_to >= 3.83 kg < 4 kg (unit-unaware: 1000 + 0.85 + 4*120 + 1.5 = 1482.35 > 4)"
+    naive: ["m_af >= 1000", "m_bat == 0.85", "m_pu == 120", "m_pl == 1.5", "m_to < 4",
+            "m_to == m_af + m_bat + 4 * m_pu + m_pl"]
+
+oracle:
+  statements:
+    MRS-01: "m_af >= 1"
+    ERS-01: "m_bat == 0.85"
+    PRS-01: "m_pu == 0.12"
+    PRS-02: "T_pu <= 1.8 * 9.80665"
+    PRS-03: "n_max <= 150"
+    SYS-01: "m_pl == 1.5"
+    SYS-02: "m_to < 4"
+    FCS-01: {formula: "TWR >= 2", scenario: payload_on_board}
+    TST-01: {formula: "And(N == 2400, t == 15)", scenario: endurance_test_at_full_throttle}
+  implicit:
+    SD-mass-sys: "m_to == m_af + m_bat + 4 * m_pu + m_pl"
+    SD-mass-fcs: "m_fcs >= m_af + m_bat + 4 * m_pu"
+    FCS-01_R1: "TWR * m_fcs * 9.81 == T"
+    FCS-01-agg: "T == 4 * T_pu"
+    GLOSS-take_off_mass: "m_fcs == m_to"
+    DEF-rot-TST-01: "N == nbar * t"
+    DEF-mean-TST-01: "nbar <= n_max"
+    DOM: "And(m_af >= 0, m_bat >= 0, m_pu >= 0, m_pl >= 0, m_fcs > 0, t > 0)"
