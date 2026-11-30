@@ -104,6 +104,13 @@ def benchmark_texts(root: Path = ROOT) -> Tuple[Dict[str, str], Dict[str, str]]:
     return read(sorted(inp.glob("*.txt"))), read(sorted((root / "evaluation" / "datasets").rglob("*.txt")))
 
 
+def filled_prompt(path: Path) -> str:
+    """The prompt as GraphRAG gets it (RAG4C placeholders such as {kind_list} filled)."""
+    from rag4c.pipeline.stages.graphrag_vectorizer import fill_prompt
+
+    return fill_prompt(path.read_text(encoding="utf-8"))
+
+
 def yaml_targets() -> Dict[str, str]:
     """Texts of the YAML data that an LLM run could have shaped: one entry per value."""
     out: Dict[str, str] = {}
@@ -223,7 +230,7 @@ def main(argv: List[str] | None = None) -> int:
     ap.add_argument("--verbose", action="store_true", help="list the stop words that suppressed hits")
     args = ap.parse_args(argv)
     targets = {str(args.prompt.relative_to(ROOT)) if args.prompt.is_relative_to(ROOT) else str(args.prompt):
-               args.prompt.read_text(encoding="utf-8")}
+               filled_prompt(args.prompt)}
     targets.update(yaml_targets())
     report = check(targets, *benchmark_texts())
     print(render(report, args.verbose))

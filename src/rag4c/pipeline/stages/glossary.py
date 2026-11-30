@@ -31,29 +31,17 @@ system, so they are taken out of the document reading before stage 04
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from ..utils.text import phrase
 from .graph_reading import GraphReading
-
-
-def _singular(w: str) -> str:
-    """English plural -> singular for regular nouns (no dictionary; irregular plurals stay)."""
-    if len(w) <= 3 or not w.endswith("s") or w.endswith(("ss", "us", "is")):
-        return w
-    if w.endswith("ies"):
-        return w[:-3] + "y"
-    if w.endswith(("sses", "shes", "ches", "xes", "zes")):
-        return w[:-2]
-    return w[:-1]
 
 
 def normalise_phrase(text: Optional[str]) -> str:
     """``Take-off masses`` -> ``take off mass``."""
-    words = re.findall(r"[a-z0-9]+", str(text or "").lower().replace("_", " ").replace("-", " "))
-    return " ".join(_singular(w) for w in words)
+    return phrase(text)
 
 
 def _contains_phrase(text: str, phrase: str) -> bool:

@@ -32,12 +32,10 @@ def test_quantities_in_text_and_prompt_notation_match():
 
 def test_prompt_has_no_unreviewed_hits():
     prompt = ROOT / "prompts" / "extract_graph.txt"
-    report = leak.check({prompt.name: prompt.read_text(encoding="utf-8")}, *leak.benchmark_texts())
+    report = leak.check({prompt.name: leak.filled_prompt(prompt)}, *leak.benchmark_texts())
     assert report.failures == {}, leak.render(report)
 
 
-@pytest.mark.xfail(strict=True, reason="aliases added after inspecting X4 runs (thrust, endurance, ...); "
-                                       "review pending, docs/tasks/2026-11-30-neutral-prompt-fixes.md step 4.3")
 def test_yaml_data_has_no_unreviewed_hits():
     report = leak.check(leak.yaml_targets(), *leak.benchmark_texts())
     assert report.failures == {}, leak.render(report)

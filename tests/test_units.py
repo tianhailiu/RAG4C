@@ -180,3 +180,67 @@ def test_conflicting_relation_is_reported():
     )
     assert r.issues() == ["R_R1: R_R1 expression: dimensions differ in 't = mass' "
                           "(left minus right is L T^-2)"]
+
+
+# ---------------------------------------------------------------- kind words not in the table
+
+
+@pytest.mark.parametrize("text, kinds, rule", [
+    ("mass", ["mass"], "table"),
+    ("Other: Electric Currents", ["electric current"], "table"),  # the prompt's escape, plural
+    ("count of revolutions", ["number of revolutions"], "pattern"),
+    ("revolution count", ["number of revolutions"], "pattern"),
+    ("count of propeller revolutions", ["number of revolutions"], "pattern"),  # head inside the pattern
+    ("number of cycles", ["count"], "pattern"),  # a count of something that is no kind
+    ("motor current", ["electric current"], "head"),
+    ("flight time", ["duration"], "head"),
+    ("battery capacity", ["electric charge", "energy", "volume"], "head"),  # ambiguous: the dimension decides
+])
+def test_kind_text_rules(text, kinds, rule):
+    from rag4c.pipeline.stages.units import resolve_kind_text
+    r = resolve_kind_text(text)
+    assert (r.candidates, r.rule) == (kinds, rule)
+
+
+@pytest.mark.parametrize("text", ["thrust", "heft", "", None])
+def test_kind_text_without_a_rule(text):
+    from rag4c.pipeline.stages.units import resolve_kind_text
+    assert resolve_kind_text(text) is None
+
+
+def _kind_embedder(near):
+    """Fake embeddings: the query text is close to the kind names in ``near`` (name -> similarity)."""
+    import numpy as np
+    from rag4c.pipeline.utils.embeddings import EmbeddingCache
+
+    def backend(texts):
+        out = []
+        for t in texts:
+            if t in near or t not in ("heft", "oomph"):
+                v = np.zeros(32, dtype=np.float32)
+                v[0] = near.get(t, 0.0)
+                v[1 + abs(hash(t)) % 30] = (1 - v[0] ** 2) ** 0.5
+            else:
+                v = np.zeros(32, dtype=np.float32)
+                v[0] = 1.0
+            out.append(v)
+        return out
+    return EmbeddingCache(None, "fake", backend)
+
+
+def test_kind_text_by_embedding_needs_a_margin():
+    from rag4c.pipeline.stages.units import resolve_kind_text
+    r = resolve_kind_text("heft", _kind_embedder({"mass": 0.9, "force": 0.6}))
+    assert (r.candidates, r.rule) == (["mass"], "embedding") and "next 'force'" in r.note
+    assert resolve_kind_text("heft", _kind_embedder({"mass": 0.9, "force": 0.88})) is None
+
+
+def test_embedding_rule_in_stage_04_is_reported_and_checked_against_the_unit():
+    r = analyse_units(build_graph_reading([obs("box_heft", kind="heft", unit="kg")]),
+                      embedder=_kind_embedder({"mass": 0.9, "force": 0.6}))
+    o = r.occurrences["a:box_heft"]
+    assert (o.kind, o.kind_rule, r.issues()) == ("mass", "embedding", [])
+    r = analyse_units(build_graph_reading([obs("box_heft", kind="heft", unit="N")]),
+                      embedder=_kind_embedder({"mass": 0.9, "force": 0.6}))
+    assert r.occurrences["a:box_heft"].kind == "force"  # the unit wins over the guess, and it is reported
+    assert any("does not fit kind 'heft'" in i for i in r.issues())

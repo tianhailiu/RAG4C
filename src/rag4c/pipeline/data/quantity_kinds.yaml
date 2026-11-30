@@ -1,5 +1,17 @@
 # Kinds of quantity used by stage 04 (units and dimensions).
 #
+# Review 2026-11-30: kind names are ISO 80000 quantity names (enumeration is
+# ours). Aliases are ISO names or synonyms in common engineering use; aliases
+# that compound-noun heads or count_patterns already cover are left out, as
+# are ambiguous words (they go to `ambiguous`). Removed in the review: thrust
+# and endurance (added after inspecting X4 runs, not justified in general),
+# flight time and response time (head "time"), revolution count, number of
+# cycles and number of items (count_patterns), capacity and battery capacity
+# (capacity is ambiguous), range (a distance or the interval of any quantity).
+# Added after inspecting X4 runs and kept as general: the kind "number of
+# revolutions" (ISO 80000-3, N, with n = dN/dt), the unit aliases for rpm and
+# rev (ISO 80000-3 counts one revolution as 1), and "weight" as ambiguous.
+#
 # Dimensions alone cannot separate kinds of the same dimension: a count and a
 # ratio are both dimensionless, rotational frequency, frequency and angular
 # velocity are all T^-1, torque and energy are both M L^2 T^-2. Conversion
@@ -14,8 +26,16 @@
 #              dimension is known (at most one kind per dimension)
 #     extensive: true if the quantity of a whole is the sum over its parts
 #              (used for compositional relations, stage 07)
+#     counts:  true if the kind is a count of something (see count_patterns)
 #
 # ambiguous: kind texts that name several kinds; the dimension decides.
+#
+# Lookup of a kind text (stage 04): lower case, plurals reduced, a leading
+# "other:" (the prompt's escape) removed; then the table (names, aliases,
+# ambiguous); then count_patterns; then the head of a compound noun (the
+# longest trailing word sequence in the table: "motor current" -> current);
+# then the nearest kind name by embedding, if the margin to the second is
+# large enough; otherwise no kind, and the dimension decides.
 #
 # unit_aliases: unit spellings rewritten before Pint parses them, with the
 #   kind they imply. Pint defines rpm as 2*pi rad/min; ISO 80000-3 defines
@@ -32,11 +52,11 @@ kinds:
     extensive: true
   force:
     si_unit: N
-    aliases: [force, thrust]
+    aliases: [force]
     default_for_dimension: true
   length:
     si_unit: m
-    aliases: [length, distance, height, width, depth, thickness, radius, diameter, altitude, range]
+    aliases: [length, distance, height, width, depth, thickness, radius, diameter, altitude]
     default_for_dimension: true
   area:
     si_unit: m^2
@@ -49,7 +69,7 @@ kinds:
     extensive: true
   duration:
     si_unit: s
-    aliases: [duration, time, time interval, period, endurance, flight time, response time]
+    aliases: [duration, time, time interval, period]
     default_for_dimension: true
   speed:
     si_unit: m/s
@@ -77,13 +97,15 @@ kinds:
     default_for_dimension: false
   count:
     si_unit: "1"
-    aliases: [count, number, number of cycles, number of items, quantity of items]
+    aliases: [count, number]
     default_for_dimension: false
+    counts: true  # a count of something (count_patterns)
   number of revolutions:
     # ISO 80000-3: number of revolutions N; rotational frequency n = dN/dt
     si_unit: "1"
-    aliases: [number of revolutions, revolutions, revolution count]
+    aliases: [number of revolutions, revolution]
     default_for_dimension: false
+    counts: true  # a count of something (count_patterns)
   ratio:
     si_unit: "1"
     aliases: [ratio, fraction, efficiency, proportion, percentage]
@@ -98,7 +120,7 @@ kinds:
     default_for_dimension: true
   electric charge:
     si_unit: C
-    aliases: [electric charge, charge, battery capacity, capacity]
+    aliases: [electric charge, charge]
     default_for_dimension: true
     extensive: true
   power:
@@ -128,7 +150,17 @@ kinds:
     default_for_dimension: false
 
 ambiguous:
+  # ISO 80000-4 defines weight as a force; in common usage it is a mass.
   weight: [mass, force]
+  # Battery capacity is a charge (A·h) or an energy (W·h); tank capacity a volume.
+  capacity: [electric charge, energy, volume]
+
+# Generic wrappers of a count (stage 04, kind words not in the table):
+# "number of X", "count of X", "X count" denote the count of X. If X names a
+# dimensionless kind (number of revolutions), that kind; otherwise count.
+count_patterns:
+  prefixes: [number of, count of, total number of]
+  suffixes: [count]
 
 unit_aliases:
   rpm: {pint: 1/min, kind: rotational frequency}

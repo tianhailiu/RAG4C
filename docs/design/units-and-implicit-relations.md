@@ -318,9 +318,10 @@ Main changes compared with the current prompt:
    a kiln (a domain no benchmark touches), with the same teaching points; the
    prompt now has no unreviewed hits (generic requirement phrases such as
    "shall not exceed" are allow-listed with reasons in
-   `scripts/leak_check_allow.txt`). The aliases of `quantity_kinds.yaml` still
-   have hits (thrust, endurance, flight time, battery capacity, weight from
-   X4; "number of cycles" from AI4CSM), to be reviewed in the kind-word fix.
+   `scripts/leak_check_allow.txt`). The aliases of `quantity_kinds.yaml` had
+   hits too (thrust, endurance, flight time, battery capacity, weight from
+   X4; "number of cycles" from AI4CSM); the review of §6.2.1 removed or
+   justified them, and the leak check now passes for the YAML data as well.
    The trial below used the first neutral draft (cart example). Trial, three
    runs each, same code:
 
@@ -460,6 +461,66 @@ Implementation notes (`stages/units.py`, `pipeline/data/quantity_kinds.yaml`):
 - A bare number compared with a dimensional observable (`box_mass <= 2`) is a
   dimension conflict and is reported.
 
+#### 6.2.1 Kind words (task step 4, 2026-11-30)
+
+The prompt now gives a closed list of kind names, generated at load time from
+`quantity_kinds.yaml` (`{kind_list}` in `prompts/extract_graph.txt`, filled by
+`graphrag_vectorizer.fill_prompt`), plus `other:<plain words>` for anything
+else and for ambiguous words. Stage 04 reads a kind text by these rules, in
+order, and records the rule (`kind_rule`, `kind_rule_note` in `04_units.json`):
+
+1. **table**: kind names, aliases and ambiguous words, after lower case,
+   plural reduction and removal of `other:`;
+2. **pattern**: generic count wrappers listed in the YAML (`number of X`,
+   `count of X`, `X count`): the kind of X if X names a kind marked
+   `counts: true` (count, number of revolutions), otherwise count;
+3. **head**: the longest trailing word sequence of a compound noun that is in
+   the table ("motor current" → electric current, "battery capacity" →
+   ambiguous capacity);
+4. the occurrence's **glossary term**'s kind text, by rules 1–3 (§6.4a);
+5. **embedding**: the nearest kind name, if its cosine similarity exceeds the
+   second's by at least `units.kind_margin` (0.05, untuned, the same value as
+   the entity margin);
+6. otherwise no kind; the dimension (unit or formula) decides.
+
+Table review: see the header of `quantity_kinds.yaml`. Removed: thrust and
+endurance (added after inspecting X4 runs, not justified in general), flight
+time and response time (head rule), revolution count, number of cycles,
+number of items (pattern rule), capacity and battery capacity (capacity is
+ambiguous: charge, energy or volume; now in `ambiguous`), range (ambiguous).
+Kept although added after inspecting X4 runs, as ISO 80000 quantities: the
+kind "number of revolutions" and the rpm/rev unit aliases; "weight" as
+ambiguous (ISO 80000-4 force, common usage mass). The leak check now passes
+for the YAML data too.
+
+Results, stages 03–08 rerun offline on the earlier GraphRAG outputs (which
+were extracted with the open kind wording, before the closed list):
+
+| runs | conflict 1 | conflict 2 | remaining cause |
+|---|---|---|---|
+| glossary input (`out/x4_glossary_step4`) | 3/3 | 3/3 | — |
+| kiln prompt, no glossary (`out/x4_kiln_step4`) | 0/3 | 3/3 | run 1: system "selected battery pack" unmapped (cause b); runs 2, 3: kind "thrust" unresolved |
+
+Conflict 2 is now independent of the removed aliases ("count of
+revolutions", "revolution count" resolve by the pattern rule). For "thrust"
+the embedding rule abstains, correctly: the nearest kind names of the bare
+word are pressure 0.469, torque 0.427, force 0.409 (text-embedding-3-small),
+so a guess would have been wrong. What should resolve it is the closed list
+(the LLM must choose force or write `other:thrust`) and, with a glossary, the
+glossary term's kind.
+
+New extraction runs with the closed list and the current input (glossary
+included, `out/x4_closed_kinds/run1..3`, $0.42; frozen as
+`tests/fixtures/x4_v3`): both conflicts found in 3/3 runs, with the cores of
+§7.3 (conflict 1 with `GLOSS-take_off_mass-sys__drone_take_off_mass` in
+place of the ALIAS label). Every kind word the LLM wrote is a kind name of
+the table (`kind_rule: table` throughout; "force" for the total thrust), and
+no system is unmapped. Without the glossary (offline,
+`out/x4_closed_kinds_noglossary`) also 3/3, with the ALIAS label. So on X4,
+with unambiguous input, a glossary and the closed list, the fallback rules
+2–5 are not needed; they matter for inputs whose kind words the LLM does not
+map to the list.
+
 ### 6.3 Entity alignment (05, level 1)
 
 Observables are properties of entities, so entities are aligned first.
@@ -549,8 +610,10 @@ a stated equality between two observables is a relation for the solver.
    flagged and kept as named aliases in the SMT problem (§6.7).
 
 Expected for the running example: one merge, *take-off mass* (SYS-02) ≡
-*all-up weight* (FCS-01), both owned by the root, both mass. Everything else
-is a singleton.
+*take-off mass* (FCS-01), both owned by the root, both mass, through the
+glossary (§6.4a, §7.1); everything else is a singleton. The results below
+were obtained on the earlier input, where FCS-01 said *all-up weight* and
+the merge rested on the embeddings alone.
 
 **Result (2026-11-29, `stages/alignment.py`, text-embedding-3-small,
 τ = 0.35).** Exactly this, in all four fixture runs and in a fresh end-to-end
@@ -850,9 +913,17 @@ outputs `08_smt/{problem.smt2, report.json, report.txt}`):
 
 ## 7. Acceptance test: the running example
 
-The split example in `input/` is the first acceptance test. A hand-written
-fixture of the raw graph (Appendix B, completed for all files) lets stages
-03–08 be tested without the LLM.
+The example in `input/` is the first acceptance test (updated 2026-11-30):
+a system description (`des.txt`), a glossary of the terms the documents use
+(`gls.txt`, §6.4a), five requirement documents and a test report. All
+documents use the glossary's terms: *drone* (also in the system
+description), *battery pack*, *take-off mass* (FCS-01 says "m is the
+take-off mass of the drone"; it said "all-up weight (AUW)" before). Frozen
+GraphRAG outputs let stages 03–08 be tested without the LLM:
+`tests/fixtures/x4_v3` (current input and prompt), `tests/fixtures/x4_gls`
+(glossary input, open kind wording, a stray *rotor* in the glossary), and
+`tests/fixtures/x4` (the earlier input with *all-up weight*, used by the
+oracle variants of §7.4 and the unit tests of the dimension inference).
 
 ### 7.1 Expected occurrences and normalisation
 
@@ -867,23 +938,33 @@ fixture of the raw graph (Appendix B, completed for all files) lets stages
 | take-off mass | sys | drone → root, scope +payload | mass, M | < 4 kg | < 4 kg |
 | thrust-to-weight ratio, TWR | fcs | drone → root (stated) | ratio, 1 | ≥ 2 | ≥ 2 |
 | total maximum static thrust, T | fcs | drone → root (stated; rule 2 gives the same), total over propulsion_unit, max | force | – | – |
-| all-up weight, m | fcs | drone → root (stated) | mass (inferred) | – | – |
-| number of revolutions | tst | propeller (per instance) | count, 1 | = 2400 | 2400 |
-| duration | tst | propeller (per instance) | time, T | = 15 s | 15 s |
+| take-off mass, m | fcs | drone → root (stated) | mass | – | – |
+| number of revolutions | tst | propeller (per instance) | number of revolutions, 1 | = 2400 | 2400 |
+| duration | tst | propeller (per instance) | duration, T | = 15 s | 15 s |
 
-Expected groups: {take-off mass, all-up weight}; everything else singleton.
+Expected groups: {take-off mass (sys), take-off mass (fcs)}, merged through
+the glossary term *take-off mass* (ML-G); everything else singleton.
+Glossary terms that also match a document occurrence: thrust-to-weight
+ratio, total maximum static thrust, maximum static thrust, rotational speed
+(singletons, so no assertion). With the closed kind list every kind word is
+a kind name of the table (§6.2.1).
 
 ### 7.2 Expected relations
 
 | Id | Type | Relation | Guard | Provenance |
 |---|---|---|---|---|
 | SD-mass (`SD-mass-sys__drone_take_off_mass`) | compositional | m_to = m_af + m_bat + 4·m_pu + m_pl | true | des (complete, ×4, CARRIES), sys (+payload) |
-| `SD-mass-fcs__drone_all_up_weight` | compositional | m_auw ≥ m_af + m_bat + 4·m_pu | true | des; fcs (scope not stated: lower bound) |
+| `SD-mass-fcs__drone_take_off_mass` | compositional | m_fcs ≥ m_af + m_bat + 4·m_pu | true | des; fcs (scope not stated: lower bound) |
 | FCS-01-agg | stated aggregation | T = 4·T_pu | true | fcs (total over propulsion_unit), des (×4) |
-| FCS-01_R1 | stated | TWR·m_to·g = T, g = 9.81 | true | fcs |
+| FCS-01_R1 | stated | TWR = T/(m_fcs·g), g = 9.81 | true | fcs |
 | DEF-rot (`DEF-rot-TST-01`) | definitional | n̄·Δt = N | scenario of TST-01 | ISO 80000-3, tst |
 | DEF-mean (`DEF-mean-PRS-03-TST-01`) | definitional | n̄ ≤ n_max, requires PRS-03 | scenario of TST-01 | prs (unconditional) |
-| DOM-* | domain | masses, counts, durations ≥ 0; divisors (m_auw, Δt) > 0 | true | — |
+| GLOSS (`GLOSS-take_off_mass-sys__drone_take_off_mass`) | glossary | m_fcs = m_to | true | gls ("Take-off mass: the total mass of the drone at take-off.") |
+| DOM-* | domain | masses, counts, durations ≥ 0; divisors (m_fcs, Δt) > 0 | true | — |
+
+The glossary formulas `TWR = T/W` and `n = N/t` (definitions of
+thrust-to-weight ratio and rotational speed) are dropped: W, N and t are no
+terms the documents use.
 
 FCS-01 itself is `payload_on_board ⇒ TWR ≥ 2`. Its condition "With the
 payload on board" has no formula over observables in `fcs.txt`, so it becomes
@@ -894,25 +975,40 @@ payload mass. Without the per-scenario check of §6.7, the solver would make
 
 ### 7.3 Expected verdicts
 
+Φ alone is satisfiable; two scenarios are not.
+
 - Conflict 1 (scenario `payload_on_board`): core {MRS-01, ERS-01, PRS-01,
-  PRS-02, SYS-01, FCS-01, SD-mass, FCS-01-agg, FCS-01_R1,
-  ALIAS-take_off_mass-all_up_weight}. Required thrust
+  PRS-02, SYS-01, FCS-01, SD-mass-sys__drone_take_off_mass, FCS-01-agg,
+  FCS-01_R1, GLOSS-take_off_mass-sys__drone_take_off_mass}. Required thrust
   ≥ 2·9.81·3.83 = 75.1446 N; available ≤ 4·17.65197 = 70.60788 N. SYS-02 is
-  not in the core. The alias is in the core because the merge has confidence
-  `medium`: both occurrences are masses owned by the drone, but their states
-  (*all-up*, *take-off*) and scopes (none, *+payload*) differ, so only the
-  embeddings join them. The merge is therefore a named equality, and the
-  report shows that the conflict depends on treating the all-up weight as the
-  take-off mass.
-- Conflict 2 (scenario of TST-01): core {PRS-03, TST-01, DEF-rot, DEF-mean}.
-  n̄ = 2400/15 s = 160 s⁻¹ > 150 s⁻¹ (TST-01 is a reported result with an
-  exact duration).
+  not in the core. The two take-off-mass occurrences are separate variables
+  joined by a named equality, because their scopes differ (none, *+payload*)
+  and the merge therefore has confidence `medium`. With the glossary the
+  equality rests on the glossary entry (`GLOSS-…`, quoted in the report);
+  without it (`alignment.use_glossary: false`) it is the alignment's decision
+  `ALIAS-fcs__drone_take_off_mass-sys__drone_take_off_mass`, and the report
+  says that the conflict disappears without that decision. The result is
+  conditional on the scenario, which the text only names.
+- Conflict 2 (scenario `endurance_test_at_full_throttle`): core {PRS-03,
+  TST-01, DEF-rot-TST-01, DEF-mean-PRS-03-TST-01}. n̄ = 2400/15 s = 160 s⁻¹
+  > 150 s⁻¹ (TST-01 is a reported result with an exact duration).
+
+Results (2026-11-30, `out/x4_closed_kinds/run1..3`, current input and
+prompt): both conflicts in 3/3 runs with exactly these cores; without the
+glossary (offline) also 3/3 with the ALIAS label
+(`tests/test_x4_glossary_runs.py`). The running example no longer exercises
+the inference of *weight* as a mass from FCS-01's formula, since FCS-01 now
+says *take-off mass*; that inference stays covered by `tests/test_units.py`
+on the earlier fixture.
 
 ### 7.4 Variants that must behave as stated
 
-Results (2026-11-30, `tests/test_smt_check.py`, oracle extraction: the final
-fixture run with the extracted formula, condition or completeness changed):
-all rows below behave as expected; the extra row "payload 1.0 kg" was added.
+Results (2026-11-30, `tests/test_smt_check.py`, oracle extraction: the
+`final` run of the earlier fixture `tests/fixtures/x4` (input with *all-up
+weight*, so the alias label there is `ALIAS-fcs__drone_all_up_weight-…`) with
+the extracted formula, condition or completeness changed): all rows below
+behave as expected; the extra row "payload 1.0 kg" was added. The glossary
+rows use `tests/fixtures/x4_gls`, `x4_v3` and the runs of §6.4a.
 
 | Variant | Expected |
 |---|---|
@@ -926,6 +1022,9 @@ all rows below behave as expected; the extra row "payload 1.0 kg" was added.
 | ablation: embedding text (`term`, `signature`, `signature+definition`, `definition`) | same groups with constraints; without them all modes over-merge; `signature` has the largest margin (§6.4) |
 | ablation: relations off | both conflicts missed |
 | all files concatenated into one input | same verdicts (alignment then partly done by the LLM, which the raw records still show) |
+| ablation: glossary ignored (`use_glossary: false`) | same verdicts on the current input; conflict 1's core has the ALIAS label instead of GLOSS (verified) |
+| glossary read as an ordinary document (no glossary handling) | misses: a word in a definition becomes a second per-unit force, a glossary occurrence decides a group's kind (§6.4a; verified on `out/x4_glossary`) |
+| kind fallback rules only, open kind wording, no glossary | conflict 2 3/3; conflict 1 0/3 ("thrust" unresolved, "selected battery pack" unmapped) (§6.2.1; verified) |
 
 ## 8. Implementation plan
 
@@ -934,14 +1033,17 @@ all rows below behave as expected; the extra row "payload 1.0 kg" was added.
 | 0 | Expression parser; named assertions incl. aliases; enum datatypes; errors instead of truncation | `utils/expr_parser.py`, `stages/smt_check.py` | FCS-01 and TST-01 translate completely; cores show aliases (**done** 2026-11-30) |
 | 1 | Data model; raw-graph fixture for the example (Appendix B, all files) | `model.py`, `tests/fixtures/x4/raw_*.parquet` (or CSV) | fixture validates |
 | 2 | Graph reading (03): attribute parser, evidence spans, dedup | `stages/graph_reading.py` | fixture → `03_*.json` (**done** 2026-11-29, with phase 0's parser in `utils/expr_parser.py`) |
-| 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
+| 3 | Units, kinds, dimension inference, exact conversion | `stages/units.py`, `data/quantity_kinds.yaml` | table 7.1 SI column; *all-up weight* (earlier input) inferred as mass (**done** 2026-11-29: kinds, dimensions, inference and exact factors; the conversion of literals is stage 06) |
 | 4 | Entity and observable alignment; remove post-merge | `stages/alignment.py`, `utils/embeddings.py` | groups as in §6.4; ablation reproduces old over-merge (**done** 2026-11-29; the old stages were removed on 2026-11-30, see below) |
 | 5 | Relations; homogeneity check | `stages/normalisation.py`, `stages/relations.py`, `data/definitional_relations.yaml` (extensive kinds in `quantity_kinds.yaml`) | table 7.2 (**done** 2026-11-30, with phase-3 conversion; homogeneity is checked by stage 04's equation log) |
 | 6 | Scenario checks, core minimisation and enumeration, report | `stages/smt_check.py` | §7.3 and §7.4 pass offline (**done** 2026-11-30; the "all files concatenated" row needs an LLM run) |
-| 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 |
+| 7 | GraphRAG changes (§6.1.2) and new prompt (Appendix A) | `graphrag_vectorizer.py`, `prompts/extract_graph.txt` | end-to-end run on `input/` gives raw records close to Appendix B and the verdicts of §7.3 (**done** 2026-11-30: neutral prompt with a kiln example, closed kind list, `out/x4_closed_kinds` 3/3 and 3/3) |
 | 8 | Optional 03r resolution | `stages/resolution.py` | unresolved owners and symbols drop on harder inputs |
-| 9 | Ablation switches | `runner.py`, `config.example.yaml` | each row of §7.4 reproducible by config |
+| 9 | Ablation switches | `runner.py`, `config.example.yaml` | each row of §7.4 reproducible by config (**mostly done**: `normalisation.convert_units`, `smt.exclude_relation_types`, `smt.exclude_aliases`, `alignment.disabled_rules`, `alignment.embedding_text`, `alignment.use_glossary`, `units.kind_embedding`; `scripts/rerun_stages.py --set` reruns stages 03–08 without LLM calls; open: "all files concatenated") |
 | 10 | Remove the old pipeline end | `runner.py`, configs, README | default steps are stages 01–08 (**done** 2026-11-30) |
+| 11 | Glossary as input document | `stages/glossary.py`, stages 04–08, `input/gls.txt` | §6.4a; GLOSS labels in cores (**done** 2026-11-30) |
+| 12 | Prompt leak check; kind words (closed list, fallback rules, table review) | `scripts/check_prompt_leak.py`, `stages/units.py`, `quantity_kinds.yaml` | leak check passes for prompt and YAML; §6.2.1 (**done** 2026-11-30) |
+| 13 | Robust owners of totals and system mapping without glossary (task steps 2, 3) | `stages/alignment.py` | open; not needed on the current input |
 
 Phase 10 (2026-11-30): the stages observable, synonym, ontology,
 normalization (natural-language rewriting), consistency and equivalence are
@@ -981,18 +1083,21 @@ and `parts_complete` of the propulsion unit (whose part masses are unknown
 anyway). The LLM once wrote a SYSTEM record without its last two keys (1 of 3
 runs); graph reading flags it.
 
-Existing code:
-
-- `observables.py`, `ontology.py`: replaced by stages 03 and 05.
-- `synonyms.py`: keep `_context_synonym_groups` as the ML2 source; remove the
-  post-merge heuristic and the description-based embedding text.
-- `smt_consistency.py`, `normalized_specification.py`: replaced by the parser
-  and encoder; keep the Z3 invocation and report writing where useful.
-- `smt_equivalence.py`: out of scope; adapt later.
-- `visualization.py`: unchanged; it reads the merged graph and the relation
-  type prefix in the description, both of which the new prompt keeps.
+The earlier stages (`observables.py`, `ontology.py`, `synonyms.py`,
+`smt_consistency.py`, `normalized_specification.py`, `smt_equivalence.py`)
+were removed in phase 10; `visualization.py` stays as an optional step.
 
 ## 9. Consequences for the paper
+
+**Status (2026-11-30): not yet applied to the paper.** Since this list was
+written the running example changed again: it has a glossary (`gls.txt`),
+the documents use one term per thing (*drone*, *battery pack*, *take-off
+mass* instead of *all-up weight (AUW)*), and conflict 1's core has the
+glossary entry `GLOSS-take_off_mass-…` instead of the alias. Listing 1 in
+`paper/main.tex` already follows `input/` (now 12 pages); the text around
+the "Terminology" obstacle of conflict 1, the *weight*-as-mass argument and
+the "all-up weight" example of §3.1 is stale. The prompt's example is a kiln
+(Appendix A), and the kind list is closed.
 
 - **Terminology:** use "observable" throughout (§0), define it once via the
   VIM, and drop the footnote that equates quantities with RAG4C's observables.
@@ -1048,7 +1153,7 @@ Existing code:
 - **Assumption: the input documents are unambiguous.** Every statement has
   exactly one reading for a careful human reader who has all documents. This
   is a precondition of the approach, not something it repairs. In practice:
-  - the owner of every observable is named ("the all-up weight *of the
+  - the owner of every observable is named ("the take-off mass *of the
     drone*"), and per-item versus total values are explicit ("*each*
     propulsion unit", "the total … of all propulsion units");
   - part lists say which item has which parts and whether the list is
@@ -1059,8 +1164,8 @@ Existing code:
     test report in the past tense), and an exact duration from a bound ("in
     15 s" versus "within 15 s").
 
-  What the approach *does* handle is variation between documents that is not
-  ambiguity: different names for the same thing (*drone* / *X4 delivery
+  What the approach *does* handle (with or without a glossary) is variation
+  between documents that is not ambiguity: different names for the same thing (*drone* / *X4 delivery
   quadcopter*, *all-up weight* / *take-off mass*), different units (g, kg,
   kgf), a kind word that the context settles (*weight* used as a mass, fixed
   by the formula of FCS-01), and relations that no document states. The first
@@ -1069,6 +1174,17 @@ Existing code:
   the propeller, and dropped the per-unit reading of "the maximum static
   thrust of *a* propulsion unit" in one of three runs. The example in `input/`
   was reworded accordingly (2026-11-29).
+- **Assumption: a glossary of the terms is part of the input, and the
+  documents use its terms** (2026-11-30). This follows practice
+  (ISO/IEC/IEEE 29148, "definitions, acronyms and abbreviations") and puts
+  the focus of the evaluation on what the paper contributes: constraints
+  implied by units and by the system structure. The glossary is optional
+  (`use_glossary: false`), and naming variation without a glossary is still
+  handled by the alignment (ALIAS, §6.4), but it is not what the running
+  example tests. The glossary is read by GraphRAG like every other file; its
+  records only define terms (§6.4a).
+- **Closed list of kind names in the prompt**, generated from
+  `quantity_kinds.yaml`, with `other:` for the rest (§6.2.1).
 - **Rated payload.** Removed from the example: FCS-01 now says "With the
   payload on board", which becomes a scenario (§7.2).
 - **State qualifiers** ("take-off", "all-up", "empty", "maximum take-off"):
@@ -1097,6 +1213,16 @@ Existing code:
   synthetic benchmarks should avoid such statements, or include a few as known
   limitations.
 - **Affine quantities.** Differences of temperatures in °C are not supported.
+- **Rules found on one benchmark.** The count patterns, the head rule, the
+  glossary matching and the table review were written while inspecting X4
+  runs, although each is stated in general terms and checked by the leak
+  check; they need validation on a second domain.
+- **Embedding fallback for kind words is weak for bare words.** For "thrust"
+  the nearest kind names are pressure, torque, force; the margin rule
+  abstains. The closed list in the prompt is what resolves such words.
+- **Glossary matching is phrase containment.** A document term that does not
+  contain the glossary term (an abbreviation, a reordered phrase) is not
+  matched; synonyms listed in a glossary entry are not used yet.
 
 ### 10.3 Remaining risks
 
@@ -1131,7 +1257,9 @@ Existing code:
 
 Placeholders: `{tuple_delimiter}`, `{record_delimiter}` and
 `{completion_delimiter}` are replaced by `graphrag_vectorizer._update_prompts`;
-`{input_text}` is filled by GraphRAG. The prompt must contain no other braces.
+`{input_text}` is filled by GraphRAG; `{kind_list}` is filled by
+`graphrag_vectorizer.fill_prompt` with the kind names of `quantity_kinds.yaml`.
+The prompt must contain no other braces.
 
 ```text
 -Goal-
@@ -1158,7 +1286,7 @@ ENUMTYPE: the set of named values of an enumerated observable.
 
 -Observable keys-
 term: the noun phrase that names the observable in the text, as written.
-kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, frequency, count, ratio, voltage, electric current, pressure, energy, temperature, enumeration. Write only what the text determines: if the name is a word that can denote several kinds of quantity (for example "load", which can be a mass or a force, or "capacity", which can be a charge or a volume) and the text does not say which, write that word as the kind.
+kind: the kind of quantity, one of: {kind_list}. If none of these fits, write other:<the kind in plain words>. Write only what the text determines: if the name is a word that can denote several kinds of quantity (for example "load", which can be a mass or a force, or "capacity", which can be a charge or a volume) and the text does not say which, write other:<that word>.
 statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum operating pressure" gives max, "peak current" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
 aggregation: per_instance if the value holds for each one of several items ("each pump"); total if the value is the sum over several items ("the combined power of all heaters"); otherwise none.
 over: for aggregation=total, the name of the item that is summed over; otherwise none.
@@ -1269,7 +1397,9 @@ leak check passes):
 Abbreviated (`|` stands for `{tuple_delimiter}`; evidence shortened). The
 remaining files (`mrs`, `ers`, `prs`, `sys`) follow the same pattern and
 complete the fixture. The records are for the reworded, unambiguous example
-(§10.1); phase 1 freezes a real run as the fixture instead of these.
+(§10.1) as of 2026-11-29, before the glossary (FCS-01 still says *all-up
+weight*, the system description *quadcopter*); phase 1 froze real runs as
+fixtures instead of these (current: `tests/fixtures/x4_v3`).
 
 `des.txt`:
 

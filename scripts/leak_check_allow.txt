@@ -20,3 +20,5 @@ produces  # generic English; PRODUCES relationship type of the prompt
 sum of  # generic English (as "sum of the")
 check  # generic English (as "to check")
 sum  # generic English (as "sum of the")
+number of revolutions  # ISO 80000-3 quantity name N (kind table); gls.txt was written after the table
+weight  # ISO 80000-4 quantity name; listed as ambiguous (mass or force) in the kind table

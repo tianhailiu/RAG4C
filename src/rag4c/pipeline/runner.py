@@ -129,6 +129,7 @@ class PipelineConfig:
     use_default_prompts: bool = False
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
+    units: Dict[str, Any] = field(default_factory=dict)  # stage 04 settings from YAML
     alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
     normalisation: Dict[str, Any] = field(default_factory=dict)  # stage 06 settings from YAML
     smt: Dict[str, Any] = field(default_factory=dict)  # stage 08 settings from YAML
@@ -287,6 +288,17 @@ def run_pipeline(
     constraints = None
     rels = None
     glossary = None  # used by stages 04-06 only if alignment.use_glossary
+    embedder_box: List[EmbeddingCache] = []
+
+    def embedder() -> EmbeddingCache:
+        """One embedding cache for stages 04 and 05 (created on first use)."""
+        if not embedder_box:
+            api = cfg.api or {}
+            model = api.get("embedding_model_name") or "text-embedding-3-small"
+            cache_path = Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json")
+            embedder_box.append(EmbeddingCache(cache_path, model, openai_backend(
+                model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs)))
+        return embedder_box[0]
     if "graph_reading" in enabled_steps:
         print("Running: Graph reading...")
         t0 = time.perf_counter()
@@ -324,7 +336,10 @@ def run_pipeline(
         try:
             if reading is None:
                 raise RuntimeError("the units stage needs graph_reading in the same run")
-            units_result = analyse_units(reading, glossary.kind_hints() if glossary else None)
+            units_result = analyse_units(
+                reading, glossary.kind_hints() if glossary else None,
+                embedder=embedder() if cfg.units.get("kind_embedding", True) else None,
+                kind_margin=float(cfg.units.get("kind_margin", 0.05)))
             path = write_units(units_result, output_dir)
             issues = units_result.issues()
             timings["04_units"] = time.perf_counter() - t0
@@ -348,12 +363,7 @@ def run_pipeline(
             if reading is None or units_result is None:
                 raise RuntimeError("the alignment stage needs graph_reading and units in the same run")
             align_cfg = AlignmentConfig.from_dict(cfg.alignment)
-            api = cfg.api or {}
-            model = api.get("embedding_model_name") or "text-embedding-3-small"
-            cache_path = Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json")
-            embedder = EmbeddingCache(cache_path, model, openai_backend(
-                model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
-            alignment = align(reading, units_result, embedder, align_cfg, glossary=glossary)
+            alignment = align(reading, units_result, embedder(), align_cfg, glossary=glossary)
             path = write_alignment(alignment, output_dir)
             issues = alignment.issues
             merged = [g for g in alignment.observables if len(g["members"]) > 1]

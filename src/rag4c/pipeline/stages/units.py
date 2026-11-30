@@ -44,6 +44,7 @@ from ..utils.expr_parser import (
     ParseError,
     parse_formula,
 )
+from ..utils.text import phrase
 from .graph_reading import GraphReading
 
 KINDS_FILE = Path(__file__).resolve().parents[1] / "data" / "quantity_kinds.yaml"
@@ -185,18 +186,100 @@ def _kind_dims() -> Dict[str, Optional[Dim]]:
     return dims
 
 
-def kind_candidates(kind_text: Optional[str]) -> Optional[List[str]]:
-    """Kinds a ``kind`` text can name; None if the text is not in the table."""
-    if not kind_text:
-        return None
-    t = re.sub(r"\s+", " ", kind_text.strip().lower().replace("_", " "))
+def _clean(kind_text: Optional[str]) -> str:
+    """Normalised kind text; the prompt's escape ``other:`` is removed."""
+    t = str(kind_text or "").strip()
+    if t.lower().startswith("other:"):
+        t = t[len("other:"):]
+    return phrase(t)
+
+
+@lru_cache(maxsize=1)
+def _lookup() -> Dict[str, List[str]]:
+    """Normalised kind names, aliases and ambiguous words -> kinds."""
     table = kind_table()
-    if t in table["ambiguous"]:
-        return list(table["ambiguous"][t])
+    out: Dict[str, List[str]] = {}
     for kind, spec in table["kinds"].items():
-        if t == kind or t in spec.get("aliases", []):
-            return [kind]
+        for t in [kind, *(spec.get("aliases") or [])]:
+            out.setdefault(phrase(t), [kind])
+    for word, kinds in (table.get("ambiguous") or {}).items():
+        out[phrase(word)] = list(kinds)
+    return out
+
+
+def kind_candidates(kind_text: Optional[str]) -> Optional[List[str]]:
+    """Kinds a ``kind`` text names in the table; None if it is not there."""
+    t = _clean(kind_text)
+    return list(_lookup()[t]) if t in _lookup() else None
+
+
+def prompt_kind_list() -> str:
+    """The kind names of the table, for the extraction prompt (``{kind_list}``)."""
+    return ", ".join(kind_table()["kinds"])
+
+
+@dataclass
+class KindResolution:
+    candidates: List[str]
+    rule: str  # table | pattern | head | embedding
+    note: Optional[str] = None
+
+
+def _table_or_head(t: str) -> Optional[KindResolution]:
+    if t in _lookup():
+        return KindResolution(list(_lookup()[t]), "table")
+    ws = t.split()
+    for i in range(1, len(ws)):  # longest trailing word sequence first
+        tail = " ".join(ws[i:])
+        if tail in _lookup():
+            return KindResolution(list(_lookup()[tail]), "head", f"head {tail!r} of {t!r}")
     return None
+
+
+def _count_pattern(t: str) -> Optional[KindResolution]:
+    pats = kind_table().get("count_patterns") or {}
+    inner = None
+    for pre in pats.get("prefixes") or []:
+        pre = phrase(pre)
+        if t.startswith(pre + " "):
+            inner = t[len(pre) + 1:]
+    for suf in pats.get("suffixes") or []:
+        suf = phrase(suf)
+        if t.endswith(" " + suf):
+            inner = t[:-len(suf) - 1]
+    if inner is None:
+        return None
+    found = _table_or_head(inner)
+    counted = [k for k in (found.candidates if found else []) if kind_table()["kinds"][k].get("counts")]
+    if len(counted) == 1:
+        return KindResolution(counted, "pattern", f"count of {inner!r}: {counted[0]}")
+    return KindResolution(["count"], "pattern", f"count of {inner!r}")
+
+
+def resolve_kind_text(kind_text: Optional[str], embedder=None, margin: float = 0.05) -> Optional[KindResolution]:
+    """Kinds a kind text names, by the rules of quantity_kinds.yaml (see there).
+
+    The embedding rule is used only if ``embedder`` is given: the nearest kind
+    name, if it is at least ``margin`` (cosine similarity) closer than the second.
+    """
+    t = _clean(kind_text)
+    if not t:
+        return None
+    if t in _lookup():
+        return KindResolution(list(_lookup()[t]), "table")
+    found = _count_pattern(t) or _table_or_head(t)
+    if found or embedder is None:
+        return found
+    from ..utils.embeddings import cosine_distances
+
+    names = list(kind_table()["kinds"])
+    sims = 1.0 - cosine_distances(embedder.embed([t] + names))[0, 1:]
+    order = sorted(range(len(names)), key=lambda i: -sims[i])
+    best, second = order[0], order[1]
+    note = f"similarity {sims[best]:.3f} to {names[best]!r}, next {names[second]!r} {sims[second]:.3f}"
+    if sims[best] - sims[second] < margin:
+        return None
+    return KindResolution([names[best]], "embedding", note)
 
 
 def default_kind(d: Dim) -> Optional[str]:
@@ -242,6 +325,8 @@ class OccurrenceUnits:
     si_unit: Optional[str] = None
     candidates: Optional[List[str]] = None
     glossary_kind_text: Optional[str] = None  # used because kind_text is not in the kind table
+    kind_rule: Optional[str] = None  # how the kind text was read: table | pattern | head | embedding
+    kind_rule_note: Optional[str] = None
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
@@ -249,6 +334,8 @@ class OccurrenceUnits:
             "id": self.id,
             "kind_text": self.kind_text,
             **({"glossary_kind_text": self.glossary_kind_text} if self.glossary_kind_text else {}),
+            "kind_rule": self.kind_rule,
+            **({"kind_rule_note": self.kind_rule_note} if self.kind_rule_note else {}),
             "kind": self.kind,
             "kind_source": (f"glossary {self.kind_source}" if self.glossary_kind_text and self.kind_source
                             and self.kind_source.startswith("kind") else self.kind_source),
@@ -289,18 +376,27 @@ def _unit(units: Dict[str, UnitInfo], text: str) -> UnitInfo:
     return units[text]
 
 
-def _initial(o: Dict[str, object], units: Dict[str, UnitInfo], glossary_kind: Optional[str] = None) -> OccurrenceUnits:
+def _initial(o: Dict[str, object], units: Dict[str, UnitInfo], glossary_kind: Optional[str] = None,
+             embedder=None, margin: float = 0.05) -> OccurrenceUnits:
     """Kind and dimension from the kind text and the unit as written.
 
-    ``glossary_kind`` is the kind text of the occurrence's glossary term; it is
-    used only if the occurrence's own kind text is missing or not in the table.
+    The occurrence's own kind text is read first (table, count pattern, head);
+    then ``glossary_kind``, the kind text of its glossary term, by the same
+    rules; then the own text by embedding (if ``embedder``).
     """
     r = OccurrenceUnits(id=str(o["id"]), kind_text=o.get("kind"), unit_as_written=o.get("unit_as_written"))
-    cands = kind_candidates(r.kind_text)
-    if cands is None and glossary_kind and kind_candidates(glossary_kind) is not None:
-        cands, r.glossary_kind_text = kind_candidates(glossary_kind), glossary_kind
-    elif r.kind_text and cands is None:
+    res = resolve_kind_text(r.kind_text)
+    if res is None and glossary_kind:
+        res = resolve_kind_text(glossary_kind)
+        if res is not None:
+            r.glossary_kind_text = glossary_kind
+    if res is None and r.kind_text and embedder is not None:
+        res = resolve_kind_text(r.kind_text, embedder, margin)
+    if res is None and r.kind_text:
         r.issues.append(f"kind {r.kind_text!r} is not in the kind table")
+    cands = res.candidates if res else None
+    if res:
+        r.kind_rule, r.kind_rule_note = res.rule, res.note
     if cands == ["enumeration"] or o.get("enum_type"):
         r.kind, r.kind_source = "enumeration", "kind" if cands == ["enumeration"] else "enum_type"
         return r
@@ -425,11 +521,17 @@ def _formulas(reading: GraphReading):
                 yield f"{r['id']} {part}", r[part]
 
 
-def analyse_units(reading: GraphReading, kind_hints: Optional[Dict[str, str]] = None) -> UnitsResult:
-    """``kind_hints``: occurrence id -> kind text of its glossary term (see :mod:`.glossary`)."""
+def analyse_units(reading: GraphReading, kind_hints: Optional[Dict[str, str]] = None,
+                  embedder=None, kind_margin: float = 0.05) -> UnitsResult:
+    """``kind_hints``: occurrence id -> kind text of its glossary term (see :mod:`.glossary`).
+
+    ``embedder`` enables the embedding rule for kind texts; ``kind_margin`` is
+    its margin (untuned).
+    """
     units: Dict[str, UnitInfo] = {}
     hints = kind_hints or {}
-    occ = {str(o["id"]): _initial(o, units, hints.get(str(o["id"]))) for o in reading.occurrences}
+    occ = {str(o["id"]): _initial(o, units, hints.get(str(o["id"])), embedder, kind_margin)
+           for o in reading.occurrences}
 
     equations: List[_Equation] = []
     skipped: List[Tuple[str, str]] = []

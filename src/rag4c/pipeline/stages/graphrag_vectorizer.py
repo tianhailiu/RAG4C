@@ -211,9 +211,17 @@ def _create_custom_extract_graph_prompt() -> str:
         raise FileNotFoundError(f"Required prompt file not found: {prompt_file}")
 
     try:
-        return prompt_file.read_text(encoding="utf-8")
+        prompt = prompt_file.read_text(encoding="utf-8")
     except Exception as e:
         raise RuntimeError(f"Failed to read prompt file {prompt_file}: {e}")
+    return fill_prompt(prompt)
+
+
+def fill_prompt(prompt: str) -> str:
+    """Fill RAG4C's own placeholders: ``{kind_list}`` from the kind table."""
+    from .units import prompt_kind_list
+
+    return prompt.replace("{kind_list}", prompt_kind_list())
 
 
 def _create_custom_extract_claims_prompt() -> str:

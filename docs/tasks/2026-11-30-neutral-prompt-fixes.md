@@ -1,5 +1,18 @@
 # Task: neutral prompt + three general robustness fixes
 
+**Progress (2026-11-30):** step 0 (old pipeline removed; commit by the user),
+step 1 done (neutral prompt with a kiln example, leak check
+`scripts/check_prompt_leak.py` + pytest; the cart draft leaked and was
+replaced), step 4 done (closed kind list generated from the table, pattern /
+head / glossary / embedding rules, table review; design note §6.2.1), step 5
+partly (fixtures `x4_gls`, `x4_v3` instead of the cart-draft runs; synthetic
+tests), step 6 done for the current input (`out/x4_closed_kinds`: 3/3 and
+3/3). By the user's decision a glossary is now part of the input (§6.4a).
+Open: step 2 (total never owned by X) and step 3 (head-match / relative
+system mapping) — not needed on the current input, still general gaps (seen
+with the cart-draft and kiln runs without glossary); §7.3 labels; step 7
+documentation (§7, §8, §10).
+
 Date: 2026-11-30. Context: design note §6.1.3 item 8 ("Status (2026-11-30)").
 With the neutral prompt (Appendix A) conflict 1 was found 0/3 and conflict 2
 2/3 (`out/x4_clean_prompt/run1..3`); with the leaky prompt both 3/3. Two of

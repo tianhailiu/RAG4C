@@ -51,6 +51,7 @@ def main():
             api=raw.get("api", {}),
             workflow={"steps": ["vectorization", "graph_reading", "units", "alignment", "constraints",
                                 "relations", "smt_check"]},
+            units=raw.get("units") or {},
             alignment={**(raw.get("alignment") or {}), "embedding_cache": str(cache)},
             normalisation=raw.get("normalisation") or {}, smt=raw.get("smt") or {},
         )

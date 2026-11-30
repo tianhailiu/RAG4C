@@ -22,7 +22,7 @@ ENUMTYPE: the set of named values of an enumerated observable.
 
 -Observable keys-
 term: the noun phrase that names the observable in the text, as written.
-kind: the kind of quantity in plain words, for example mass, force, length, speed, duration, frequency, count, ratio, voltage, electric current, pressure, energy, temperature, enumeration. Write only what the text determines: if the name is a word that can denote several kinds of quantity (for example "load", which can be a mass or a force, or "capacity", which can be a charge or a volume) and the text does not say which, write that word as the kind.
+kind: the kind of quantity, one of: {kind_list}. If none of these fits, write other:<the kind in plain words>. Write only what the text determines: if the name is a word that can denote several kinds of quantity (for example "load", which can be a mass or a force, or "capacity", which can be a charge or a volume) and the text does not say which, write other:<that word>.
 statistic: max, min, mean, nominal or rated, only if this word is part of the observable's name ("maximum operating pressure" gives max, "peak current" gives max). A bound stated by the requirement ("shall not exceed", "at least") is not a statistic.
 aggregation: per_instance if the value holds for each one of several items ("each pump"); total if the value is the sum over several items ("the combined power of all heaters"); otherwise none.
 over: for aggregation=total, the name of the item that is summed over; otherwise none.
