@@ -35,7 +35,8 @@ state) under hard constraints:
 
 - cannot-link: CL1 dimension differs, CL2 kind differs, CL3 owners differ
   (CL4 when one owner contains the other), CL5 statistic differs, CL6 total
-  vs. not total, CL7 distinct symbols of one formula, CL-G different
+  vs. not total, CL7 distinct symbols of one formula, CL9 totals over
+  different parts (all memory modules vs. all processors), CL-G different
   glossary terms (the glossary is assumed to be good enough);
 - must-link: ML1 the same name in overlapping text units of one file; ML-G
   the same glossary term (see :mod:`.glossary`). A must-link that a
@@ -71,7 +72,7 @@ FAR = 1e6  # distance of a cannot-link pair (sklearn rejects inf)
 
 class StructureError(ValueError):
     """The input's part-of relation is contradictory (a cycle); the pipeline stops."""
-RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "CL-G", "ML1", "ML-G")
+RULES = ("CL1", "CL2", "CL3", "CL4", "CL5", "CL6", "CL7", "CL9", "CL-G", "ML1", "ML-G")
 
 
 @dataclass
@@ -180,6 +181,11 @@ def align_systems(reading: GraphReading, cfg: AlignmentConfig, embedder: Optiona
     for c in reading.contains:
         if _file_of(c) not in sd_files:
             continue
+        if str(c["whole"]) not in mapping or str(c["part"]) not in mapping:
+            missing = [str(c[k]) for k in ("whole", "part") if str(c[k]) not in mapping]
+            issues.append(f"contains edge {c['whole']} -> {c['part']}: no system record for "
+                          f"{', '.join(missing)} in the system description; edge skipped")
+            continue
         whole, part = mapping[str(c["whole"])]["entity"], mapping[str(c["part"])]["entity"]
         if part in parent and parent[part][0] != whole:
             issues.append(f"{part} is a part of both {parent[part][0]} and {whole}")
@@ -195,7 +201,7 @@ def align_systems(reading: GraphReading, cfg: AlignmentConfig, embedder: Optiona
 
     carriers: Dict[str, List[str]] = {}
     for c in reading.carries:
-        if _file_of(c) in sd_files:
+        if _file_of(c) in sd_files and str(c["load"]) in mapping and str(c["carrier"]) in mapping:
             load = mapping[str(c["load"])]["entity"]
             carriers.setdefault(load, []).append(mapping[str(c["carrier"])]["entity"])
 
@@ -381,7 +387,7 @@ def resolve_owners(reading: GraphReading, units: UnitsResult, systems: Systems) 
 
 
 def _signature(o: Dict[str, object], units: UnitsResult, owner: Dict[str, object],
-               enum_values: Dict[str, List[str]]) -> Dict[str, object]:
+               enum_values: Dict[str, List[str]], systems: Optional["Systems"] = None) -> Dict[str, object]:
     u = units.occurrences[str(o["id"])]
     return {
         "enum_values": sorted(enum_values.get(str(o["enum_type"]), [])) if o["enum_type"] else None,
@@ -391,6 +397,8 @@ def _signature(o: Dict[str, object], units: UnitsResult, owner: Dict[str, object
         "dimension": dim_text(u.dimension),
         "statistic": o["statistic"],
         "aggregation": o["aggregation"],
+        "over": (systems.entity_of(str(o["over"])) if systems else str(o["over"]))
+        if o["aggregation"] == "total" and o.get("over") else None,
         "state": o["state"],
         "scope": [f"{s['sign']}{s['item']}" for s in o["scope"]],
     }
@@ -448,6 +456,9 @@ def _cannot_link(a: Dict[str, object], b: Dict[str, object], systems: Systems,
         reasons.append("CL6")
     if frozenset((a["id"], b["id"])) in symbol_pairs:
         reasons.append("CL7")
+    if (sa["aggregation"] == "total" and sb["aggregation"] == "total"
+            and known(sa.get("over"), sb.get("over")) and sa["over"] != sb["over"]):
+        reasons.append("CL9")
     return [r for r in reasons if r not in disabled]
 
 
@@ -575,7 +586,7 @@ def align(reading: GraphReading, units: UnitsResult, embedder: Optional[Embeddin
     enum_values = {str(e["id"]): list(e["values"]) for e in reading.enum_types}
     items = []
     for o in reading.occurrences:
-        sig = _signature(o, units, owners[str(o["id"])], enum_values)
+        sig = _signature(o, units, owners[str(o["id"])], enum_values, systems)
         items.append({"id": str(o["id"]), "occ": o, "sig": sig,
                       "text": _embedding_text(o, sig, systems, cfg.embedding_text)})
     n = len(items)
@@ -675,7 +686,7 @@ def _group(members: List[int], items, dist) -> Dict[str, object]:
         confidence = "low"
     elif all(s == {**sigs[0], "owner_source": s["owner_source"]} for s in sigs) and all(
             v is not None for k, v in sigs[0].items()
-            if k not in {"statistic", "aggregation", "state", "enum_values"}
+            if k not in {"statistic", "aggregation", "over", "state", "enum_values"}
             and not (k in {"owner", "dimension"} and sigs[0]["kind"] == "enumeration")):
         confidence = "high"
     else:

@@ -303,3 +303,42 @@ def test_high_confidence_group_is_one_variable():
     assert norm.aliases == []
     then = {r["id"]: r["then"]["formula"] for r in norm.requirements}
     assert then == {"A-1": "a__cart_mass <= 50", "B-1": "a__cart_mass >= 10"}
+
+
+def test_composition_reaches_parts_of_parts():
+    # The wheel has no mass observable but parts of its own: its fresh variable
+    # is the sum of them, so the hub mass reaches the cart mass.
+    records = [_sys("sd.txt", "cart", "yes"), _sys("sd.txt", "wheel", "yes"), _sys("sd.txt", "hub"),
+               rel("sd.txt", "cart", "wheel", "CONTAINS", "multiplicity=4 ; identical=yes ; evidence=e"),
+               rel("sd.txt", "wheel", "hub", "CONTAINS", "multiplicity=2 ; identical=yes ; evidence=e")]
+    records += _cart_mass() + _owned("b.txt", "hub", "hub_mass")
+    _, rels = _run(records)
+    r = {x["id"]: x["formula"] for x in _rel(rels, "SD-mass")}
+    assert r == {"SD-mass-a__cart_mass": "a__cart_mass = 4 * fresh__wheel__mass",
+                 "SD-mass-fresh__wheel__mass": "fresh__wheel__mass = 2 * b__hub_mass"}
+
+
+def test_totals_over_different_parts_stay_apart():
+    # Same owner and kind, identical embeddings: only CL9 keeps them apart.
+    records = _sd() + [_sys("a.txt", "wheel"), _sys("a.txt", "frame")]
+    records += _owned("a.txt", "cart", "wheels_load", kind="force", unit="N", aggregation="total", over="wheel")
+    records += _owned("a.txt", "cart", "frames_load", kind="force", unit="N", aggregation="total", over="frame")
+    records += [req("A-1", "wheels_load <= 100[N] AND frames_load <= 50[N]", file="a.txt")]
+    norm, _ = _run(records)
+    assert {"a__wheels_load", "a__frames_load"} <= set(norm.variables)
+
+
+def test_a_total_is_no_candidate_rate_of_its_owner():
+    records = _sd() + [
+        *_owned("e.txt", "cart", "cart_power", kind="power", unit="W"),
+        req("E-1", "cart_power <= 100[W]", file="e.txt"),
+        *_owned("s.txt", "cart", "wheels_power", kind="power", unit="W", aggregation="total", over="wheel"),
+        _sys("s.txt", "wheel"),
+        req("S-1", "wheels_power >= 10[W]", file="s.txt"),
+        *_owned("t.txt", "cart", "cart_energy", kind="energy", unit="J"),
+        obs("test_duration", kind="duration", unit="s", file="t.txt"),
+        req("T-1", "cart_energy = 2000[J] AND test_duration = 10[s]", modality="test", file="t.txt"),
+    ]
+    _, rels = _run(records)
+    r = {x["id"]: x["formula"] for x in _rel(rels, "DEF-")}
+    assert r["DEF-power-T-1"] == "mean__e__cart_power__T_1 * t__test_duration = t__cart_energy"

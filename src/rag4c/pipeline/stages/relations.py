@@ -18,7 +18,8 @@ statements it depends on (``requires``), its provenance and its assumptions.
   by the whole or its parts are added if the observable's scope includes them
   (``+payload``); if the scope does not mention them, the relation is ``>=``,
   because the loads may or may not be included. A part without an observable
-  of that kind gets a fresh variable ``>= 0``.
+  of that kind gets a fresh variable ``>= 0``; a part with parts of its own is
+  composed in turn, so the relation reaches every level of the parts list.
 - **Definitional** (``data/definitional_relations.yaml``): when a statement
   gives an accumulated quantity (number of revolutions) and an interval of one
   owner, and an observable of the rate kind (rotational frequency) has the
@@ -265,53 +266,73 @@ class _Builder:
         children: Dict[str, List[Tuple[str, Optional[int]]]] = {}
         for part, (whole, mult, _) in self.systems.parent.items():
             children.setdefault(whole, []).append((part, mult))
+        done: Set[str] = set()
         for v in list(self.norm.variables.values()):
             if v.sort != "real" or v.kind not in extensive or v.owner not in children or v.name not in self.used:
                 continue
             sig = self.sig(v)
             if sig["statistic"] or sig["aggregation"] == "total":
                 continue  # a maximum or a stated total is not the sum of the parts' values
-            whole = v.owner
-            terms, assumptions, exact = [], [], True
-            anchor = self.systems.anchors[whole]
-            if anchor["parts_complete"] != "yes":
-                exact = False
-                assumptions.append(f"parts of {anchor['name']} not stated to be complete: lower bound")
+            self._compose(v.owner, v.name, v.kind, sig["scope"], [self.occ[v.occurrences[0]]["provenance"]],
+                          children, done)
+
+    def _compose(self, whole: str, name: str, kind: str, scope, provenance, children, done: Set[str]) -> bool:
+        """Adds ``name = sum of the parts of whole``; True if the relation constrains anything.
+
+        A part that has parts of its own is composed in turn (a server of the rack
+        is its chassis, processors, ...): with a fresh variable if no observable
+        of the kind is owned by the part, so composition reaches every level.
+        """
+        if name in done:
+            return True
+        done.add(name)
+        terms, assumptions, exact = [], [], True
+        anchor = self.systems.anchors[whole]
+        if anchor["parts_complete"] != "yes":
+            exact = False
+            assumptions.append(f"parts of {anchor['name']} not stated to be complete: lower bound")
+        else:
+            assumptions.append(f"parts of {anchor['name']} complete ({anchor['members'][0]})")
+        fresh_before = {d["name"] for d in self.derived}
+        grounded = False
+        for part, mult in sorted(children[whole]):
+            if mult is None:
+                mult, exact = 1, False
+                assumptions.append(f"multiplicity of {part} unknown: at least 1, lower bound")
+            item = self._part_variable(part, kind)
+            known = item in self.norm.variables
+            if part in children:
+                sub_scope = self.sig(self.norm.variables[item])["scope"] if known else []
+                known = self._compose(part, item, kind, sub_scope, [], children, done) or known
+            grounded = grounded or known
+            terms.append(item if mult == 1 else f"{mult} * {item}")
+        for load in self._carried_loads(whole):
+            item = self._part_variable(load, kind)
+            sign = next((s for s, i in scope if i == load.split(":", 1)[1]), None)
+            if sign == "+":
+                terms.append(item)
+                grounded = grounded or item in self.norm.variables
+                assumptions.append(f"scope +{load.split(':', 1)[1]}: carried load included")
+            elif sign == "-":
+                assumptions.append(f"scope -{load.split(':', 1)[1]}: carried load excluded")
             else:
-                assumptions.append(f"parts of {anchor['name']} complete ({anchor['members'][0]})")
-            fresh_before = {d["name"] for d in self.derived}
-            for part, mult in sorted(children[whole]):
-                if mult is None:
-                    mult, exact = 1, False
-                    assumptions.append(f"multiplicity of {part} unknown: at least 1, lower bound")
-                item = self._part_variable(part, v.kind)
-                terms.append(item if mult == 1 else f"{mult} * {item}")
-            loads = self._carried_loads(whole)
-            for load in loads:
-                item = self._part_variable(load, v.kind)
-                sign = next((s for s, i in sig["scope"] if i == load.split(":", 1)[1]), None)
-                if sign == "+":
-                    terms.append(item)
-                    assumptions.append(f"scope +{load.split(':', 1)[1]}: carried load included")
-                elif sign == "-":
-                    assumptions.append(f"scope -{load.split(':', 1)[1]}: carried load excluded")
-                else:
-                    exact = False
-                    assumptions.append(f"scope does not say whether the carried {load.split(':', 1)[1]} "
-                                       "is included: lower bound without it")
-            known = [t for t in terms if t.split(" * ")[-1] in self.norm.variables]
-            if not known:
-                # Only fresh variables: the relation constrains nothing; leave it out.
-                self._drop_fresh(fresh_before)
-                continue
-            op = "=" if exact else ">="
-            label = _label(f"SD-{v.kind.replace(' ', '_')}-{v.name}")
-            self.add({
-                "id": label, "type": "compositional", "formula": f"{v.name} {op} {' + '.join(terms)}",
-                "provenance": [{"file": f, "evidence": "part-of structure"} for f in self.systems.sd_files]
-                + [self.occ[v.occurrences[0]]["provenance"]],
-                "assumptions": assumptions,
-            })
+                exact = False
+                assumptions.append(f"scope does not say whether the carried {load.split(':', 1)[1]} "
+                                   "is included: lower bound without it")
+        if not grounded:
+            # Only fresh variables: the relation constrains nothing; leave it out.
+            self._drop_fresh(fresh_before)
+            done.discard(name)
+            return False
+        op = "=" if exact else ">="
+        self.add({
+            "id": _label(f"SD-{kind.replace(' ', '_')}-{name}"), "type": "compositional",
+            "formula": f"{name} {op} {' + '.join(terms)}",
+            "provenance": [{"file": f, "evidence": "part-of structure"} for f in self.systems.sd_files]
+            + list(provenance),
+            "assumptions": assumptions,
+        })
+        return True
 
     def _drop_fresh(self, keep: Set[str]) -> None:
         dropped = {d["name"] for d in self.derived} - keep
@@ -345,8 +366,11 @@ class _Builder:
                 amounts = [v for v in vs if v.kind == entry["amount_kind"]]
                 intervals = [v for v in vs if v.kind == entry["interval_kind"]]
                 for amount in amounts:
+                    # A total over parts (all memory modules of the rack) is not the
+                    # owner's own rate, so it is no candidate.
                     rates = [v for v in self.norm.variables.values()
-                             if v.kind == entry["rate_kind"] and v.owner == amount.owner and v.owner]
+                             if v.kind == entry["rate_kind"] and v.owner == amount.owner and v.owner
+                             and self.sig(v)["aggregation"] != "total"]
                     same = [i for i in intervals if i.owner in (amount.owner, None)]
                     if not rates or len(same) != 1:
                         continue

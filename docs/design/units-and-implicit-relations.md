@@ -578,6 +578,7 @@ aggregation, state, scope). Alignment is constrained clustering.
 | CL6 total vs. not total | `aggregation` | per-unit thrust vs. total thrust (per_instance and none are not separated: the owner already says whether a value is per item) |
 | CL7 distinct symbols of one formula | relation symbol table | T vs. m in FCS-01 |
 | CL8 related as different terms | relations of §6.6 (feedback) | whole vs. part in a composition |
+| CL9 totals over different parts | `aggregation=total`, `over` | total power of all memory modules vs. of all processors (both owned by the rack, same kind) |
 
 `state` is open vocabulary, so it gives no hard constraint. It only enters the
 similarity ("all-up" ≈ "take-off" must be found by the embeddings).
