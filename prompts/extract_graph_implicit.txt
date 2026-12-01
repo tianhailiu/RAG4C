@@ -11,7 +11,7 @@ Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{
 <attributes> is a single line of key=value pairs separated by " ; ", with all keys of the type in the listed order; none for an absent value. Never use line breaks inside a record.
 
 -Entity types-
-SYSTEM: a system, a component, or a physical item that is carried or handled.
+SYSTEM: a system, a component, or a physical item that is carried or handled. A test, an operating mode or a document is not a system.
   keys: definition
 OBSERVABLE: a numerical property of a system (mass, force, speed, duration, count, ratio).
   keys: definition ; unit
@@ -25,7 +25,7 @@ RELATION: an equation or inequality between observables. Its name is R_<n>.
   keys: expression ; origin ; evidence
   expression: the formula over observable names.
   origin: stated if the text gives the relation, as a formula or in words; implicit otherwise.
-evidence (the last key): the sentence or phrase of the text that supports the record, copied verbatim.
+evidence (the last key): the sentence or phrase of the text that supports the record, copied verbatim as one continuous quote.
 
 -Relationship types-
 CONTAINS: whole -> part. keys: multiplicity (the number of such parts, or none)
@@ -49,7 +49,7 @@ Write observable names, not the symbols that the text uses, and constants of the
 -Naming rules-
 Names are in snake_case and built from the words of this text. Include the system in an observable name (heating_element_rated_power).
 Write one record per distinct system or observable. Before you write a new one, also for an implicit relation, check whether an existing one denotes the same thing. If you are sure from the relations and the context, reuse its name, even if the text uses another word for it, and add the other word to its definition ("also: ..."). If you are not sure, write a separate record.
-Observables that differ in what they include, in one item or all items together, or in maximum or actual value, are different observables.
+Observables that differ in what they include, in one item or all items together, or in maximum or actual value, are different observables. A condition, a test or an operating mode belongs in when, not in an observable: pump pressure during a trial run is the observable pump pressure.
 
 -Steps-
 1. Output all entities, then all relationships.
@@ -84,8 +84,8 @@ Output:
 ("entity"{tuple_delimiter}kiln_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, kiln with ware (also: transport volume) ; unit=m^3){record_delimiter}
 ("entity"{tuple_delimiter}lid_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, lid ; unit=m^3){record_delimiter}
 ("entity"{tuple_delimiter}firing_chamber_air_flow{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Flow of air through the firing chamber ; unit=m^3/s){record_delimiter}
-("entity"{tuple_delimiter}purge_run_air_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Amount of air that passed through the firing chamber in the purge run ; unit=m^3){record_delimiter}
-("entity"{tuple_delimiter}purge_run_duration{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Duration in which the air passed through the firing chamber in the purge run ; unit=s){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber_air_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Amount of air that passed through the firing chamber ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber_air_duration{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Duration in which the air passed through the firing chamber ; unit=s){record_delimiter}
 ("entity"{tuple_delimiter}firing_chamber_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, firing chamber ; unit=m^3){record_delimiter}
 ("entity"{tuple_delimiter}heating_element_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume of one heating element ; unit=m^3){record_delimiter}
 ("entity"{tuple_delimiter}ware_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, ware ; unit=m^3){record_delimiter}
@@ -96,11 +96,11 @@ Output:
 ("entity"{tuple_delimiter}SHP-02{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=lid_packed_volume = 90[L] ; evidence=SHP-02: The lid has a packed volume of 90 L.){record_delimiter}
 ("entity"{tuple_delimiter}SHP-03{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=kiln_packed_volume >= 1[m3] ; evidence=SHP-03: The kiln shall use at least 1 m3 of transport volume.){record_delimiter}
 ("entity"{tuple_delimiter}SHP-04{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=firing_chamber_air_flow < 3[m3/min] ; evidence=SHP-04: The air flow through the firing chamber shall stay below 3 m3/min.){record_delimiter}
-("entity"{tuple_delimiter}SHP-05{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=In the purge run ; then=purge_run_air_volume = 40[m3] AND purge_run_duration = 16[min] ; evidence=SHP-05: In the purge run, 40 m3 of air passed through the firing chamber in 16 min.){record_delimiter}
+("entity"{tuple_delimiter}SHP-05{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=In the purge run ; then=firing_chamber_air_volume = 40[m3] AND firing_chamber_air_duration = 16[min] ; evidence=SHP-05: In the purge run, 40 m3 of air passed through the firing chamber in 16 min.){record_delimiter}
 ("entity"{tuple_delimiter}R_1{tuple_delimiter}RELATION{tuple_delimiter}expression=heating_element_power = 230[V] * heating_element_current ; origin=stated ; evidence=the element power P = U * I){record_delimiter}
 ("entity"{tuple_delimiter}R_2{tuple_delimiter}RELATION{tuple_delimiter}expression=heating_elements_combined_power = 3 * heating_element_power ; origin=implicit ; evidence=The combined power of all three heating elements){record_delimiter}
 ("entity"{tuple_delimiter}R_3{tuple_delimiter}RELATION{tuple_delimiter}expression=kiln_packed_volume = firing_chamber_packed_volume + lid_packed_volume + 3 * heating_element_packed_volume + ware_packed_volume ; origin=implicit ; evidence=The kiln is made up of a firing chamber, a lid and three identical heating elements. It has no further parts.){record_delimiter}
-("entity"{tuple_delimiter}R_4{tuple_delimiter}RELATION{tuple_delimiter}expression=purge_run_air_volume = firing_chamber_air_flow * purge_run_duration ; origin=implicit ; evidence=40 m3 of air passed through the firing chamber in 16 min){record_delimiter}
+("entity"{tuple_delimiter}R_4{tuple_delimiter}RELATION{tuple_delimiter}expression=firing_chamber_air_volume = firing_chamber_air_flow * firing_chamber_air_duration ; origin=implicit ; evidence=40 m3 of air passed through the firing chamber in 16 min){record_delimiter}
 ("relationship"{tuple_delimiter}kiln{tuple_delimiter}firing_chamber{tuple_delimiter}CONTAINS: multiplicity=1{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}kiln{tuple_delimiter}lid{tuple_delimiter}CONTAINS: multiplicity=1{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}kiln{tuple_delimiter}heating_element{tuple_delimiter}CONTAINS: multiplicity=3{tuple_delimiter}9){record_delimiter}
@@ -112,8 +112,8 @@ Output:
 ("relationship"{tuple_delimiter}kiln{tuple_delimiter}kiln_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}lid{tuple_delimiter}lid_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_air_flow{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}purge_run_air_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
-("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}purge_run_duration{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_air_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_air_duration{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
 ("relationship"{tuple_delimiter}ware{tuple_delimiter}ware_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9)
