@@ -71,7 +71,7 @@ RAG4C requires API credentials for GraphRAG and semantic embeddings.
    ```bash
    cp config.example.yaml config.yaml
    ```
-2. Set `OPENAI_API_KEY` in your environment. The example uses GPT-6.2 Sol for GraphRAG and `text-embedding-3-small` for embeddings.
+2. Set `OPENAI_API_KEY` in your environment. The example uses GPT-6.2 Sol for GraphRAG and `text-embedding-3-small` for embeddings. `configs/gpt-6-luna.yaml` is the same with the cheaper GPT-6 Luna.
 3. Adjust pipeline settings or provider details in your local `config.yaml` as needed. Git ignores this file.
 
 ## Usage

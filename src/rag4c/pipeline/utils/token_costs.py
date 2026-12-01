@@ -12,7 +12,7 @@ from graphrag_llm.metrics.default_metrics_processor import DefaultMetricsProcess
 from graphrag_llm.metrics.memory_metrics_store import MemoryMetricsStore
 
 
-# OpenAI Standard pricing, checked 2026-11-28. Rates are USD per million tokens.
+# OpenAI Standard pricing, checked 2026-12-01. Rates are USD per million tokens.
 PRICING_URL = "https://developers.openai.com/api/docs/pricing"
 OPENAI_RATES = {
     "gpt-6.2-sol": {
@@ -22,10 +22,18 @@ OPENAI_RATES = {
         "cache_write_12h": Decimal("5"),
         "output": Decimal("10"),
     },
+    "gpt-6-luna": {
+        "uncached_input": Decimal("0.10"),
+        "cached_input": Decimal("0.01"),
+        "cache_write_30m": Decimal("0.125"),
+        "cache_write_12h": Decimal("0.25"),  # twice the listed Flex rate, as for the other models
+        "output": Decimal("0.50"),
+    },
     "text-embedding-3-small": {"uncached_input": Decimal("0.02")},
     "text-embedding-3-large": {"uncached_input": Decimal("0.13")},
 }
 LONG_CONTEXT_THRESHOLD = 272_000
+LONG_CONTEXT_MODELS = {"gpt-6.2-sol", "gpt-6-luna"}  # above it: input and cache x2, output x1.5
 METRICS_TYPE = "rag4c_token_costs"
 REPORT_HEADING = "API token costs (USD, estimated)"
 COST_METRIC_FIELDS = {"responses_with_cost", "input_cost", "output_cost", "total_cost"}
@@ -34,7 +42,7 @@ COST_METRIC_FIELDS = {"responses_with_cost", "input_cost", "output_cost", "total
 def _rates(model_id: str, prompt_tokens: int) -> dict[str, Decimal]:
     model = model_id.removeprefix("openai/")
     rates = OPENAI_RATES.get(model, {}) if model_id.startswith("openai/") else {}
-    if model == "gpt-6.2-sol" and prompt_tokens > LONG_CONTEXT_THRESHOLD:
+    if model in LONG_CONTEXT_MODELS and prompt_tokens > LONG_CONTEXT_THRESHOLD:
         return {kind: rate * (Decimal("1.5") if kind == "output" else 2) for kind, rate in rates.items()}
     return rates
 
@@ -119,7 +127,7 @@ class TokenCosts:
                     model["standard_prices_usd_per_million_tokens"] = {
                         kind: float(rate) for kind, rate in _rates(model_id, 0).items()
                     }
-                    if model_id == "openai/gpt-6.2-sol":
+                    if model_id.removeprefix("openai/") in LONG_CONTEXT_MODELS:
                         model["long_context_threshold_tokens"] = LONG_CONTEXT_THRESHOLD
                         model["long_context_prices_usd_per_million_tokens"] = {
                             kind: float(rate) for kind, rate in _rates(model_id, LONG_CONTEXT_THRESHOLD + 1).items()
@@ -193,7 +201,7 @@ def format_cost_report(summary: dict) -> str:
         )
         prices = model.get("standard_prices_usd_per_million_tokens", {})
         if prices:
-            rate_text = ", ".join(f"{kind.replace('_', ' ')} ${rate:.2f}" for kind, rate in prices.items())
+            rate_text = ", ".join(f"{kind.replace('_', ' ')} ${rate:.3f}" for kind, rate in prices.items())
             lines.append(f"    Standard prices per million tokens: {rate_text}")
         lines.append(f"    Cost per response: {money(model['cost_per_response'])}")
         lines.append(f"    Total cost: {money(model['total_cost'])}")
