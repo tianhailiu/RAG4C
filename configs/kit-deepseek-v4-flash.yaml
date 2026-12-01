@@ -1,0 +1,60 @@
+# kit.deepseek-v4-flash on the KIT AI toolbox (OpenAI-compatible); everything except the chat model as in
+# config.example.yaml (embeddings stay text-embedding-3-small, so alignment is comparable).
+# Keys come from the environment: KIT_API_KEY (from .env.kit, gitignored) and OPENAI_API_KEY.
+# reasoning_effort none: reasoning off (also the model's default).
+api:
+  chat_model_api_base: https://ki-toolbox.scc.kit.edu/api
+  chat_model_api_key: ${KIT_API_KEY}
+  chat_model_name: kit.deepseek-v4-flash
+  chat_model_tokenizer: o200k_base
+  embedding_model_api_base: https://api.openai.com/v1
+  embedding_model_api_key: ${OPENAI_API_KEY}
+  embedding_model_name: text-embedding-3-small
+  chat_model_provider: openai-compatible
+  chat_model_call_args:
+    reasoning_effort: none
+app:
+  max_concurrent_requests: 25
+  doc_language: en
+  use_openai_vision_for_ocr: false
+workflow:
+  skip_completed: false
+  steps:
+  - cleaning
+  - vectorization
+  - graph_reading
+  - units
+  - alignment
+  - constraints
+  - relations
+  - smt_check
+  force_rerun: []
+graphrag:
+  use_default_prompts: false
+  entity_types:
+  - SYSTEM
+  - OBSERVABLE
+  - REQUIREMENT
+  - RELATION
+  - ENUMTYPE
+units:
+  kind_embedding: true
+  kind_margin: 0.05
+alignment:
+  system_descriptions:
+  - des.txt
+  glossaries:
+  - gls.txt
+  use_glossary: true
+  distance_threshold: 0.35
+  entity_similarity: 0.8
+  entity_margin: 0.05
+  disabled_rules: []
+  embedding_text: signature
+normalisation:
+  convert_units: true
+smt:
+  max_cores: 3
+  timeout_ms: 60000
+  exclude_relation_types: []
+  exclude_aliases: false

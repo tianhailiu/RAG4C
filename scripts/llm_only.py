@@ -1,7 +1,7 @@
 """Compared approach "LLM alone" (RQ3): the chat model reads all documents and judges consistency.
 
     python scripts/llm_only.py benchmarks/<name>/input <out_dir> [--runs N] [--prompt guided|plain]
-                               [--config config.yaml]
+                               [--config config.yaml] [--model NAME]
 
 Two prompts: ``guided`` names what to take into account (units, the parts of
 the system, physical relations) and how to check conditions (each separately,
@@ -97,8 +97,9 @@ def _messages(input_dir: Path, question: str = QUESTION) -> List[Dict[str, str]]
     return msgs
 
 
-def _ask(client, model: str, messages, costs: TokenCosts) -> str:
-    kwargs = {"model": model, "messages": messages, "response_format": {"type": "json_object"}}
+def _ask(client, model: str, messages, costs: TokenCosts, call_args: Dict[str, object] = None) -> str:
+    kwargs = {"model": model, "messages": messages, "response_format": {"type": "json_object"},
+              **(call_args or {})}
     try:
         resp = client.chat.completions.create(temperature=0, **kwargs)
     except Exception as err:  # some models accept only the default temperature
@@ -154,9 +155,13 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--config", type=Path, default=ROOT / "config.yaml")
     ap.add_argument("--prompt", choices=["guided", "plain"], default="guided")
+    ap.add_argument("--model", help="chat model instead of the configured one (e.g. a non-reasoning model)")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(os.path.expandvars(args.config.read_text(encoding="utf-8")))
     client, model = _client(cfg)
+    model = args.model or model
+    # Extra API arguments of the configured model (api.chat_model_call_args), e.g. reasoning_effort.
+    call_args = dict((cfg.get("api") or {}).get("chat_model_call_args") or {}) if not args.model else {}
     messages = _messages(args.input_dir, QUESTION if args.prompt == "guided" else PLAIN)
     convert = to_report if args.prompt == "guided" else plain_to_report
     for i in range(1, args.runs + 1):
@@ -164,7 +169,7 @@ def main(argv: List[str]) -> int:
         (run / "08_smt").mkdir(parents=True, exist_ok=True)
         costs = TokenCosts()
         t0 = time.perf_counter()
-        raw = _ask(client, model, messages, costs)
+        raw = _ask(client, model, messages, costs, call_args)
         elapsed = time.perf_counter() - t0
         try:
             answer = json.loads(raw)
@@ -175,7 +180,8 @@ def main(argv: List[str]) -> int:
         (run / "llm_answer.txt").write_text(raw, encoding="utf-8")
         summary = costs.summary()
         (run / "00_llm_only.json").write_text(json.dumps(
-            {"model": model, "prompt": args.prompt, "duration_sec": round(elapsed, 3), "api_cost": summary}, indent=2, default=str),
+            {"model": model, "call_args": call_args, "prompt": args.prompt, "duration_sec": round(elapsed, 3),
+             "api_cost": summary}, indent=2, default=str),
             encoding="utf-8")
         verdicts = ", ".join(f"{c['scenario'] or 'all'}: {c['result']}" for c in report["checks"])
         print(f"=== {run}: {verdicts or report.get('error')} ({elapsed:.1f} s)")

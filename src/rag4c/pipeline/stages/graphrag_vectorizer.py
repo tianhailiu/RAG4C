@@ -145,6 +145,11 @@ def _merge_settings_with_config(
         )
         if provider:
             model["model_provider"] = "openai" if provider == "openai-compatible" else provider
+        # Extra arguments for the provider's API, e.g. {"reasoning_effort": "none"} for a model
+        # whose reasoning can be switched off (api.<role>_model_call_args).
+        call_args = override.get("call_args") or api_cfg.get(f"{role}_model_call_args")
+        if call_args:
+            model["call_args"] = {**(model.get("call_args") or {}), **dict(call_args)}
         model["rate_limit"] = {"tokens_per_period": 28000, "requests_per_period": 200}
 
     tokenizer = overrides.get("llm", {}).get("encoding_model") or api_cfg.get("chat_model_tokenizer")

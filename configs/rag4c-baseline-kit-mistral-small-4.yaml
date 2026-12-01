@@ -1,0 +1,37 @@
+# The earlier RAG4C (tag rag4c-baseline) with kit.mistral-small-4-119b-a8b on the KIT AI toolbox; everything except the
+# api section as in the worktree's config.yaml. The old code cannot pass reasoning_effort, so the
+# model runs with its default (DeepSeek and Mistral: no reasoning; GLM: reasoning).
+# Keys from the environment: KIT_API_KEY (.env.kit) and OPENAI_API_KEY.
+api:
+  chat_model_api_base: https://ki-toolbox.scc.kit.edu/api
+  chat_model_api_key: ${KIT_API_KEY}
+  chat_model_name: kit.mistral-small-4-119b-a8b
+  chat_model_provider: openai-compatible
+  chat_model_tokenizer: o200k_base
+  embedding_model_api_base: https://api.openai.com/v1
+  embedding_model_api_key: ${OPENAI_API_KEY}
+  embedding_model_name: text-embedding-3-small
+app:
+  owl_namespace: https://example.com/
+  max_concurrent_requests: 25
+  doc_language: en
+  use_openai_vision_for_ocr: false
+workflow:
+  skip_completed: false
+  steps:
+  - cleaning
+  - vectorization
+  - observable
+  - synonym
+  - ontology
+  - normalization
+  - consistency
+  force_rerun: []
+graphrag:
+  use_default_prompts: false
+  entity_types: observable
+synonyms:
+  algorithm: agglomerative
+  distance_threshold: 0.35
+  random_state: 42
+  entity_type: observable

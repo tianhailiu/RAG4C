@@ -76,9 +76,11 @@ class TokenCosts:
             {kind: count * rates.get(kind, Decimal(0)) / 1_000_000 for kind, count in tokens.items()}
             if priced else None
         )
+        reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
         with self._lock:
             totals = self._models.setdefault(model_id, Counter())
             totals.update(tokens)
+            totals.update(reasoning=reasoning)  # part of the output tokens, for reasoning models
             totals.update(responses=1, unpriced_responses=int(not priced))
             if costs is not None:
                 totals["known_cost"] += sum(costs.values())
@@ -103,6 +105,7 @@ class TokenCosts:
                     "unpriced_responses": missing,
                     "prompt_tokens": prompt,
                     "completion_tokens": totals["output"],
+                    "reasoning_tokens": totals["reasoning"],
                     "total_tokens": prompt + totals["output"],
                     "uncached_input_tokens": totals["uncached_input"],
                     "cached_input_tokens": totals["cached_input"],
