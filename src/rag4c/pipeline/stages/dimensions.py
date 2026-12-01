@@ -186,6 +186,7 @@ def to_si(e: Expr, absolute: bool = False) -> Expr:
 class Dimensions:
     of: Dict[str, Dim] = field(default_factory=dict)  # observable id -> dimension
     rejected: Dict[str, str] = field(default_factory=dict)  # requirement or relation id -> reason
+    angular: Dict[str, str] = field(default_factory=dict)  # observable id -> turns | angles, as written
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
@@ -241,8 +242,11 @@ def analyse(r: Reading) -> Dimensions:
         if o.id not in out.of and given is not None:
             out.of[o.id] = given
         units = [u for _, u in written.get(o.id, [])]
-        if any(_TURNS.search(u) for u in units) and any(_ANGLES.search(u) for u in units):
+        kinds = {k for k, pattern in (("turns", _TURNS), ("angles", _ANGLES)) if any(pattern.search(u) for u in units)}
+        if len(kinds) == 2:
             mixed.add(o.id)
+        elif kinds:
+            out.angular[o.id] = kinds.pop()
 
     for sid, exprs, bindings in _statements(r):
         try:

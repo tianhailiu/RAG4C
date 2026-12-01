@@ -36,7 +36,7 @@ HAS_OBSERVABLE: system -> observable that is its property. no keys
 Write every implicit relation that involves an observable of a numbered statement and has one of these forms:
 1. Whole and parts: an additive quantity (mass, volume, electric charge, energy) of a whole is the quantity of its direct parts added up, each multiplied by its number: whole = a + 3 * b. Add a carried item if the observable of the whole includes it. Write >= and not = unless the text says that the listed parts are all parts. If a part is itself a whole whose parts have values, write a relation for it too.
 2. Several items together: total = 3 * item, with one factor per level for items inside items: total = 5 * 7 * item.
-3. Physical law or defining equation: z = x * y or z = x / y, between observables of one system. This includes an amount that accumulates during a duration: amount = rate * duration.
+3. Physical law or defining equation: z = x * y or z = x / y. This includes an amount that accumulates during a duration: amount = rate * duration.
 If a relation needs an observable that the text does not mention (a part without a stated value), add an OBSERVABLE record for it.
 The only numbers in an implicit relation are numbers of items that the text states. Do not relate maximum, minimum or rated values by a physical law. Do not repeat a stated relation.
 

@@ -79,6 +79,7 @@ class Relation:
     bindings: Dict[str, str]
     evidence: Optional[str]
     file: str
+    verbatim: bool = False  # the evidence is a quote from the text
 
 
 @dataclass
@@ -401,7 +402,8 @@ class _Reader:
             self.issue(unit, name, f"origin {origin!r} read as implicit")
             origin = "implicit"
         self.out.relations.append(Relation(
-            f"{unit.label}:{name}", unit.label, expr, origin, self.bind(unit, name, expr, file), ev, file))
+            f"{unit.label}:{name}", unit.label, expr, origin, self.bind(unit, name, expr, file), ev, file,
+            bool(ev) and _located(ev, unit.text) is not None))
 
 
 def read(output_dir: Path) -> Reading:

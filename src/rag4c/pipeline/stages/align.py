@@ -7,7 +7,14 @@ Two systems never share a cluster if
 - a text unit lists them as separate parts of one whole;
 - one carries the other, or contains a system that carries it.
 
-Systems with the same name have distance 0. A cluster joined by embedding alone
+Observables are clustered in the same way within one system. Two observables
+never share a cluster if
+
+- their dimensions differ;
+- both occur in one accepted relation, or in one comparison of a statement;
+- one is measured in turns and the other in angles.
+
+Records with the same name have distance 0. A cluster joined by embedding alone
 is uncertain: the names differ, and only their meaning is similar.
 """
 
@@ -15,11 +22,13 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from itertools import combinations
-from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
 from ..utils.embeddings import EmbeddingCache, cosine_distances
+from ..utils.expr_parser import Compare, names, walk
+from .dimensions import Dimensions
 from .reading import Reading, System
 
 Members = Sequence[int]
@@ -71,6 +80,18 @@ class Systems:
             out |= new
             todo += new
         return out
+
+    def count(self, whole: str, part: str) -> Optional[int]:
+        """How many of ``part`` are in ``whole``, over all levels; None if a number is unknown."""
+        total = 0
+        for (w, p), k in self.parts.items():
+            if w != whole or (p != part and part not in self.within(p)):
+                continue
+            below = 1 if p == part else self.count(p, part)
+            if k is None or below is None:
+                return None
+            total += k * below
+        return total
 
     def to_dict(self) -> Dict[str, object]:
         return {"entities": [asdict(e) for e in self.entities],
@@ -168,9 +189,99 @@ def align_systems(r: Reading, embedder: EmbeddingCache, threshold: float = 0.35)
 
     for p in r.parts:
         key = out.of[p.whole], out.of[p.part]
+        if key[0] == key[1] or key[0] in out.within(key[1]):
+            out.issues.append(f"{key[0]} contains {key[1]} and is contained in it; ignored")
+            continue
         known = out.parts.get(key)
         if known is not None and p.multiplicity is not None and known != p.multiplicity:
             out.issues.append(f"{key[0]} contains {known} or {p.multiplicity} of {key[1]}; the first number counts")
         out.parts[key] = known if known is not None else p.multiplicity
     out.loads = {(out.of[x.carrier], out.of[x.item]) for x in r.loads}
+    return out
+
+
+# ---------------------------------------------------------------- observables
+
+@dataclass
+class Variable:
+    """One quantity: the observable records that denote it."""
+
+    id: str
+    members: List[str]  # observable ids
+    uncertain: bool  # joined by embedding, not by name
+    max_distance: float
+    owners: List[str]  # systems
+
+
+@dataclass
+class Observables:
+    variables: List[Variable] = field(default_factory=list)
+    of: Dict[str, str] = field(default_factory=dict)  # observable -> variable
+    near: List[Dict[str, object]] = field(default_factory=list)  # similar pairs of one system that were not joined
+
+    def to_dict(self) -> Dict[str, object]:
+        return {"variables": [asdict(v) for v in self.variables], "near": self.near}
+
+
+def _together(r: Reading, accepted: Iterable[Dict[str, str]]) -> Set[frozenset]:
+    """Pairs of observables that occur in one accepted relation or in one comparison."""
+    groups = [set(b.values()) for b in accepted]
+    for q in r.requirements:
+        for e in (q.condition, q.then):
+            for c in walk(e) if e is not None else ():
+                if isinstance(c, Compare):
+                    groups.append({q.bindings[n] for n in names(c) if n in q.bindings})
+    return {frozenset(p) for g in groups for p in combinations(sorted(g), 2)}
+
+
+def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[Dict[str, str]],
+                      embedder: EmbeddingCache, threshold: float = 0.35) -> Observables:
+    """``accepted``: the bindings of the accepted relations (names -> observables)."""
+    out = Observables()
+    o = r.observables
+    if not o:
+        return out
+    owners = [{s.of[x] for x in x_.owners} for x_ in o]
+    together = _together(r, accepted)
+
+    def why_not(i: int, j: int) -> Optional[str]:
+        if not owners[i] & owners[j]:
+            return "different systems"
+        if d.of.get(o[i].id) is None or d.of.get(o[i].id) != d.of.get(o[j].id):
+            return "different dimensions"
+        if frozenset((o[i].id, o[j].id)) in together:
+            return "in one relation or comparison"
+        if {d.angular.get(o[i].id), d.angular.get(o[j].id)} == {"turns", "angles"}:
+            return "turns and angles"
+        return None
+
+    similarity = cosine_distances(embedder.embed([text(x.name, x.definition) for x in o])).astype(float)
+    dist = similarity.copy()
+    for i, j in combinations(range(len(o)), 2):
+        if _phrase(o[i].name) == _phrase(o[j].name):
+            dist[i, j] = dist[j, i] = 0.0
+    reason = {(i, j): why_not(i, j) for i, j in combinations(range(len(o)), 2)}
+
+    def allowed(a: Members, b: Members) -> bool:
+        return not any(reason[min(i, j), max(i, j)] for i in a for j in b)
+
+    taken: Set[str] = set()
+    for g in cluster(dist, threshold, allowed):
+        members = [o[i] for i in g]
+        own = sorted(set().union(*(owners[i] for i in g)))
+        phrases = [_phrase(m.name) for m in members]
+        name = max(sorted(set(phrases)), key=phrases.count).replace(" ", "_")
+        base = vid = f"{own[0]}__{name}" if own else name
+        k = 2
+        while vid in taken:
+            vid, k = f"{base}_{k}", k + 1
+        taken.add(vid)
+        out.variables.append(Variable(vid, [m.id for m in members], len(set(phrases)) > 1, round(max(
+            (float(similarity[i, j]) for i, j in combinations(g, 2)), default=0.0), 4), own))
+        out.of.update({m.id: vid for m in members})
+    for (i, j), why in reason.items():
+        if dist[i, j] <= threshold and out.of[o[i].id] != out.of[o[j].id] and owners[i] & owners[j]:
+            out.near.append({"a": o[i].id, "b": o[j].id, "distance": round(float(dist[i, j]), 4),
+                             "why": why or "average distance or structure of the clusters"})
+    out.near.sort(key=lambda p: p["distance"])
     return out
