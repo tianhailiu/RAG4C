@@ -51,7 +51,7 @@ def test_the_input_files_are_merged_by_default(tmp_path, offline):
     runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=runner.PipelineConfig())
     text, kwargs = offline[0]
     assert text.count("=== FILE: ") == len(list(INPUT.glob("*.txt")))
-    assert kwargs["cleaned_dir"] is None and kwargs["settings_overrides"]["chunking"] == {"size": 8000}
+    assert kwargs["cleaned_dir"] is None and kwargs["settings_overrides"]["chunking"] == {"size": 1_000_000}
 
 
 def test_steps_of_an_old_config_still_work(tmp_path, offline):

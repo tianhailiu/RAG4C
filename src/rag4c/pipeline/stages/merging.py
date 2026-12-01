@@ -1,7 +1,7 @@
 """Merge the input files into one document, with a header per original file.
 
 ``graphrag.merge_inputs: true`` gives GraphRAG one document instead of one per
-file, so the LLM sees all files in one context (if the chunk size allows it).
+file, so the LLM sees all files in one context.
 Every file becomes a section under a header line::
 
     === FILE: sys.txt ===
@@ -17,7 +17,7 @@ import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 MERGED_NAME = "merged.txt"
-DEFAULT_CHUNK_SIZE = 8000  # tokens; the benchmarks then fit into one text unit
+DEFAULT_CHUNK_SIZE = 1_000_000  # tokens: the merged document is always one text unit
 
 _HEADER = re.compile(r"^=== FILE: (\S.*?) ===[ \t]*$", re.MULTILINE)
 
