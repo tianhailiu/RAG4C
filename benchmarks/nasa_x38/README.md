@@ -124,6 +124,13 @@ Also made after seeing results: with the first revision and the code of the same
 day, C1 was found (conditional), C2 and C3 were missed. The document's own synonyms
 ("minor frame", "50 Hz rate group", "50 Hz frame") are unchanged.
 
+With the second revision (GPT-6 Luna, one run): no certain conflict at all. C3 is
+found (conditional). C1 has the expected statements but for a wrong reason: the
+power of all five NEs was joined with the limit of one, so its decoy D1 is reported
+too (conditional). C2 is missed (a relation names an observable without a record).
+The engineering load (D3) is reported because of a join of ROM and DRAM usage
+(conditional). Four conditional conflicts are not planted.
+
 ## Ground truth and its limits
 
 `ground_truth.yaml` formalizes 88 quantitative statements in SI units (s, Hz,

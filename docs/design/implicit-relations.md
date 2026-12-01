@@ -336,7 +336,14 @@ reach the separate mean of the rate that was used then; C3 is
 missed because the LLM wrote the sum without records for its observables. After the change to
 QF_NRA and to comparing observables across systems, on the same extractions: first
 wording C3 found; second wording C1 found (conditional); conditional conflicts that
-are not planted 2 and 5; no certain false alarm. The numbers were reached after the checks had
+are not planted 2 and 5; no certain false alarm. *Second
+revision* (same noun and verb as the requirement), one run with the current code: 83 of
+88 with a formula, 28 relations accepted; no certain conflict; C3 found (conditional);
+C1 reported with the expected statements, but because the power of all NEs was joined
+with the limit of one, so its decoy D1 is reported too; C2 missed (a relation names an
+observable without a record); 4 conditional conflicts that are not planted. The scorer
+compares statement identifiers only and counts C1 as found; a reader has to look at
+the joins. The numbers were reached after the checks had
 been adapted on this benchmark, so it is a development benchmark so far.
 
 ## 16. Modules
