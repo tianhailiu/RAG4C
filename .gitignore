@@ -78,8 +78,9 @@ outputs/
 output/
 out/
 
-input/
-inputs/
+# only the top-level working input; benchmarks/*/input and tests/fixtures/*/input are tracked
+/input/
+/inputs/
 
 # Local credentials and configuration
 api-key

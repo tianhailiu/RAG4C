@@ -1,0 +1,91 @@
+# nasa_x38: industrial benchmark from the NASA X-38 FTSS specification
+
+## Source
+
+`original/nasa_x38_ftss_srs_irs.doc`: *Software Requirements Specification /
+Interface Requirements Specification for the X-38 Fault Tolerant System
+Services* (FTSS), Draper Laboratory for NASA Johnson Space Center, contract
+NAS 9-97216, 12 April 2000, "Approved for public release; distribution is
+unlimited". Taken unchanged from the PURE dataset (Ferrari, Spagnolo, Gnesi,
+RE 2017; file `2000 - nasa x38.doc`), here from the plain-text mirror
+github.com/MeMartijn/PurePlainDataset. `original/*.txt` and `*.pdf` are
+LibreOffice conversions of the `.doc`.
+
+The system is the quad-redundant Flight Critical Computer of the X-38 Crew
+Return Vehicle: five fault containment regions (channels), four Flight
+Critical Processors (FCPs), five Instrument Control Processors (ICPs), five
+Network Elements (NEs) and I/O cards, with the FTSS middleware on VxWorks.
+
+## Preprocessing (`scripts/x38_extract.py`, `scripts/make_x38.py`)
+
+```
+python scripts/x38_extract.py benchmarks/nasa_x38/original/nasa_x38_ftss_srs_irs.txt /tmp/x38_raw.json
+python scripts/make_x38.py /tmp/x38_raw.json benchmarks/nasa_x38/original/nasa_x38_ftss_srs_irs.txt benchmarks/nasa_x38
+```
+
+| File | Content | Statements |
+|---|---|---|
+| `input/des.txt` | Section 1.2 System Overview, verbatim (parts list with multiplicities) | – |
+| `input/srs.txt` | Section 3 software requirements, `[SRSnnn]` → `SRS-nnn` | 199 (195 original + 4 injected) |
+| `input/ftp.txt` | FTPP system requirements from Table 5-1, in table order → `FTP-001..291` | 291 |
+| `input/tst.txt` | test report, all injected | 4 |
+
+- **No glossary**: Section 6 (acronyms and glossary) is dropped. Terms keep
+  their in-text expansions and the document's own synonyms ("minor frame" /
+  "50 Hz frame" / "50 Hz rate group"; "FCR" / "channel"; "FCC" is used both
+  for the whole computer and, in the FTPP table, for one channel).
+- Descriptive text, figures, tables and the qualification section are
+  dropped; requirement text is otherwise verbatim (references such as
+  "requirement 3.4.2.2" keep the original numbering).
+- Table 5-1 repeats six rows, one copy truncated; the longest copy is kept.
+- `mapping.csv` lists every statement: id, origin (original id), section,
+  kind (original / unit mutation / injected), original and adapted text.
+
+## Unit mutations (meaning unchanged)
+
+SRS-015 1.5 minutes → 90 s; SRS-181 20 msec → 0.02 s; SRS-191 330
+microseconds → 0.33 ms; SRS-148 12,800 bytes → 102,400 bits; SRS-250 5000 bits
+per second → 5 kbit/s; SRS-187 every 8 minutes → every 480 s; FTP-088 (flight
+NE) 35 Watts → 0.035 kW. Their counterparts in the other document keep the
+original unit, so the same quantity appears in two units across documents.
+
+## Planted items
+
+| Id | Scenario | Statements | Mechanism | Arithmetic |
+|---|---|---|---|---|
+| C1 | thermal vacuum test | TST-01, FTP-088 | aggregation over the five NEs (count from des.txt), E = mean(P)·t, kWh/min/kW | 108 kJ / 600 s = 180 W > 5 × 35 W (2.9 %) |
+| C2 | scheduler timing test | TST-03 + one of SRS-035, FTP-164, SRS-181, FTP-166 | f = N/t, synonym minor frame = 50 Hz rate group, min/s (f = 1/T for the period cores) | 3060 / 60 s = 51 Hz ≠ 50 Hz |
+| C3 (stretch) | flight load | SRS-263, SRS-268 + SRS-258 or FTP-128 | sum named in the requirement ("the FTSS software and the VxWorks operating system"), kB/MB | 6600 kB + 2.8 MB = 9.4 MB > 9 MB, also with binary (9.245 MiB) or mixed prefixes (9.094, 9.558) |
+| D1 | thermal soak test | TST-02, FTP-088 | decoy, unit-unaware | 600 kJ / 1 h = 166.7 W ≤ 175 W |
+| D2 | endurance run | TST-04, SRS-035 | decoy, unit-unaware | 2,160,000 / 12 h = 50 Hz |
+| D3 | engineering load | SRS-273, SRS-279, SRS-258 | decoy, unit-unaware | 5800 kB + 3 MB = 8.8 MB ≤ 9 MB |
+| D4 | – (original text) | FTP-065, FTP-066 | decoy already in the document: approximation | 2^32 × 1.28 µs = 5497.6 s ≈ "approximately 5500 seconds" |
+
+C3 is marked `in_scope: false`: the whole is named in the statement, not in
+the parts list of the system description, which the method as described does
+not cover. Distractors that are part of the original: the prototype NE has
+the same 35 W limit (FTP-073) but is a different part; FTP-003 adds three
+spare NEs outside the flight set.
+
+Near-conflicts of the original, deliberately kept apart in the oracle: SRS-189
+"wait up to 2.5 seconds" (from sending the FCP Ready Sync) and FTP-275 "wait
+at least 2.5 seconds" (after notification of receipt) start at different
+events; SRS-015 (from hardware reset) and FTP-008 (from power on of all five
+chassis) bound different intervals.
+
+## Ground truth and its limits
+
+`ground_truth.yaml` formalizes 88 quantitative statements in SI units (s, Hz,
+W, J, byte, bit, K, m/s²); the remaining statements (functional and
+interface requirements) have `And()`. Decimal prefixes are used (1 MB = 10^6
+byte); C3 and D3 hold under either convention. `python
+scripts/check_benchmarks.py benchmarks/nasa_x38` passes (494 statements, 3
+conflicts, 4 decoys).
+
+The original document was not checked beyond the oracle. An unsat result
+outside C1–C3 must be reviewed by hand: it is either a false positive or a
+real finding in the NASA specification, and it is reported as such.
+
+Threat to validity: the injected statements were written by Claude, in the
+same session as the pipeline work; the base text is an independent industrial
+document.
