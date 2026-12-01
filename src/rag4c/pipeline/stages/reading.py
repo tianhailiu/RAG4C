@@ -33,6 +33,7 @@ RELATIONSHIP_KEYS: Dict[str, Tuple[str, ...]] = {
     "HAS_OBSERVABLE": (),
 }
 OPTIONAL_KEYS = {"when"}  # absent: the statement always applies
+_IDENTIFIER = re.compile(r"^([A-Z][A-Z0-9]*-\d+)\b[ \t]*[:.)]?[ \t]*(.*)$", re.MULTILINE)  # AB-01: ...
 _REL_TYPE = re.compile(r"^\s*([A-Z][A-Z_]*)\s*:?\s*")
 _NUMBER_WORDS = {w: i for i, w in enumerate(
     "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
@@ -103,6 +104,7 @@ class Reading:
     relations: List[Relation] = field(default_factory=list)
     parts: List[Part] = field(default_factory=list)
     loads: List[Load] = field(default_factory=list)
+    missing: List[str] = field(default_factory=list)  # identifiers in the text without a requirement
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
@@ -114,7 +116,7 @@ class Reading:
         return {k: [plain(r) for r in getattr(self, k)]
                 for k in ("systems", "observables", "requirements", "relations")} | {
             "parts": [asdict(p) for p in self.parts], "loads": [asdict(x) for x in self.loads],
-            "issues": self.issues}
+            "missing": self.missing, "issues": self.issues}
 
 
 # ---------------------------------------------------------------- attributes
@@ -289,10 +291,29 @@ class _Reader:
                               str(row["description"] or ""))
         for unit, name, type_, attrs in statements:
             (self.requirement if type_ == "REQUIREMENT" else self.relation)(unit, name, attrs)
+        self.completeness()
         for o in self.out.observables:
             if not o.owners:
                 self.out.issues.append(f"{o.id}: no system has this observable")
         return self.out
+
+    def completeness(self) -> None:
+        """Statements of the text that the LLM did not write, for example because its answer was cut off."""
+        found = {q.id.upper() for q in self.out.requirements}
+        texts: Dict[str, str] = {}
+        for unit in self.units.values():
+            for m in _IDENTIFIER.finditer(unit.text):
+                texts.setdefault(m.group(1), m.group(2))
+        self.out.missing = [i for i in texts if i not in found]
+        if not self.out.missing:
+            return
+        numeric = [i for i in self.out.missing if re.search(r"\d", texts[i])]
+        self.out.issues.append(f"{len(self.out.missing)} of {len(texts)} statements have no REQUIREMENT record, "
+                               f"{len(numeric)} of them with a number in their text"
+                               + (f": {', '.join(numeric)}" if numeric else ""))
+        last = list(texts)[-1]
+        if last in self.out.missing and len(texts) > 1:
+            self.out.issues.append(f"the last statement {last} is missing: the answer may be cut off")
 
     def system(self, unit: _Unit, name: str, attrs: Dict[str, str]) -> None:
         if name.lower() in unit.systems:

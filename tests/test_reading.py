@@ -97,7 +97,7 @@ PRESSURE = ("pressure", "OBSERVABLE", "definition: Pressure ; unit: Pa")
 HAS = ("pump", "pressure", "HAS_OBSERVABLE:")
 
 
-def graph(tmp_path, ents, rels, docs=(("a.txt", "AB-01: The pressure is 2 bar."),), merged=False):
+def graph(tmp_path, ents, rels, docs=(("a.txt", "The pressure is 2 bar."),), merged=False):
     """A GraphRAG output directory; ents and rels of unit k carry k as optional fourth field."""
     files = [("merged.txt", merge_documents(docs))] if merged else list(docs)
     pd.DataFrame({"id": [f"d{i}" for i in range(len(files))], "title": [f for f, _ in files],
@@ -188,3 +188,17 @@ def test_the_same_requirement_twice(tmp_path):
               [HAS, (*HAS, 1)], docs)
     assert len(r.requirements) == 1
     assert r.issues == ["b: AB-01: requirement written twice, first record kept; the records differ"]
+
+
+def test_statements_without_a_record_are_reported(tmp_path):
+    docs = (("a.txt", "AB-01: The pressure is 2 bar.\nAB-02: The pump is blue.\nAB-03: At most 3 bar.\nAB-04: Ok.\n"
+                      "The text mentions AB-09 here."),)
+    r = graph(tmp_path, [*SYS, PRESSURE, req("none"), req("none", name="AB-04")], [HAS], docs)
+    assert r.missing == ["AB-02", "AB-03"]
+    assert r.issues[-1] == "2 of 4 statements have no REQUIREMENT record, 1 of them with a number in their text: AB-03"
+
+
+def test_a_cut_off_answer_is_suspected(tmp_path):
+    docs = (("a.txt", "AB-01: The pressure is 2 bar.\nAB-02: Ok."),)
+    r = graph(tmp_path, [*SYS, PRESSURE, req("none")], [HAS], docs)
+    assert r.issues[-1] == "the last statement AB-02 is missing: the answer may be cut off"
