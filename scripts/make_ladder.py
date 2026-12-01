@@ -294,7 +294,7 @@ def build(n: int) -> Path:
     (out / "ground_truth.yaml").write_text(
         header + yaml.safe_dump(gt, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     with (out / "mapping.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "origin", "changes", "original", "text"])
         for r in rows:
             changed = "planted" if r["origin"].startswith("kit:") else (" ".join(r.get("changes") or []) or "no")
