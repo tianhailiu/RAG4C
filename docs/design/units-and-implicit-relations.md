@@ -1285,6 +1285,32 @@ adds is that its verdicts are formally checked (solver-checked cores, a
 witness for "consistent", explicit relations and assumptions) and
 deterministic after extraction (§9).
 
+### 7.8 Oracle extraction (2026-12-01)
+
+`scripts/oracle_extraction.py` runs stages 03–08 on reviewed raw records
+(`benchmarks/<name>/gold_raw.json`) instead of GraphRAG's output, without API
+calls (goal G5). The gold records are the run-1 records of each field
+benchmark (`out/fresh_<name>/run1/raw_records.json`), reviewed against the
+gold annotation: every gold quantity is extracted with the right kind, unit,
+statistic, aggregation, scope and owner; requirements, conditions and tests
+have the right formulas; the parts lists, multiplicities and carried loads
+are right. Upwards and downwards travel are separate records.
+
+Results (`out/oracle_<name>`) are identical to the real runs (§7.5): drone
+and automotive perfect on RQ1–RQ3; medical C1 and C3 found, stretch C2
+missed, grouping precision 0.88 with 12/16 quantities exact, TST-01's
+constraint wrong, the four stretch definitional relations missed. So on the
+field benchmarks the extraction makes no error that matters, and every
+remaining error is in the deterministic stages or outside the method:
+
+- upwards and downwards travel (and their durations) are merged by the
+  embedding fallback of stage 05 (distance 0.04 and 0.10): same owner, same
+  kind, and no glossary entry tells them apart (the glossary has only
+  *Travel*), so the medical input does not fully meet the assumption of one
+  glossary term per quantity (§10.1);
+- the stretch definitional relations need the rate chosen by direction
+  (lifting versus lowering speed), which the method does not do (§10.2).
+
 ## 8. Implementation plan
 
 | Phase | Work | Modules (proposed) | Done when |

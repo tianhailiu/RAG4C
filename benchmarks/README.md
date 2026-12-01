@@ -52,6 +52,11 @@ variants as conditions).
 - `oracle`: every statement and implicit relation as a formula over SI
   values; statements under a condition carry their scenario.
 
+`gold_raw.json` (field benchmarks): reviewed raw records (the format of a
+run's `raw_records.json`) for the oracle-extraction setting:
+`scripts/oracle_extraction.py benchmarks/<name> <run> --out <dir>` runs
+stages 03–08 on them without API calls (design note §7.8).
+
 `python scripts/check_benchmarks.py` checks the ground truth with Z3: the
 oracle covers exactly the statement ids of the input; the verdicts are as
 expected; every listed core is unsatisfiable and minimal; every decoy is

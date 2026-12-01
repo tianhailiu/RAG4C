@@ -1,0 +1,2437 @@
+[
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack comprising a pack housing, a battery management system, a cooling plate, and six identical battery modules; coolant is not a component",
+      "parts_complete": "yes",
+      "evidence": "The battery pack has no further components."
+    },
+    "evidence_span": [
+      156,
+      199
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "the battery pack"
+    },
+    "evidence_span": [
+      298,
+      314
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The traction battery of an electric vehicle",
+      "parts_complete": "unknown",
+      "evidence": "Battery pack: the traction battery of an electric vehicle."
+    },
+    "evidence_span": [
+      23,
+      81
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack with cells",
+      "parts_complete": "unknown",
+      "evidence": "all cells of the battery pack"
+    },
+    "evidence_span": [
+      303,
+      332
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack that took up electric charge in the charging tests",
+      "parts_complete": "unknown",
+      "evidence": "the battery pack took up an electric charge"
+    },
+    "evidence_span": [
+      61,
+      104
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "PACK_HOUSING",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Housing of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "a pack housing"
+    },
+    "evidence_span": [
+      59,
+      73
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "PACK_HOUSING",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Pack housing",
+      "parts_complete": "unknown",
+      "evidence": "The pack housing has a mass of 34 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "PACK_HOUSING",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The enclosure of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "Pack housing: the enclosure of the battery pack."
+    },
+    "evidence_span": [
+      82,
+      130
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "BATTERY_MANAGEMENT_SYSTEM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery management system of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "a battery management system"
+    },
+    "evidence_span": [
+      75,
+      102
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "BATTERY_MANAGEMENT_SYSTEM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "The battery management system has a mass of 1800 g."
+    },
+    "evidence_span": [
+      139,
+      190
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_MANAGEMENT_SYSTEM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The electronic unit that monitors and controls the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "Battery management system (BMS): the electronic unit that monitors and controls the battery pack."
+    },
+    "evidence_span": [
+      131,
+      228
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "COOLING_PLATE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack component in which coolant is carried",
+      "parts_complete": "unknown",
+      "evidence": "The coolant is carried in the cooling plate"
+    },
+    "evidence_span": [
+      319,
+      362
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "COOLING_PLATE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Cooling plate",
+      "parts_complete": "unknown",
+      "evidence": "the cooling plate"
+    },
+    "evidence_span": [
+      153,
+      170
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "COOLING_PLATE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The plate through which the coolant flows to remove heat from the battery modules",
+      "parts_complete": "unknown",
+      "evidence": "Cooling plate: the plate through which the coolant flows to remove heat from the battery modules."
+    },
+    "evidence_span": [
+      229,
+      326
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "BATTERY_MODULE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "One of six identical battery modules, each comprising a module frame and twelve identical cells",
+      "parts_complete": "yes",
+      "evidence": "The battery module has no further components."
+    },
+    "evidence_span": [
+      273,
+      318
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_MODULE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "An assembly of cells held in a module frame",
+      "parts_complete": "unknown",
+      "evidence": "Battery module: an assembly of cells held in a module frame."
+    },
+    "evidence_span": [
+      327,
+      387
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "BATTERY_MODULE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery module with a stated mass",
+      "parts_complete": "unknown",
+      "evidence": "Each battery module has a mass of 14.2 kg."
+    },
+    "evidence_span": [
+      42,
+      84
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "MODULE_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Frame of a battery module",
+      "parts_complete": "unknown",
+      "evidence": "a module frame"
+    },
+    "evidence_span": [
+      230,
+      244
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "MODULE_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Module frame",
+      "parts_complete": "unknown",
+      "evidence": "each module frame"
+    },
+    "evidence_span": [
+      91,
+      108
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "MODULE_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The frame that holds the cells of a battery module",
+      "parts_complete": "unknown",
+      "evidence": "Module frame: the frame that holds the cells of a battery module."
+    },
+    "evidence_span": [
+      388,
+      453
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "CELL",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "One of twelve identical cells in a battery module",
+      "parts_complete": "unknown",
+      "evidence": "twelve identical cells"
+    },
+    "evidence_span": [
+      249,
+      271
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "CELL",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "Each cell has a mass of 1.15 kg."
+    },
+    "evidence_span": [
+      33,
+      65
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "CELL",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "A lithium-ion cell, the smallest electrochemical unit of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "Cell: a lithium-ion cell, the smallest electrochemical unit of the battery pack."
+    },
+    "evidence_span": [
+      454,
+      534
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "CELL",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Cell of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "all cells of the battery pack"
+    },
+    "evidence_span": [
+      303,
+      332
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "name": "COOLANT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Coolant carried in the cooling plate and not a component of the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "The coolant is carried in the cooling plate; the coolant is not a component of the battery pack."
+    },
+    "evidence_span": [
+      319,
+      415
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "COOLANT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The liquid that removes heat from the battery modules",
+      "parts_complete": "unknown",
+      "evidence": "Coolant: the liquid that removes heat from the battery modules."
+    },
+    "evidence_span": [
+      535,
+      598
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "COOLANT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Coolant included in the battery pack mass",
+      "parts_complete": "unknown",
+      "evidence": "the mass of the battery pack, including the coolant"
+    },
+    "evidence_span": [
+      159,
+      210
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "CELL_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of each cell",
+      "evidence": "Each cell has a mass of 1.15 kg."
+    },
+    "evidence_span": [
+      33,
+      65
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "CELL_NOMINAL_ENERGY",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "nominal energy",
+      "kind": "energy",
+      "statistic": "nominal",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "Wh",
+      "enum_type": "none",
+      "definition": "Nominal energy of each cell",
+      "evidence": "The nominal energy of each cell shall not exceed 280 Wh."
+    },
+    "evidence_span": [
+      74,
+      130
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "CELL_NOMINAL_ENERGY",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Nominal energy",
+      "kind": "energy",
+      "statistic": "nominal",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The electrical energy that a cell stores at nominal conditions",
+      "evidence": "Nominal energy: the electrical energy that a cell stores at nominal conditions."
+    },
+    "evidence_span": [
+      599,
+      678
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "BATTERY_MANAGEMENT_SYSTEM_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g",
+      "enum_type": "none",
+      "definition": "Mass of the battery management system",
+      "evidence": "The battery management system has a mass of 1800 g."
+    },
+    "evidence_span": [
+      139,
+      190
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "charging current",
+      "kind": "electric current",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "charging",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "A",
+      "enum_type": "none",
+      "definition": "Charging current of the battery pack",
+      "evidence": "The charging current of the battery pack shall not exceed 250 A."
+    },
+    "evidence_span": [
+      274,
+      338
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Charging current",
+      "kind": "electric current",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "charging",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The electric current that flows into the battery pack during charging",
+      "evidence": "Charging current: the electric current that flows into the battery pack during charging."
+    },
+    "evidence_span": [
+      679,
+      767
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "ECS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "cell_mass = 1.15[kg]",
+      "evidence": "ECS-01: Each cell has a mass of 1.15 kg."
+    },
+    "evidence_span": [
+      25,
+      65
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "ECS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "cell_nominal_energy <= 280[Wh]",
+      "evidence": "ECS-02: The nominal energy of each cell shall not exceed 280 Wh."
+    },
+    "evidence_span": [
+      66,
+      130
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "ECS-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_management_system_mass = 1800[g]",
+      "evidence": "ECS-03: The battery management system has a mass of 1800 g."
+    },
+    "evidence_span": [
+      131,
+      190
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "ECS-04",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_management_system_mass <= 2.5[kg]",
+      "evidence": "ECS-04: The mass of the battery management system shall not exceed 2.5 kg."
+    },
+    "evidence_span": [
+      191,
+      265
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "name": "ECS-05",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_pack_charging_current <= 250[A]",
+      "evidence": "ECS-05: The charging current of the battery pack shall not exceed 250 A."
+    },
+    "evidence_span": [
+      266,
+      338
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "PACK_HOUSING_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the pack housing",
+      "evidence": "The pack housing has a mass of 34 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "MODULE_FRAME_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass of each module frame",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g",
+      "enum_type": "none",
+      "definition": "Mass of each module frame",
+      "evidence": "The mass of each module frame shall not exceed 900 g."
+    },
+    "evidence_span": [
+      79,
+      132
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "COOLING_PLATE_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass of the cooling plate",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the cooling plate",
+      "evidence": "The mass of the cooling plate shall be at least 4.5 kg."
+    },
+    "evidence_span": [
+      141,
+      196
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "MCS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "pack_housing_mass = 34[kg]",
+      "evidence": "MCS-01: The pack housing has a mass of 34 kg."
+    },
+    "evidence_span": [
+      25,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "MCS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "module_frame_mass <= 900[g]",
+      "evidence": "MCS-02: The mass of each module frame shall not exceed 900 g."
+    },
+    "evidence_span": [
+      71,
+      132
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "name": "MCS-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "cooling_plate_mass >= 4.5[kg]",
+      "evidence": "MCS-03: The mass of the cooling plate shall be at least 4.5 kg."
+    },
+    "evidence_span": [
+      133,
+      196
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "ELECTRIC_VEHICLE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Vehicle whose traction battery is the battery pack",
+      "parts_complete": "unknown",
+      "evidence": "Battery pack: the traction battery of an electric vehicle."
+    },
+    "evidence_span": [
+      23,
+      81
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "CHARGING_STATION",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Station at which the standard charging test is conducted",
+      "parts_complete": "unknown",
+      "evidence": "Standard charging test: a charging test at an ordinary charging station."
+    },
+    "evidence_span": [
+      1122,
+      1194
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_PACK_ELECTRIC_CHARGE_TAKEN_UP",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Electric charge taken up",
+      "kind": "electric charge",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The electric charge that flows into the battery pack during a charging test",
+      "evidence": "Electric charge taken up: the electric charge that flows into the battery pack during a charging test."
+    },
+    "evidence_span": [
+      768,
+      870
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "BATTERY_PACK_OPERATING_STATE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Operating state",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "operating_state_type",
+      "definition": "Battery pack state for which the named value is the state in which the battery pack is installed in the vehicle and filled with coolant",
+      "evidence": "Operating state: the state in which the battery pack is installed in the vehicle and filled with coolant."
+    },
+    "evidence_span": [
+      871,
+      976
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "OPERATING_STATE_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "OPERATING_STATE",
+      "evidence": "Operating state: the state in which the battery pack is installed in the vehicle and filled with coolant."
+    },
+    "evidence_span": [
+      871,
+      976
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "VEHICLE_VARIANT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "vehicle variant",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "vehicle_variant_type",
+      "definition": "Vehicle variant for which the long-range variant is the one with the largest battery pack energy",
+      "evidence": "Long-range variant: the vehicle variant with the largest battery pack energy."
+    },
+    "evidence_span": [
+      977,
+      1054
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "VEHICLE_VARIANT_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "LONG_RANGE_VARIANT",
+      "evidence": "Long-range variant: the vehicle variant with the largest battery pack energy."
+    },
+    "evidence_span": [
+      977,
+      1054
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "LARGEST_BATTERY_PACK_ENERGY",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "largest battery pack energy",
+      "kind": "energy",
+      "statistic": "max",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The largest battery pack energy, associated with the long-range variant",
+      "evidence": "Long-range variant: the vehicle variant with the largest battery pack energy."
+    },
+    "evidence_span": [
+      977,
+      1054
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "CHARGING_TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "charging test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "charging_test_type",
+      "definition": "Charging test named as fast-charging at the highest charging power or standard at an ordinary charging station",
+      "evidence": "Fast-charging test: a charging test at the highest charging power."
+    },
+    "evidence_span": [
+      1055,
+      1121
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "CHARGING_TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "charging test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "charging_test_type",
+      "definition": "Charging test under which the result was reported",
+      "evidence": "In the standard charging test"
+    },
+    "evidence_span": [
+      133,
+      162
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "CHARGING_TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "FAST_CHARGING_TEST, STANDARD_CHARGING_TEST",
+      "evidence": "Fast-charging test: a charging test at the highest charging power."
+    },
+    "evidence_span": [
+      1055,
+      1121
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "CHARGING_TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "FAST_CHARGING, STANDARD_CHARGING",
+      "evidence": "TST-01: In the fast-charging test, the battery pack took up an electric charge of 52 Ah in 12 min."
+    },
+    "evidence_span": [
+      26,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "name": "HIGHEST_CHARGING_POWER",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "highest charging power",
+      "kind": "power",
+      "statistic": "max",
+      "aggregation": "none",
+      "over": "none",
+      "state": "charging",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The charging power at which the fast-charging test is conducted",
+      "evidence": "Fast-charging test: a charging test at the highest charging power."
+    },
+    "evidence_span": [
+      1055,
+      1121
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "BATTERY_MODULE_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of each battery module",
+      "evidence": "Each battery module has a mass of 14.2 kg."
+    },
+    "evidence_span": [
+      42,
+      84
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "COOLANT_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the coolant",
+      "evidence": "The coolant has a mass of 2.8 kg."
+    },
+    "evidence_span": [
+      93,
+      126
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "BATTERY_PACK_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass of the battery pack",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "+coolant",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the battery pack including the coolant",
+      "evidence": "the mass of the battery pack, including the coolant, shall be less than 127 kg."
+    },
+    "evidence_span": [
+      159,
+      238
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "BATTERY_PACK_CELL_TOTAL_NOMINAL_ENERGY",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "total nominal energy of all cells of the battery pack",
+      "kind": "energy",
+      "statistic": "nominal",
+      "aggregation": "total",
+      "over": "cell",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kWh",
+      "enum_type": "none",
+      "definition": "Total nominal energy of all cells of the battery pack",
+      "evidence": "the total nominal energy of all cells of the battery pack shall be at least 21 kWh."
+    },
+    "evidence_span": [
+      275,
+      358
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "STATE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "state",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "state_type",
+      "definition": "State used to specify applicability of the battery pack mass limit",
+      "evidence": "In the operating state"
+    },
+    "evidence_span": [
+      135,
+      157
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VARIANT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "variant",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "variant_type",
+      "definition": "Variant used to specify applicability of the total nominal energy requirement",
+      "evidence": "For the long-range variant"
+    },
+    "evidence_span": [
+      247,
+      273
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "STATE_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "OPERATING",
+      "evidence": "In the operating state"
+    },
+    "evidence_span": [
+      135,
+      157
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VARIANT_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "LONG_RANGE",
+      "evidence": "For the long-range variant"
+    },
+    "evidence_span": [
+      247,
+      273
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VIS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_module_mass = 14.2[kg]",
+      "evidence": "VIS-01: Each battery module has a mass of 14.2 kg."
+    },
+    "evidence_span": [
+      34,
+      84
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VIS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "coolant_mass = 2.8[kg]",
+      "evidence": "VIS-02: The coolant has a mass of 2.8 kg."
+    },
+    "evidence_span": [
+      85,
+      126
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VIS-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "state = OPERATING",
+      "when_text": "In the operating state",
+      "then": "battery_pack_mass < 127[kg]",
+      "evidence": "VIS-03: In the operating state, the mass of the battery pack, including the coolant, shall be less than 127 kg."
+    },
+    "evidence_span": [
+      127,
+      238
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "name": "VIS-04",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "variant = LONG_RANGE",
+      "when_text": "For the long-range variant",
+      "then": "battery_pack_cell_total_nominal_energy >= 21[kWh]",
+      "evidence": "VIS-04: For the long-range variant, the total nominal energy of all cells of the battery pack shall be at least 21 kWh."
+    },
+    "evidence_span": [
+      239,
+      358
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "BATTERY_PACK_ELECTRIC_CHARGE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "electric charge",
+      "kind": "electric charge",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "Ah, mAh",
+      "enum_type": "none",
+      "definition": "Electric charge taken up by the battery pack",
+      "evidence": "the battery pack took up an electric charge"
+    },
+    "evidence_span": [
+      61,
+      104
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "BATTERY_PACK_CHARGING_DURATION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "none",
+      "kind": "duration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "min",
+      "enum_type": "none",
+      "definition": "Time over which the battery pack took up the reported electric charge",
+      "evidence": "the battery pack took up an electric charge of 52 Ah in 12 min."
+    },
+    "evidence_span": [
+      61,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "TST-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "test",
+      "when": "charging_test = FAST_CHARGING",
+      "when_text": "In the fast-charging test",
+      "then": "battery_pack_electric_charge = 52[Ah] AND battery_pack_charging_duration = 12[min]",
+      "evidence": "TST-01: In the fast-charging test, the battery pack took up an electric charge of 52 Ah in 12 min."
+    },
+    "evidence_span": [
+      26,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "name": "TST-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "test",
+      "when": "charging_test = STANDARD_CHARGING",
+      "when_text": "In the standard charging test",
+      "then": "battery_pack_electric_charge = 16000[mAh] AND battery_pack_charging_duration = 8[min]",
+      "evidence": "TST-02: In the standard charging test, the battery pack took up an electric charge of 16000 mAh in 8 min."
+    },
+    "evidence_span": [
+      125,
+      230
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_PACK",
+    "target": "PACK_HOUSING",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "The battery pack comprises a pack housing"
+    },
+    "evidence_span": [
+      32,
+      73
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "PACK_HOUSING",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Pack housing: the enclosure of the battery pack."
+    },
+    "evidence_span": [
+      82,
+      130
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_MANAGEMENT_SYSTEM",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "a battery management system"
+    },
+    "evidence_span": [
+      75,
+      102
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_PACK",
+    "target": "COOLING_PLATE",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "a cooling plate"
+    },
+    "evidence_span": [
+      104,
+      119
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_MODULE",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "6",
+      "identical": "yes",
+      "evidence": "six identical battery modules"
+    },
+    "evidence_span": [
+      125,
+      154
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_MODULE",
+    "target": "MODULE_FRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each battery module comprises a module frame"
+    },
+    "evidence_span": [
+      200,
+      244
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_MODULE",
+    "target": "MODULE_FRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Module frame: the frame that holds the cells of a battery module."
+    },
+    "evidence_span": [
+      388,
+      453
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "BATTERY_MODULE",
+    "target": "CELL",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "12",
+      "identical": "yes",
+      "evidence": "Each battery module comprises a module frame and twelve identical cells."
+    },
+    "evidence_span": [
+      200,
+      272
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_MODULE",
+    "target": "CELL",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Battery module: an assembly of cells held in a module frame."
+    },
+    "evidence_span": [
+      327,
+      387
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0f978728c18a8ebb0289d2f5019b7f86b06b7f393062c4964a916b542a80313ecd904c1555833ce4cebc8d149edcac69284bbffcbca7bbdef540759cef81b761",
+    "source": "COOLING_PLATE",
+    "target": "COOLANT",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The coolant is carried in the cooling plate"
+    },
+    "evidence_span": [
+      319,
+      362
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "COOLING_PLATE",
+    "target": "COOLANT",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Cooling plate: the plate through which the coolant flows to remove heat from the battery modules."
+    },
+    "evidence_span": [
+      229,
+      326
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "CELL",
+    "target": "CELL_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Each cell has a mass"
+    },
+    "evidence_span": [
+      33,
+      53
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "CELL",
+    "target": "CELL_NOMINAL_ENERGY",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The nominal energy of each cell"
+    },
+    "evidence_span": [
+      74,
+      105
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "CELL",
+    "target": "CELL_NOMINAL_ENERGY",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Nominal energy: the electrical energy that a cell stores at nominal conditions."
+    },
+    "evidence_span": [
+      599,
+      678
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "BATTERY_MANAGEMENT_SYSTEM",
+    "target": "BATTERY_MANAGEMENT_SYSTEM_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The mass of the battery management system"
+    },
+    "evidence_span": [
+      199,
+      240
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The charging current of the battery pack"
+    },
+    "evidence_span": [
+      274,
+      314
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Charging current: the electric current that flows into the battery pack during charging."
+    },
+    "evidence_span": [
+      679,
+      767
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "CONSUMES",
+    "attributes": {
+      "evidence": "Charging current: the electric current that flows into the battery pack during charging."
+    },
+    "evidence_span": [
+      679,
+      767
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "ECS-01",
+    "target": "CELL_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "Each cell has a mass of 1.15 kg."
+    },
+    "evidence_span": [
+      33,
+      65
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "ECS-02",
+    "target": "CELL_NOMINAL_ENERGY",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The nominal energy of each cell shall not exceed 280 Wh."
+    },
+    "evidence_span": [
+      74,
+      130
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "ECS-03",
+    "target": "BATTERY_MANAGEMENT_SYSTEM_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The battery management system has a mass of 1800 g."
+    },
+    "evidence_span": [
+      139,
+      190
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "ECS-04",
+    "target": "BATTERY_MANAGEMENT_SYSTEM_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mass of the battery management system shall not exceed 2.5 kg."
+    },
+    "evidence_span": [
+      199,
+      265
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ecs.txt",
+    "text_unit_id": "ba923402a6c8ba508cf50c9861abe8d62432eeeafd426950fcb4a20328012757d56ea77316595cb6807e7b8de00db51233892e97321554649d8f9b2272cdaee0",
+    "source": "ECS-05",
+    "target": "BATTERY_PACK_CHARGING_CURRENT",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The charging current of the battery pack shall not exceed 250 A."
+    },
+    "evidence_span": [
+      274,
+      338
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "PACK_HOUSING",
+    "target": "PACK_HOUSING_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The pack housing has a mass of 34 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "MODULE_FRAME",
+    "target": "MODULE_FRAME_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The mass of each module frame"
+    },
+    "evidence_span": [
+      79,
+      108
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "COOLING_PLATE",
+    "target": "COOLING_PLATE_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The mass of the cooling plate"
+    },
+    "evidence_span": [
+      141,
+      170
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "MCS-01",
+    "target": "PACK_HOUSING_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The pack housing has a mass of 34 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "MCS-02",
+    "target": "MODULE_FRAME_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mass of each module frame shall not exceed 900 g."
+    },
+    "evidence_span": [
+      79,
+      132
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mcs.txt",
+    "text_unit_id": "7c7d9e771fba5690eae18a37295875f8da44f156534c35eea02f2b0f0a7a08ab3063668ca08ceb6959b60bff844788d78177bf1471a1a194f5e7e38bc1a62106",
+    "source": "MCS-03",
+    "target": "COOLING_PLATE_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mass of the cooling plate shall be at least 4.5 kg."
+    },
+    "evidence_span": [
+      141,
+      196
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "ELECTRIC_VEHICLE",
+    "target": "BATTERY_PACK",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Battery pack: the traction battery of an electric vehicle."
+    },
+    "evidence_span": [
+      23,
+      81
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "CELL",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Cell: a lithium-ion cell, the smallest electrochemical unit of the battery pack."
+    },
+    "evidence_span": [
+      454,
+      534
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "BATTERY_PACK",
+    "target": "CELL",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "all cells of the battery pack"
+    },
+    "evidence_span": [
+      303,
+      332
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "MODULE_FRAME",
+    "target": "CELL",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Module frame: the frame that holds the cells of a battery module."
+    },
+    "evidence_span": [
+      388,
+      453
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_ELECTRIC_CHARGE_TAKEN_UP",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Electric charge taken up: the electric charge that flows into the battery pack during a charging test."
+    },
+    "evidence_span": [
+      768,
+      870
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_ELECTRIC_CHARGE_TAKEN_UP",
+    "type": "CONSUMES",
+    "attributes": {
+      "evidence": "Electric charge taken up: the electric charge that flows into the battery pack during a charging test."
+    },
+    "evidence_span": [
+      768,
+      870
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_OPERATING_STATE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Operating state: the state in which the battery pack is installed in the vehicle and filled with coolant."
+    },
+    "evidence_span": [
+      871,
+      976
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "ELECTRIC_VEHICLE",
+    "target": "VEHICLE_VARIANT",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Long-range variant: the vehicle variant with the largest battery pack energy."
+    },
+    "evidence_span": [
+      977,
+      1054
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "LARGEST_BATTERY_PACK_ENERGY",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the largest battery pack energy"
+    },
+    "evidence_span": [
+      1022,
+      1053
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "848029539f499eb3512da41ef99740df62570660f0b9a813264cbab5a225981460be4f8db9e27a5f6aed9863403571795e531365b86716e9b94613ee5c81e5b4",
+    "source": "BATTERY_PACK",
+    "target": "CHARGING_TEST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "Electric charge taken up: the electric charge that flows into the battery pack during a charging test."
+    },
+    "evidence_span": [
+      768,
+      870
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "BATTERY_MODULE",
+    "target": "BATTERY_MODULE_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Each battery module has a mass of 14.2 kg."
+    },
+    "evidence_span": [
+      42,
+      84
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "COOLANT",
+    "target": "COOLANT_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The coolant has a mass of 2.8 kg."
+    },
+    "evidence_span": [
+      93,
+      126
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mass of the battery pack, including the coolant"
+    },
+    "evidence_span": [
+      159,
+      210
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_CELL_TOTAL_NOMINAL_ENERGY",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "the total nominal energy of all cells of the battery pack"
+    },
+    "evidence_span": [
+      275,
+      332
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-01",
+    "target": "BATTERY_MODULE_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "Each battery module has a mass of 14.2 kg."
+    },
+    "evidence_span": [
+      42,
+      84
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-02",
+    "target": "COOLANT_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The coolant has a mass of 2.8 kg."
+    },
+    "evidence_span": [
+      93,
+      126
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-03",
+    "target": "BATTERY_PACK_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mass of the battery pack, including the coolant, shall be less than 127 kg."
+    },
+    "evidence_span": [
+      159,
+      238
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-03",
+    "target": "STATE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the operating state"
+    },
+    "evidence_span": [
+      135,
+      157
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-04",
+    "target": "BATTERY_PACK_CELL_TOTAL_NOMINAL_ENERGY",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the total nominal energy of all cells of the battery pack shall be at least 21 kWh."
+    },
+    "evidence_span": [
+      275,
+      358
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "vis.txt",
+    "text_unit_id": "d6c4e6cfa983f7f651e0258146cbf06ee15a3312db6dfc300432b3df27df5ae1d1a9dcb7f388296c8e52a81d4091682e86e76f6103d5dfdfb59c65a58331ecaa",
+    "source": "VIS-04",
+    "target": "VARIANT",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "For the long-range variant"
+    },
+    "evidence_span": [
+      247,
+      273
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_ELECTRIC_CHARGE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the battery pack took up an electric charge"
+    },
+    "evidence_span": [
+      61,
+      104
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_CHARGING_DURATION",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the battery pack took up an electric charge of 52 Ah in 12 min."
+    },
+    "evidence_span": [
+      61,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-01",
+    "target": "BATTERY_PACK_ELECTRIC_CHARGE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the battery pack took up an electric charge of 52 Ah"
+    },
+    "evidence_span": [
+      61,
+      113
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-01",
+    "target": "BATTERY_PACK_CHARGING_DURATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "in 12 min."
+    },
+    "evidence_span": [
+      114,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-01",
+    "target": "CHARGING_TEST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the fast-charging test"
+    },
+    "evidence_span": [
+      34,
+      59
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-02",
+    "target": "BATTERY_PACK_ELECTRIC_CHARGE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the battery pack took up an electric charge of 16000 mAh"
+    },
+    "evidence_span": [
+      164,
+      220
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-02",
+    "target": "BATTERY_PACK_CHARGING_DURATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "in 8 min."
+    },
+    "evidence_span": [
+      221,
+      230
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
+    "source": "TST-02",
+    "target": "CHARGING_TEST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the standard charging test"
+    },
+    "evidence_span": [
+      133,
+      162
+    ],
+    "issues": []
+  }
+]

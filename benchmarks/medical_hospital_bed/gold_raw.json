@@ -1,0 +1,2706 @@
+[
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "LIFTING_ACTUATOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Actuator for lifting",
+      "parts_complete": "unknown",
+      "evidence": "each lifting actuator"
+    },
+    "evidence_span": [
+      61,
+      82
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "LIFTING_ACTUATOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "One of four identical lifting actuators of the hospital bed, each made up of a motor and a spindle drive",
+      "parts_complete": "unknown",
+      "evidence": "Each lifting actuator is made up of a motor and a spindle drive."
+    },
+    "evidence_span": [
+      215,
+      279
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "LIFTING_ACTUATOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Lifting actuator of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "all lifting actuators of the hospital bed"
+    },
+    "evidence_span": [
+      340,
+      381
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "LIFTING_ACTUATOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "Each lifting actuator has a mass of 2.4 kg."
+    },
+    "evidence_span": [
+      129,
+      172
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "LIFTING_ACTUATOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "An electric linear drive that raises and lowers the mattress platform",
+      "parts_complete": "unknown",
+      "evidence": "Lifting actuator: an electric linear drive that raises and lowers the mattress platform."
+    },
+    "evidence_span": [
+      434,
+      522
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "MATTRESS_PLATFORM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Platform that is lifted and lowered",
+      "parts_complete": "unknown",
+      "evidence": "the mattress platform"
+    },
+    "evidence_span": [
+      137,
+      158
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "MATTRESS_PLATFORM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Platform of the hospital bed that supports the mattress and the patient",
+      "parts_complete": "unknown",
+      "evidence": "The mattress and the patient are supported by the mattress platform"
+    },
+    "evidence_span": [
+      280,
+      347
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "MATTRESS_PLATFORM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "The mattress platform has a mass of 18500 g."
+    },
+    "evidence_span": [
+      76,
+      120
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS_PLATFORM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The adjustable surface on which the mattress lies",
+      "parts_complete": "unknown",
+      "evidence": "Mattress platform: the adjustable surface on which the mattress lies."
+    },
+    "evidence_span": [
+      181,
+      250
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "MATTRESS_PLATFORM",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Platform whose travel is reported in the lifting and lowering tests",
+      "parts_complete": "unknown",
+      "evidence": "the mattress platform"
+    },
+    "evidence_span": [
+      55,
+      76
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "LIFTING_ACTUATOR_MAXIMUM_LIFTING_FORCE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "maximum lifting force",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "lifting",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kN",
+      "enum_type": "none",
+      "definition": "Maximum lifting force of each lifting actuator",
+      "evidence": "The maximum lifting force of each lifting actuator shall not exceed 0.8 kN."
+    },
+    "evidence_span": [
+      32,
+      107
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "LIFTING_ACTUATOR_MAXIMUM_LIFTING_FORCE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Maximum lifting force",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "lifting",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The largest force that a lifting actuator can exert",
+      "evidence": "Maximum lifting force: the largest force that a lifting actuator can exert."
+    },
+    "evidence_span": [
+      775,
+      850
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "MATTRESS_PLATFORM_LIFTING_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "lifting speed",
+      "kind": "speed",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "lifting",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "mm/s",
+      "enum_type": "none",
+      "definition": "Speed of the mattress platform during lifting",
+      "evidence": "The lifting speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      116,
+      184
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS_PLATFORM_LIFTING_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Lifting speed",
+      "kind": "speed",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "lifting",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The speed at which the mattress platform moves upwards",
+      "evidence": "Lifting speed: the speed at which the mattress platform moves upwards."
+    },
+    "evidence_span": [
+      964,
+      1034
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "MATTRESS_PLATFORM_LOWERING_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "lowering speed",
+      "kind": "speed",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "lowering",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "mm/s",
+      "enum_type": "none",
+      "definition": "Speed of the mattress platform during lowering",
+      "evidence": "The lowering speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      193,
+      262
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS_PLATFORM_LOWERING_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Lowering speed",
+      "kind": "speed",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "lowering",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The speed at which the mattress platform moves downwards",
+      "evidence": "Lowering speed: the speed at which the mattress platform moves downwards."
+    },
+    "evidence_span": [
+      1035,
+      1108
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "ACT-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "lifting_actuator_maximum_lifting_force <= 0.8[kN]",
+      "evidence": "ACT-01: The maximum lifting force of each lifting actuator shall not exceed 0.8 kN."
+    },
+    "evidence_span": [
+      24,
+      107
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "ACT-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "mattress_platform_lifting_speed <= 15[mm/s]",
+      "evidence": "ACT-02: The lifting speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      108,
+      184
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "name": "ACT-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "mattress_platform_lowering_speed <= 15[mm/s]",
+      "evidence": "ACT-03: The lowering speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      185,
+      262
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "HOSPITAL_BED",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Hospital bed made up of a bed frame, a mattress platform, a control box, a battery, and four identical lifting actuators",
+      "parts_complete": "yes",
+      "evidence": "Apart from these, the hospital bed has no components."
+    },
+    "evidence_span": [
+      161,
+      214
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "HOSPITAL_BED",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Bed required to support a patient",
+      "parts_complete": "unknown",
+      "evidence": "The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      71,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "HOSPITAL_BED",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "An electrically adjustable bed for patients in hospitals, a medical device",
+      "parts_complete": "unknown",
+      "evidence": "Hospital bed: an electrically adjustable bed for patients in hospitals, a medical device."
+    },
+    "evidence_span": [
+      23,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "BED_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Frame of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "a bed frame"
+    },
+    "evidence_span": [
+      63,
+      74
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "BED_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "none",
+      "parts_complete": "unknown",
+      "evidence": "The bed frame has a mass of 61 kg."
+    },
+    "evidence_span": [
+      33,
+      67
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "BED_FRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The base structure of the hospital bed with its castors",
+      "parts_complete": "unknown",
+      "evidence": "Bed frame: the base structure of the hospital bed with its castors."
+    },
+    "evidence_span": [
+      113,
+      180
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "CONTROL_BOX",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Control box of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "a control box"
+    },
+    "evidence_span": [
+      97,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "CONTROL_BOX",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Control box",
+      "parts_complete": "unknown",
+      "evidence": "The control box has a mass of 1.6 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "CONTROL_BOX",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The electronic unit that powers and controls the lifting actuators",
+      "parts_complete": "unknown",
+      "evidence": "Control box: the electronic unit that powers and controls the lifting actuators."
+    },
+    "evidence_span": [
+      251,
+      331
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "BATTERY",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "a battery"
+    },
+    "evidence_span": [
+      112,
+      121
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "BATTERY",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery",
+      "parts_complete": "unknown",
+      "evidence": "The battery has a mass of 3200 g."
+    },
+    "evidence_span": [
+      79,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "BATTERY",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The rechargeable battery that powers the hospital bed when it is not connected to the mains",
+      "parts_complete": "unknown",
+      "evidence": "Battery: the rechargeable battery that powers the hospital bed when it is not connected to the mains."
+    },
+    "evidence_span": [
+      332,
+      433
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "MOTOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Motor of a lifting actuator",
+      "parts_complete": "unknown",
+      "evidence": "Each lifting actuator is made up of a motor"
+    },
+    "evidence_span": [
+      215,
+      258
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MOTOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The electric motor of a lifting actuator",
+      "parts_complete": "unknown",
+      "evidence": "Motor: the electric motor of a lifting actuator."
+    },
+    "evidence_span": [
+      523,
+      571
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "SPINDLE_DRIVE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Spindle drive of a lifting actuator",
+      "parts_complete": "unknown",
+      "evidence": "Each lifting actuator is made up of a motor and a spindle drive."
+    },
+    "evidence_span": [
+      215,
+      279
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "SPINDLE_DRIVE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The spindle and nut that convert the rotation of the motor into linear motion",
+      "parts_complete": "unknown",
+      "evidence": "Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion."
+    },
+    "evidence_span": [
+      572,
+      665
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "MATTRESS",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Mattress supported by the mattress platform and not a component of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "The mattress and the patient are supported by the mattress platform; neither is a component of the hospital bed."
+    },
+    "evidence_span": [
+      280,
+      392
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "MATTRESS",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Mattress included in the stated mass of the hospital bed when the patient is in the bed",
+      "parts_complete": "unknown",
+      "evidence": "the mass of the hospital bed, including the mattress and the patient"
+    },
+    "evidence_span": [
+      175,
+      243
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The mattress that lies on the mattress platform",
+      "parts_complete": "unknown",
+      "evidence": "Mattress: the mattress that lies on the mattress platform."
+    },
+    "evidence_span": [
+      666,
+      724
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "name": "PATIENT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Patient supported by the mattress platform and not a component of the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "The mattress and the patient are supported by the mattress platform; neither is a component of the hospital bed."
+    },
+    "evidence_span": [
+      280,
+      392
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "PATIENT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Patient to be supported by the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      71,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "PATIENT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The person who lies in the hospital bed",
+      "parts_complete": "unknown",
+      "evidence": "Patient: the person who lies in the hospital bed."
+    },
+    "evidence_span": [
+      725,
+      774
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "MATTRESS_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the mattress",
+      "evidence": "The mattress has a mass of 12 kg."
+    },
+    "evidence_span": [
+      29,
+      62
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "PATIENT_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the patient the hospital bed is required to support",
+      "evidence": "The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      71,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "HOSPITAL_BED_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass of the hospital bed",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "+mattress +patient",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the hospital bed including the mattress and the patient",
+      "evidence": "the mass of the hospital bed, including the mattress and the patient, shall not exceed 290 kg."
+    },
+    "evidence_span": [
+      175,
+      269
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "PATIENT_LOCATION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "none",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "patient_location_type",
+      "definition": "Whether the patient is in the bed",
+      "evidence": "When the patient is in the bed"
+    },
+    "evidence_span": [
+      143,
+      173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "PATIENT_LOCATION_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "IN_BED",
+      "evidence": "When the patient is in the bed"
+    },
+    "evidence_span": [
+      143,
+      173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "HOSPITAL_BED_VARIANT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "variant",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "hospital_bed_variant_type",
+      "definition": "Variant of the hospital bed",
+      "evidence": "For the bariatric variant"
+    },
+    "evidence_span": [
+      278,
+      303
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "HOSPITAL_BED_VARIANT_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "BARIATRIC",
+      "evidence": "For the bariatric variant"
+    },
+    "evidence_span": [
+      278,
+      303
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "HOSPITAL_BED_LIFTING_ACTUATOR_TOTAL_MAXIMUM_LIFTING_FORCE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "total maximum lifting force of all lifting actuators of the hospital bed",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "total",
+      "over": "lifting_actuator",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kN",
+      "enum_type": "none",
+      "definition": "Total maximum lifting force of the hospital bed's lifting actuators",
+      "evidence": "the total maximum lifting force of all lifting actuators of the hospital bed shall be at least 3.5 kN."
+    },
+    "evidence_span": [
+      305,
+      407
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "SYS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "mattress_mass = 12[kg]",
+      "evidence": "SYS-01: The mattress has a mass of 12 kg."
+    },
+    "evidence_span": [
+      21,
+      62
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "SYS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "patient_mass = 185[kg]",
+      "evidence": "SYS-02: The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      63,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "SYS-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "patient_location = IN_BED",
+      "when_text": "When the patient is in the bed",
+      "then": "hospital_bed_mass <= 290[kg]",
+      "evidence": "SYS-03: When the patient is in the bed, the mass of the hospital bed, including the mattress and the patient, shall not exceed 290 kg."
+    },
+    "evidence_span": [
+      135,
+      269
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "name": "SYS-04",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "hospital_bed_variant = BARIATRIC",
+      "when_text": "For the bariatric variant",
+      "then": "hospital_bed_lifting_actuator_total_maximum_lifting_force >= 3.5[kN]",
+      "evidence": "SYS-04: For the bariatric variant, the total maximum lifting force of all lifting actuators of the hospital bed shall be at least 3.5 kN."
+    },
+    "evidence_span": [
+      270,
+      407
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "BED_FRAME_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the bed frame",
+      "evidence": "The bed frame has a mass of 61 kg."
+    },
+    "evidence_span": [
+      33,
+      67
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "MATTRESS_PLATFORM_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g",
+      "enum_type": "none",
+      "definition": "Mass of the mattress platform",
+      "evidence": "The mattress platform has a mass of 18500 g."
+    },
+    "evidence_span": [
+      76,
+      120
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "LIFTING_ACTUATOR_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of each lifting actuator",
+      "evidence": "Each lifting actuator has a mass of 2.4 kg."
+    },
+    "evidence_span": [
+      129,
+      172
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "MEC-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "bed_frame_mass = 61[kg]",
+      "evidence": "MEC-01: The bed frame has a mass of 61 kg."
+    },
+    "evidence_span": [
+      25,
+      67
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "MEC-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "mattress_platform_mass = 18500[g]",
+      "evidence": "MEC-02: The mattress platform has a mass of 18500 g."
+    },
+    "evidence_span": [
+      68,
+      120
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "name": "MEC-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "lifting_actuator_mass = 2.4[kg]",
+      "evidence": "MEC-03: Each lifting actuator has a mass of 2.4 kg."
+    },
+    "evidence_span": [
+      121,
+      172
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "CONTROL_BOX_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the control box",
+      "evidence": "The control box has a mass of 1.6 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "BATTERY_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g, kg",
+      "enum_type": "none",
+      "definition": "Mass of the battery",
+      "evidence": "The battery has a mass of 3200 g. ELE-03: The mass of the battery shall not exceed 4 kg."
+    },
+    "evidence_span": [
+      79,
+      167
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "ELE-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "control_box_mass = 1.6[kg]",
+      "evidence": "ELE-01: The control box has a mass of 1.6 kg."
+    },
+    "evidence_span": [
+      25,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "ELE-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_mass = 3200[g]",
+      "evidence": "ELE-02: The battery has a mass of 3200 g."
+    },
+    "evidence_span": [
+      71,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "name": "ELE-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_mass <= 4[kg]",
+      "evidence": "ELE-03: The mass of the battery shall not exceed 4 kg."
+    },
+    "evidence_span": [
+      113,
+      167
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "CASTOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "A castor of the bed frame",
+      "parts_complete": "unknown",
+      "evidence": "Bed frame: the base structure of the hospital bed with its castors."
+    },
+    "evidence_span": [
+      113,
+      180
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MAINS",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The mains to which the hospital bed can be connected",
+      "parts_complete": "unknown",
+      "evidence": "Battery: the rechargeable battery that powers the hospital bed when it is not connected to the mains."
+    },
+    "evidence_span": [
+      332,
+      433
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "SPINDLE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The spindle of the spindle drive",
+      "parts_complete": "unknown",
+      "evidence": "Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion."
+    },
+    "evidence_span": [
+      572,
+      665
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "NUT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The nut of the spindle drive",
+      "parts_complete": "unknown",
+      "evidence": "Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion."
+    },
+    "evidence_span": [
+      572,
+      665
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "BARIATRIC_VARIANT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The variant of the hospital bed for patients with a high body mass",
+      "parts_complete": "unknown",
+      "evidence": "Bariatric variant: the variant of the hospital bed for patients with a high body mass."
+    },
+    "evidence_span": [
+      1174,
+      1260
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "HOSPITAL_BED_TOTAL_MAXIMUM_LIFTING_FORCE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Total maximum lifting force",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "total",
+      "over": "lifting_actuator",
+      "state": "lifting",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The sum of the maximum lifting forces of all lifting actuators of the hospital bed",
+      "evidence": "Total maximum lifting force: the sum of the maximum lifting forces of all lifting actuators of the hospital bed."
+    },
+    "evidence_span": [
+      851,
+      963
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS_PLATFORM_TRAVEL",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Travel",
+      "kind": "length",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The distance that the mattress platform moves in a test",
+      "evidence": "Travel: the distance that the mattress platform moves in a test."
+    },
+    "evidence_span": [
+      1109,
+      1173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "MATTRESS_PLATFORM_TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "test_type",
+      "definition": "Test in which the mattress platform is moved upwards or downwards",
+      "evidence": "Lifting test: a test in which the mattress platform is moved upwards."
+    },
+    "evidence_span": [
+      1261,
+      1330
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "name": "TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "LIFTING_TEST, LOWERING_TEST",
+      "evidence": "Lowering test: a test in which the mattress platform is moved downwards."
+    },
+    "evidence_span": [
+      1331,
+      1403
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "LIFTING, LOWERING",
+      "evidence": "In the lifting test"
+    },
+    "evidence_span": [
+      34,
+      53
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "test_type",
+      "definition": "Type of test in which the mattress platform travelled",
+      "evidence": "In the lowering test"
+    },
+    "evidence_span": [
+      119,
+      139
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "travelled 360 mm upwards",
+      "kind": "length",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "mm",
+      "enum_type": "none",
+      "definition": "Distance the mattress platform travelled upwards",
+      "evidence": "the mattress platform travelled 360 mm upwards"
+    },
+    "evidence_span": [
+      55,
+      101
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "in 20 s",
+      "kind": "duration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "s",
+      "enum_type": "none",
+      "definition": "Duration of the mattress platform's upwards travel",
+      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+    },
+    "evidence_span": [
+      55,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "travelled 240 mm downwards",
+      "kind": "length",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "mm",
+      "enum_type": "none",
+      "definition": "Distance the mattress platform travelled downwards",
+      "evidence": "the mattress platform travelled 240 mm downwards"
+    },
+    "evidence_span": [
+      141,
+      189
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "in 0.5 min",
+      "kind": "duration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "min",
+      "enum_type": "none",
+      "definition": "Duration of the mattress platform's downwards travel",
+      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+    },
+    "evidence_span": [
+      141,
+      201
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "TST-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "test",
+      "when": "test = LIFTING",
+      "when_text": "In the lifting test",
+      "then": "mattress_platform_upwards_travel = 360[mm] AND mattress_platform_upwards_travel_duration = 20[s]",
+      "evidence": "TST-01: In the lifting test, the mattress platform travelled 360 mm upwards in 20 s."
+    },
+    "evidence_span": [
+      26,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "name": "TST-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "test",
+      "when": "test = LOWERING",
+      "when_text": "In the lowering test",
+      "then": "mattress_platform_downwards_travel = 240[mm] AND mattress_platform_downwards_travel_duration = 0.5[min]",
+      "evidence": "TST-02: In the lowering test, the mattress platform travelled 240 mm downwards in 0.5 min."
+    },
+    "evidence_span": [
+      111,
+      201
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "LIFTING_ACTUATOR",
+    "target": "LIFTING_ACTUATOR_MAXIMUM_LIFTING_FORCE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The maximum lifting force of each lifting actuator"
+    },
+    "evidence_span": [
+      32,
+      82
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "LIFTING_ACTUATOR",
+    "target": "LIFTING_ACTUATOR_MAXIMUM_LIFTING_FORCE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Maximum lifting force: the largest force that a lifting actuator can exert."
+    },
+    "evidence_span": [
+      775,
+      850
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_LIFTING_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The lifting speed of the mattress platform"
+    },
+    "evidence_span": [
+      116,
+      158
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_LIFTING_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Lifting speed: the speed at which the mattress platform moves upwards."
+    },
+    "evidence_span": [
+      964,
+      1034
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_LOWERING_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The lowering speed of the mattress platform"
+    },
+    "evidence_span": [
+      193,
+      236
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_LOWERING_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Lowering speed: the speed at which the mattress platform moves downwards."
+    },
+    "evidence_span": [
+      1035,
+      1108
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "ACT-01",
+    "target": "LIFTING_ACTUATOR_MAXIMUM_LIFTING_FORCE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The maximum lifting force of each lifting actuator shall not exceed 0.8 kN."
+    },
+    "evidence_span": [
+      32,
+      107
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "ACT-02",
+    "target": "MATTRESS_PLATFORM_LIFTING_SPEED",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The lifting speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      116,
+      184
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "act.txt",
+    "text_unit_id": "0ddb70541b63398a85cb484bb634eac84fef361f3555f85e443d47509f24c16fe5dfc9796b537a7513eee5241162da9983415b7c87208da9d04131a6d34c65a1",
+    "source": "ACT-03",
+    "target": "MATTRESS_PLATFORM_LOWERING_SPEED",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The lowering speed of the mattress platform shall not exceed 15 mm/s."
+    },
+    "evidence_span": [
+      193,
+      262
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "HOSPITAL_BED",
+    "target": "BED_FRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "The hospital bed is made up of a bed frame"
+    },
+    "evidence_span": [
+      32,
+      74
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "HOSPITAL_BED",
+    "target": "BED_FRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Bed frame: the base structure of the hospital bed with its castors."
+    },
+    "evidence_span": [
+      113,
+      180
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "HOSPITAL_BED",
+    "target": "MATTRESS_PLATFORM",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "a mattress platform"
+    },
+    "evidence_span": [
+      76,
+      95
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "HOSPITAL_BED",
+    "target": "CONTROL_BOX",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "a control box"
+    },
+    "evidence_span": [
+      97,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "HOSPITAL_BED",
+    "target": "BATTERY",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "a battery"
+    },
+    "evidence_span": [
+      112,
+      121
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "HOSPITAL_BED",
+    "target": "LIFTING_ACTUATOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "4",
+      "identical": "yes",
+      "evidence": "four identical lifting actuators"
+    },
+    "evidence_span": [
+      127,
+      159
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "HOSPITAL_BED",
+    "target": "LIFTING_ACTUATOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "all lifting actuators of the hospital bed"
+    },
+    "evidence_span": [
+      340,
+      381
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "HOSPITAL_BED",
+    "target": "LIFTING_ACTUATOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "all lifting actuators of the hospital bed"
+    },
+    "evidence_span": [
+      921,
+      962
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "LIFTING_ACTUATOR",
+    "target": "MOTOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each lifting actuator is made up of a motor"
+    },
+    "evidence_span": [
+      215,
+      258
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "LIFTING_ACTUATOR",
+    "target": "MOTOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Motor: the electric motor of a lifting actuator."
+    },
+    "evidence_span": [
+      523,
+      571
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "LIFTING_ACTUATOR",
+    "target": "SPINDLE_DRIVE",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each lifting actuator is made up of a motor and a spindle drive."
+    },
+    "evidence_span": [
+      215,
+      279
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The mattress and the patient are supported by the mattress platform"
+    },
+    "evidence_span": [
+      280,
+      347
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Mattress: the mattress that lies on the mattress platform."
+    },
+    "evidence_span": [
+      666,
+      724
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "62201123b476a3ef135b1d4802edbd78d7dd5f851165a8f1aea74113405302a225e5272d2e57c0909c07ad0020ceb634b62d33a34ece39298117610bd1735347",
+    "source": "MATTRESS_PLATFORM",
+    "target": "PATIENT",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The mattress and the patient are supported by the mattress platform"
+    },
+    "evidence_span": [
+      280,
+      347
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "HOSPITAL_BED",
+    "target": "PATIENT",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      71,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "HOSPITAL_BED",
+    "target": "PATIENT",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Patient: the person who lies in the hospital bed."
+    },
+    "evidence_span": [
+      725,
+      774
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "MATTRESS",
+    "target": "MATTRESS_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The mattress has a mass of 12 kg."
+    },
+    "evidence_span": [
+      29,
+      62
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "PATIENT",
+    "target": "PATIENT_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "a patient with a mass of 185 kg"
+    },
+    "evidence_span": [
+      102,
+      133
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "HOSPITAL_BED",
+    "target": "HOSPITAL_BED_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mass of the hospital bed, including the mattress and the patient"
+    },
+    "evidence_span": [
+      175,
+      243
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "PATIENT",
+    "target": "PATIENT_LOCATION",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "When the patient is in the bed"
+    },
+    "evidence_span": [
+      143,
+      173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "HOSPITAL_BED",
+    "target": "HOSPITAL_BED_VARIANT",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "For the bariatric variant, the total maximum lifting force of all lifting actuators of the hospital bed shall be at least 3.5 kN."
+    },
+    "evidence_span": [
+      278,
+      407
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "HOSPITAL_BED",
+    "target": "HOSPITAL_BED_LIFTING_ACTUATOR_TOTAL_MAXIMUM_LIFTING_FORCE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the total maximum lifting force of all lifting actuators of the hospital bed"
+    },
+    "evidence_span": [
+      305,
+      381
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-01",
+    "target": "MATTRESS_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mattress has a mass of 12 kg."
+    },
+    "evidence_span": [
+      29,
+      62
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-02",
+    "target": "PATIENT_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The hospital bed shall support a patient with a mass of 185 kg."
+    },
+    "evidence_span": [
+      71,
+      134
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-03",
+    "target": "HOSPITAL_BED_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mass of the hospital bed, including the mattress and the patient, shall not exceed 290 kg."
+    },
+    "evidence_span": [
+      175,
+      269
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-03",
+    "target": "PATIENT_LOCATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "When the patient is in the bed"
+    },
+    "evidence_span": [
+      143,
+      173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-04",
+    "target": "HOSPITAL_BED_LIFTING_ACTUATOR_TOTAL_MAXIMUM_LIFTING_FORCE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the total maximum lifting force of all lifting actuators of the hospital bed shall be at least 3.5 kN."
+    },
+    "evidence_span": [
+      305,
+      407
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "ac7d69e8c036719e2ee7fbb72c7f143b554a43ac2ceb1d6dcffe2fa088e11d9fd481c9d8d6db88d1343401f7ebd0db93b8d2e70cfddfa3e6d252a427b5431572",
+    "source": "SYS-04",
+    "target": "HOSPITAL_BED_VARIANT",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "For the bariatric variant"
+    },
+    "evidence_span": [
+      278,
+      303
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "BED_FRAME",
+    "target": "BED_FRAME_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The bed frame has a mass of 61 kg."
+    },
+    "evidence_span": [
+      33,
+      67
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The mattress platform has a mass of 18500 g."
+    },
+    "evidence_span": [
+      76,
+      120
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "LIFTING_ACTUATOR",
+    "target": "LIFTING_ACTUATOR_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Each lifting actuator has a mass of 2.4 kg."
+    },
+    "evidence_span": [
+      129,
+      172
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "MEC-01",
+    "target": "BED_FRAME_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The bed frame has a mass of 61 kg."
+    },
+    "evidence_span": [
+      33,
+      67
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "MEC-02",
+    "target": "MATTRESS_PLATFORM_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mattress platform has a mass of 18500 g."
+    },
+    "evidence_span": [
+      76,
+      120
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mec.txt",
+    "text_unit_id": "21ad21c7f90d0658ceebf1e2493a5cdc25ae0b06cafb5b8d780f24ab16cd39db1cc26443f1e52f44f4fcc1c256653b92658cfee2fb32acf2bfe7e3b2efc3a6c9",
+    "source": "MEC-03",
+    "target": "LIFTING_ACTUATOR_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "Each lifting actuator has a mass of 2.4 kg."
+    },
+    "evidence_span": [
+      129,
+      172
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "source": "CONTROL_BOX",
+    "target": "CONTROL_BOX_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The control box has a mass of 1.6 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "source": "BATTERY",
+    "target": "BATTERY_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The battery has a mass of 3200 g."
+    },
+    "evidence_span": [
+      79,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "source": "ELE-01",
+    "target": "CONTROL_BOX_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The control box has a mass of 1.6 kg."
+    },
+    "evidence_span": [
+      33,
+      70
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "source": "ELE-02",
+    "target": "BATTERY_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The battery has a mass of 3200 g."
+    },
+    "evidence_span": [
+      79,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ele.txt",
+    "text_unit_id": "69043e97255a3e6b17871e557132de72b7de51bf938d602dcc26ec33cfa4c5b4e75867bb0155dbe6a03940df6f57bf5f8c61adce27871350c0d0e0f3c4451df4",
+    "source": "ELE-03",
+    "target": "BATTERY_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The mass of the battery shall not exceed 4 kg."
+    },
+    "evidence_span": [
+      121,
+      167
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "BED_FRAME",
+    "target": "CASTOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "Bed frame: the base structure of the hospital bed with its castors."
+    },
+    "evidence_span": [
+      113,
+      180
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "SPINDLE_DRIVE",
+    "target": "SPINDLE",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion."
+    },
+    "evidence_span": [
+      572,
+      665
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "SPINDLE_DRIVE",
+    "target": "NUT",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion."
+    },
+    "evidence_span": [
+      572,
+      665
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "HOSPITAL_BED",
+    "target": "HOSPITAL_BED_TOTAL_MAXIMUM_LIFTING_FORCE",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Total maximum lifting force: the sum of the maximum lifting forces of all lifting actuators of the hospital bed."
+    },
+    "evidence_span": [
+      851,
+      963
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_TRAVEL",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Travel: the distance that the mattress platform moves in a test."
+    },
+    "evidence_span": [
+      1109,
+      1173
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "96861ccbcd3655816ebb4964cf391647fca1feef4f65981a2b682a0c00e59f80ac368a9c29e67a985e36ac97b7f9f13b5546c8e35ca43aae7194d05c8c565935",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_TEST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "Lifting test: a test in which the mattress platform is moved upwards."
+    },
+    "evidence_span": [
+      1261,
+      1330
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mattress platform travelled 360 mm upwards"
+    },
+    "evidence_span": [
+      55,
+      101
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+    },
+    "evidence_span": [
+      55,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mattress platform travelled 240 mm downwards"
+    },
+    "evidence_span": [
+      141,
+      189
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "MATTRESS_PLATFORM",
+    "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+    },
+    "evidence_span": [
+      141,
+      201
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-01",
+    "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mattress platform travelled 360 mm upwards"
+    },
+    "evidence_span": [
+      55,
+      101
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-01",
+    "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+    },
+    "evidence_span": [
+      55,
+      110
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-01",
+    "target": "TEST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the lifting test"
+    },
+    "evidence_span": [
+      34,
+      53
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-02",
+    "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mattress platform travelled 240 mm downwards"
+    },
+    "evidence_span": [
+      141,
+      189
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-02",
+    "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+    },
+    "evidence_span": [
+      141,
+      201
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
+    "source": "TST-02",
+    "target": "TEST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the lowering test"
+    },
+    "evidence_span": [
+      119,
+      139
+    ],
+    "issues": []
+  }
+]

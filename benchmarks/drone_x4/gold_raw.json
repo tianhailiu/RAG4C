@@ -1,0 +1,2344 @@
+[
+  {
+    "kind": "entity",
+    "file": "ers.txt",
+    "text_unit_id": "d03691446947d942a9651cfcae5fdc20eb447681e80483e28e4f2f326f04660d51ec2cb5ba390aff3f044b0184b6de838cc2448c916cbb15b73881b9727ee03b",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack",
+      "parts_complete": "unknown",
+      "evidence": "The battery pack"
+    },
+    "evidence_span": [
+      33,
+      49
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Battery pack of the drone",
+      "parts_complete": "unknown",
+      "evidence": "a battery pack"
+    },
+    "evidence_span": [
+      98,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "BATTERY_PACK",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The rechargeable battery that supplies electrical energy to the drone",
+      "parts_complete": "unknown",
+      "evidence": "Battery pack: the rechargeable battery that supplies electrical energy to the drone."
+    },
+    "evidence_span": [
+      235,
+      319
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ers.txt",
+    "text_unit_id": "d03691446947d942a9651cfcae5fdc20eb447681e80483e28e4f2f326f04660d51ec2cb5ba390aff3f044b0184b6de838cc2448c916cbb15b73881b9727ee03b",
+    "name": "BATTERY_PACK_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the battery pack",
+      "evidence": "The battery pack has a mass of 0.85 kg."
+    },
+    "evidence_span": [
+      33,
+      72
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "ers.txt",
+    "text_unit_id": "d03691446947d942a9651cfcae5fdc20eb447681e80483e28e4f2f326f04660d51ec2cb5ba390aff3f044b0184b6de838cc2448c916cbb15b73881b9727ee03b",
+    "name": "ERS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "battery_pack_mass = 0.85[kg]",
+      "evidence": "ERS-01: The battery pack has a mass of 0.85 kg."
+    },
+    "evidence_span": [
+      25,
+      72
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "DRONE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Drone consisting of an airframe with an integrated payload bay, a battery pack, and four identical propulsion units",
+      "parts_complete": "yes",
+      "evidence": "The drone has no other components."
+    },
+    "evidence_span": [
+      151,
+      185
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "DRONE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Drone that shall carry a payload",
+      "parts_complete": "unknown",
+      "evidence": "The drone shall carry a payload with a mass of 1.5 kg."
+    },
+    "evidence_span": [
+      29,
+      83
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "DRONE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Drone with propulsion units that carries the payload in the stated condition",
+      "parts_complete": "unknown",
+      "evidence": "FCS-01: With the payload on board, the thrust-to-weight ratio of the drone, TWR = T/(m*g), shall be at least 2, where T is the total maximum static thrust of all propulsion units of the drone, m is the take-off mass of the drone, and g = 9.81 m/s^2."
+    },
+    "evidence_span": [
+      29,
+      278
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The X4 delivery quadcopter, an unmanned aircraft that transports a payload",
+      "parts_complete": "unknown",
+      "evidence": "Drone: the X4 delivery quadcopter, an unmanned aircraft that transports a payload."
+    },
+    "evidence_span": [
+      23,
+      105
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "AIRFRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Airframe with an integrated payload bay",
+      "parts_complete": "unknown",
+      "evidence": "an airframe with an integrated payload bay"
+    },
+    "evidence_span": [
+      54,
+      96
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mrs.txt",
+    "text_unit_id": "cd0102a688a2b0fc0323b8756b9f5711828952944c6d9b277b63f7c20ed7450d0dff31a9900997ca0c818a1ad2dbb5747771cfa171520147c3fbc816b6361f02",
+    "name": "AIRFRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Airframe",
+      "parts_complete": "unknown",
+      "evidence": "The airframe mass shall be at least 1000 g to withstand the specified landing loads."
+    },
+    "evidence_span": [
+      33,
+      117
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "AIRFRAME",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The load-bearing structure of the drone",
+      "parts_complete": "unknown",
+      "evidence": "Airframe: the load-bearing structure of the drone."
+    },
+    "evidence_span": [
+      106,
+      156
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "PAYLOAD_BAY",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Bay integrated into the airframe",
+      "parts_complete": "unknown",
+      "evidence": "an airframe with an integrated payload bay"
+    },
+    "evidence_span": [
+      54,
+      96
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PAYLOAD_BAY",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The compartment of the airframe in which the payload is carried",
+      "parts_complete": "unknown",
+      "evidence": "Payload bay: the compartment of the airframe in which the payload is carried."
+    },
+    "evidence_span": [
+      157,
+      234
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "PROPULSION_UNIT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Unit consisting of a motor, a propeller, and a speed controller",
+      "parts_complete": "unknown",
+      "evidence": "Each propulsion unit consists of a motor, a propeller, and a speed controller."
+    },
+    "evidence_span": [
+      186,
+      264
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PROPULSION_UNIT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Propulsion unit",
+      "parts_complete": "unknown",
+      "evidence": "Each propulsion unit"
+    },
+    "evidence_span": [
+      33,
+      53
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "PROPULSION_UNIT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Propulsion unit of the drone",
+      "parts_complete": "unknown",
+      "evidence": "all propulsion units of the drone"
+    },
+    "evidence_span": [
+      187,
+      220
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PROPULSION_UNIT",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "An assembly that produces thrust to lift the drone",
+      "parts_complete": "unknown",
+      "evidence": "Propulsion unit: an assembly that produces thrust to lift the drone."
+    },
+    "evidence_span": [
+      320,
+      388
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "MOTOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Motor of a propulsion unit",
+      "parts_complete": "unknown",
+      "evidence": "Each propulsion unit consists of a motor"
+    },
+    "evidence_span": [
+      186,
+      226
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "MOTOR",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The electric motor of a propulsion unit that turns the propeller",
+      "parts_complete": "unknown",
+      "evidence": "Motor: the electric motor of a propulsion unit that turns the propeller."
+    },
+    "evidence_span": [
+      389,
+      461
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "PROPELLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Propeller of a propulsion unit",
+      "parts_complete": "unknown",
+      "evidence": "Each propulsion unit consists of a motor, a propeller"
+    },
+    "evidence_span": [
+      186,
+      239
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PROPELLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Propeller",
+      "parts_complete": "unknown",
+      "evidence": "each propeller"
+    },
+    "evidence_span": [
+      191,
+      205
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PROPELLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The rotating blades of a propulsion unit",
+      "parts_complete": "unknown",
+      "evidence": "Propeller: the rotating blades of a propulsion unit."
+    },
+    "evidence_span": [
+      462,
+      514
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "PROPELLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Propeller operated in the endurance test",
+      "parts_complete": "unknown",
+      "evidence": "each propeller completed 2400 revolutions in 15 s."
+    },
+    "evidence_span": [
+      74,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "SPEED_CONTROLLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Speed controller of a propulsion unit",
+      "parts_complete": "unknown",
+      "evidence": "Each propulsion unit consists of a motor, a propeller, and a speed controller."
+    },
+    "evidence_span": [
+      186,
+      264
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "SPEED_CONTROLLER",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The electronic controller of a propulsion unit that sets the motor speed",
+      "parts_complete": "unknown",
+      "evidence": "Speed controller: the electronic controller of a propulsion unit that sets the motor speed."
+    },
+    "evidence_span": [
+      515,
+      606
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "name": "PAYLOAD",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Item carried in the payload bay and not a component of the drone",
+      "parts_complete": "unknown",
+      "evidence": "The payload is carried in the payload bay; it is not a component of the drone."
+    },
+    "evidence_span": [
+      265,
+      343
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "PAYLOAD",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Item to be carried by the drone",
+      "parts_complete": "unknown",
+      "evidence": "The drone shall carry a payload with a mass of 1.5 kg."
+    },
+    "evidence_span": [
+      29,
+      83
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "PAYLOAD",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "Item carried on board the drone in the stated condition",
+      "parts_complete": "unknown",
+      "evidence": "With the payload on board"
+    },
+    "evidence_span": [
+      37,
+      62
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PAYLOAD",
+    "type": "SYSTEM",
+    "attributes": {
+      "definition": "The goods that the drone transports",
+      "parts_complete": "unknown",
+      "evidence": "Payload: the goods that the drone transports."
+    },
+    "evidence_span": [
+      607,
+      652
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mrs.txt",
+    "text_unit_id": "cd0102a688a2b0fc0323b8756b9f5711828952944c6d9b277b63f7c20ed7450d0dff31a9900997ca0c818a1ad2dbb5747771cfa171520147c3fbc816b6361f02",
+    "name": "AIRFRAME_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "airframe mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g",
+      "enum_type": "none",
+      "definition": "Mass of the airframe",
+      "evidence": "The airframe mass shall be at least 1000 g"
+    },
+    "evidence_span": [
+      33,
+      75
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "mrs.txt",
+    "text_unit_id": "cd0102a688a2b0fc0323b8756b9f5711828952944c6d9b277b63f7c20ed7450d0dff31a9900997ca0c818a1ad2dbb5747771cfa171520147c3fbc816b6361f02",
+    "name": "MRS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "airframe_mass >= 1000[g]",
+      "evidence": "MRS-01: The airframe mass shall be at least 1000 g to withstand the specified landing loads."
+    },
+    "evidence_span": [
+      25,
+      117
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "PAYLOAD_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Mass of the payload",
+      "evidence": "a payload with a mass of 1.5 kg"
+    },
+    "evidence_span": [
+      51,
+      82
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "DRONE_TAKE_OFF_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "take-off mass of the drone",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "take-off",
+      "scope": "+payload",
+      "symbol": "none",
+      "unit_as_written": "kg",
+      "enum_type": "none",
+      "definition": "Take-off mass of the drone including the payload",
+      "evidence": "The take-off mass of the drone, including the payload, shall be less than 4 kg."
+    },
+    "evidence_span": [
+      92,
+      171
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "DRONE_TAKE_OFF_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "take-off mass of the drone",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "take-off",
+      "scope": "none",
+      "symbol": "m",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Mass of the drone at take-off",
+      "evidence": "m is the take-off mass of the drone"
+    },
+    "evidence_span": [
+      222,
+      257
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE_TAKE_OFF_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Take-off mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "take-off",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The total mass of the drone at take-off",
+      "evidence": "Take-off mass: the total mass of the drone at take-off."
+    },
+    "evidence_span": [
+      653,
+      708
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "SYS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "payload_mass = 1.5[kg]",
+      "evidence": "SYS-01: The drone shall carry a payload with a mass of 1.5 kg."
+    },
+    "evidence_span": [
+      21,
+      83
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "name": "SYS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "drone_take_off_mass < 4[kg]",
+      "evidence": "SYS-02: The take-off mass of the drone, including the payload, shall be less than 4 kg."
+    },
+    "evidence_span": [
+      84,
+      171
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PROPULSION_UNIT_MASS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "mass",
+      "kind": "mass",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "g",
+      "enum_type": "none",
+      "definition": "Mass of each propulsion unit",
+      "evidence": "Each propulsion unit has a mass of 120 g."
+    },
+    "evidence_span": [
+      33,
+      74
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PROPULSION_UNIT_MAXIMUM_STATIC_THRUST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "maximum static thrust",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "static",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "kgf",
+      "enum_type": "none",
+      "definition": "Maximum static thrust of each propulsion unit",
+      "evidence": "The maximum static thrust of each propulsion unit shall not exceed 1.8 kgf."
+    },
+    "evidence_span": [
+      83,
+      158
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PROPULSION_UNIT_MAXIMUM_STATIC_THRUST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Maximum static thrust",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "none",
+      "over": "none",
+      "state": "static",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The largest thrust that a propulsion unit produces while the drone does not move",
+      "evidence": "Maximum static thrust: the largest thrust that a propulsion unit produces while the drone does not move."
+    },
+    "evidence_span": [
+      709,
+      813
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PROPELLER_ROTATIONAL_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "rotational speed",
+      "kind": "rotational frequency",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "rpm",
+      "enum_type": "none",
+      "definition": "Rotational speed of each propeller",
+      "evidence": "The rotational speed of each propeller shall not exceed 9000 rpm."
+    },
+    "evidence_span": [
+      167,
+      232
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PROPELLER_ROTATIONAL_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Rotational speed",
+      "kind": "rotational frequency",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The number of revolutions of a propeller per unit of time",
+      "evidence": "Rotational speed: the number of revolutions of a propeller per unit of time."
+    },
+    "evidence_span": [
+      1022,
+      1098
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PRS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "fact",
+      "when": "none",
+      "when_text": "none",
+      "then": "propulsion_unit_mass = 120[g]",
+      "evidence": "PRS-01: Each propulsion unit has a mass of 120 g."
+    },
+    "evidence_span": [
+      25,
+      74
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PRS-02",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "propulsion_unit_maximum_static_thrust <= 1.8[kgf]",
+      "evidence": "PRS-02: The maximum static thrust of each propulsion unit shall not exceed 1.8 kgf."
+    },
+    "evidence_span": [
+      75,
+      158
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "name": "PRS-03",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "none",
+      "then": "propeller_rotational_speed <= 9000[rpm]",
+      "evidence": "PRS-03: The rotational speed of each propeller shall not exceed 9000 rpm."
+    },
+    "evidence_span": [
+      159,
+      232
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "DRONE_THRUST_TO_WEIGHT_RATIO",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "thrust-to-weight ratio of the drone",
+      "kind": "ratio",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "TWR",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Thrust-to-weight ratio defined by TWR = T/(m*g)",
+      "evidence": "the thrust-to-weight ratio of the drone, TWR = T/(m*g)"
+    },
+    "evidence_span": [
+      64,
+      118
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE_THRUST_TO_WEIGHT_RATIO",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Thrust-to-weight ratio",
+      "kind": "ratio",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "TWR",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The ratio of the total maximum static thrust of the drone to its weight",
+      "evidence": "Thrust-to-weight ratio (TWR): the ratio of the total maximum static thrust of the drone to its weight."
+    },
+    "evidence_span": [
+      919,
+      1021
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "DRONE_TOTAL_MAXIMUM_STATIC_THRUST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "total maximum static thrust of all propulsion units of the drone",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "total",
+      "over": "propulsion_unit",
+      "state": "static",
+      "scope": "none",
+      "symbol": "T",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Total maximum static thrust of all propulsion units of the drone",
+      "evidence": "T is the total maximum static thrust of all propulsion units of the drone"
+    },
+    "evidence_span": [
+      147,
+      220
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE_TOTAL_MAXIMUM_STATIC_THRUST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Total maximum static thrust",
+      "kind": "force",
+      "statistic": "max",
+      "aggregation": "total",
+      "over": "propulsion_unit",
+      "state": "static",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The sum of the maximum static thrusts of all propulsion units of the drone",
+      "evidence": "Total maximum static thrust: the sum of the maximum static thrusts of all propulsion units of the drone."
+    },
+    "evidence_span": [
+      814,
+      918
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "FCS-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "shall",
+      "when": "none",
+      "when_text": "With the payload on board",
+      "then": "drone_thrust_to_weight_ratio >= 2",
+      "evidence": "FCS-01: With the payload on board, the thrust-to-weight ratio of the drone, TWR = T/(m*g), shall be at least 2, where T is the total maximum static thrust of all propulsion units of the drone, m is the take-off mass of the drone, and g = 9.81 m/s^2."
+    },
+    "evidence_span": [
+      29,
+      278
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "name": "FCS-01_R1",
+    "type": "RELATION",
+    "attributes": {
+      "expression": "TWR = T/(m*g)",
+      "symbols": "TWR:drone_thrust_to_weight_ratio, T:drone_total_maximum_static_thrust, m:drone_take_off_mass, g:9.81[m/s^2]",
+      "when": "none",
+      "when_text": "none",
+      "evidence": "TWR = T/(m*g)"
+    },
+    "evidence_span": [
+      105,
+      118
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "MOTOR_SPEED",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "motor speed",
+      "kind": "other:speed",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Motor speed set by the speed controller",
+      "evidence": "Speed controller: the electronic controller of a propulsion unit that sets the motor speed."
+    },
+    "evidence_span": [
+      515,
+      606
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE_WEIGHT",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "weight",
+      "kind": "force",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The weight of the drone used in its thrust-to-weight ratio",
+      "evidence": "the ratio of the total maximum static thrust of the drone to its weight"
+    },
+    "evidence_span": [
+      949,
+      1020
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "PROPELLER_NUMBER_OF_REVOLUTIONS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "number of revolutions of a propeller",
+      "kind": "number of revolutions",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Number of complete turns of a propeller",
+      "evidence": "the number of revolutions of a propeller per unit of time"
+    },
+    "evidence_span": [
+      1040,
+      1097
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "UNIT_OF_TIME",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "unit of time",
+      "kind": "duration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The unit of time per which the number of propeller revolutions is expressed",
+      "evidence": "the number of revolutions of a propeller per unit of time"
+    },
+    "evidence_span": [
+      1040,
+      1097
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "DRONE_TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "test_type",
+      "definition": "Test of the drone",
+      "evidence": "Endurance test: a test in which the drone operates continuously to check its durability."
+    },
+    "evidence_span": [
+      1145,
+      1233
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "ENDURANCE_TEST",
+      "evidence": "Endurance test: a test in which the drone operates continuously to check its durability."
+    },
+    "evidence_span": [
+      1145,
+      1233
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "TEST_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "ENDURANCE",
+      "evidence": "the endurance test"
+    },
+    "evidence_span": [
+      37,
+      55
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "OPERATING_CONDITION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "operating condition",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "operating_condition_type",
+      "definition": "Operating condition characterized by the command received by the motors",
+      "evidence": "Full throttle: the operating condition in which the motors receive the maximum command."
+    },
+    "evidence_span": [
+      1234,
+      1321
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "OPERATING_CONDITION_TYPE",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "FULL_THROTTLE",
+      "evidence": "Full throttle: the operating condition in which the motors receive the maximum command."
+    },
+    "evidence_span": [
+      1234,
+      1321
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "AIRFRAME_LANDING_LOADS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "Landing loads",
+      "kind": "force",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "landing",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "The forces that act on the airframe during landing",
+      "evidence": "Landing loads: the forces that act on the airframe during landing."
+    },
+    "evidence_span": [
+      1322,
+      1388
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "GLS_R1",
+    "type": "RELATION",
+    "attributes": {
+      "expression": "TWR = T / W",
+      "symbols": "TWR:drone_thrust_to_weight_ratio, T:drone_total_maximum_static_thrust, W:drone_weight",
+      "when": "none",
+      "when_text": "none",
+      "evidence": "Thrust-to-weight ratio (TWR): the ratio of the total maximum static thrust of the drone to its weight."
+    },
+    "evidence_span": [
+      919,
+      1021
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "name": "GLS_R2",
+    "type": "RELATION",
+    "attributes": {
+      "expression": "r = n / t",
+      "symbols": "r:propeller_rotational_speed, n:propeller_number_of_revolutions, t:unit_of_time",
+      "when": "none",
+      "when_text": "none",
+      "evidence": "Rotational speed: the number of revolutions of a propeller per unit of time."
+    },
+    "evidence_span": [
+      1022,
+      1098
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "TEST",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "test",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "test_type",
+      "definition": "The test in which the result was reported",
+      "evidence": "In the endurance test"
+    },
+    "evidence_span": [
+      34,
+      55
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "THROTTLE",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "throttle",
+      "kind": "enumeration",
+      "statistic": "none",
+      "aggregation": "none",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "throttle_setting",
+      "definition": "Throttle setting during the test",
+      "evidence": "at full throttle"
+    },
+    "evidence_span": [
+      56,
+      72
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "THROTTLE_SETTING",
+    "type": "ENUMTYPE",
+    "attributes": {
+      "values": "FULL",
+      "evidence": "at full throttle"
+    },
+    "evidence_span": [
+      56,
+      72
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "PROPELLER_REVOLUTIONS",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "revolutions",
+      "kind": "number of revolutions",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "none",
+      "enum_type": "none",
+      "definition": "Number of revolutions completed by each propeller",
+      "evidence": "each propeller completed 2400 revolutions"
+    },
+    "evidence_span": [
+      74,
+      115
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "PROPELLER_COMPLETION_DURATION",
+    "type": "OBSERVABLE",
+    "attributes": {
+      "term": "none",
+      "kind": "duration",
+      "statistic": "none",
+      "aggregation": "per_instance",
+      "over": "none",
+      "state": "none",
+      "scope": "none",
+      "symbol": "none",
+      "unit_as_written": "s",
+      "enum_type": "none",
+      "definition": "Time taken by each propeller to complete the reported revolutions",
+      "evidence": "each propeller completed 2400 revolutions in 15 s."
+    },
+    "evidence_span": [
+      74,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "entity",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "name": "TST-01",
+    "type": "REQUIREMENT",
+    "attributes": {
+      "modality": "test",
+      "when": "test = ENDURANCE AND throttle = FULL",
+      "when_text": "In the endurance test at full throttle",
+      "then": "propeller_revolutions = 2400 AND propeller_completion_duration = 15[s]",
+      "evidence": "TST-01: In the endurance test at full throttle, each propeller completed 2400 revolutions in 15 s."
+    },
+    "evidence_span": [
+      26,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ers.txt",
+    "text_unit_id": "d03691446947d942a9651cfcae5fdc20eb447681e80483e28e4f2f326f04660d51ec2cb5ba390aff3f044b0184b6de838cc2448c916cbb15b73881b9727ee03b",
+    "source": "BATTERY_PACK",
+    "target": "BATTERY_PACK_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The battery pack has a mass"
+    },
+    "evidence_span": [
+      33,
+      60
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "ers.txt",
+    "text_unit_id": "d03691446947d942a9651cfcae5fdc20eb447681e80483e28e4f2f326f04660d51ec2cb5ba390aff3f044b0184b6de838cc2448c916cbb15b73881b9727ee03b",
+    "source": "ERS-01",
+    "target": "BATTERY_PACK_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The battery pack has a mass of 0.85 kg."
+    },
+    "evidence_span": [
+      33,
+      72
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "DRONE",
+    "target": "AIRFRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "The drone consists of an airframe"
+    },
+    "evidence_span": [
+      32,
+      65
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "AIRFRAME",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Airframe: the load-bearing structure of the drone."
+    },
+    "evidence_span": [
+      106,
+      156
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "AIRFRAME",
+    "target": "PAYLOAD_BAY",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "an airframe with an integrated payload bay"
+    },
+    "evidence_span": [
+      54,
+      96
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "AIRFRAME",
+    "target": "PAYLOAD_BAY",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Payload bay: the compartment of the airframe in which the payload is carried."
+    },
+    "evidence_span": [
+      157,
+      234
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "DRONE",
+    "target": "BATTERY_PACK",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "The drone consists of an airframe with an integrated payload bay, a battery pack"
+    },
+    "evidence_span": [
+      32,
+      112
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "DRONE",
+    "target": "PROPULSION_UNIT",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "4",
+      "identical": "yes",
+      "evidence": "The drone consists of an airframe with an integrated payload bay, a battery pack, and four identical propulsion units."
+    },
+    "evidence_span": [
+      32,
+      150
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "DRONE",
+    "target": "PROPULSION_UNIT",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "all propulsion units of the drone"
+    },
+    "evidence_span": [
+      187,
+      220
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "PROPULSION_UNIT",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "none",
+      "identical": "unknown",
+      "evidence": "all propulsion units of the drone"
+    },
+    "evidence_span": [
+      884,
+      917
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "PROPULSION_UNIT",
+    "target": "MOTOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each propulsion unit consists of a motor"
+    },
+    "evidence_span": [
+      186,
+      226
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPULSION_UNIT",
+    "target": "MOTOR",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Motor: the electric motor of a propulsion unit that turns the propeller."
+    },
+    "evidence_span": [
+      389,
+      461
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "PROPULSION_UNIT",
+    "target": "PROPELLER",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each propulsion unit consists of a motor, a propeller"
+    },
+    "evidence_span": [
+      186,
+      239
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPULSION_UNIT",
+    "target": "PROPELLER",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Propeller: the rotating blades of a propulsion unit."
+    },
+    "evidence_span": [
+      462,
+      514
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "PROPULSION_UNIT",
+    "target": "SPEED_CONTROLLER",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Each propulsion unit consists of a motor, a propeller, and a speed controller."
+    },
+    "evidence_span": [
+      186,
+      264
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPULSION_UNIT",
+    "target": "SPEED_CONTROLLER",
+    "type": "CONTAINS",
+    "attributes": {
+      "multiplicity": "1",
+      "identical": "unknown",
+      "evidence": "Speed controller: the electronic controller of a propulsion unit that sets the motor speed."
+    },
+    "evidence_span": [
+      515,
+      606
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "des.txt",
+    "text_unit_id": "0d1e8490fb1ab05fbea10587154f4b1a23ed812c9b67218e76adbab8eb6e4698fe0b7259f118ebd34de1d84fb94a2dc32cc405ead47841ddf0497f2c01064b85",
+    "source": "PAYLOAD_BAY",
+    "target": "PAYLOAD",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The payload is carried in the payload bay"
+    },
+    "evidence_span": [
+      265,
+      306
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PAYLOAD_BAY",
+    "target": "PAYLOAD",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Payload bay: the compartment of the airframe in which the payload is carried."
+    },
+    "evidence_span": [
+      157,
+      234
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mrs.txt",
+    "text_unit_id": "cd0102a688a2b0fc0323b8756b9f5711828952944c6d9b277b63f7c20ed7450d0dff31a9900997ca0c818a1ad2dbb5747771cfa171520147c3fbc816b6361f02",
+    "source": "AIRFRAME",
+    "target": "AIRFRAME_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The airframe mass"
+    },
+    "evidence_span": [
+      33,
+      50
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "mrs.txt",
+    "text_unit_id": "cd0102a688a2b0fc0323b8756b9f5711828952944c6d9b277b63f7c20ed7450d0dff31a9900997ca0c818a1ad2dbb5747771cfa171520147c3fbc816b6361f02",
+    "source": "MRS-01",
+    "target": "AIRFRAME_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The airframe mass shall be at least 1000 g"
+    },
+    "evidence_span": [
+      33,
+      75
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "source": "DRONE",
+    "target": "PAYLOAD",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "The drone shall carry a payload with a mass of 1.5 kg."
+    },
+    "evidence_span": [
+      29,
+      83
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "DRONE",
+    "target": "PAYLOAD",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "With the payload on board, the thrust-to-weight ratio of the drone"
+    },
+    "evidence_span": [
+      37,
+      103
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "PAYLOAD",
+    "type": "CARRIES",
+    "attributes": {
+      "evidence": "Payload: the goods that the drone transports."
+    },
+    "evidence_span": [
+      607,
+      652
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "source": "PAYLOAD",
+    "target": "PAYLOAD_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "a payload with a mass of 1.5 kg"
+    },
+    "evidence_span": [
+      51,
+      82
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "source": "DRONE",
+    "target": "DRONE_TAKE_OFF_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The take-off mass of the drone, including the payload"
+    },
+    "evidence_span": [
+      92,
+      145
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "DRONE",
+    "target": "DRONE_TAKE_OFF_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the take-off mass of the drone"
+    },
+    "evidence_span": [
+      227,
+      257
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "DRONE_TAKE_OFF_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Take-off mass: the total mass of the drone at take-off."
+    },
+    "evidence_span": [
+      653,
+      708
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "source": "SYS-01",
+    "target": "PAYLOAD_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The drone shall carry a payload with a mass of 1.5 kg."
+    },
+    "evidence_span": [
+      29,
+      83
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "sys.txt",
+    "text_unit_id": "b0bb27fcf0617d000fcdf5a12c9facb729965d64a59786ae5b2b62392547c0a089a68826289827ac99b4fd2c8bc5c941637fca1432b06ece702a1018ed192cb0",
+    "source": "SYS-02",
+    "target": "DRONE_TAKE_OFF_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The take-off mass of the drone, including the payload, shall be less than 4 kg."
+    },
+    "evidence_span": [
+      92,
+      171
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PROPULSION_UNIT",
+    "target": "PROPULSION_UNIT_MASS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Each propulsion unit has a mass"
+    },
+    "evidence_span": [
+      33,
+      64
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PROPULSION_UNIT",
+    "target": "PROPULSION_UNIT_MAXIMUM_STATIC_THRUST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The maximum static thrust of each propulsion unit"
+    },
+    "evidence_span": [
+      83,
+      132
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPULSION_UNIT",
+    "target": "PROPULSION_UNIT_MAXIMUM_STATIC_THRUST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Maximum static thrust: the largest thrust that a propulsion unit produces while the drone does not move."
+    },
+    "evidence_span": [
+      709,
+      813
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PROPELLER",
+    "target": "PROPELLER_ROTATIONAL_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "The rotational speed of each propeller"
+    },
+    "evidence_span": [
+      167,
+      205
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPELLER",
+    "target": "PROPELLER_ROTATIONAL_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Rotational speed: the number of revolutions of a propeller per unit of time."
+    },
+    "evidence_span": [
+      1022,
+      1098
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PRS-01",
+    "target": "PROPULSION_UNIT_MASS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "Each propulsion unit has a mass of 120 g."
+    },
+    "evidence_span": [
+      33,
+      74
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PRS-02",
+    "target": "PROPULSION_UNIT_MAXIMUM_STATIC_THRUST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The maximum static thrust of each propulsion unit shall not exceed 1.8 kgf."
+    },
+    "evidence_span": [
+      83,
+      158
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "prs.txt",
+    "text_unit_id": "d953e4afd33a96257c6c32c281b21ea99bba04a5bf207c3bc5b14f350b451878685cbde2591cd86dcc650ab1896fccb52ea4ce11ab11fedb756ab57b842acd01",
+    "source": "PRS-03",
+    "target": "PROPELLER_ROTATIONAL_SPEED",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "The rotational speed of each propeller shall not exceed 9000 rpm."
+    },
+    "evidence_span": [
+      167,
+      232
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "DRONE",
+    "target": "DRONE_THRUST_TO_WEIGHT_RATIO",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the thrust-to-weight ratio of the drone"
+    },
+    "evidence_span": [
+      64,
+      103
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "DRONE_THRUST_TO_WEIGHT_RATIO",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "Thrust-to-weight ratio (TWR): the ratio of the total maximum static thrust of the drone to its weight."
+    },
+    "evidence_span": [
+      919,
+      1021
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "DRONE",
+    "target": "DRONE_TOTAL_MAXIMUM_STATIC_THRUST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "the total maximum static thrust of all propulsion units of the drone"
+    },
+    "evidence_span": [
+      152,
+      220
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "DRONE_TOTAL_MAXIMUM_STATIC_THRUST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the total maximum static thrust of the drone"
+    },
+    "evidence_span": [
+      962,
+      1006
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "fcs.txt",
+    "text_unit_id": "323da376dfac761d4d6b420742a64f67c63cd2c91e5bd9e910adc578dcafa63614bfd80e71bb0c5f0998f720e8f70d24aab17f523d9eee6b02db63524a76d871",
+    "source": "FCS-01",
+    "target": "DRONE_THRUST_TO_WEIGHT_RATIO",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "the thrust-to-weight ratio of the drone, TWR = T/(m*g), shall be at least 2"
+    },
+    "evidence_span": [
+      64,
+      139
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "MOTOR",
+    "target": "MOTOR_SPEED",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the motor speed"
+    },
+    "evidence_span": [
+      590,
+      605
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "DRONE_WEIGHT",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "the total maximum static thrust of the drone to its weight"
+    },
+    "evidence_span": [
+      962,
+      1020
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "PROPELLER",
+    "target": "PROPELLER_NUMBER_OF_REVOLUTIONS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "number of revolutions of a propeller"
+    },
+    "evidence_span": [
+      1044,
+      1080
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "DRONE",
+    "target": "DRONE_TEST",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "no",
+      "evidence": "Endurance test: a test in which the drone operates continuously to check its durability."
+    },
+    "evidence_span": [
+      1145,
+      1233
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "gls.txt",
+    "text_unit_id": "792c938d41eafad6b02f3194628b2798cf699317bd7b1ecb5cab480512b3929dc0b6a67f6595ea4dfedeacd479af207cbf620e2702d0566c6a1f95e4d84f0715",
+    "source": "AIRFRAME",
+    "target": "AIRFRAME_LANDING_LOADS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "Landing loads: the forces that act on the airframe during landing."
+    },
+    "evidence_span": [
+      1322,
+      1388
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "PROPELLER",
+    "target": "PROPELLER_REVOLUTIONS",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "each propeller completed 2400 revolutions"
+    },
+    "evidence_span": [
+      74,
+      115
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "PROPELLER",
+    "target": "PROPELLER_COMPLETION_DURATION",
+    "type": "HAS_OBSERVABLE",
+    "attributes": {
+      "stated": "yes",
+      "evidence": "each propeller completed 2400 revolutions in 15 s."
+    },
+    "evidence_span": [
+      74,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "TST-01",
+    "target": "PROPELLER_REVOLUTIONS",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "each propeller completed 2400 revolutions"
+    },
+    "evidence_span": [
+      74,
+      115
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "TST-01",
+    "target": "PROPELLER_COMPLETION_DURATION",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "each propeller completed 2400 revolutions in 15 s."
+    },
+    "evidence_span": [
+      74,
+      124
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "TST-01",
+    "target": "TEST",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "In the endurance test"
+    },
+    "evidence_span": [
+      34,
+      55
+    ],
+    "issues": []
+  },
+  {
+    "kind": "relationship",
+    "file": "tst.txt",
+    "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
+    "source": "TST-01",
+    "target": "THROTTLE",
+    "type": "COVERS",
+    "attributes": {
+      "evidence": "at full throttle"
+    },
+    "evidence_span": [
+      56,
+      72
+    ],
+    "issues": []
+  }
+]
