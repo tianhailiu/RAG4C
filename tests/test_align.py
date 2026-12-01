@@ -151,13 +151,24 @@ def test_same_name_is_certain():
 
 
 def test_never_joined():
-    other_system = {**SPEED, "u:b speed": ("u:tank", "m/s")}
     other_dimension = {**SPEED, "u:b speed": ("u:pump", "kg")}
-    no_system = {**SPEED, "u:b speed": (None, "m/s")}
-    for specs in (other_system, other_dimension, no_system):
-        assert len(observables(specs, fake=SIMILAR)[0]) == 2
+    assert len(observables(other_dimension, fake=SIMILAR)[0]) == 2
     groups_, obs = observables(SPEED, accepted=[{"x": "u:a speed", "y": "u:b speed"}], fake=SIMILAR)
     assert len(groups_) == 2 and obs.near[0]["why"] == "in one relation or statement"
+
+
+def test_observables_of_different_systems_are_compared():
+    for other in ("u:tank", None):  # an unrelated or an unknown system
+        groups_, obs = observables({**SPEED, "u:b speed": (other, "m/s")}, fake=SIMILAR)
+        assert len(groups_) == 1 and obs.variables[0].uncertain
+    # the same name in different systems is not enough
+    assert len(observables({"u:mass": ("u:pump", "kg"), "w:mass": ("w:tank", "kg")}, fake=Fake())[0]) == 2
+    # whole and part, and two parts of one whole, are different systems
+    for parts in ([("u:pump", "u:tank", 1)], [("u:plant", "u:pump", 1), ("u:plant", "u:tank", 1)]):
+        r = reading("u:pump", "u:tank", "u:plant", parts=parts)
+        r.observables = [Observable("u:a speed", "a speed", None, "m/s", ["u:pump"]),
+                         Observable("u:b speed", "b speed", None, "m/s", ["u:tank"])]
+        assert len(align_observables(r, analyse(r), align_systems(r, Fake()), [], SIMILAR).variables) == 2
 
 
 def test_names_of_one_statement_are_different():
@@ -183,7 +194,7 @@ def test_drone_observables_stay_as_extracted():
     d = analyse(r)
     s = align_systems(r, Fake())
     accepted = [c.relation.bindings for c in check_relations(r, d, s).accepted]
-    obs = align_observables(r, d, s, accepted, Fake(("",)))  # even if all texts were similar
+    obs = align_observables(r, d, s, accepted, Fake())
     assert len(obs.variables) == len(r.observables)
     assert obs.of["merged:rotational_speed"] == "propeller__rotational_speed"
 

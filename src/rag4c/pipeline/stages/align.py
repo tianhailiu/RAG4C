@@ -7,14 +7,17 @@ Two systems never share a cluster if
 - a text unit lists them as separate parts of one whole;
 - one carries the other, or contains a system that carries it.
 
-Observables are clustered in the same way within one system. Two observables
+Observables are clustered in the same way, also across systems. Two observables
 never share a cluster if
 
 - their dimensions differ;
+- they have no common system, and the structure keeps their systems apart (whole
+  and part, parts of one whole, carried item and carrier);
 - both occur in one accepted relation or in one statement;
 - one is measured in turns and the other in angles.
 
-Records with the same name have distance 0. A cluster joined by embedding alone
+Systems with the same name have distance 0, and so have observables with the same
+name and a common system. A cluster joined by embedding alone
 is uncertain: the names differ, and only their meaning is similar.
 """
 
@@ -88,6 +91,16 @@ class Systems:
             out |= new
             todo += new
         return out
+
+    def apart(self, a: str, b: str) -> bool:
+        """The structure says that a and b are different systems."""
+        if a == b:
+            return False
+        if a in self.within(b) or b in self.within(a):
+            return True
+        if any((w, a) in self.parts and (w, b) in self.parts for w, _ in self.parts):
+            return True
+        return any(i in (a, b) and (c in (a, b) or c in self.within(b if i == a else a)) for c, i in self.loads)
 
     def count(self, whole: str, part: str) -> Optional[int]:
         """How many of ``part`` are in ``whole``, over all levels; None if a number is unknown."""
@@ -225,7 +238,7 @@ class Variable:
 class Observables:
     variables: List[Variable] = field(default_factory=list)
     of: Dict[str, str] = field(default_factory=dict)  # observable -> variable
-    near: List[Dict[str, object]] = field(default_factory=list)  # similar pairs of one system that were not joined
+    near: List[Dict[str, object]] = field(default_factory=list)  # similar pairs that were not joined
 
     def to_dict(self) -> Dict[str, object]:
         return {"variables": [asdict(v) for v in self.variables], "near": self.near}
@@ -247,8 +260,10 @@ def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[
     owners = [{s.of[x] for x in x_.owners} for x_ in o]
     together = _together(r, accepted)
 
+    pairs = {(a, b): s.apart(a, b) for a in set().union(*owners) for b in set().union(*owners)}
+
     def why_not(i: int, j: int) -> Optional[str]:
-        if not owners[i] & owners[j]:
+        if not owners[i] & owners[j] and any(pairs[a, b] for a in owners[i] for b in owners[j]):
             return "different systems"
         if d.of.get(o[i].id) is None or d.of.get(o[i].id) != d.of.get(o[j].id):
             return "different dimensions"
@@ -261,7 +276,7 @@ def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[
     similarity = cosine_distances(embedder.embed([text(x.name, x.definition) for x in o])).astype(float)
     dist = similarity.copy()
     for i, j in combinations(range(len(o)), 2):
-        if _phrase(o[i].name) == _phrase(o[j].name):
+        if _phrase(o[i].name) == _phrase(o[j].name) and owners[i] & owners[j]:
             dist[i, j] = dist[j, i] = 0.0
     reason = {(i, j): why_not(i, j) for i, j in combinations(range(len(o)), 2)}
 
@@ -283,7 +298,7 @@ def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[
             (float(similarity[i, j]) for i, j in combinations(g, 2)), default=0.0), 4), own))
         out.of.update({m.id: vid for m in members})
     for (i, j), why in reason.items():
-        if dist[i, j] <= threshold and out.of[o[i].id] != out.of[o[j].id] and owners[i] & owners[j]:
+        if dist[i, j] <= threshold and out.of[o[i].id] != out.of[o[j].id]:
             out.near.append({"a": o[i].id, "b": o[j].id, "distance": round(float(dist[i, j]), 4),
                              "why": why or "average distance or structure of the clusters"})
     out.near.sort(key=lambda p: p["distance"])

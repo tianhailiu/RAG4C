@@ -34,7 +34,7 @@ def solve(r, fake=Fake(), checker=None):
 # one machine with two pumps, each with four blades
 OBS = {"v": ("machine", "m/s"), "s": ("machine", "m"), "t": ("machine", "s"), "m": ("machine", "kg"),
        "m_pump": ("pump", "kg"), "P_total": ("machine", "W"), "P": ("pump", "W"), "E": ("machine", "J"),
-       "r": ("machine", "1"), "T": ("machine", "K"), "a_speed": ("machine", "m/s"), "b_speed": ("machine", "m/s")}
+       "r": ("machine", "1"), "q": ("machine", "kg*s/m"), "T": ("machine", "K"), "a_speed": ("machine", "m/s"), "b_speed": ("machine", "m/s")}
 
 
 def reading(requirements, relations=()):
@@ -108,28 +108,33 @@ TEST = ("In the test", "s = 40[m] AND t = 10[s]")
 
 
 @pytest.mark.parametrize("law", ["s = v * t", "v = s / t", "t = s / v"])
-def test_a_bound_on_a_rate_bounds_its_mean(law):
+def test_a_bound_on_a_rate(law):
     _, c = solve(reading({"A": "v <= 3[m/s]", "B": TEST}, [law]))
     assert core(c["test"]) == {"A", "B", "R_1"}
     _, c = solve(reading({"A": "v <= 5[m/s]", "B": TEST}, [law]))
     assert c["test"].result == "sat"
 
 
-def test_a_bound_of_the_scenario_bounds_the_mean_too():
+def test_a_bound_of_the_scenario_on_a_rate():
     _, c = solve(reading({"A": ("In the test", "v <= 3[m/s]"), "B": TEST, "C": ("In the rain", "v <= 1[m/s]")}, RATE))
     assert core(c["test"]) == {"A", "B", "R_1"}
 
 
-def test_the_mean_is_not_the_value_at_any_time():
-    # at some time faster than 4 m/s, on average 4 m/s
+def test_one_value_per_check():
+    # also for a rate: 4 m/s on average and 6 m/s or 1 m/s is a conflict
     _, c = solve(reading({"A": ("In the test", "v = 6[m/s] OR v = 1[m/s]"), "B": TEST}, RATE))
-    assert c["test"].result == "sat"
-    # a condition on the value at some time says nothing about the mean
-    _, c = solve(reading({"A": "v <= 9[m/s]", "B": ("v > 1[m/s]", "s <= 2[m]"), "C": TEST}, RATE))
-    assert c["test"].result == "sat"
+    assert core(c["test"]) == {"A", "B", "R_1"}
 
 
-def test_the_mean_of_a_total_is_bounded_by_its_items():
+def test_non_linear_chain():
+    # 40 m in 10 s are 4 m/s; v = m / r with m = 6 kg, r = 2 kg s/m is 3 m/s
+    r = reading({"A": "m = 6[kg]", "B": "q = 2[kg*s/m]", "C": TEST}, ["v = m / q", "s = v * t"])
+    _, c = solve(r)
+    assert c[None].result == "sat" and core(c["test"]) == {"A", "B", "C", "R_1", "R_2"}
+    assert solve(reading({"A": "v ^ 2 = 2[m^2/s^2]"}))[1][None].witness["machine__v"].lstrip("-").startswith("1.41421")
+
+
+def test_the_rate_of_a_total_is_bounded_by_its_items():
     r = reading({"A": "P <= 4[kW]", "B": ("In the test", "E = 2.5[kWh] AND t = 15[min]")},
                 ["P_total = 2 * P", "E = P_total * t"])
     _, c = solve(r)  # 10 kW on average, at most 8 kW
@@ -167,7 +172,7 @@ def test_conflict_without_the_merge_is_certain_and_reported_without_it():
     assert c[None].certain and core(c[None]) == {"A", "C"}
 
 
-def test_means_of_merged_rates():
+def test_rates_of_merged_observables():
     r = reading({"A": "a_speed <= 3[m/s]", "B": TEST}, ["s = b_speed * t"])
     _, c = solve(r, SIMILAR)
     assert c["test"].certain is False and {"A", "B", "R_1"} < set(c["test"].core)

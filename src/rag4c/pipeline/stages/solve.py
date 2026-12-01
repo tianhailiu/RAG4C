@@ -12,10 +12,8 @@ relation as ``R_<n>``, an uncertain merge (alignment by embedding) as ``MERGE:``
   merges are withdrawn and reported, so they do not repeat in every scenario.
 - One minimal core is reported; minimality is verified by leaving out each label.
 
-**Rates.** ``amount = rate * duration`` holds for the mean of the rate, not for its
-value at any time. Each such law gets a mean of its own, and every linear
-constraint that the rate takes part in also holds for the means (averaging keeps
-linear constraints). The copy has the label of the constraint it comes from.
+Every observable has one value per check, also a rate: ``amount = rate * duration``
+is asserted as it is. The formulas are non-linear real arithmetic (QF_NRA).
 """
 
 from __future__ import annotations
@@ -25,7 +23,7 @@ import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
-from typing import Callable, Dict, Iterable, Iterator, List, Optional, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 import z3
 
@@ -33,7 +31,7 @@ from ..utils.expr_parser import Arith, Compare, Expr, Logic, Name, Neg, Not, Num
 from .align import Observables, Systems, _phrase
 from .dimensions import Dimensions, parse_unit, to_si
 from .reading import Reading
-from .relation_checks import ADDITIVE, RelationChecks
+from .relation_checks import ADDITIVE, RelationChecks, canonical
 
 NONNEGATIVE = {parse_unit(u).dimension for u in ("kg", "m^3", "s")}
 
@@ -56,31 +54,7 @@ class Assertion:
     kind: str  # requirement | relation | merge
     scenario: Optional[str] = None
     condition: Optional[Expr] = None
-    means: List[Expr] = field(default_factory=list)  # copies for the means of rates
     source: str = ""
-
-    def linear(self) -> Iterator[Expr]:
-        """The linear comparisons that hold whenever the assertion applies."""
-        if self.condition is None:
-            for e in conjuncts(self.formula):
-                if isinstance(e, Compare) and e.op != "!=" and _linear(e.left) and _linear(e.right):
-                    yield e
-
-
-def conjuncts(e: Expr) -> List[Expr]:
-    return conjuncts(e.left) + conjuncts(e.right) if isinstance(e, Logic) and e.op == "AND" else [e]
-
-
-def _linear(e: Expr) -> bool:
-    if isinstance(e, (Num, Name)):
-        return True
-    if isinstance(e, Neg):
-        return _linear(e.operand)
-    if isinstance(e, Arith) and e.op in "+-":
-        return _linear(e.left) and _linear(e.right)
-    if isinstance(e, Arith) and e.op == "*":
-        return _linear(e.left) and _linear(e.right) and not (names(e.left) and names(e.right))
-    return isinstance(e, Arith) and e.op == "/" and _linear(e.left) and not names(e.right)
 
 
 def rename(e: Expr, to: Callable[[str], str]) -> Expr:
@@ -156,49 +130,22 @@ def build(r: Reading, d: Dimensions, s: Systems, checks: RelationChecks, obs: Ob
     out.gaps += [(None, x.id) for x in r.relations if x.id in checks.rejected and (
         x.expression is None or "unknown" in checks.rejected[x.id] or "no OBSERVABLE record" in checks.rejected[x.id])]
     out.gaps += [(None, i) for i in r.missing_numeric]
-    rates: List[Tuple[str, str]] = []  # (label, rate) of the rate laws
     seen: Dict[str, str] = {}
     single_unit = len({x.unit_id for x in r.relations}) <= 1
     for c in checks.accepted:
         rel = c.relation
         label = rel.id.split(":", 1)[1] if single_unit else rel.id
         e = solver(c.expression, rel.bindings)
-        if c.rate:
-            amount, rate, duration = (solver_var[rel.bindings[n]] for n in c.rate)
-            e = Compare("=", Name(amount), Arith("*", Name(mean(label, rate)), Name(duration)))
-        key = str(e).replace(f"mean__{label}__", "mean__")
+        key = canonical(e)
         if key in seen:
             out.issues.append(f"{rel.id}: the same relation as {seen[key]}")
             continue
         seen[key] = rel.id
-        if c.rate:
-            rates.append((label, rate))
         if c.form == "sum":
             out.nonnegative |= {v for v in names(e) if var_dim.get(v) in ADDITIVE}
         out.assertions.append(Assertion(label, e, "relation", source=f"{rel.origin}, {rel.file}: {rel.evidence or ''}"))
 
-    _add_means(out, rates)
     return out
-
-
-def mean(label: str, variable: str) -> str:
-    return f"mean__{label}__{variable}"
-
-
-def _add_means(p: Problem, rates: Iterable[Tuple[str, str]]) -> None:
-    """Copy the linear constraints around each rate for the means of its law."""
-    constraints = [(a, e) for a in p.assertions for e in a.linear()]
-    for label, rate in rates:
-        closure, size = {rate}, 0
-        while len(closure) != size:
-            size = len(closure)
-            for _, e in constraints:
-                if names(e) & closure:
-                    closure |= names(e)
-        for a, e in constraints:
-            if names(e) and names(e) <= closure:
-                a.means.append(rename(e, lambda n: mean(label, n)))
-        p.nonnegative |= {mean(label, v) for v in closure & p.nonnegative}
 
 
 # ---------------------------------------------------------------- Z3
@@ -257,9 +204,9 @@ class Checker:
         self.dropped: Set[str] = set()  # labels of the merges in them
 
     def _solver(self, assertions: List[Assertion], given: Optional[Expr]) -> z3.Solver:
-        s = z3.Solver()
+        s = z3.SolverFor("QF_NRA")
         s.set("timeout", self.timeout_ms)
-        exprs = [e for a in assertions for e in (a.formula, a.condition, *a.means) if e is not None]
+        exprs = [e for a in assertions for e in (a.formula, a.condition) if e is not None]
         exprs += [given] if given is not None else []
         used = {n for e in exprs for n in names(e)}
         for v in sorted(used & self.p.nonnegative):
@@ -275,7 +222,7 @@ class Checker:
             f = encode(a.formula)
             if a.condition is not None:
                 f = z3.Implies(encode(a.condition), f)
-            s.assert_and_track(z3.And(f, *[encode(m) for m in a.means]), a.label)
+            s.assert_and_track(f, a.label)
         return s
 
     def _core(self, assertions: List[Assertion], given: Optional[Expr], solver: z3.Solver) -> Tuple[List[str], bool]:

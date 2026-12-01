@@ -26,7 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import combinations
-from typing import Callable, Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set
 
 from ..utils.expr_parser import Arith, Compare, Expr, Name, Neg, Num, names, walk
 from .align import Systems
@@ -36,7 +36,6 @@ from .reading import Reading, Relation
 # Quantities that are never negative, so a sum over some of the parts is a lower bound.
 ADDITIVE = {parse_unit(u).dimension: n for u, n in
             (("kg", "mass"), ("m^3", "volume"), ("C", "electric charge"), ("J", "energy"))}
-DURATION = parse_unit("s").dimension
 
 
 @dataclass
@@ -44,8 +43,6 @@ class Checked:
     relation: Relation
     form: str  # sum | total | law | stated
     expression: Expr  # as proposed, or weakened from = to >=
-    # law with a duration: names of (amount, rate, duration), amount = rate * duration
-    rate: Optional[Tuple[str, str, str]] = None
     note: Optional[str] = None
 
 
@@ -56,7 +53,7 @@ class RelationChecks:
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
-        return {"accepted": [{"id": c.relation.id, "form": c.form, "origin": c.relation.origin, "rate": c.rate,
+        return {"accepted": [{"id": c.relation.id, "form": c.form, "origin": c.relation.origin,
                               "expression": str(c.expression), "note": c.note} for c in self.accepted],
                 "rejected": self.rejected, "issues": self.issues}
 
@@ -114,17 +111,17 @@ def monomial(e: Expr) -> Optional[Dict[str, int]]:
     return None
 
 
-def _rate(powers: Dict[str, int], dim: Callable[[str], object]) -> Optional[Tuple[str, str, str]]:
-    """(amount, rate, duration) if the law says amount = rate * duration."""
-    if sorted(powers.values()) not in ([-1, -1, 1], [-1, 1, 1]):
-        return None
-    sign = 1 if sum(powers.values()) < 0 else -1  # the amount is alone on its side
-    amount = next(n for n, k in powers.items() if k == sign)
-    factors = [n for n in powers if n != amount]
-    durations = [n for n in factors if dim(n) == DURATION]
-    if len(durations) != 1:
-        return None
-    return amount, next(n for n in factors if n != durations[0]), durations[0]
+def canonical(e: Expr) -> str:
+    """The same text for ``z = x * y``, ``y * x = z`` and ``x = z / y``."""
+    if isinstance(e, Compare) and e.op == "=":
+        x, y = monomial(e.left), monomial(e.right)
+        constants = any(isinstance(n, Num) for n in walk(e))
+        if x is not None and y is not None and not constants:
+            powers = {n: x.get(n, 0) - y.get(n, 0) for n in {*x, *y}}
+            items = sorted((n, k) for n, k in powers.items() if k)
+            sign = -1 if items and items[0][1] < 0 else 1
+            return " ".join(f"{n}^{sign * k}" for n, k in items) + " = 1"
+    return str(e)
 
 
 # ---------------------------------------------------------------- checks
@@ -220,9 +217,7 @@ class _Checker:
         powers = {n: k for n, k in powers.items() if k}
         if len(powers) < 2:
             raise Rejected("a law relates at least two observables")
-        # A constant factor (E = 0.5 * P * t) is no mean of a rate.
-        constant = any(isinstance(n, Num) for n in walk(rel.expression))
-        return Checked(rel, "law", rel.expression, None if constant else _rate(powers, lambda n: self.dim(rel, n)))
+        return Checked(rel, "law", rel.expression)
 
 
 def check_relations(r: Reading, d: Dimensions, s: Systems) -> RelationChecks:

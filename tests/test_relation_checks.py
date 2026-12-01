@@ -98,16 +98,6 @@ def test_equality_that_leaves_out_a_part_is_weakened():
     assert str(check("m_loaded = m_cart + m_box")[0].expression) == "m_loaded = m_cart + m_box"
 
 
-@pytest.mark.parametrize("expression", ["s = v * t", "v = s / t", "t = s / v", "v * t = s"])
-def test_rate_is_found_in_every_form(expression):
-    assert check(expression)[0].rate == ("s", "v", "t")
-
-
-def test_a_law_without_duration_has_no_rate():
-    assert check("P = F * v")[0].rate is None
-    assert check("s = 0.5 * v * t")[0].rate is None
-
-
 def test_stated_relations():
     got, c = check("m_cart = m_frame + 3 * m_wheel", "stated")
     assert got.form == "stated" and "stated in the text, but" in c.issues[0]
@@ -122,5 +112,3 @@ def test_drone():
     c = check_relations(r, analyse(r), align_systems(r, Fake()))
     assert c.rejected == {} and c.issues == []
     assert sorted(x.form for x in c.accepted) == ["law", "law", "sum", "sum", "sum", "total"]
-    assert [x.rate for x in c.accepted if x.rate] == [
-        ("propeller_revolutions", "rotational_speed", "revolution_duration")]

@@ -134,8 +134,9 @@ A dimension is a vector of rational exponents over the seven SI base dimensions.
 ## 7. Alignment
 
 Both levels use average-linkage clustering of embeddings of "name: text" with
-distance threshold 0.35. Two records with the same name have distance 0. Pairs
-that may never share a cluster are vetoed, and a veto holds for whole clusters.
+distance threshold 0.35. Two systems with the same name have distance 0, and so have
+two observables with the same name and a common system. Pairs that may never share a
+cluster are vetoed, and a veto holds for whole clusters.
 
 **Systems.** Never in one cluster:
 - a whole and its part, over any number of levels and clusters;
@@ -145,12 +146,14 @@ that may never share a cluster are vetoed, and a veto holds for whole clusters.
 The part-of relations of all units are combined on the clusters. If units give
 different numbers for a part, the first counts and the difference is reported.
 
-**Observables** are compared only within one system. Never in one cluster:
+**Observables** are compared across all systems. Never in one cluster:
 - different dimensions;
+- no common system, and the structure keeps their systems apart (whole and part,
+  parts of one whole, carried item and carrier);
 - both in one accepted relation, or in one statement;
 - one measured in turns and the other in angles.
 
-The second rule is the link between the two techniques: a relation shows that its
+The third rule is the link between the two techniques: a relation shows that its
 observables differ. Merging the two sides of `T_total = 4 * T` would give
 `T = 4 * T` and force `T = 0`.
 
@@ -196,25 +199,13 @@ Let the **variables** be the certain groups of observables. In SI:
   are the terms of an accepted sum of mass, volume, charge or energy; divisors
   are not 0.
 
-**Rates.** `amount = rate * duration` holds for the mean of the rate over the
-duration, not for its value at any time. A law of this form (also written as a
-quotient) with exactly one factor of dimension time is therefore asserted with a
-fresh variable for the mean:
-
-    amount = mean_R(rate) * duration
-
-and every *linear* constraint that is connected with the rate also holds for the
-means: if `Σ a_i x_i(τ) ⋈ b` holds at all times τ of an interval, with ⋈ one of
-`<, <=, =, >=, >`, it holds for the means over the interval, because the mean is
-linear and monotone. The copy belongs to the label of its constraint, so a core
-names the original requirement. Example: 2 pumps with at most 4 kW each cannot
-take up 10 kW on average; this needs the total relation and the limit of one
-pump. Constraints with `!=`, disjunctions and condition formulas are not copied.
-Every law has its own means, so two tests with different mean speeds do not
-contradict each other.
-
-The assumption is that the statements of a scenario hold during the whole
-duration.
+All formulas, linear or not, are encoded as they are in non-linear real arithmetic
+(QF_NRA). Every observable has **one value per check**, also a rate: a law
+`amount = rate * duration` is asserted directly. A limit on the rate at all times
+then limits the amount, as it should; e.g. 2 pumps with at most 4 kW each cannot
+take up more than 8 kW * duration, which needs the total relation and the limit of
+one pump. The assumption behind it is that a scenario does not restrict the same
+rate in two different ways, at single moments and on average (section 14).
 
 ## 10. Checks and verdicts
 
@@ -232,8 +223,8 @@ Let Φ be the unconditional statements, the relations and the joins.
    unconditional statements. They are **withdrawn** and reported, and Φ is checked
    again, so that the same conflict does not hide the others in every scenario.
 5. One **minimal core** per unsatisfiable check: Z3's core, reduced by leaving out
-   each label in turn. If the solver cannot decide one of these checks, the core
-   is marked as not verified minimal.
+   each label in turn. If the solver cannot decide one of these checks (QF_NRA is
+   decidable, but there is a time limit), the core is marked as not verified minimal.
 6. A satisfiable check is marked **not fully checked** if a requirement or
    relation could not be judged, or if a statement with a number was not
    extracted. A relation that the checks refute is no gap.
@@ -294,7 +285,8 @@ To change in the approach section: relations are no longer built by rules
 quantity, statistic, scope and state, the CL/ML rules, the enumeration types and
 the separate glossary handling are gone; text units, the system description in
 front of each, the relation checks, conditional conflicts, withdrawn joins and the
-treatment of means are new.
+non-linear encoding are new. There is no separate variable for the mean of a rate
+and no transfer of bounds any more.
 
 ## 14. Limits
 
@@ -309,6 +301,8 @@ treatment of means are new.
 - Embeddings do not separate opposites (lifting and lowering speed are closer than
   many true aliases); only the rules and the conditional verdict limit the harm.
 - The same condition in different words gives two scenarios.
+- One value per observable and check: a scenario that gives a rate both at single
+  moments and on average, with different values, is reported as a conflict.
 - Several tests under the same condition share their observables, so their values
   can collide.
 
@@ -325,7 +319,8 @@ different prompts; the later stages were run again with the current code.
 | 3 | 2 of 2 (one conditional) | 3 of 3 | 3 of 3 | 0 |
 
 The planted conflicts include one stretch conflict each in the automotive and the
-medical benchmark.
+medical benchmark. The rounds were checked again after the change to QF_NRA and to
+comparing observables across systems: no result changed.
 
 nasa_x38 (494 statements, 16 text units, about $0.11 and 12 min), one run per
 wording of the injected statements. *First wording:* all statements extracted, 79 of 88 quantitative ones with a formula; the stretch conflict C3
@@ -334,11 +329,14 @@ units were not joined; 4 joins withdrawn, 2 conditional conflicts that are not
 planted, no certain false alarm. *Revised wording* (the document's own terms, see the
 benchmark's README; revised after the first run): all statements extracted, 82 of
 88 with a formula; C1, C2 and C3 missed; 5 withdrawals, 2 conditional conflicts
-that are not planted, no certain false alarm. C1 and C2 are missed although the terms
-now match, because the LLM wrote separate observables for each test
-(`thermal_vacuum_power_per_ne`) and its unit does not contain the limits; C3 is
-missed because the LLM wrote the sum without records for its observables. The
-first-wording numbers were reached after the checks had
+that are not planted, no certain false alarm. C1 was missed because the systems
+"flight NE" and "network element" were not joined and observables were compared only
+within one system, C2 because a limit given over `interval = 1 / frequency` did not
+reach the separate mean of the rate that was used then; C3 is
+missed because the LLM wrote the sum without records for its observables. After the change to
+QF_NRA and to comparing observables across systems, on the same extractions: first
+wording C3 found; second wording C1 found (conditional); conditional conflicts that
+are not planted 2 and 5; no certain false alarm. The numbers were reached after the checks had
 been adapted on this benchmark, so it is a development benchmark so far.
 
 ## 16. Modules
