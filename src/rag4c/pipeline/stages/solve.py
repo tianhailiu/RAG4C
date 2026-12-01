@@ -97,6 +97,8 @@ class Problem:
     scenarios: Dict[str, Tuple[str, Optional[Expr]]] = field(default_factory=dict)  # name -> (text, formula)
     nonnegative: Set[str] = field(default_factory=set)
     not_checked: Dict[str, str] = field(default_factory=dict)  # requirement or relation -> reason
+    # What a "sat" does not cover: (scenario or None for every check, statement)
+    gaps: List[Tuple[Optional[str], str]] = field(default_factory=list)
     issues: List[str] = field(default_factory=list)
 
 
@@ -130,22 +132,28 @@ def build(r: Reading, d: Dimensions, s: Systems, checks: RelationChecks, obs: Ob
         return rename(to_si(e), lambda n: solver_var[bindings[n]])
 
     for q in r.requirements:
+        if q.then is None and not q.unreadable:
+            continue  # no numerical constraint
+        scenario = None if q.scenario is None else scenario_name(q.scenario)
+        if scenario is not None:
+            out.scenarios.setdefault(scenario, (q.scenario, None))
         unknown = sorted(n for e in (q.then, q.condition) if e is not None for n in names(e) if n not in q.bindings)
         if q.id in d.rejected or q.then is None or unknown:
             out.not_checked[q.id] = d.rejected.get(q.id) or ("no readable constraint" if q.then is None
                                                               else f"{', '.join(unknown)} unknown")
+            out.gaps.append((scenario, q.id))
             continue
         condition = None if q.condition is None else solver(q.condition, q.bindings)
-        scenario = None
         if condition is not None:
             out.scenarios.setdefault(str(condition), (str(q.condition), condition))
-        elif q.scenario is not None:
-            scenario = scenario_name(q.scenario)
-            out.scenarios.setdefault(scenario, (q.scenario, None))
         out.assertions.append(Assertion(q.id, solver(q.then, q.bindings), "requirement", scenario, condition,
                                         source=f"{q.file}: {q.evidence or ''}"))
 
     out.not_checked.update(checks.rejected)
+    # A relation that the checks refute is no gap, one that they cannot judge is.
+    out.gaps += [(None, x.id) for x in r.relations if x.id in checks.rejected and (
+        x.expression is None or "unknown" in checks.rejected[x.id] or "no OBSERVABLE record" in checks.rejected[x.id])]
+    out.gaps += [(None, i) for i in r.missing_numeric]
     rates: List[Tuple[str, str]] = []  # (label, rate) of the rate laws
     seen: Dict[str, str] = {}
     single_unit = len({x.unit_id for x in r.relations}) <= 1
@@ -222,9 +230,15 @@ class Check:
     minimal: Optional[bool] = None  # verified
     certain: Optional[bool] = None  # False: depends on an uncertain merge
     witness: Dict[str, str] = field(default_factory=dict)
+    gaps: List[str] = field(default_factory=list)  # statements that could not be checked
+
+    @property
+    def summary(self) -> str:
+        return f"{self.result} (not fully checked)" if self.result == "sat" and self.gaps else self.result
 
     def to_dict(self) -> Dict[str, object]:
-        d = {"scenario": self.scenario, "scenario_text": self.scenario_text, "result": self.result}
+        d = {"scenario": self.scenario, "scenario_text": self.scenario_text, "result": self.result,
+             "fully_checked": not self.gaps, "gaps": self.gaps}
         if self.result == "unsat":
             d |= {"certain": self.certain, "cores": [{"labels": self.core, "minimal": self.minimal}]}
         if self.result == "sat":
@@ -274,6 +288,11 @@ class Checker:
         return sorted(a.label for a in core), verified
 
     def check(self, scenario: Optional[str]) -> Check:
+        c = self._check(scenario)
+        c.gaps = [what for where, what in self.p.gaps if where in (None, scenario)]
+        return c
+
+    def _check(self, scenario: Optional[str]) -> Check:
         text, given = self.p.scenarios[scenario] if scenario is not None else (None, None)
         active = [a for a in self.p.assertions if a.scenario in (None, scenario)]
         if given is not None:
@@ -325,7 +344,7 @@ def render(p: Problem, checks: List[Check]) -> str:
     lines = []
     for c in checks:
         where = c.scenario_text or "all unconditional statements"
-        lines.append(f"{where}: {c.result}" + ("" if c.result != "unsat" else {
+        lines.append(f"{where}: {c.summary}" + ("" if c.result != "unsat" else {
             True: " (certain)", False: " (conditional: depends on an uncertain merge)",
             None: " (not decided whether it depends on an uncertain merge)"}[c.certain]))
         if c.minimal is False:
@@ -333,6 +352,9 @@ def render(p: Problem, checks: List[Check]) -> str:
         for label in c.core:
             a = by_label[label]
             lines.append(f"  {label}: {a.formula}   [{a.source}]")
+    missing = [i for where, i in p.gaps if where is None and i not in p.not_checked]
+    if missing:
+        lines.append(f"not extracted, with a number in the text: {', '.join(missing)}")
     for what, why in p.not_checked.items():
         lines.append(f"not checked: {what}: {why}")
     return "\n".join(lines) + "\n"

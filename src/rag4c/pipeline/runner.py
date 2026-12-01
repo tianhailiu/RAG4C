@@ -349,7 +349,7 @@ def run_pipeline(
         problem = build(reading, dims, systems, relation_checks, observables)
         checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
         path = write_smt_report(problem, checks, output_dir)
-        summary.update({(c.scenario or "all"): c.result for c in checks})
+        summary.update({(c.scenario or "all"): c.summary for c in checks})
         issues = problem.issues + [f"not checked: {k}: {v}" for k, v in problem.not_checked.items()]
         return ", ".join(f"{k}: {v}" for k, v in summary.items()), issues, {
             "output": str(path), "checks": dict(summary),

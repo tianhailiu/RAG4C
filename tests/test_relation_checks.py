@@ -17,6 +17,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "new"
 SYSTEMS = ["cart", "frame", "wheel", "bolt", "hook", "box", "tower"]
 PARTS = [("cart", "frame", 1), ("cart", "wheel", 4), ("wheel", "bolt", 5), ("cart", "hook", None)]
 OBS = {  # name: (owner, unit)
+    "m_x": (None, "kg"), "F_x": (None, "N"),
     "m_cart": ("cart", "kg"), "m_loaded": ("cart", "kg"), "m_frame": ("frame", "kg"), "m_wheel": ("wheel", "kg"),
     "m_bolt": ("bolt", "kg"), "m_hook": ("hook", "kg"), "m_box": ("box", "kg"), "m_tower": ("tower", "kg"),
     "T_cart": ("cart", "K"), "T_frame": ("frame", "K"), "F_total": ("cart", "N"), "F_wheel": ("wheel", "N"),
@@ -43,6 +44,9 @@ def check(expression, origin="implicit", verbatim=True):
     ("m_loaded = m_cart + m_box", "sum"),
     ("m_loaded >= m_frame + m_box", "sum"),
     ("m_frame + 4 * m_wheel <= m_cart", "sum"),
+    ("m_loaded = m_cart + m_x", "sum"),  # system of m_x unknown: not checked
+    ("m_x >= m_frame + 3 * m_wheel", "sum"),
+    ("F_total = 7 * F_x", "total"),
     ("F_total = 4 * F_wheel", "total"),
     ("4 * 5 * F_bolt = F_total", "total"),
     ("F_total = 20 * F_bolt", "total"),
@@ -59,6 +63,7 @@ def test_accepted_forms(expression, form):
     ("m_cart = m_frame + 3 * m_wheel", "factor 3, but cart contains 4 of wheel"),
     ("m_cart >= m_frame + 4 * m_bolt", "factor 4, but cart contains 20 of bolt"),
     ("F_total = 6 * F_wheel", "factor 6"),
+    ("m_cart >= m_x + 3 * m_wheel", "factor 3"),  # the known summand is still checked
     ("m_cart >= m_frame + m_tower", "tower is neither a part of cart nor carried"),
     ("m_cart >= m_frame + 2 * m_box", "box is counted once"),
     ("m_cart >= 4 * m_wheel + 20 * m_bolt", "m_bolt is already contained in m_wheel"),

@@ -155,12 +155,31 @@ def test_means_of_merged_rates():
 
 def test_what_is_not_checked_is_listed():
     r = reading({"A": "m <= 5", "B": "v <= 2[m/s]"}, ["m = v * t", "s = v * t", "t * v = s"])
-    r.requirements.append(Requirement("C", "u", None, None, None, {}, None, "a.txt"))
+    r.requirements.append(Requirement("C", "u", None, None, None, {}, None, "a.txt", unreadable=True))
     r.requirements.append(Requirement("D", "u", None, None, parse_formula("ghost > 1"), {}, None, "a.txt"))
     p, c = solve(r)
+    r.requirements.append(Requirement("F", "u", None, None, None, {}, None, "a.txt"))
+    assert "F" not in solve(r)[0].not_checked  # no numerical constraint
     assert set(p.not_checked) == {"A", "C", "D", "u:R_1"}
     assert p.issues == ["u:R_3: the same relation as u:R_2"]
     assert c[None].result == "sat" and "not checked: A" in render(p, list(c.values()))
+
+
+def test_a_consistent_result_says_if_it_is_not_complete():
+    r = reading({"A": "v <= 2[m/s]", "B": ("In the test", "m <= 5")}, ["m = v * t"])
+    p, c = solve(r)
+    assert c[None].summary == "sat" and c[None].gaps == []  # a refuted relation is no gap
+    assert c["test"].summary == "sat (not fully checked)" and c["test"].gaps == ["B"]
+    r.missing_numeric = ["X-1"]
+    p, c = solve(r)
+    assert c[None].gaps == ["X-1"] and c["test"].gaps == ["B", "X-1"]
+    assert "not extracted, with a number in the text: X-1" in render(p, list(c.values()))
+
+
+def test_a_relation_that_cannot_be_judged_is_a_gap():
+    r = reading({"A": "v <= 2[m/s]"}, ["s = v * t"])
+    next(o for o in r.observables if o.name == "t").unit = None
+    assert solve(r)[1][None].gaps == ["u:R_1"]
 
 
 def test_drone_end_to_end(tmp_path):

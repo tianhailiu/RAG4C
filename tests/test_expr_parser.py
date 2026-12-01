@@ -158,3 +158,10 @@ def test_fixture_formulas_keep_units_and_conjuncts(run):
     assert [lit for c in tst for lit in literals(c)] == [Num("2400"), Num("15", "s")]
     assert len(conjuncts(f[("TST-01", "when")])) == 2
     assert names(f[("FCS-01_R1", "expression")]) == {"TWR", "T", "m", "g"}
+
+
+def test_thousands_separators():
+    assert str(parse_formula("n = 3,060 AND m <= 2,160,000.5[kg]")) == "n = 3060 AND m <= 2160000.5[kg]"
+    for bad in ("n = 3,06", "n = 1234,567", "n = 3,"):
+        with pytest.raises(ParseError):
+            parse_formula(bad)

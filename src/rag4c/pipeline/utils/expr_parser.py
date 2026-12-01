@@ -3,7 +3,7 @@
 Syntax (see ``prompts/extract_graph.txt``, section "Formulas"):
 
 - operands: names (``airframe_mass``, ``TWR``, ``ENDURANCE``), numbers
-  (``2``, ``0.85``, ``1e3``) and numbers with a unit as written
+  (``2``, ``0.85``, ``1e3``, ``3,060``) and numbers with a unit as written
   (``1000[g]``, ``9.81[m/s^2]``, ``12[N·m]``);
 - logical operators ``AND``, ``OR``, ``NOT``, ``IMPLIES``, ``IFF``;
 - comparisons ``<``, ``<=``, ``>``, ``>=``, ``=``, ``!=``;
@@ -196,7 +196,7 @@ def conjuncts(e: Expr) -> List[Expr]:
 _TOKEN = re.compile(
     r"""
     (?P<ws>\s+)
-  | (?P<num>(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)
+  | (?P<num>(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)
   | (?P<unit>\[[^\[\]]*\])
   | (?P<name>[^\W\d]\w*)
   | (?P<op><=>|<=|>=|!=|==|=>|[<>=≤≥≠+\-*/^()])
@@ -394,9 +394,10 @@ class _Parser:
         t = self.tok
         if t.kind == "num":
             self.take()
+            value = t.text.replace(",", "")  # thousands separators
             if self.tok.kind == "unit":
-                return Num(t.text, self.take().text)
-            return Num(t.text)
+                return Num(value, self.take().text)
+            return Num(value)
         if t.kind == "name":
             self.take()
             return Name(t.text)

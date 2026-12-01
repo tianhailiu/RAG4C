@@ -3,8 +3,9 @@
 Reading is local to each text unit: names in formulas are resolved only against
 the records of the same text unit; alignment connects the text units later.
 
-The LLM writes free text, so the keys are read tolerantly: ``key:`` or ``key=``,
-and with a report ``key>`` or a definition without its key. Whatever is repaired,
+The description of a system is a text, that of an observable a text with its SI
+unit in brackets; requirements and relations have keys. The LLM writes free text,
+so the keys are read tolerantly: ``key:`` or ``key=``, and with a report ``key>``. Whatever is repaired,
 missing or unreadable is listed in ``issues``; nothing is dropped silently.
 """
 
@@ -65,10 +66,11 @@ class Requirement:
     unit_id: str  # text unit
     condition: Optional[Expr]  # ``when`` as a formula over observables
     scenario: Optional[str]  # ``when`` as text, if it is not such a formula
-    then: Optional[Expr]
+    then: Optional[Expr]  # None: no numerical constraint, or unreadable
     bindings: Dict[str, str]  # name in the formulas -> observable id
     evidence: Optional[str]
     file: str
+    unreadable: bool = False  # ``then`` is missing or not a formula
 
 
 @dataclass
@@ -105,6 +107,7 @@ class Reading:
     parts: List[Part] = field(default_factory=list)
     loads: List[Load] = field(default_factory=list)
     missing: List[str] = field(default_factory=list)  # identifiers in the text without a requirement
+    missing_numeric: List[str] = field(default_factory=list)  # those with a number in their text
     issues: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
@@ -116,7 +119,7 @@ class Reading:
         return {k: [plain(r) for r in getattr(self, k)]
                 for k in ("systems", "observables", "requirements", "relations")} | {
             "parts": [asdict(p) for p in self.parts], "loads": [asdict(x) for x in self.loads],
-            "missing": self.missing, "issues": self.issues}
+            "missing": self.missing, "missing_numeric": self.missing_numeric, "issues": self.issues}
 
 
 # ---------------------------------------------------------------- attributes
@@ -157,6 +160,25 @@ def parse_attributes(text: Optional[str], keys: Iterable[str]) -> Tuple[Dict[str
     if missing:
         issues.append("missing keys: " + ", ".join(missing))
     return attrs, issues
+
+
+def parse_text(text: Optional[str], unit: bool) -> Tuple[Dict[str, str], List[str]]:
+    """``Mass of the lid [kg]``, or the keys ``definition`` and ``unit``."""
+    text = (text or "").strip()
+    keys = ("definition", "unit") if unit else ("definition",)
+    if re.match(r"(definition|unit)\s*[:=>]", text):
+        return parse_attributes(text, keys)
+    issues: List[str] = []
+    if text.endswith(")") and text.count(")") > text.count("("):
+        text = text[:-1].rstrip()
+        issues.append("repaired: stray ) at the end")
+    if not unit:
+        return {"definition": text}, issues
+    m = re.fullmatch(r"(.*?)\s*\[([^\[\]]*)\]\s*\.?", text, re.DOTALL)
+    if m is None:
+        return parse_attributes(text, keys) if re.search(r";\s*unit\s*[:=>]", text) else (
+            {"definition": text}, issues + ["no unit in brackets"])
+    return {"definition": m.group(1), "unit": m.group(2)}, issues
 
 
 def _value(attrs: Dict[str, str], key: str) -> Optional[str]:
@@ -277,7 +299,8 @@ class _Reader:
             if keys is None:
                 self.issue(unit, name, f"unknown entity type {type_}")
                 continue
-            attrs, issues = parse_attributes(row["description"], keys)
+            attrs, issues = (parse_text(row["description"], type_ == "OBSERVABLE") if "definition" in keys
+                             else parse_attributes(row["description"], keys))
             for i in issues:
                 self.issue(unit, name, i)
             if type_ == "SYSTEM":
@@ -308,6 +331,7 @@ class _Reader:
         if not self.out.missing:
             return
         numeric = [i for i in self.out.missing if re.search(r"\d", texts[i])]
+        self.out.missing_numeric = numeric
         self.out.issues.append(f"{len(self.out.missing)} of {len(texts)} statements have no REQUIREMENT record, "
                                f"{len(numeric)} of them with a number in their text"
                                + (f": {', '.join(numeric)}" if numeric else ""))
@@ -390,7 +414,8 @@ class _Reader:
                        + ("" if same else "; the records differ"))
             return
         self.out.requirements.append(Requirement(
-            name, unit.label, condition, when if condition is None else None, then, bindings, ev, file))
+            name, unit.label, condition, when if condition is None else None, then, bindings, ev, file,
+            then is None and ("then" not in attrs or _value(attrs, "then") is not None)))
 
     def condition(self, unit: _Unit, record: str, when: Optional[str]) -> Optional[Expr]:
         """``when`` as a formula if it compares observables; otherwise it stays text (a scenario)."""

@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 from rag4c.pipeline.stages.merging import merge_documents
-from rag4c.pipeline.stages.reading import parse_attributes, read, write_reading
+from rag4c.pipeline.stages.reading import parse_attributes, parse_text, read, write_reading
 
 FIXTURES = Path(__file__).parent / "fixtures" / "new"
 OBS = ("definition", "unit")
@@ -47,6 +47,22 @@ def test_stray_parenthesis():
     a, issues = parse_attributes("definition: Mass (empty) ; unit: kg)", OBS)
     assert a["unit"] == "kg" and issues == ["repaired: stray ) at the end"]
     assert parse_attributes("definition: Mass ; unit: kg/(m*s)", OBS)[1] == []
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mass of the lid [kg]", {"definition": "Mass of the lid", "unit": "kg"}),
+    ("Flow (also: air flow) [m^3/s].", {"definition": "Flow (also: air flow)", "unit": "m^3/s"}),
+    ("Share [of 2] parts [1]", {"definition": "Share [of 2] parts", "unit": "1"}),
+    ("definition: Mass ; unit: kg", {"definition": "Mass", "unit": "kg"}),
+    ("Mass ; unit: kg", {"definition": "Mass", "unit": "kg"})])
+def test_text_with_unit(text, expected):
+    assert parse_text(text, unit=True)[0] == expected
+
+
+def test_text_without_unit():
+    assert parse_text("Mass of the lid", unit=True) == ({"definition": "Mass of the lid"}, ["no unit in brackets"])
+    assert parse_text("Lid of the kiln [old]", unit=False) == ({"definition": "Lid of the kiln [old]"}, [])
+    assert parse_text("Mass [kg])", unit=True) == ({"definition": "Mass", "unit": "kg"}, ["repaired: stray ) at the end"])
 
 
 def test_missing_and_unreadable_text_is_reported():
@@ -131,6 +147,12 @@ def test_when_is_a_formula_a_scenario_or_nothing(tmp_path):
     assert one("idle") == (None, "idle", [])
     assert one("pressure > 1[bar]") == ("pressure > 1[bar]", None, [])
     assert one("flow > 1") == (None, "flow > 1", ["a: AB-01: when: flow has no OBSERVABLE record; read as a scenario"])
+
+
+def test_a_statement_without_a_numerical_constraint(tmp_path):
+    r = graph(tmp_path, [*SYS, PRESSURE, req("none", "none"), req("none", "pressure <", name="AB-02")], [HAS])
+    assert [(q.then, q.unreadable) for q in r.requirements] == [(None, False), (None, True)]
+    assert len(r.issues) == 1 and "AB-02: then:" in r.issues[0]
 
 
 def test_a_missing_when_means_always(tmp_path):

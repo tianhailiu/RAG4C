@@ -6,7 +6,7 @@ decides what must hold:
 - **sum** ``whole = a + 3 * b``: an additive quantity; every summand belongs to
   a part of the whole (its coefficient is the number of such parts in the part
   tree), to an item carried by it, or to the whole itself (both coefficient 1);
-  no summand is contained in another one;
+  no summand is contained in another one. What has no known system is not checked;
 - **total** ``total = 4 * item``: any quantity; the coefficient is the number of
   the items in the part tree;
 - a sum with ``=`` that leaves out a listed part is weakened to ``>=``;
@@ -130,10 +130,8 @@ class _Checker:
         self.owners: Dict[str, Set[str]] = {o.id: {s.of[x] for x in o.owners} for o in r.observables}
 
     def owner(self, rel: Relation, name: str) -> Set[str]:
-        own = self.owners[rel.bindings[name]]
-        if not own:
-            raise Rejected(f"the system of {name} is unknown")
-        return own
+        """The systems of an observable; empty if unknown."""
+        return self.owners[rel.bindings[name]]
 
     def dim(self, rel: Relation, name: str):
         return self.d.of.get(rel.bindings[name])
@@ -198,6 +196,8 @@ class _Checker:
 
     def summand(self, rel: Relation, whole: str, name: str, k: Fraction, op: str) -> None:
         reasons = []
+        if not self.owner(rel, whole) or not self.owner(rel, name):
+            return  # nothing to compare the factor with
         for w in self.owner(rel, whole):
             inside = self.s.within(w)
             for p in self.owner(rel, name):
