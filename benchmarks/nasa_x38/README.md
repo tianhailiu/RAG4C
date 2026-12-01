@@ -81,7 +81,9 @@ at least 2.5 seconds" (after notification of receipt) start at different
 events; SRS-015 (from hardware reset) and FTP-008 (from power on of all five
 chassis) bound different intervals.
 
-## Wording of the injected statements (revised 2026-12-01)
+## Wording of the injected statements (revised twice, 2026-12-01)
+
+### First revision
 
 Rule, independent of any tool: *an injected statement uses the document's own
 term for each thing and names the system that the document names.* All eight
@@ -106,6 +108,21 @@ false alarm). With the revised wording, one run found none of C1, C2 and C3, aga
 a certain false alarm; so the revision did not improve the result. Both have to be
 reported together with the results. Results of other
 approaches obtained with the first wording are not comparable.
+
+### Second revision
+
+Sharper rule: *an injected statement also uses the same noun and verb as the
+requirement it meets.* Numbers, scenarios, cores and decoys are unchanged.
+
+| Id | After the first revision | Second revision | Reason |
+|---|---|---|---|
+| TST-03 (C2), TST-04 (D2) | "the Scheduler issued … minor frame interrupts" | "the Scheduler executed … minor frames" | FTP-164: "50 Hz (minor frame)"; SRS-035: rate groups "execute at 50 Hz" |
+| SRS-263, SRS-273 (C3, D3) | "the VxWorks operating system occupies …" | "… utilizes …" | SRS-258 and FTP-128: "shall utilize no more than 9 MB" |
+| SRS-268, SRS-279 (C3, D3) | "the FTSS software occupies …" | "… utilizes …" | same |
+
+Also made after seeing results: with the first revision and the code of the same
+day, C1 was found (conditional), C2 and C3 were missed. The document's own synonyms
+("minor frame", "50 Hz rate group", "50 Hz frame") are unchanged.
 
 ## Ground truth and its limits
 

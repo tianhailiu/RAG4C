@@ -178,10 +178,10 @@ SRS-159: The FTSS software shall be written in the C programming language.
 SRS-160: FTSS shall use the VxWorks Operating System version 5.4.
 SRS-258: The FTSS software and the VxWorks operating system shall utilize no more than 9 MB of DRAM code and data space.
 SRS-259: Of the 9 MB of DRAM allocation, only 4 MB of FTSS/VxWork's DRAM shall be re-aligned during any re-alignment attempts.
-SRS-263: In the flight load, the VxWorks operating system occupies 6,600 kB of DRAM code and data space.
-SRS-268: In the flight load, the FTSS software occupies 2.8 MB of DRAM code and data space.
-SRS-273: In the engineering load, the VxWorks operating system occupies 5,800 kB of DRAM code and data space.
-SRS-279: In the engineering load, the FTSS software occupies 3 MB of DRAM code and data space.
+SRS-263: In the flight load, the VxWorks operating system utilizes 6,600 kB of DRAM code and data space.
+SRS-268: In the flight load, the FTSS software utilizes 2.8 MB of DRAM code and data space.
+SRS-273: In the engineering load, the VxWorks operating system utilizes 5,800 kB of DRAM code and data space.
+SRS-279: In the engineering load, the FTSS software utilizes 3 MB of DRAM code and data space.
 SRS-253: FTSS shall be compiled, linked and downloaded using Tornado 2 for the NT environment prior to delivery, for all engineering and formal releases.
 SRS-166: FTSS object modules linked to the application on the four FCPs shall be identical.
 SRS-168: After initial synchronization, the FCPs shall remain synchronized until a hardware fault occurs.  For example, asymmetric I/O calls will not be allowed to induce a large enough skew to force the FCPs to desynchronize.

@@ -95,18 +95,18 @@ for rows, doc_name in ((srs, "srs.txt"), (ftp, "ftp.txt")):
                         "kind": kind, "original": orig, "adapted": row[3]})
 
 # ---------------------------------------------------------------- injected statements
-# Rule: an injected statement uses the document's own term for each thing and names the
-# system that the document names (README, "Wording of the injected statements").
+# Rule: an injected statement uses the document's own term for each thing, names the
+# system that the document names, and uses the noun and verb of the requirement it meets (README, "Wording of the injected statements").
 INJECTED = [
     # file, id, insert after, text, item
     ("srs.txt", "SRS-263", "SRS-259",
-     "In the flight load, the VxWorks operating system occupies 6,600 kB of DRAM code and data space.", "C3"),
+     "In the flight load, the VxWorks operating system utilizes 6,600 kB of DRAM code and data space.", "C3"),
     ("srs.txt", "SRS-268", "SRS-263",
-     "In the flight load, the FTSS software occupies 2.8 MB of DRAM code and data space.", "C3"),
+     "In the flight load, the FTSS software utilizes 2.8 MB of DRAM code and data space.", "C3"),
     ("srs.txt", "SRS-273", "SRS-268",
-     "In the engineering load, the VxWorks operating system occupies 5,800 kB of DRAM code and data space.", "D3"),
+     "In the engineering load, the VxWorks operating system utilizes 5,800 kB of DRAM code and data space.", "D3"),
     ("srs.txt", "SRS-279", "SRS-273",
-     "In the engineering load, the FTSS software occupies 3 MB of DRAM code and data space.", "D3"),
+     "In the engineering load, the FTSS software utilizes 3 MB of DRAM code and data space.", "D3"),
     ("tst.txt", "TST-01", None,
      "In the thermal vacuum test, the five flight NEs together dissipated an energy "
      "of 0.03 kWh in 10 min.", "C1"),
@@ -114,9 +114,9 @@ INJECTED = [
      "In the thermal soak test, the five flight NEs together dissipated an energy "
      "of 600 kJ in 1 h.", "D1"),
     ("tst.txt", "TST-03", None,
-     "In the scheduler timing test, the Scheduler issued 3,060 minor frame interrupts in 1 min.", "C2"),
+     "In the scheduler timing test, the Scheduler executed 3,060 minor frames in 1 min.", "C2"),
     ("tst.txt", "TST-04", None,
-     "In the endurance run, the Scheduler issued 2,160,000 minor frame interrupts in 12 h.", "D2"),
+     "In the endurance run, the Scheduler executed 2,160,000 minor frames in 12 h.", "D2"),
 ]
 tst = []
 for f, sid, after, text, item in INJECTED:
