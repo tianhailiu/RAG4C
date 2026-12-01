@@ -43,6 +43,12 @@ def test_definition_without_key():
     assert issues == ["repaired: definition without its key"]
 
 
+def test_stray_parenthesis():
+    a, issues = parse_attributes("definition: Mass (empty) ; unit: kg)", OBS)
+    assert a["unit"] == "kg" and issues == ["repaired: stray ) at the end"]
+    assert parse_attributes("definition: Mass ; unit: kg/(m*s)", OBS)[1] == []
+
+
 def test_missing_and_unreadable_text_is_reported():
     assert parse_attributes("then: x > 1", REQ)[1] == ["missing keys: evidence"]
     assert "unreadable text 'foo'" in parse_attributes("foo ; then: x > 1", REQ)[1]

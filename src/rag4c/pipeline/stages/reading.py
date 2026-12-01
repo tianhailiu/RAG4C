@@ -125,12 +125,15 @@ def parse_attributes(text: Optional[str], keys: Iterable[str]) -> Tuple[Dict[str
     issues: List[str] = []
     if not keys:
         return {}, [f"unexpected text {text!r}"] if text and text.lower() != "none" else []
+    attrs: Dict[str, str] = {}
+    if text.endswith(")") and text.count(")") > text.count("("):  # the end of the record, left by GraphRAG
+        text = text[:-1].rstrip()
+        issues.append("repaired: stray ) at the end")
     found = []
     for m in re.finditer(rf"(?:^|;)\s*({'|'.join(keys)})\s*([:=>])\s*", text):
         found.append(m)
         if m.group(1) == "evidence":
             break
-    attrs: Dict[str, str] = {}
     lead = text[: found[0].start()].strip() if found else text
     if lead:
         if keys[0] == "definition" and (not found or found[0].group(1) != "definition"):
