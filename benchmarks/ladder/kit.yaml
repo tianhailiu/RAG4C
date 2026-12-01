@@ -1,0 +1,124 @@
+# Planted part of the size ladder (benchmarks/ds_30, ds_300, ds_3000).
+#
+# The same statements, system description, glossary entries and conflicts at
+# every size; only the padding (the adapted ds-30 / ds-300 / ds-3000
+# requirements) changes. scripts/make_ladder.py interleaves the statements
+# into the padding's sections (seeded), numbers them, and writes the ground
+# truth with the final ids. Keys (k_...) are local names; the oracle uses SI
+# values. The subsystem (the power front seat) shares no observable with the
+# padding, so the planted conflicts do not depend on padding numbers.
+
+system_description: >-
+  The front seat of the vehicle comprises a seat frame, a seat cushion, a backrest, a seat heater,
+  and four identical adjustment motors. The front seat has no further components. The occupant is
+  supported by the front seat; the occupant is not a component of the front seat.
+
+glossary:
+  Front seat: the adjustable seat of the driver.
+  Seat frame: the load-bearing structure of the front seat.
+  Seat cushion: the padded part of the front seat on which the occupant sits.
+  Backrest: the part of the front seat against which the occupant leans.
+  Seat heater: the electric heating element of the front seat.
+  Adjustment motor: an electric motor that moves the front seat.
+  Occupant: the person who sits in the front seat.
+  Energy taken up: the electrical energy that the seat heater takes up during a test.
+  Premium variant: the vehicle variant with the most comfort functions.
+  Heating test: a test of the seat heater at full heating power.
+  Standby test: a test of the seat heater in standby.
+
+scenarios:
+  occupied: "When the front seat is occupied"
+  premium_variant: "For the premium variant"
+  heating_test: "In the heating test"
+  standby_test: "In the standby test"
+
+expected:
+  all: sat
+  occupied: unsat
+  premium_variant: unsat
+  heating_test: unsat
+  standby_test: sat
+
+statements:
+  - {key: k_frame, section: MRS, text: "The seat frame has a mass of 9.4 kg.", oracle: "k_m_frame == 9.4"}
+  - {key: k_cushion, section: MRS, text: "The seat cushion has a mass of 2600 g.", oracle: "k_m_cushion == 2.6"}
+  - {key: k_cushion_max, section: MRS, text: "The mass of the seat cushion shall not exceed 3 kg.", oracle: "k_m_cushion <= 3"}
+  - {key: k_backrest, section: MRS, text: "The backrest has a mass of 4.1 kg.", oracle: "k_m_backrest == 4.1"}
+  - {key: k_heater_mass, section: MRS, text: "The mass of the seat heater shall be at least 400 g.", oracle: "k_m_heater >= 0.4"}
+  - {key: k_motor_mass, section: MRS, text: "Each adjustment motor has a mass of 1.2 kg.", oracle: "k_m_motor == 1.2"}
+  - {key: k_occupant, section: MRS, text: "The occupant has a mass of 100 kg.", oracle: "k_m_occupant == 100"}
+  - key: k_occupied
+    section: MRS
+    text: "When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg."
+    oracle: "k_m_seat_loaded <= 121"
+    scenario: occupied
+  - {key: k_heater_power, section: ERS, text: "The power of the seat heater shall not exceed 100 W.", oracle: "k_P_heater_max <= 100"}
+  - {key: k_motor_current, section: ERS, text: "The current of each adjustment motor shall not exceed 3.5 A.", oracle: "k_I_motor <= 3.5"}
+  - key: k_premium
+    section: ERS
+    text: "For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA."
+    oracle: "k_I_total >= 15"
+    scenario: premium_variant
+  - key: k_heating_test
+    section: TST
+    text: "In the heating test, the seat heater took up an energy of 4 Wh in 2 min."
+    oracle: "And(k_E1 == 4 * 3600, k_t1 == 120)"
+    scenario: heating_test
+  - key: k_standby_test
+    section: TST
+    text: "In the standby test, the seat heater took up an energy of 1500 J in 0.5 min."
+    oracle: "And(k_E2 == 1500, k_t2 == 30)"
+    scenario: standby_test
+
+implicit:
+  SD-mass-seat: "k_m_seat == k_m_frame + k_m_cushion + k_m_backrest + k_m_heater + 4 * k_m_motor"
+  SD-mass-seat-loaded: "k_m_seat_loaded == k_m_seat + k_m_occupant"
+  AGG-current: "k_I_total == 4 * k_I_motor"
+  DEF-power-heating: "k_E1 == k_P1 * k_t1"
+  DEF-mean-heating: "k_P1 <= k_P_heater_max"
+  DEF-power-standby: "k_E2 == k_P2 * k_t2"
+  DEF-mean-standby: "k_P2 <= k_P_heater_max"
+  DOM: "And(k_m_heater >= 0, k_m_seat >= 0, k_t1 > 0, k_t2 > 0)"
+
+conflicts:
+  - id: C1
+    scenario: occupied
+    in_scope: true
+    cores:
+      - statements: [k_occupied, k_frame, k_cushion, k_backrest, k_heater_mass, k_motor_mass, k_occupant]
+        implicit: [SD-mass-seat, SD-mass-seat-loaded]
+    needs: [composition over the parts list (complete), carried load included by scope, unit conversion g/kg]
+    arithmetic: >
+      m = 9.4 + 2.6 + 4.1 + m_heater + 4*1.2 + 100 with m_heater >= 0.4, so
+      m >= 121.3 kg, not <= 121 kg. Without the seat heater 120.9 kg would fit;
+      every listed statement is needed.
+  - id: C2
+    scenario: premium_variant
+    in_scope: true
+    cores:
+      - statements: [k_premium, k_motor_current]
+        implicit: [AGG-current]
+    needs: [aggregation over identical parts (four adjustment motors), unit conversion mA/A]
+    arithmetic: "total <= 4 * 3.5 A = 14 A < 15000 mA = 15 A"
+  - id: C3
+    scenario: heating_test
+    in_scope: true
+    cores:
+      - statements: [k_heating_test, k_heater_power]
+        implicit: [DEF-power-heating, DEF-mean-heating]
+    needs: [definitional relation E = mean(P) * t (ISO 80000-5), bound of the maximum carried over to the mean, unit conversion Wh/min]
+    arithmetic: "mean power = 4 Wh / 2 min = 14400 J / 120 s = 120 W > 100 W"
+
+decoys:
+  - id: D1
+    statements: [k_cushion, k_cushion_max]
+    trap: unit-unaware
+    arithmetic: "2600 g = 2.6 kg <= 3 kg (unit-unaware: 2600 > 3)"
+    naive: ["k_m_cushion == 2600", "k_m_cushion <= 3"]
+  - id: D2
+    scenario: standby_test
+    statements: [k_standby_test, k_heater_power]
+    implicit: [DEF-power-standby, DEF-mean-standby]
+    trap: unit-unaware
+    arithmetic: "1500 J / 0.5 min = 1500 J / 30 s = 50 W <= 100 W (unit-unaware: 1500 / 0.5 = 3000 > 100)"
+    naive: ["k_E2 == 1500", "k_t2 == 0.5", "k_E2 == k_P2 * k_t2", "k_P2 <= k_P_max", "k_P_max <= 100"]

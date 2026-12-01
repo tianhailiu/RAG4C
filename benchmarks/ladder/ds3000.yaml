@@ -1,0 +1,455 @@
+# Padding of benchmarks/ds_3000: evaluation/datasets/synthetic/ds-3000.txt, adapted.
+#
+# ds-3000 draws every number uniformly from about 1..2000, whatever the
+# quantity (compression ratio 219..1454, percentages above 100, a drag
+# coefficient of 67), and many units do not fit the quantity (spring rate in
+# mm, frame rate in %, fuse rating in V). Per term below:
+# - unit: the unit as written in the adapted text (fixed where the original
+#   does not fit the quantity; every unit here parses with pint);
+# - scale: all numbers of the term are multiplied by it, so that they fall
+#   into a plausible range and keep their order (rounded to about three
+#   significant digits, or to `decimals`);
+# - max: values above it are implausible (percentages) and are never kept;
+# - target: a realistic design value (in the unit as written); together the
+#   targets describe one plausible vehicle, so that relations a reader may
+#   infer between padding quantities hold (listed under relations, checked by
+#   the oracle). Bounds that the target satisfies are kept, the others are
+#   redrawn around it. Counts and bit widths (decimals 0, no unit or bit) are
+#   whole numbers, with whole-number targets and redraws. (Added after the
+#   first ds_3000 run: the LLM alone found padding bounds that no whole number
+#   or no real system meets, e.g. ADC resolution > 3 bit and < 4 bit, or cache
+#   hit and miss rates that do not add up to 100 %.)
+# Terms: all 280 names are distinct terms; the earlier metadata counts 6
+# synonym groups but does not list them, so none is merged; the definitions
+# keep near-names apart (e.g. watchdog timeout vs watchdog trigger time).
+# "be not exceed" becomes "not exceed".
+# owner: as for ds-300 (benchmarks/ladder/ds300.yaml), a statement whose term
+# does not name the owner of the quantity names it, with the same noun as the
+# glossary definition; owners get glossary entries (objects).
+source: evaluation/datasets/synthetic/ds-3000.txt
+id_width: 4
+
+units:
+  "": "* 1"
+  mm: "* 0.001"
+  m²: "* 1"
+  cm²: "* 0.0001"
+  µm: "* 0.000001"
+  kPa: "* 1000"
+  N: "* 1"
+  kN: "* 1000"
+  N/mm: "* 1000"
+  N·m: "* 1"
+  N·m/deg: "* 57.29577951308232"
+  deg: "* 0.017453292519943295"
+  kg: "* 1"
+  g: "* 0.001"
+  kg·m²: "* 1"
+  L: "* 0.001"
+  L/min: "/ 60000"
+  mL/min: "/ 60000000"
+  °C: "+ 273.15"
+  K: "* 1"
+  K/W: "* 1"
+  V: "* 1"
+  mV: "* 0.001"
+  kV: "* 1000"
+  A: "* 1"
+  mA: "* 0.001"
+  µA: "* 0.000001"
+  W: "* 1"
+  mW: "* 0.001"
+  ohm: "* 1"
+  uF: "* 0.000001"
+  pF: "* 0.000000000001"
+  mH: "* 0.001"
+  mT: "* 0.001"
+  mV/lx: "* 0.001"
+  cd: "* 1"
+  Hz: "* 1"
+  kHz: "* 1000"
+  MHz: "* 1000000"
+  rpm: "/ 60"
+  1/s: "* 1"
+  ppm: "* 0.000001"
+  "%": "* 0.01"
+  dB: "* 1"
+  bit: "* 1"
+  B: "* 8"
+  kB: "* 8000"
+  MB: "* 8000000"
+  kbps: "* 1000"
+  kbit/s: "* 1000"
+  Mbit/s: "* 1000000"
+  MB/s: "* 8000000"
+  ps: "* 0.000000000001"
+  ns: "* 0.000000001"
+  µs: "* 0.000001"
+  ms: "* 0.001"
+  s: "* 1"
+  min: "* 60"
+  h: "* 3600"
+  days: "* 86400"
+
+terms:
+  # ---- MRS
+  wheel diameter: {unit: mm, scale: 0.5, target: 650, definition: the outer diameter of a wheel.}
+  tire pressure: {unit: kPa, scale: 0.25, target: 250, definition: the inflation pressure of a tire.}
+  brake disc thickness: {unit: mm, scale: 0.02, target: 28, definition: the thickness of a brake disc.}
+  clutch pedal force: {unit: N, scale: 0.1, target: 120, definition: the force needed to press the clutch pedal.}
+  steering wheel rotation angle: {unit: deg, scale: 1, target: 1000, definition: the angle the steering wheel turns from one end stop to the other.}
+  front axle load: {unit: kg, scale: 1, target: 850, definition: the load on the front axle.}
+  rear axle load: {unit: kg, scale: 1, target: 750, definition: the load on the rear axle.}
+  hood opening angle: {unit: deg, scale: 0.05, target: 60, definition: the angle by which the hood opens.}
+  trunk volume: {unit: L, scale: 0.5, target: 450, definition: the volume of the trunk.}
+  door closing force: {unit: N, scale: 0.1, target: 60, definition: the force needed to close a door.}
+  windshield thickness: {unit: mm, scale: 0.005, target: 4.8, definition: the thickness of the windshield glass.}
+  bumper height: {unit: mm, scale: 0.4, target: 450, definition: the height of the bumper above the road.}
+  ground clearance: {unit: mm, scale: 0.15, owner: vehicle, target: 150, definition: the distance between the road and the lowest point of the vehicle.}
+  roof load capacity: {unit: kg, scale: 0.1, target: 75, definition: the largest mass the roof may carry.}
+  seat recline angle: {unit: deg, scale: 0.05, target: 40, definition: the angle by which the seat reclines.}
+  seat slide travel: {unit: mm, scale: 0.2, target: 240, definition: the distance a seat slides forward and backward.}
+  fuel tank volume: {unit: L, scale: 0.05, target: 55, definition: the volume of fuel the fuel tank holds.}
+  radiator thickness: {unit: mm, scale: 0.05, target: 30, definition: the thickness of the radiator.}
+  exhaust pipe outer diameter: {unit: mm, scale: 0.1, target: 60, definition: the outer diameter of the exhaust pipe.}
+  suspension spring rate: {unit: N/mm, scale: 0.05, target: 30, definition: the force per compression of a suspension spring.}
+  brake pedal travel: {unit: mm, scale: 0.1, target: 120, definition: the distance the brake pedal moves.}
+  gear lever throw: {unit: mm, scale: 0.1, target: 60, definition: the distance the gear lever moves between two gears.}
+  shock absorber stroke: {unit: mm, scale: 0.15, target: 150, definition: the travel of a shock absorber.}
+  engine mount stiffness: {unit: N/mm, scale: 0.5, target: 300, definition: the force per deflection of an engine mount.}
+  crankshaft mass: {unit: kg, scale: 0.02, target: 15, definition: the mass of the crankshaft.}
+  flywheel inertia: {unit: kg·m², scale: 0.0002, target: 0.15, definition: the moment of inertia of the flywheel.}
+  camshaft lift: {unit: mm, scale: 0.006, target: 9, definition: the largest valve lift that the camshaft produces.}
+  piston stroke: {unit: mm, scale: 0.05, target: 86, definition: the distance the piston travels in its cylinder.}
+  connecting rod length: {unit: mm, scale: 0.12, target: 145, definition: the distance between the bore centres of the connecting rod.}
+  valve diameter: {unit: mm, scale: 0.02, target: 32, definition: the head diameter of the valve.}
+  timing chain tension: {unit: N, scale: 0.5, target: 400, definition: the tensile force in the timing chain.}
+  oil pump capacity: {unit: L/min, scale: 0.05, target: 40, definition: the oil flow the oil pump delivers.}
+  water pump flow rate: {unit: L/min, scale: 0.1, target: 120, definition: the coolant flow the water pump delivers.}
+  turbocharger boost pressure: {unit: kPa, scale: 0.15, target: 100, definition: the pressure the turbocharger adds to the intake air.}
+  intercooler efficiency: {unit: "%", scale: 0.05, max: 100, target: 75, definition: the share of the possible temperature drop that the intercooler achieves.}
+  air filter restriction: {unit: kPa, scale: 0.005, target: 2.5, definition: the pressure drop across the air filter.}
+  cylinder bore: {unit: mm, scale: 0.05, target: 82, definition: the diameter of the cylinder.}
+  compression ratio: {unit: "", scale: 0.01, owner: engine, target: 10.5, definition: the ratio of the largest to the smallest cylinder volume of the engine.}
+  engine displacement: {unit: L, scale: 0.002, target: 1.8, definition: the swept volume of all cylinders of the engine.}
+  fuel injector flow rate: {unit: mL/min, scale: 0.2, target: 250, definition: the fuel flow of one fuel injector.}
+  exhaust gas temperature: {unit: °C, scale: 0.5, target: 750, definition: the temperature of the exhaust gas at the manifold.}
+  catalyst light-off temperature: {unit: °C, scale: 0.3, target: 300, definition: the temperature at which the catalyst starts to convert.}
+  muffler length: {unit: mm, scale: 0.4, target: 450, definition: the length of the muffler.}
+  driveshaft torque capacity: {unit: N·m, scale: 2, target: 2500, definition: the largest torque the driveshaft transmits.}
+  differential gear ratio: {unit: "", scale: 0.003, target: 3.9, definition: the ratio of the input to the output speed of the differential.}
+  universal joint angle: {unit: deg, scale: 0.015, target: 8, definition: the bending angle of a universal joint.}
+  propeller shaft diameter: {unit: mm, scale: 0.05, target: 70, definition: the outer diameter of the propeller shaft.}
+  wheel bearing clearance: {unit: mm, scale: 0.0001, target: 0.05, definition: the axial play of a wheel bearing.}
+  hub bolt torque: {unit: N·m, scale: 0.1, target: 120, definition: the tightening torque of a hub bolt.}
+  rim width: {unit: mm, scale: 0.15, target: 180, definition: the width of a wheel rim.}
+  tread depth: {unit: mm, scale: 0.005, owner: tire, target: 7, definition: the depth of the tread of the tire.}
+  spare wheel weight: {unit: kg, scale: 0.015, target: 15, definition: the mass of the spare wheel.}
+  jack lifting capacity: {unit: kg, scale: 1, target: 1000, definition: the largest mass the jack lifts.}
+  tow hook strength: {unit: kN, scale: 0.05, target: 30, definition: the largest tensile force the tow hook withstands.}
+  roof rail load: {unit: kg, scale: 0.1, target: 75, definition: the largest mass the roof rails carry.}
+  side mirror area: {unit: cm², scale: 0.3, target: 200, definition: the reflecting area of a side mirror.}
+  wiper blade length: {unit: mm, scale: 0.4, target: 600, definition: the length of a wiper blade.}
+  washer fluid tank volume: {unit: L, scale: 0.005, target: 4, definition: the volume of the washer fluid tank.}
+  door handle force: {unit: N, scale: 0.05, target: 40, definition: the force needed to pull a door handle.}
+  window glass thickness: {unit: mm, scale: 0.003, target: 4, definition: the thickness of the window glass.}
+  sunroof area: {unit: m², scale: 0.0005, target: 0.4, definition: the opening area of the sunroof.}
+  antenna length: {unit: mm, scale: 0.3, target: 400, definition: the length of the antenna.}
+  spoiler angle: {unit: deg, scale: 0.015, target: 10, definition: the angle of attack of the spoiler.}
+  aerodynamic drag coefficient: {unit: "", scale: 0.0003, owner: vehicle, target: 0.3, definition: the dimensionless drag coefficient of the vehicle.}
+  frontal area: {unit: m², scale: 0.002, owner: vehicle, target: 2.2, definition: the projected front area of the vehicle.}
+  lift coefficient: {unit: "", scale: 0.0002, owner: vehicle, target: 0.15, definition: the dimensionless aerodynamic lift coefficient of the vehicle.}
+  downforce at speed: {unit: N, scale: 1, owner: vehicle, target: 400, definition: the aerodynamic downforce on the vehicle at top speed.}
+  chassis torsional stiffness: {unit: N·m/deg, scale: 20, target: 20000, definition: the torque per twist angle of the chassis.}
+  bending stiffness: {unit: N/mm, scale: 10, owner: body, target: 12000, definition: the force per deflection of the body in bending.}
+  body panel thickness: {unit: mm, scale: 0.001, target: 0.8, definition: the sheet thickness of a body panel.}
+  paint layer thickness: {unit: µm, scale: 0.1, target: 100, definition: the thickness of the paint layer.}
+  undercarriage clearance: {unit: mm, scale: 0.15, target: 170, definition: the distance between the road and the undercarriage.}
+  skid plate thickness: {unit: mm, scale: 0.005, target: 4, definition: the thickness of the skid plate.}
+  cargo load floor height: {unit: mm, scale: 0.5, target: 700, definition: the height of the cargo load floor above the road.}
+  tailgate opening angle: {unit: deg, scale: 0.06, target: 90, definition: the angle by which the tailgate opens.}
+  hinge torque: {unit: N·m, scale: 0.05, target: 20, definition: the torque needed to turn a door hinge.}
+  seatbelt webbing strength: {unit: kN, scale: 0.015, target: 25, definition: the breaking force of the seatbelt webbing.}
+  airbag deployment time: {unit: ms, scale: 0.05, target: 30, definition: the time from the crash signal to the fully inflated airbag.}
+  crumple zone length: {unit: mm, scale: 0.5, target: 600, definition: the length of the front crumple zone.}
+  side impact beam thickness: {unit: mm, scale: 0.002, target: 2, definition: the wall thickness of a side impact beam.}
+  roll cage diameter: {unit: mm, scale: 0.04, target: 45, definition: the tube diameter of the roll cage.}
+  roof crush resistance: {unit: kN, scale: 0.03, target: 40, definition: the largest force the roof withstands in the crush test.}
+  door intrusion resistance: {unit: kN, scale: 0.01, target: 10, definition: the force a door withstands before it intrudes into the cabin.}
+  pedal force limit: {unit: N, scale: 0.3, target: 300, definition: the largest force the pedal withstands.}
+  steering column collapse distance: {unit: mm, scale: 0.1, target: 100, definition: the distance the steering column collapses in a crash.}
+  gearshift knob mass: {unit: g, scale: 0.3, target: 250, definition: the mass of the gearshift knob.}
+  handbrake lever travel: {unit: mm, scale: 0.1, target: 100, definition: the distance the handbrake lever moves.}
+  clutch disc diameter: {unit: mm, scale: 0.15, target: 230, definition: the outer diameter of the clutch disc.}
+  flywheel thickness: {unit: mm, scale: 0.02, target: 30, definition: the thickness of the flywheel.}
+  gear tooth width: {unit: mm, scale: 0.02, target: 20, definition: the face width of a gear tooth.}
+  bearing preload: {unit: N, scale: 1, target: 500, definition: the axial force applied to a bearing at assembly.}
+  spline length: {unit: mm, scale: 0.05, target: 40, definition: the length of a shaft spline.}
+  # ---- ERS
+  supply voltage: {unit: V, scale: 0.01, owner: ECU, target: 12, definition: the voltage supplied to the ECU.}
+  current draw: {unit: A, scale: 0.01, owner: ECU, target: 5, definition: the electric current the ECU draws in operation.}
+  resistance of wiring: {unit: ohm, scale: 0.001, target: 0.5, definition: the electric resistance of the wiring.}
+  capacitance of filter: {unit: uF, scale: 1, target: 1000, definition: the capacitance of the filter.}
+  inductance of coil: {unit: mH, scale: 0.01, target: 10, definition: the inductance of the coil.}
+  signal frequency: {unit: Hz, scale: 1, target: 1000, definition: the frequency of the signal of a sensor.}
+  oscillator accuracy: {unit: ppm, scale: 0.05, target: 50, definition: the frequency deviation of the oscillator.}
+  pulse width: {unit: ms, scale: 0.01, owner: control pulse, target: 10, definition: the duration of the control pulse.}
+  duty cycle: {unit: "%", scale: 0.05, max: 100, owner: PWM signal, target: 50, definition: the share of a period in which the PWM signal is high.}
+  logic high voltage: {unit: V, scale: 0.003, owner: logic input, target: 3.3, definition: the voltage that the logic input reads as high.}
+  logic low voltage: {unit: V, scale: 0.0005, owner: logic input, target: 0.4, definition: the voltage that the logic input reads as low.}
+  input impedance: {unit: ohm, scale: 1, owner: amplifier, target: 1000, definition: the impedance at the input of the amplifier.}
+  output impedance: {unit: ohm, scale: 0.1, owner: amplifier, target: 50, definition: the impedance at the output of the amplifier.}
+  gain of amplifier: {unit: dB, scale: 0.04, target: 40, definition: the voltage gain of the amplifier.}
+  bandwidth of filter: {unit: kHz, scale: 0.1, target: 20, definition: the bandwidth of the filter.}
+  sampling rate: {unit: kHz, scale: 0.1, owner: ADC, target: 100, definition: the number of samples the ADC takes per second.}
+  ADC resolution: {unit: bit, scale: 0.01, decimals: 0, target: 12, definition: the number of bits of the ADC.}
+  DAC resolution: {unit: bit, scale: 0.01, decimals: 0, target: 10, definition: the number of bits of the DAC.}
+  PWM frequency: {unit: kHz, scale: 0.02, target: 20, definition: the frequency of the PWM signal.}
+  rise time: {unit: µs, scale: 0.01, owner: output signal, target: 5, definition: the time an edge of the output signal needs to rise.}
+  fall time: {unit: µs, scale: 0.01, owner: output signal, target: 5, definition: the time an edge of the output signal needs to fall.}
+  clock jitter: {unit: ps, scale: 0.1, target: 50, definition: the deviation of the edges of the clock from their ideal times.}
+  propagation delay: {unit: ns, scale: 0.1, owner: logic gate, target: 50, definition: the delay of a signal through the logic gate.}
+  memory bus voltage: {unit: V, scale: 0.001, target: 1.2, definition: the supply voltage of the memory bus.}
+  sensor voltage output: {unit: V, scale: 0.003, target: 2.5, definition: the output voltage of the sensor.}
+  thermistor resistance: {unit: ohm, scale: 10, target: 10000, definition: the resistance of the thermistor at 25 °C.}
+  light sensor sensitivity: {unit: mV/lx, scale: 0.01, target: 10, definition: the output voltage of the light sensor per illuminance.}
+  hall sensor threshold: {unit: mT, scale: 0.02, target: 10, definition: the magnetic flux density at which the Hall sensor switches.}
+  CAN bus speed: {unit: kbps, scale: 0.5, target: 500, definition: the bit rate of the CAN bus.}
+  LIN bus voltage: {unit: V, scale: 0.01, target: 12, definition: the supply voltage of the LIN bus.}
+  Ethernet latency: {unit: µs, scale: 0.1, target: 50, definition: the time a frame needs to cross the vehicle Ethernet.}
+  USB current: {unit: A, scale: 0.002, target: 1.5, definition: the electric current that the USB supplies.}
+  HDMI voltage swing: {unit: mV, scale: 0.5, target: 500, definition: the voltage swing of the HDMI signal.}
+  LVDS differential voltage: {unit: mV, scale: 0.3, target: 350, definition: the differential voltage of the LVDS signal.}
+  I2C pull-up resistance: {unit: ohm, scale: 5, target: 4700, definition: the resistance of the pull-up resistors of the I2C.}
+  SPI clock frequency: {unit: MHz, scale: 0.01, target: 10, definition: the clock frequency of the SPI bus.}
+  UART baud rate: {unit: kbit/s, scale: 0.5, target: 115, definition: the data rate of the UART.}
+  battery voltage: {unit: V, scale: 0.3, target: 400, definition: the voltage of the battery.}
+  charging current: {unit: A, scale: 0.1, owner: battery, target: 150, definition: the electric current into the battery during charging.}
+  discharging current: {unit: A, scale: 0.2, owner: battery, target: 250, definition: the electric current out of the battery during driving.}
+  cell balancing voltage: {unit: V, scale: 0.002, target: 3.6, definition: the voltage of a cell at which cell balancing starts.}
+  fuse rating: {unit: A, scale: 0.02, target: 15, definition: the rated current of a fuse.}
+  relay coil resistance: {unit: ohm, scale: 0.2, target: 80, definition: the resistance of a relay coil.}
+  contact resistance: {unit: ohm, scale: 0.0001, owner: relay contact, target: 0.05, definition: the resistance of the closed relay contact.}
+  switch debounce time: {unit: ms, scale: 0.02, target: 20, definition: the time a switch input is filtered after a change.}
+  PCB trace width: {unit: mm, scale: 0.001, target: 0.3, definition: the width of a copper trace on the PCB.}
+  PCB copper thickness: {unit: µm, scale: 0.05, target: 35, definition: the thickness of the copper layer of the PCB.}
+  connector pin count: {unit: "", scale: 0.05, decimals: 0, target: 40, definition: the number of pins of the connector.}
+  pin spacing: {unit: mm, scale: 0.002, owner: connector, target: 2.5, definition: the distance between neighbouring pins of the connector.}
+  solder joint resistance: {unit: ohm, scale: 0.00002, target: 0.01, definition: the electric resistance of a solder joint.}
+  ground impedance: {unit: ohm, scale: 0.0002, owner: ground connection, target: 0.1, definition: the impedance of the ground connection.}
+  shielding effectiveness: {unit: dB, scale: 0.05, owner: shield, target: 60, definition: the attenuation of electromagnetic fields by the shield.}
+  antenna gain: {unit: dB, scale: 0.01, target: 5, definition: the gain of the antenna.}
+  antenna impedance: {unit: ohm, scale: 0.05, target: 50, definition: the impedance of the antenna.}
+  signal-to-noise ratio: {unit: dB, scale: 0.05, owner: radio receiver, target: 60, definition: the ratio of signal to noise power of the radio receiver.}
+  modulation index: {unit: "", scale: 0.0005, decimals: 2, owner: radio transmitter, target: 0.5, definition: the modulation index of the radio transmitter.}
+  carrier frequency: {unit: MHz, scale: 0.5, owner: radio transmitter, target: 100, definition: the carrier frequency of the radio transmitter.}
+  phase noise: {unit: dB, scale: 0.07, owner: oscillator, target: 100, definition: the noise power of the oscillator below the carrier.}
+  amplitude error: {unit: "%", scale: 0.005, max: 100, owner: output signal, target: 2, definition: the deviation of the amplitude of the output signal from its nominal value.}
+  harmonic distortion: {unit: "%", scale: 0.005, max: 100, owner: output signal, target: 3, definition: the share of harmonics in the output signal.}
+  EMI emission level: {unit: dB, scale: 0.04, owner: ECU, target: 40, definition: the level of electromagnetic emissions of the ECU.}
+  ESD withstand voltage: {unit: kV, scale: 0.01, owner: ECU pin, target: 8, definition: the electrostatic discharge voltage that an ECU pin withstands.}
+  light intensity of LED: {unit: cd, scale: 0.01, target: 10, definition: the luminous intensity of the LED.}
+  response time of sensor: {unit: ms, scale: 0.1, target: 50, definition: the time the sensor needs to follow a step of its input.}
+  sensor accuracy: {unit: "%", scale: 0.002, max: 100, target: 1, definition: the largest deviation of a reading of the sensor from the true value.}
+  sensor drift: {unit: mV, scale: 0.05, target: 30, definition: the change of the output of the sensor over its lifetime.}
+  reference voltage: {unit: V, scale: 0.002, owner: ADC, target: 3.3, definition: the reference voltage of the ADC.}
+  brown-out voltage: {unit: V, scale: 0.002, owner: microcontroller, target: 2.7, definition: the supply voltage below which the microcontroller resets.}
+  reset pulse width: {unit: µs, scale: 0.5, owner: microcontroller, target: 500, definition: the duration of the reset pulse of the microcontroller.}
+  watchdog timeout: {unit: ms, scale: 0.5, target: 500, definition: the time after which the hardware watchdog resets the microcontroller.}
+  oscilloscope probe capacitance: {unit: pF, scale: 0.01, target: 10, definition: the input capacitance of the measurement probe.}
+  power-on delay: {unit: ms, scale: 0.1, owner: ECU, target: 100, definition: the time from switching on the supply of the ECU to the start of operation.}
+  inrush current: {unit: A, scale: 0.05, owner: ECU, target: 12, definition: the peak electric current of the ECU when the supply is switched on.}
+  standby power consumption: {unit: mW, scale: 0.05, owner: ECU, target: 50, definition: the power the ECU takes up in standby.}
+  quiescent current: {unit: µA, scale: 0.1, owner: ECU, target: 100, definition: the electric current the ECU draws when the vehicle is parked.}
+  voltage regulator efficiency: {unit: "%", scale: 0.05, max: 100, target: 85, definition: the ratio of output to input power of the voltage regulator.}
+  load regulation: {unit: "%", scale: 0.002, max: 100, owner: voltage regulator, target: 1, definition: the change of the output voltage of the voltage regulator with the load.}
+  line regulation: {unit: "%", scale: 0.001, max: 100, owner: voltage regulator, target: 0.5, definition: the change of the output voltage of the voltage regulator with the input voltage.}
+  thermal resistance: {unit: K/W, scale: 0.05, owner: semiconductor package, target: 40, definition: the temperature rise per power of the semiconductor package.}
+  junction temperature: {unit: °C, scale: 0.08, owner: semiconductor package, target: 125, definition: the temperature of the junction of the semiconductor package.}
+  ambient temperature: {unit: °C, scale: 0.03, owner: ECU, target: 40, definition: the temperature of the air around the ECU.}
+  heatsink resistance: {unit: K/W, scale: 0.005, target: 5, definition: the temperature rise per power of the heatsink.}
+  fan speed: {unit: rpm, scale: 2, target: 3000, definition: the rotational speed of the cooling fan.}
+  coil temperature rise: {unit: K, scale: 0.05, target: 40, definition: the temperature increase of the coil in operation.}
+  transformer efficiency: {unit: "%", scale: 0.05, max: 100, target: 85, definition: the ratio of output to input power of the transformer.}
+  rectifier voltage drop: {unit: V, scale: 0.0008, target: 0.7, definition: the voltage drop across the rectifier.}
+  diode forward voltage: {unit: V, scale: 0.0008, target: 0.7, definition: the forward voltage of a diode.}
+  zener voltage: {unit: V, scale: 0.01, target: 5.1, definition: the breakdown voltage of the zener.}
+  op-amp offset voltage: {unit: mV, scale: 0.005, target: 5, definition: the input offset voltage of the op-amp.}
+  comparator response time: {unit: ns, scale: 0.2, target: 100, definition: the time the comparator needs to switch.}
+  driver current capacity: {unit: A, scale: 0.005, target: 2, definition: the largest electric current the driver supplies.}
+  transistor gain: {unit: dB, scale: 0.02, target: 20, definition: the power gain of the transistor.}
+  MOSFET threshold voltage: {unit: V, scale: 0.002, target: 2, definition: the gate voltage at which the MOSFET starts to conduct.}
+  IGBT saturation voltage: {unit: V, scale: 0.0015, target: 1.8, definition: the voltage across the conducting IGBT.}
+  SCR holding current: {unit: mA, scale: 0.05, target: 20, definition: the smallest electric current that keeps the SCR conducting.}
+  thyristor breakover voltage: {unit: V, scale: 0.5, target: 600, definition: the voltage at which the thyristor starts to conduct.}
+  triac on-state voltage: {unit: V, scale: 0.001, target: 1.5, definition: the voltage across the conducting triac.}
+  relay switching time: {unit: ms, scale: 0.01, target: 10, definition: the time the relay needs to switch.}
+  # ---- SRS
+  execution time: {unit: ms, scale: 0.05, owner: main task, target: 20, definition: the time the main task needs for one run.}
+  response latency: {unit: ms, scale: 0.1, owner: user interface, target: 100, definition: the time between an input and the reaction of the user interface.}
+  memory usage: {unit: MB, scale: 0.5, owner: software, target: 512, definition: the amount of working memory the software uses.}
+  stack size: {unit: kB, scale: 0.05, owner: main task, target: 64, definition: the size of the stack of the main task.}
+  heap size: {unit: MB, scale: 0.1, target: 100, definition: the size of the heap.}
+  frame rate: {unit: 1/s, scale: 0.05, owner: display, target: 50, definition: the number of frames the display shows per second.}
+  data throughput: {unit: Mbit/s, scale: 0.05, owner: software, target: 50, definition: the data rate the software processes.}
+  message delay: {unit: ms, scale: 0.05, owner: communication stack, target: 20, definition: the time a message waits in the communication stack before it is sent.}
+  retry count: {unit: "", scale: 0.005, decimals: 0, owner: communication stack, target: 3, definition: the number of times the communication stack repeats a failed request.}
+  error rate: {unit: "%", scale: 0.005, max: 100, owner: communication stack, target: 1, definition: the share of requests of the communication stack that fail.}
+  CPU utilization: {unit: "%", scale: 0.05, max: 100, target: 70, definition: the share of time the CPU is busy.}
+  GPU utilization: {unit: "%", scale: 0.05, max: 100, target: 60, definition: the share of time the GPU is busy.}
+  cache hit rate: {unit: "%", scale: 0.05, max: 100, target: 90, definition: the share of memory accesses served by the cache.}
+  cache miss rate: {unit: "%", scale: 0.01, max: 100, target: 10, definition: the share of memory accesses not served by the cache.}
+  thread count: {unit: "", scale: 0.05, decimals: 0, owner: software, target: 50, definition: the number of threads of the software.}
+  process ID limit: {unit: "", scale: 20, decimals: 0, owner: operating system, target: 32768, definition: the largest number of processes of the operating system.}
+  priority level: {unit: "", scale: 0.005, decimals: 0, owner: main task, target: 5, definition: the scheduling priority of the main task.}
+  scheduling latency: {unit: µs, scale: 0.1, owner: operating system, target: 50, definition: the time the operating system needs from a task becoming ready to its start.}
+  deadline miss count: {unit: "", scale: 0.005, decimals: 0, owner: main task, target: 2, definition: the number of deadlines the main task misses per hour.}
+  jitter: {unit: ms, scale: 0.005, owner: main task, target: 2, definition: the variation of the period of the main task.}
+  context switch time: {unit: µs, scale: 0.05, owner: operating system, target: 10, definition: the time the operating system needs to switch between tasks.}
+  interrupt latency: {unit: µs, scale: 0.05, owner: operating system, target: 10, definition: the time the operating system needs from an interrupt to the start of its handler.}
+  boot time: {unit: ms, scale: 1, owner: software, target: 1000, definition: the time the software needs to start.}
+  shutdown time: {unit: ms, scale: 1, owner: software, target: 800, definition: the time the software needs to shut down.}
+  log file size: {unit: MB, scale: 0.1, target: 50, definition: the size of the log file.}
+  event queue length: {unit: "", scale: 0.1, decimals: 0, target: 100, definition: the number of events the event queue holds.}
+  transaction rate: {unit: 1/s, scale: 0.5, owner: database, target: 200, definition: the number of transactions of the database per second.}
+  database connection time: {unit: ms, scale: 0.1, target: 50, definition: the time needed to connect to the database.}
+  SQL query execution time: {unit: ms, scale: 0.1, owner: database, target: 30, definition: the time the database needs for an SQL query.}
+  API response time: {unit: ms, scale: 0.2, target: 200, definition: the time between a request to the API and its answer.}
+  HTTP request timeout: {unit: s, scale: 0.02, target: 30, definition: the time after which the HTTP request is abandoned.}
+  packet loss rate: {unit: "%", scale: 0.002, max: 100, owner: network, target: 0.5, definition: the share of packets that the network loses.}
+  bandwidth utilization: {unit: "%", scale: 0.05, max: 100, owner: network, target: 60, definition: the share of the bandwidth of the network in use.}
+  disk I/O rate: {unit: MB/s, scale: 0.2, target: 100, definition: the data rate of reads and writes of the disk.}
+  network jitter: {unit: ms, scale: 0.01, target: 5, definition: the variation of the delay of the network.}
+  garbage collection pause: {unit: ms, scale: 0.05, owner: software, target: 20, definition: the time the software stops for garbage collection.}
+  serialization time: {unit: ms, scale: 0.01, owner: communication stack, target: 5, definition: the time the communication stack needs to serialise a message.}
+  deserialization time: {unit: ms, scale: 0.01, owner: communication stack, target: 5, definition: the time the communication stack needs to deserialise a message.}
+  buffer size: {unit: kB, scale: 0.1, owner: communication stack, target: 64, definition: the size of the receive buffer of the communication stack.}
+  frame size: {unit: B, scale: 1, owner: network, target: 1500, definition: the size of one frame of the network.}
+  window size: {unit: kB, scale: 0.05, owner: communication stack, target: 32, definition: the size of the transmission window of the communication stack.}
+  session timeout: {unit: min, scale: 0.03, target: 30, definition: the idle time after which the session ends.}
+  login attempt count: {unit: "", scale: 0.005, decimals: 0, target: 5, definition: the number of failed login attempts allowed before lock-out.}
+  password length: {unit: "", scale: 0.02, decimals: 0, target: 12, definition: the number of characters of the password.}
+  key rotation period: {unit: days, scale: 0.2, target: 90, definition: the time after which the key is replaced.}
+  certificate validity: {unit: days, scale: 0.5, target: 365, definition: the time the certificate is valid.}
+  hash computation time: {unit: µs, scale: 0.05, owner: security module, target: 20, definition: the time the security module needs to compute a hash.}
+  encryption time: {unit: ms, scale: 0.005, owner: security module, target: 2, definition: the time the security module needs to encrypt a message.}
+  decryption time: {unit: ms, scale: 0.005, owner: security module, target: 2, definition: the time the security module needs to decrypt a message.}
+  signature verification time: {unit: ms, scale: 0.01, owner: security module, target: 5, definition: the time the security module needs to verify a signature.}
+  message authentication delay: {unit: µs, scale: 0.1, owner: security module, target: 50, definition: the time the security module needs to authenticate a message.}
+  heartbeat interval: {unit: ms, scale: 0.5, owner: communication stack, target: 500, definition: the time between two heartbeat messages of the communication stack.}
+  watchdog trigger time: {unit: ms, scale: 0.1, owner: software, target: 100, definition: the time between two triggers of the watchdog by the software.}
+  checkpoint interval: {unit: s, scale: 0.1, owner: database, target: 60, definition: the time between two checkpoints of the database.}
+  rollback time: {unit: ms, scale: 0.1, owner: update manager, target: 150, definition: the time the update manager needs to roll back a software update.}
+  transaction rollback depth: {unit: "", scale: 0.01, decimals: 0, owner: database, target: 10, definition: the number of transactions the database can roll back.}
+  retransmission count: {unit: "", scale: 0.005, decimals: 0, owner: network, target: 3, definition: the number of times the network sends a lost message again.}
+  acknowledgment delay: {unit: ms, scale: 0.05, owner: network, target: 20, definition: the time before the network acknowledges a message.}
+  round trip time: {unit: ms, scale: 0.1, owner: network, target: 50, definition: the time a message needs across the network to the server and back.}
+  queue processing time: {unit: ms, scale: 0.05, owner: event queue, target: 60, definition: the time needed to process the event queue.}
+  latency threshold: {unit: ms, scale: 0.1, owner: network, target: 100, definition: the delay of the network above which a message is reported as late.}
+  max parallel connections: {unit: "", scale: 0.5, decimals: 0, owner: server, target: 500, definition: the largest number of open connections of the server.}
+  object count: {unit: "", scale: 10, decimals: 0, owner: software, target: 15000, definition: the number of objects of the software in memory.}
+  class file size: {unit: kB, scale: 0.1, target: 50, definition: the size of the class file.}
+  bytecode length: {unit: B, scale: 1, target: 1000, definition: the size of the bytecode of one method.}
+  method call depth: {unit: "", scale: 0.05, decimals: 0, owner: software, target: 90, definition: the depth of nested method calls of the software.}
+  recursion depth: {unit: "", scale: 0.1, decimals: 0, owner: software, target: 50, definition: the depth of recursive calls of the software.}
+  pointer offset: {unit: B, scale: 1, target: 1024, definition: the largest offset of the pointer into a buffer.}
+  heap fragmentation: {unit: "%", scale: 0.03, max: 100, target: 20, definition: the share of free memory of the heap that cannot be used.}
+  memory leak threshold: {unit: MB, scale: 0.05, owner: software, target: 50, definition: the growth of memory usage of the software that is reported as a leak.}
+  garbage object count: {unit: "", scale: 10, decimals: 0, owner: software, target: 6000, definition: the number of unreachable objects of the software before collection.}
+  thread pool size: {unit: "", scale: 0.05, decimals: 0, target: 40, definition: the number of threads in the thread pool.}
+  service availability: {unit: "%", scale: 0.05, max: 100, target: 99.9, definition: the share of time the service is available.}
+  uptime: {unit: h, scale: 1, owner: vehicle computer, target: 1000, definition: the time the vehicle computer runs without restart.}
+  downtime: {unit: min, scale: 0.05, owner: service, target: 43.2, definition: the time per month in which the service is unavailable.}
+  CPU cycle count: {unit: "", scale: 1000, decimals: 0, target: 1000000, definition: the number of cycles of the CPU for the main loop.}
+  instruction cache size: {unit: kB, scale: 0.05, target: 64, definition: the size of the instruction cache.}
+  branch misprediction rate: {unit: "%", scale: 0.005, max: 100, owner: CPU, target: 5, definition: the share of branches that the CPU mispredicts.}
+  pipeline flush count: {unit: "", scale: 1, decimals: 0, owner: CPU, target: 1000, definition: the number of pipeline flushes of the CPU per second.}
+  register file size: {unit: "", scale: 0.05, decimals: 0, owner: CPU, target: 32, definition: the number of registers of the CPU.}
+  virtual memory size: {unit: MB, scale: 2, target: 2048, definition: the size of the virtual memory in use.}
+  page fault count: {unit: "", scale: 1, decimals: 0, owner: operating system, target: 500, definition: the number of page faults of the operating system per second.}
+  swap space usage: {unit: MB, scale: 0.5, target: 200, definition: the amount of the swap space in use.}
+  file descriptor count: {unit: "", scale: 1, decimals: 0, owner: operating system, target: 500, definition: the number of open file descriptors of the operating system.}
+  socket backlog length: {unit: "", scale: 0.1, decimals: 0, target: 128, definition: the number of pending connections the socket queues.}
+  TLS handshake time: {unit: ms, scale: 0.2, target: 150, definition: the time the TLS handshake needs.}
+  certificate chain length: {unit: "", scale: 0.005, decimals: 0, target: 3, definition: the number of certificates in the certificate chain.}
+  token expiration time: {unit: min, scale: 0.05, target: 60, definition: the time after which the token expires.}
+  JWT size: {unit: B, scale: 1, target: 800, definition: the size of the JWT.}
+  refresh interval: {unit: ms, scale: 0.5, owner: display, target: 16, definition: the time between two refreshes of the display.}
+
+# Relations between padding quantities that a reader may infer (checked by the
+# oracle with the targets as witness; our method does not derive them). SI.
+relations:
+  - "p_cache_hit_rate + p_cache_miss_rate == 1"
+  - "p_garbage_object_count <= p_object_count"
+  - "p_thread_pool_size <= p_thread_count"
+  - "p_service_availability == 1 - p_downtime / 2592000"
+  - "p_frame_rate * p_refresh_interval <= 1"
+  - "p_recursion_depth <= p_method_call_depth"
+  - "p_heap_size <= p_memory_usage"
+  - "p_memory_usage <= p_virtual_memory_size"
+  - "p_logic_low_voltage < p_logic_high_voltage"
+  - "p_sampling_rate >= 2 * p_bandwidth_of_filter"
+  - "p_watchdog_trigger_time < p_watchdog_timeout"
+  - "p_undercarriage_clearance >= p_ground_clearance"
+  - "p_valve_diameter < p_cylinder_bore"
+  - "p_camshaft_lift < p_valve_diameter"
+  - "p_piston_stroke < p_connecting_rod_length"
+  - "p_sensor_voltage_output <= p_reference_voltage"
+  - "p_reference_voltage <= p_supply_voltage"
+  - "p_brown_out_voltage < p_supply_voltage"
+  - "p_current_draw <= p_fuse_rating"
+  - "p_inrush_current <= p_fuse_rating"
+  - "p_ambient_temperature < p_junction_temperature"
+  - "p_clutch_pedal_force <= p_pedal_force_limit"
+  - "p_window_size <= p_buffer_size"
+  - "p_pointer_offset <= p_buffer_size"
+  - "p_network_jitter < p_round_trip_time"
+  - "p_round_trip_time <= p_latency_threshold"
+  - "p_api_response_time <= p_http_request_timeout"
+  - "p_rise_time < p_pulse_width"
+  - "p_fall_time < p_pulse_width"
+  - "And(p_engine_displacement >= 0.97 * 3.141592653589793 * p_cylinder_bore ** 2 * p_piston_stroke, p_engine_displacement <= 1.03 * 3.141592653589793 * p_cylinder_bore ** 2 * p_piston_stroke)"   # four cylinders, within 3 %
+
+# Glossary entries for the owners named above that are not quantities.
+objects:
+  Vehicle: the passenger car that this specification describes.
+  Tire: a pneumatic tire of the vehicle.
+  Engine: the combustion engine of the vehicle.
+  Body: the body in white of the vehicle.
+  ECU: an electronic control unit of the vehicle.
+  ADC: the analog-to-digital converter of the ECU.
+  DAC: the digital-to-analog converter of the ECU.
+  Control pulse: a pulse that the ECU sends to an actuator.
+  PWM signal: a pulse-width modulated output of the ECU.
+  Logic input: a digital input of the ECU.
+  Amplifier: the signal amplifier of the ECU.
+  Output signal: the analog output signal of the ECU.
+  Logic gate: a logic gate of the ECU.
+  Battery: the traction battery of the vehicle.
+  Relay contact: the contact of a relay.
+  Connector: a connector of the wiring harness.
+  Ground connection: the connection of the ECU to vehicle ground.
+  Shield: the electromagnetic shield of the ECU housing.
+  Radio receiver: the receiver of the radio.
+  Radio transmitter: the transmitter of the radio.
+  Oscillator: the clock oscillator of the ECU.
+  ECU pin: a pin of the ECU connector.
+  Microcontroller: the microcontroller of the ECU.
+  Voltage regulator: the voltage regulator of the ECU.
+  Semiconductor package: the package of a power semiconductor.
+  Zener: a Zener diode.
+  Main task: the periodic main task of the software.
+  User interface: the user interface of the infotainment system.
+  Software: the application software of the vehicle.
+  Display: the central display of the vehicle.
+  Communication stack: the communication software of the vehicle.
+  Operating system: the operating system of the vehicle computer.
+  Database: the onboard database.
+  Network: the in-vehicle network.
+  Security module: the hardware security module of the vehicle computer.
+  Update manager: the software that installs software updates.
+  Event queue: the queue of software events.
+  Server: the backend server that the vehicle connects to.
+  Vehicle computer: the central computer of the vehicle.
+  Service: a cloud service of the vehicle.
+  CPU: the central processing unit of the vehicle computer.

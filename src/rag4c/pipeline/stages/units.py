@@ -129,6 +129,9 @@ class UnitInfo:
         }
 
 
+_DIGIT_EXPONENT = re.compile(r"(?<=[A-Za-zµΩ])([23])(?![\d.^])")
+
+
 @lru_cache(maxsize=1)
 def _registry():
     import pint
@@ -148,10 +151,12 @@ def parse_unit(text: str) -> UnitInfo:
     alias = table["unit_aliases"].get(text.strip())
     expr = alias["pint"] if alias else text.strip()
     if alias:
-        info.kind_hint = alias["kind"]
+        info.kind_hint = alias.get("kind")
     else:
         info.kind_hint = table["unit_kind_hints"].get(text.strip())
     expr = expr.replace("·", "*").replace("⋅", "*").replace("²", "^2").replace("³", "^3")
+    # Exponents written as plain digits after a unit symbol: m2, m/s2, cd/m2, cm3.
+    expr = _DIGIT_EXPONENT.sub(r"^\1", expr)
     info.pint = expr
     ureg = _registry()
     try:

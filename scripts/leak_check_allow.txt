@@ -22,3 +22,4 @@ check  # generic English (as "to check")
 sum  # generic English (as "sum of the")
 number of revolutions  # ISO 80000-3 quantity name N (kind table); gls.txt was written after the table
 weight  # ISO 80000-4 quantity name; listed as ambiguous (mass or force) in the kind table
+230 v  # mains voltage in the kiln example; in ds_3000 only as a random padding bound (thyristor breakover voltage), unrelated to any planted statement

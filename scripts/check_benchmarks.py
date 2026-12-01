@@ -24,9 +24,9 @@ import yaml
 import z3
 
 ROOT = Path(__file__).resolve().parent.parent
-_ID = re.compile(r"^([A-Z]{2,4}-\d{2})\s*:", re.MULTILINE)
+_ID = re.compile(r"^([A-Z]{2,4}-\d{2,4})\s*:", re.MULTILINE)
 _NAME = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
-_Z3 = {"And": z3.And, "Or": z3.Or, "Not": z3.Not, "Implies": z3.Implies}
+_Z3 = {"And": z3.And, "Or": z3.Or, "Not": z3.Not, "Implies": z3.Implies, "IsInt": z3.IsInt}
 
 
 class Oracle:

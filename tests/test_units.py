@@ -244,3 +244,24 @@ def test_embedding_rule_in_stage_04_is_reported_and_checked_against_the_unit():
                       embedder=_kind_embedder({"mass": 0.9, "force": 0.6}))
     assert r.occurrences["a:box_heft"].kind == "force"  # the unit wins over the guess, and it is reported
     assert any("does not fit kind 'heft'" in i for i in r.issues())
+
+
+@pytest.mark.parametrize("text, dim, factor", [
+    ("m/s2", "L T^-2", "1"),          # exponent written as a digit
+    ("cd/m2", "L^-2 J", "1"),
+    ("cm3/min", "L^3 T^-1", "1/60000000"),
+    ("1/s", "T^-1", "1"),             # a leading digit is no exponent
+])
+def test_digit_exponents(text, dim, factor):
+    u = parse_unit(text)
+    assert u.error is None and dim_text(u.dimension) == dim and str(u.factor) == factor
+
+
+@pytest.mark.parametrize("text, dim, factor, kind", [
+    ("fps", "T^-1", "1", "frequency"),    # Pint: foot per second
+    ("px", "1", "1", "count"),            # Pint: typographic length
+    ("mcd", "J", "1/1000", None),         # Pint: micro-day
+])
+def test_spellings_pint_reads_otherwise(text, dim, factor, kind):
+    u = parse_unit(text)
+    assert dim_text(u.dimension) == dim and str(u.factor) == factor and u.kind_hint == kind

@@ -21,7 +21,7 @@ from typing import Dict, List, Optional
 
 import yaml
 
-_STATEMENT = re.compile(r"^[A-Z]{2,4}-\d{2}$")
+_STATEMENT = re.compile(r"^[A-Z]{2,4}-\d{2,4}$")
 
 
 def _norm(text: Optional[str]) -> str:

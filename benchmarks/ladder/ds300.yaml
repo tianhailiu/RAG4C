@@ -1,0 +1,100 @@
+# Padding of benchmarks/ds_300: evaluation/datasets/synthetic/ds-300.txt, adapted.
+#
+# - Synonyms: ds-300 names each of its 30 observables in two ways (index i and
+#   i + 30 in order of first appearance). Every synonym is rewritten to the
+#   canonical term below (decision 2026-11-30: we study implicit relations from
+#   units and structure; synonym grouping is studied elsewhere, e.g. RAG4C).
+# - Numbers: the original bounds contradict each other for many observables.
+#   Per observable, scripts/make_ladder.py keeps the split value v that keeps
+#   the most original bounds (lower bounds below v, upper bounds above v) and
+#   redraws only the others (seeded, same number of decimals), so the padding
+#   is consistent. Trailing ".0" is dropped. mapping.csv lists every change.
+# - max: values above it are implausible (percentages) and are never kept.
+# - owner: documents follow our assumption of unambiguous text (design note
+#   §10.1): a statement whose term does not name the owner of the quantity
+#   names it ("The response time of the software ..."), with the same noun as
+#   the glossary definition; owners get glossary entries (objects). Torque is
+#   written N·m (SI), not Nm. Added 2026-11-30 after the first ds_300 run,
+#   in which ownerless statements got guessed owners that contradicted the
+#   glossary (out/fresh_ds_300).
+#
+# units: SI factor of each unit as written (data in byte, percent as fraction).
+source: evaluation/datasets/synthetic/ds-300.txt
+id_width: 3
+
+units:
+  km/h: "/ 3.6"
+  m/s2: "* 1"
+  m/s^2: "* 1"
+  m: "* 1"
+  mm: "* 0.001"
+  kPa: "* 1000"
+  kg: "* 1"
+  L: "* 0.001"
+  N·m: "* 1"
+  kW: "* 1000"
+  V: "* 1"
+  A: "* 1"
+  "%": "* 0.01"
+  Hz: "* 1"
+  kbps: "* 1000"
+  ms: "* 0.001"
+  MB: "* 1000000"
+  GB: "* 1000000000"
+  MB/s: "* 1000000"
+  px: "* 1"
+  fps: "* 1"
+  days: "* 86400"
+
+terms:
+  vehicle speed: {synonyms: [ground speed], definition: the speed of the vehicle over the road.}
+  acceleration: {synonyms: [longitudinal accel], owner: vehicle, definition: the longitudinal acceleration of the vehicle.}
+  stopping distance: {synonyms: [brake distance], owner: vehicle, definition: the distance the vehicle travels from the start of braking to standstill.}
+  turning radius: {synonyms: [curb to curb radius], owner: vehicle, definition: the radius of the smallest circle the vehicle can turn on.}
+  tire pressure: {synonyms: [inflation pressure], definition: the inflation pressure of a tire.}
+  vehicle mass: {synonyms: [curb weight], definition: the mass of the vehicle ready to drive.}
+  wheelbase: {synonyms: [axle distance], owner: vehicle, definition: the distance between the front and the rear axle of the vehicle.}
+  ground clearance: {synonyms: [ride height], owner: vehicle, definition: the distance between the road and the lowest point of the vehicle body.}
+  trunk volume: {synonyms: [cargo capacity], definition: the volume of the trunk.}
+  engine torque: {synonyms: [crank torque], unit: N·m, definition: the torque at the crankshaft of the engine.}
+  engine power: {synonyms: [output power], definition: the mechanical power that the engine delivers.}
+  fuel tank capacity: {synonyms: [tank volume], definition: the volume of fuel the fuel tank holds.}
+  battery voltage: {synonyms: [bus voltage], definition: the voltage of the battery.}
+  battery current: {synonyms: [bus current], definition: the electric current of the battery.}
+  state of charge: {synonyms: [SoC], owner: battery, max: 100, definition: the charge left in the battery as a share of its full charge.}
+  sensor sampling rate: {synonyms: [sample frequency], definition: the number of samples a sensor takes per second.}
+  CAN bitrate: {synonyms: [can bitrate, bus speed], definition: the data rate of the CAN bus.}
+  ECU boot time: {synonyms: [ecu boot time, startup latency], definition: the time the ECU needs to start.}
+  memory usage: {synonyms: [RAM usage], owner: software, definition: the amount of working memory the software uses.}
+  CPU utilization: {synonyms: [cpu utilization, processor load], max: 100, definition: the share of time the CPU is busy.}
+  response time: {synonyms: [latency], owner: software, definition: the time between a request to the software and its answer.}
+  network latency: {synonyms: [link delay], definition: the time a message needs to cross the network.}
+  packet loss: {synonyms: [frame drop rate], owner: network, max: 100, definition: the share of messages that the network loses.}
+  camera resolution: {synonyms: [image size], definition: the number of pixels of an image of the camera.}
+  frame rate: {synonyms: [render rate], owner: camera, definition: the number of images the camera takes per second.}
+  update frequency: {synonyms: [control rate], owner: vehicle controller, definition: the number of control updates of the vehicle controller per second.}
+  object detection confidence: {synonyms: [detection confidence], owner: perception system, max: 100, definition: the confidence with which the perception system detects an object.}
+  map update age: {synonyms: [map staleness], owner: navigation map, definition: the time since the navigation map was last updated.}
+  OTA download speed: {synonyms: [ota download speed, download throughput], owner: telematics unit, definition: the data rate at which the telematics unit downloads an over-the-air update.}
+  log storage: {synonyms: [telemetry storage], owner: data logger, definition: the amount of data the data logger can store.}
+
+# Glossary entries for the owners named above that are not quantities.
+objects:
+  Vehicle: the passenger car that this specification describes.
+  Tire: a pneumatic tire of the vehicle.
+  Trunk: the luggage compartment of the vehicle.
+  Engine: the combustion engine of the vehicle.
+  Fuel tank: the tank that holds the fuel of the vehicle.
+  Battery: the traction battery of the vehicle.
+  Sensor: an environment sensor of the vehicle.
+  CAN bus: the controller area network of the vehicle.
+  ECU: an electronic control unit of the vehicle.
+  Software: the application software of the vehicle.
+  CPU: the central processing unit of an ECU.
+  Network: the in-vehicle communication network.
+  Camera: the front camera of the vehicle.
+  Vehicle controller: the ECU that controls the motion of the vehicle.
+  Perception system: the system that detects objects around the vehicle.
+  Navigation map: the map data of the navigation system.
+  Telematics unit: the ECU that connects the vehicle to the internet.
+  Data logger: the unit that records vehicle data.

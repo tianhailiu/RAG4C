@@ -40,7 +40,11 @@
 # unit_aliases: unit spellings rewritten before Pint parses them, with the
 #   kind they imply. Pint defines rpm as 2*pi rad/min; ISO 80000-3 defines
 #   rotational frequency as revolutions per time, with one revolution counted
-#   as 1, so 9000 rpm = 150 s^-1.
+#   as 1, so 9000 rpm = 150 s^-1. Pint also reads some common spellings as
+#   other units: fps as foot per second, px as a typographic length, mcd as
+#   a micro-day; here they are frames per second, a pixel count and
+#   millicandela. Exponents written as digits (m2, m/s2) are read as powers
+#   by stage 04 itself.
 #
 # unit_kind_hints: units that imply a kind among several of the same dimension.
 
@@ -173,6 +177,9 @@ unit_aliases:
   revolution: {pint: dimensionless, kind: number of revolutions}
   revolutions: {pint: dimensionless, kind: number of revolutions}
   "%": {pint: percent, kind: ratio}
+  fps: {pint: 1/s, kind: frequency}
+  px: {pint: dimensionless, kind: count}
+  mcd: {pint: millicandela}
 
 unit_kind_hints:
   Hz: frequency

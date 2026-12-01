@@ -1,0 +1,44 @@
+id,origin,changes,original,text
+MRS-001,ds-30:MRS-001,no,The vehicle curb weight shall not exceed 1500 kg.,The vehicle curb weight shall not exceed 1500 kg.
+MRS-002,kit:k_motor_mass,planted,,Each adjustment motor has a mass of 1.2 kg.
+MRS-003,ds-30:MRS-002,no,The maximum wheel diameter shall be 0.7 m.,The maximum wheel diameter shall be 0.7 m.
+MRS-004,ds-30:MRS-003,no,The minimum trunk volume shall be 450 L.,The minimum trunk volume shall be 450 L.
+MRS-005,ds-30:MRS-004,no,The ground clearance shall be at least 150 mm.,The ground clearance shall be at least 150 mm.
+MRS-006,kit:k_cushion,planted,,The seat cushion has a mass of 2600 g.
+MRS-007,kit:k_frame,planted,,The seat frame has a mass of 9.4 kg.
+MRS-008,kit:k_occupant,planted,,The occupant has a mass of 100 kg.
+MRS-009,ds-30:MRS-005,no,The maximum door opening angle shall be 65 deg.,The maximum door opening angle shall be 65 deg.
+MRS-010,ds-30:MRS-006,no,The steering wheel rotation shall not exceed 720 deg.,The steering wheel rotation shall not exceed 720 deg.
+MRS-011,ds-30:MRS-007,no,The maximum load capacity shall be 550 kg.,The maximum load capacity shall be 550 kg.
+MRS-012,kit:k_occupied,planted,,"When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg."
+MRS-013,ds-30:MRS-008,no,The minimum windshield thickness shall be 4 mm.,The minimum windshield thickness shall be 4 mm.
+MRS-014,kit:k_cushion_max,planted,,The mass of the seat cushion shall not exceed 3 kg.
+MRS-015,kit:k_heater_mass,planted,,The mass of the seat heater shall be at least 400 g.
+MRS-016,kit:k_backrest,planted,,The backrest has a mass of 4.1 kg.
+MRS-017,ds-30:MRS-009,no,The vehicle roof height shall be at least 1.2 m.,The vehicle roof height shall be at least 1.2 m.
+MRS-018,ds-30:MRS-010,no,The braking distance at 100 km/h shall not exceed 42 m.,The braking distance at 100 km/h shall not exceed 42 m.
+ERS-001,kit:k_motor_current,planted,,The current of each adjustment motor shall not exceed 3.5 A.
+ERS-002,ds-30:ERS-001,no,The battery voltage shall remain between 11.5 V and 14.5 V.,The battery voltage shall remain between 11.5 V and 14.5 V.
+ERS-003,ds-30:ERS-002,no,The maximum alternator current output shall be 120 A.,The maximum alternator current output shall be 120 A.
+ERS-004,ds-30:ERS-003,no,The headlamp luminous intensity shall be at least 1200 cd.,The headlamp luminous intensity shall be at least 1200 cd.
+ERS-005,ds-30:ERS-004,no,The infotainment display brightness shall not exceed 500 cd/m2.,The infotainment display brightness shall not exceed 500 cd/m2.
+ERS-006,ds-30:ERS-005,no,The electronic control unit (ECU) response time shall be less than 10 ms.,The electronic control unit (ECU) response time shall be less than 10 ms.
+ERS-007,ds-30:ERS-006,no,The sensor sampling rate shall be at least 100 Hz.,The sensor sampling rate shall be at least 100 Hz.
+ERS-008,ds-30:ERS-007,no,The maximum fuse rating for the cabin circuit shall be 30 A.,The maximum fuse rating for the cabin circuit shall be 30 A.
+ERS-009,ds-30:ERS-008,no,The CAN bus data rate shall not exceed 1 Mbps.,The CAN bus data rate shall not exceed 1 Mbps.
+ERS-010,ds-30:ERS-009,no,The horn sound pressure level shall be at least 105 dB.,The horn sound pressure level shall be at least 105 dB.
+ERS-011,ds-30:ERS-010,no,The Li-ion energy storage pack capacity shall be at least 40 kWh.,The Li-ion energy storage pack capacity shall be at least 40 kWh.
+ERS-012,kit:k_premium,planted,,"For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA."
+ERS-013,kit:k_heater_power,planted,,The power of the seat heater shall not exceed 100 W.
+SRS-001,ds-30:SRS-001,no,The adaptive cruise control shall maintain a headway time of at least 2 s.,The adaptive cruise control shall maintain a headway time of at least 2 s.
+SRS-002,ds-30:SRS-002,no,The navigation route recalculation time shall not exceed 3 s.,The navigation route recalculation time shall not exceed 3 s.
+SRS-003,ds-30:SRS-003,no,The lane keeping assist shall operate between speeds of 60 km/h and 180 km/h.,The lane keeping assist shall operate between speeds of 60 km/h and 180 km/h.
+SRS-004,ds-30:SRS-004,no,The voice recognition accuracy shall be at least 90 percent.,The voice recognition accuracy shall be at least 90 percent.
+SRS-005,ds-30:SRS-005,no,The diagnostic trouble code logging memory shall support at least 2000 entries.,The diagnostic trouble code logging memory shall support at least 2000 entries.
+SRS-006,ds-30:SRS-006,no,The over-the-air update size shall not exceed 500 MB.,The over-the-air update size shall not exceed 500 MB.
+SRS-007,ds-30:SRS-007,no,The human–machine interface response latency shall be less than 200 ms.,The human–machine interface response latency shall be less than 200 ms.
+SRS-008,ds-30:SRS-008,no,The collision warning system shall trigger at a relative distance of 20 m.,The collision warning system shall trigger at a relative distance of 20 m.
+SRS-009,ds-30:SRS-009,no,The regenerative braking control shall provide a deceleration of at least 2 m/s2.,The regenerative braking control shall provide a deceleration of at least 2 m/s2.
+SRS-010,ds-30:SRS-010,no,The autonomous driving function shall operate up to a maximum velocity of 140 km/h.,The autonomous driving function shall operate up to a maximum velocity of 140 km/h.
+TST-001,kit:k_standby_test,planted,,"In the standby test, the seat heater took up an energy of 1500 J in 0.5 min."
+TST-002,kit:k_heating_test,planted,,"In the heating test, the seat heater took up an energy of 4 Wh in 2 min."

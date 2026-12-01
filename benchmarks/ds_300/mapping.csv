@@ -1,0 +1,314 @@
+id,origin,changes,original,text
+MRS-001,ds-300:MRS-001,no,The vehicle speed shall be at most 180 km/h.,The vehicle speed shall be at most 180 km/h.
+MRS-002,ds-300:MRS-002,number owner,The acceleration shall be at most 3.5 m/s2.,The acceleration of the vehicle shall be at most 4.71 m/s2.
+MRS-003,ds-300:MRS-003,owner,The stopping distance shall be at most 40 m.,The stopping distance of the vehicle shall be at most 40 m.
+MRS-004,kit:k_frame,planted,,The seat frame has a mass of 9.4 kg.
+MRS-005,ds-300:MRS-004,owner,The turning radius shall be at most 5.5 m.,The turning radius of the vehicle shall be at most 5.5 m.
+MRS-006,ds-300:MRS-005,number,The tire pressure shall be at most 240 kPa.,The tire pressure shall be at most 313 kPa.
+MRS-007,ds-300:MRS-006,no,The vehicle mass shall be at most 1600 kg.,The vehicle mass shall be at most 1600 kg.
+MRS-008,ds-300:MRS-007,number owner,The wheelbase shall be at most 2700 mm.,The wheelbase of the vehicle shall be at most 3803 mm.
+MRS-009,ds-300:MRS-008,owner,The ground clearance shall be at most 140 mm.,The ground clearance of the vehicle shall be at most 140 mm.
+MRS-010,kit:k_occupant,planted,,The occupant has a mass of 100 kg.
+MRS-011,ds-300:MRS-009,no,The trunk volume shall be at most 450 L.,The trunk volume shall be at most 450 L.
+MRS-012,ds-300:MRS-010,unit number,The engine torque shall be at most 320 Nm.,The engine torque shall be at most 452 N·m.
+MRS-013,ds-300:MRS-011,no,The engine power shall be at most 150 kW.,The engine power shall be at most 150 kW.
+MRS-014,ds-300:MRS-012,number,The fuel tank capacity shall be at most 55 L.,The fuel tank capacity shall be at most 76 L.
+MRS-015,ds-300:MRS-013,no,The battery voltage shall be at most 400 V.,The battery voltage shall be at most 400 V.
+MRS-016,ds-300:MRS-014,no,The battery current shall be at most 300 A.,The battery current shall be at most 300 A.
+MRS-017,ds-300:MRS-015,number owner,The state of charge shall be at most 80 %.,The state of charge of the battery shall be at most 100 %.
+MRS-018,ds-300:MRS-016,no,The sensor sampling rate shall be at most 100 Hz.,The sensor sampling rate shall be at most 100 Hz.
+MRS-019,ds-300:MRS-017,term number,The can bitrate shall be at most 500 kbps.,The CAN bitrate shall be at most 689 kbps.
+MRS-020,ds-300:MRS-018,term,The ecu boot time shall be at most 800 ms.,The ECU boot time shall be at most 800 ms.
+MRS-021,ds-300:MRS-019,owner,The memory usage shall be at most 512 MB.,The memory usage of the software shall be at most 512 MB.
+MRS-022,ds-300:MRS-020,term number,The cpu utilization shall be at most 75 %.,The CPU utilization shall be at most 92.8 %.
+MRS-023,ds-300:MRS-021,owner,The response time shall be at most 50 ms.,The response time of the software shall be at most 50 ms.
+MRS-024,ds-300:MRS-022,number,The network latency shall be at most 20 ms.,The network latency shall be at most 26 ms.
+MRS-025,ds-300:MRS-023,owner,The packet loss shall be at most 0.1 %.,The packet loss of the network shall be at most 0.1 %.
+MRS-026,ds-300:MRS-024,no,The camera resolution shall be at most 1920000 px.,The camera resolution shall be at most 1920000 px.
+MRS-027,ds-300:MRS-025,number owner,The frame rate shall be at most 60 fps.,The frame rate of the camera shall be at most 77 fps.
+MRS-028,ds-300:MRS-026,owner,The update frequency shall be at most 100 Hz.,The update frequency of the vehicle controller shall be at most 100 Hz.
+MRS-029,ds-300:MRS-027,owner,The object detection confidence shall be at most 95 %.,The object detection confidence of the perception system shall be at most 95 %.
+MRS-030,ds-300:MRS-028,owner,The map update age shall be at most 7 days.,The map update age of the navigation map shall be at most 7 days.
+MRS-031,ds-300:MRS-029,term owner,The ota download speed shall be at most 12 MB/s.,The OTA download speed of the telematics unit shall be at most 12 MB/s.
+MRS-032,ds-300:MRS-030,number owner,The log storage shall be at most 50 GB.,The log storage of the data logger shall be at most 67 GB.
+MRS-033,ds-300:MRS-031,format,The vehicle speed shall be smaller than 153.0 km/h.,The vehicle speed shall be smaller than 153 km/h.
+MRS-034,ds-300:MRS-032,owner,The acceleration shall be greater than 3.15 m/s2.,The acceleration of the vehicle shall be greater than 3.15 m/s2.
+MRS-035,ds-300:MRS-033,format owner,The stopping distance shall be at most 38.0 m.,The stopping distance of the vehicle shall be at most 38 m.
+MRS-036,ds-300:MRS-034,format owner,The turning radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+MRS-037,ds-300:MRS-035,format,The tire pressure shall be at least 252.0 kPa.,The tire pressure shall be at least 252 kPa.
+MRS-038,ds-300:MRS-036,format,The vehicle mass shall be smaller than 1760.0 kg.,The vehicle mass shall be smaller than 1760 kg.
+MRS-039,ds-300:MRS-037,format owner,The wheelbase shall be greater than 3105.0 mm.,The wheelbase of the vehicle shall be greater than 3105 mm.
+MRS-040,ds-300:MRS-038,format owner,The ground clearance shall be at most 119.0 mm.,The ground clearance of the vehicle shall be at most 119 mm.
+MRS-041,ds-300:MRS-039,format,The trunk volume shall be at most 405.0 L.,The trunk volume shall be at most 405 L.
+MRS-042,ds-300:MRS-040,unit format,The engine torque shall be at least 304.0 Nm.,The engine torque shall be at least 304 N·m.
+MRS-043,ds-300:MRS-041,format,The engine power shall be smaller than 150.0 kW.,The engine power shall be smaller than 150 kW.
+MRS-044,ds-300:MRS-042,format,The fuel tank capacity shall be greater than 58.0 L.,The fuel tank capacity shall be greater than 58 L.
+MRS-045,ds-300:MRS-043,format,The battery voltage shall be at most 440.0 V.,The battery voltage shall be at most 440 V.
+MRS-046,ds-300:MRS-044,format,The battery current shall be at most 345.0 A.,The battery current shall be at most 345 A.
+MRS-047,ds-300:MRS-045,owner,The state of charge shall be at least 68 %.,The state of charge of the battery shall be at least 68 %.
+MRS-048,ds-300:MRS-046,format,The sensor sampling rate shall be smaller than 90.0 Hz.,The sensor sampling rate shall be smaller than 90 Hz.
+MRS-049,ds-300:MRS-047,term format,The can bitrate shall be greater than 475.0 kbps.,The CAN bitrate shall be greater than 475 kbps.
+MRS-050,ds-300:MRS-048,term format,The ecu boot time shall be at most 800.0 ms.,The ECU boot time shall be at most 800 ms.
+MRS-051,ds-300:MRS-049,format owner,The memory usage shall be at most 538.0 MB.,The memory usage of the software shall be at most 538 MB.
+MRS-052,ds-300:MRS-050,term,The cpu utilization shall be at least 82.5 %.,The CPU utilization shall be at least 82.5 %.
+MRS-053,ds-300:MRS-051,format owner,The response time shall be smaller than 57.0 ms.,The response time of the software shall be smaller than 57 ms.
+MRS-054,ds-300:MRS-052,format,The network latency shall be greater than 17.0 ms.,The network latency shall be greater than 17 ms.
+MRS-055,ds-300:MRS-053,owner,The packet loss shall be at most 0.09 %.,The packet loss of the network shall be at most 0.09 %.
+MRS-056,ds-300:MRS-054,format,The camera resolution shall be at most 1824000.0 px.,The camera resolution shall be at most 1824000 px.
+MRS-057,ds-300:MRS-055,format owner,The frame rate shall be at least 60.0 fps.,The frame rate of the camera shall be at least 60 fps.
+MRS-058,ds-300:MRS-056,format owner,The update frequency shall be smaller than 105.0 Hz.,The update frequency of the vehicle controller shall be smaller than 105 Hz.
+MRS-059,ds-300:MRS-057,number owner,The object detection confidence shall be greater than 104.5 %.,The object detection confidence of the perception system shall be greater than 90.2 %.
+MRS-060,ds-300:MRS-058,format owner,The map update age shall be at most 8.0 days.,The map update age of the navigation map shall be at most 8 days.
+MRS-061,ds-300:MRS-059,term format owner,The ota download speed shall be at most 10.0 MB/s.,The OTA download speed of the telematics unit shall be at most 10 MB/s.
+MRS-062,ds-300:MRS-060,format owner,The log storage shall be at least 45.0 GB.,The log storage of the data logger shall be at least 45 GB.
+MRS-063,ds-300:MRS-061,term format,The ground speed shall be smaller than 171.0 km/h.,The vehicle speed shall be smaller than 171 km/h.
+MRS-064,ds-300:MRS-062,term owner,The longitudinal accel shall be greater than 3.5 m/s^2.,The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+MRS-065,ds-300:MRS-063,term format owner,The brake distance shall be at most 42.0 m.,The stopping distance of the vehicle shall be at most 42 m.
+MRS-066,ds-300:MRS-064,term format owner,The curb to curb radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+MRS-067,ds-300:MRS-065,term format,The inflation pressure shall be at least 276.0 kPa.,The tire pressure shall be at least 276 kPa.
+MRS-068,ds-300:MRS-066,term format,The curb weight shall be smaller than 1360.0 kg.,The vehicle mass shall be smaller than 1360 kg.
+MRS-069,kit:k_motor_mass,planted,,Each adjustment motor has a mass of 1.2 kg.
+MRS-070,ds-300:MRS-067,term format owner,The axle distance shall be greater than 2430.0 mm.,The wheelbase of the vehicle shall be greater than 2430 mm.
+MRS-071,ds-300:MRS-068,term format owner,The ride height shall be at most 133.0 mm.,The ground clearance of the vehicle shall be at most 133 mm.
+MRS-072,kit:k_heater_mass,planted,,The mass of the seat heater shall be at least 400 g.
+MRS-073,ds-300:MRS-069,term format,The cargo capacity shall be at most 450.0 L.,The trunk volume shall be at most 450 L.
+MRS-074,ds-300:MRS-070,term unit format,The crank torque shall be at least 336.0 Nm.,The engine torque shall be at least 336 N·m.
+MRS-075,ds-300:MRS-071,term format,The output power shall be smaller than 165.0 kW.,The engine power shall be smaller than 165 kW.
+MRS-076,ds-300:MRS-072,term format,The tank volume shall be greater than 63.0 L.,The fuel tank capacity shall be greater than 63 L.
+MRS-077,ds-300:MRS-073,term format,The bus voltage shall be at most 340.0 V.,The battery voltage shall be at most 340 V.
+MRS-078,ds-300:MRS-074,term format,The bus current shall be at most 270.0 A.,The battery current shall be at most 270 A.
+MRS-079,ds-300:MRS-075,term owner,The SoC shall be at least 76 %.,The state of charge of the battery shall be at least 76 %.
+MRS-080,ds-300:MRS-076,term format,The sample frequency shall be smaller than 100.0 Hz.,The sensor sampling rate shall be smaller than 100 Hz.
+MRS-081,ds-300:MRS-077,term format,The bus speed shall be greater than 525.0 kbps.,The CAN bitrate shall be greater than 525 kbps.
+MRS-082,ds-300:MRS-078,term format,The startup latency shall be at most 880.0 ms.,The ECU boot time shall be at most 880 ms.
+MRS-083,ds-300:MRS-079,term format owner,The RAM usage shall be at most 589.0 MB.,The memory usage of the software shall be at most 589 MB.
+MRS-084,kit:k_occupied,planted,,"When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg."
+MRS-085,ds-300:MRS-080,term,The processor load shall be at least 63.75 %.,The CPU utilization shall be at least 63.75 %.
+MRS-086,ds-300:MRS-081,term format owner,The latency shall be smaller than 45.0 ms.,The response time of the software shall be smaller than 45 ms.
+MRS-087,ds-300:MRS-082,term format,The link delay shall be greater than 19.0 ms.,The network latency shall be greater than 19 ms.
+MRS-088,ds-300:MRS-083,term owner,The frame drop rate shall be at most 0.1 %.,The packet loss of the network shall be at most 0.1 %.
+MRS-089,kit:k_cushion_max,planted,,The mass of the seat cushion shall not exceed 3 kg.
+MRS-090,ds-300:MRS-084,term format,The image size shall be at most 2016000.0 px.,The camera resolution shall be at most 2016000 px.
+MRS-091,ds-300:MRS-085,term format owner,The render rate shall be at least 66.0 fps.,The frame rate of the camera shall be at least 66 fps.
+MRS-092,ds-300:MRS-086,term format owner,The control rate shall be smaller than 115.0 Hz.,The update frequency of the vehicle controller shall be smaller than 115 Hz.
+MRS-093,ds-300:MRS-087,term owner,The detection confidence shall be greater than 80.75 %.,The object detection confidence of the perception system shall be greater than 80.75 %.
+MRS-094,ds-300:MRS-088,term format owner,The map staleness shall be at most 6.0 days.,The map update age of the navigation map shall be at most 6 days.
+MRS-095,ds-300:MRS-089,term format owner,The download throughput shall be at most 11.0 MB/s.,The OTA download speed of the telematics unit shall be at most 11 MB/s.
+MRS-096,kit:k_backrest,planted,,The backrest has a mass of 4.1 kg.
+MRS-097,kit:k_cushion,planted,,The seat cushion has a mass of 2600 g.
+MRS-098,ds-300:MRS-090,term format owner,The telemetry storage shall be at least 50.0 GB.,The log storage of the data logger shall be at least 50 GB.
+MRS-099,ds-300:MRS-091,format,The vehicle speed shall be smaller than 189.0 km/h.,The vehicle speed shall be smaller than 189 km/h.
+MRS-100,ds-300:MRS-092,owner,The acceleration shall be greater than 3.85 m/s2.,The acceleration of the vehicle shall be greater than 3.85 m/s2.
+MRS-101,ds-300:MRS-093,format owner,The stopping distance shall be at most 46.0 m.,The stopping distance of the vehicle shall be at most 46 m.
+MRS-102,ds-300:MRS-094,format owner,The turning radius shall be at most 5.0 m.,The turning radius of the vehicle shall be at most 5 m.
+MRS-103,ds-300:MRS-095,format,The tire pressure shall be at least 216.0 kPa.,The tire pressure shall be at least 216 kPa.
+MRS-104,ds-300:MRS-096,format,The vehicle mass shall be smaller than 1520.0 kg.,The vehicle mass shall be smaller than 1520 kg.
+MRS-105,ds-300:MRS-097,format owner,The wheelbase shall be greater than 2700.0 mm.,The wheelbase of the vehicle shall be greater than 2700 mm.
+MRS-106,ds-300:MRS-098,format owner,The ground clearance shall be at most 147.0 mm.,The ground clearance of the vehicle shall be at most 147 mm.
+MRS-107,ds-300:MRS-099,format,The trunk volume shall be at most 495.0 L.,The trunk volume shall be at most 495 L.
+MRS-108,ds-300:MRS-100,unit format,The engine torque shall be at least 368.0 Nm.,The engine torque shall be at least 368 N·m.
+ERS-001,ds-300:ERS-001,term number,The ground speed shall be at least 180 km/h.,The vehicle speed shall be at least 117 km/h.
+ERS-002,ds-300:ERS-002,term owner,The longitudinal accel shall be at least 3.5 m/s^2.,The acceleration of the vehicle shall be at least 3.5 m/s^2.
+ERS-003,ds-300:ERS-003,term number owner,The brake distance shall be at least 40 m.,The stopping distance of the vehicle shall be at least 31 m.
+ERS-004,ds-300:ERS-004,term number owner,The curb to curb radius shall be at least 5.5 m.,The turning radius of the vehicle shall be at least 4.1 m.
+ERS-005,ds-300:ERS-005,term,The inflation pressure shall be at least 240 kPa.,The tire pressure shall be at least 240 kPa.
+ERS-006,ds-300:ERS-006,term number,The curb weight shall be at least 1600 kg.,The vehicle mass shall be at least 1144 kg.
+ERS-007,ds-300:ERS-007,term owner,The axle distance shall be at least 2700 mm.,The wheelbase of the vehicle shall be at least 2700 mm.
+ERS-008,ds-300:ERS-008,term number owner,The ride height shall be at least 140 mm.,The ground clearance of the vehicle shall be at least 103 mm.
+ERS-009,ds-300:ERS-009,term number,The cargo capacity shall be at least 450 L.,The trunk volume shall be at least 319 L.
+ERS-010,ds-300:ERS-010,term unit,The crank torque shall be at least 320 Nm.,The engine torque shall be at least 320 N·m.
+ERS-011,ds-300:ERS-011,term number,The output power shall be at least 150 kW.,The engine power shall be at least 113 kW.
+ERS-012,ds-300:ERS-012,term,The tank volume shall be at least 55 L.,The fuel tank capacity shall be at least 55 L.
+ERS-013,ds-300:ERS-013,term number,The bus voltage shall be at least 400 V.,The battery voltage shall be at least 282 V.
+ERS-014,ds-300:ERS-014,term number,The bus current shall be at least 300 A.,The battery current shall be at least 230 A.
+ERS-015,ds-300:ERS-015,term owner,The SoC shall be at least 80 %.,The state of charge of the battery shall be at least 80 %.
+ERS-016,ds-300:ERS-016,term number,The sample frequency shall be at least 100 Hz.,The sensor sampling rate shall be at least 69 Hz.
+ERS-017,ds-300:ERS-017,term,The bus speed shall be at least 500 kbps.,The CAN bitrate shall be at least 500 kbps.
+ERS-018,ds-300:ERS-018,term number,The startup latency shall be at least 800 ms.,The ECU boot time shall be at least 525 ms.
+ERS-019,ds-300:ERS-019,term number owner,The RAM usage shall be at least 512 MB.,The memory usage of the software shall be at least 356 MB.
+ERS-020,ds-300:ERS-020,term,The processor load shall be at least 75 %.,The CPU utilization shall be at least 75 %.
+ERS-021,ds-300:ERS-021,term number owner,The latency shall be at least 50 ms.,The response time of the software shall be at least 37 ms.
+ERS-022,ds-300:ERS-022,term,The link delay shall be at least 20 ms.,The network latency shall be at least 20 ms.
+ERS-023,ds-300:ERS-023,term number owner,The frame drop rate shall be at least 0.1 %.,The packet loss of the network shall be at least 0.07 %.
+ERS-024,ds-300:ERS-024,term number,The image size shall be at least 1920000 px.,The camera resolution shall be at least 1402564 px.
+ERS-025,ds-300:ERS-025,term owner,The render rate shall be at least 60 fps.,The frame rate of the camera shall be at least 60 fps.
+ERS-026,ds-300:ERS-026,term number owner,The control rate shall be at least 100 Hz.,The update frequency of the vehicle controller shall be at least 73 Hz.
+ERS-027,ds-300:ERS-027,term number owner,The detection confidence shall be at least 95 %.,The object detection confidence of the perception system shall be at least 78.94 %.
+ERS-028,ds-300:ERS-028,term number owner,The map staleness shall be at least 7 days.,The map update age of the navigation map shall be at least 5 days.
+ERS-029,ds-300:ERS-029,term number owner,The download throughput shall be at least 12 MB/s.,The OTA download speed of the telematics unit shall be at least 8 MB/s.
+ERS-030,ds-300:ERS-030,term owner,The telemetry storage shall be at least 50 GB.,The log storage of the data logger shall be at least 50 GB.
+ERS-031,ds-300:ERS-031,format,The vehicle speed shall be smaller than 153.0 km/h.,The vehicle speed shall be smaller than 153 km/h.
+ERS-032,ds-300:ERS-032,owner,The acceleration shall be greater than 3.15 m/s^2.,The acceleration of the vehicle shall be greater than 3.15 m/s^2.
+ERS-033,ds-300:ERS-033,format owner,The stopping distance shall be at most 38.0 m.,The stopping distance of the vehicle shall be at most 38 m.
+ERS-034,ds-300:ERS-034,format owner,The turning radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+ERS-035,ds-300:ERS-035,format,The tire pressure shall be at least 252.0 kPa.,The tire pressure shall be at least 252 kPa.
+ERS-036,ds-300:ERS-036,format,The vehicle mass shall be smaller than 1760.0 kg.,The vehicle mass shall be smaller than 1760 kg.
+ERS-037,ds-300:ERS-037,format owner,The wheelbase shall be greater than 3105.0 mm.,The wheelbase of the vehicle shall be greater than 3105 mm.
+ERS-038,ds-300:ERS-038,format owner,The ground clearance shall be at most 119.0 mm.,The ground clearance of the vehicle shall be at most 119 mm.
+ERS-039,ds-300:ERS-039,format,The trunk volume shall be at most 405.0 L.,The trunk volume shall be at most 405 L.
+ERS-040,ds-300:ERS-040,unit format,The engine torque shall be at least 304.0 Nm.,The engine torque shall be at least 304 N·m.
+ERS-041,ds-300:ERS-041,format,The engine power shall be smaller than 150.0 kW.,The engine power shall be smaller than 150 kW.
+ERS-042,ds-300:ERS-042,format,The fuel tank capacity shall be greater than 58.0 L.,The fuel tank capacity shall be greater than 58 L.
+ERS-043,ds-300:ERS-043,format,The battery voltage shall be at most 440.0 V.,The battery voltage shall be at most 440 V.
+ERS-044,ds-300:ERS-044,format,The battery current shall be at most 345.0 A.,The battery current shall be at most 345 A.
+ERS-045,ds-300:ERS-045,owner,The state of charge shall be at least 68 %.,The state of charge of the battery shall be at least 68 %.
+ERS-046,ds-300:ERS-046,format,The sensor sampling rate shall be smaller than 90.0 Hz.,The sensor sampling rate shall be smaller than 90 Hz.
+ERS-047,ds-300:ERS-047,term format,The can bitrate shall be greater than 475.0 kbps.,The CAN bitrate shall be greater than 475 kbps.
+ERS-048,ds-300:ERS-048,term format,The ecu boot time shall be at most 800.0 ms.,The ECU boot time shall be at most 800 ms.
+ERS-049,ds-300:ERS-049,format owner,The memory usage shall be at most 538.0 MB.,The memory usage of the software shall be at most 538 MB.
+ERS-050,ds-300:ERS-050,term,The cpu utilization shall be at least 82.5 %.,The CPU utilization shall be at least 82.5 %.
+ERS-051,ds-300:ERS-051,format owner,The response time shall be smaller than 57.0 ms.,The response time of the software shall be smaller than 57 ms.
+ERS-052,ds-300:ERS-052,format,The network latency shall be greater than 17.0 ms.,The network latency shall be greater than 17 ms.
+ERS-053,ds-300:ERS-053,owner,The packet loss shall be at most 0.09 %.,The packet loss of the network shall be at most 0.09 %.
+ERS-054,ds-300:ERS-054,format,The camera resolution shall be at most 1824000.0 px.,The camera resolution shall be at most 1824000 px.
+ERS-055,ds-300:ERS-055,format owner,The frame rate shall be at least 60.0 fps.,The frame rate of the camera shall be at least 60 fps.
+ERS-056,ds-300:ERS-056,format owner,The update frequency shall be smaller than 105.0 Hz.,The update frequency of the vehicle controller shall be smaller than 105 Hz.
+ERS-057,ds-300:ERS-057,number owner,The object detection confidence shall be greater than 104.5 %.,The object detection confidence of the perception system shall be greater than 82.47 %.
+ERS-058,ds-300:ERS-058,format owner,The map update age shall be at most 8.0 days.,The map update age of the navigation map shall be at most 8 days.
+ERS-059,ds-300:ERS-059,term format owner,The ota download speed shall be at most 10.0 MB/s.,The OTA download speed of the telematics unit shall be at most 10 MB/s.
+ERS-060,ds-300:ERS-060,format owner,The log storage shall be at least 45.0 GB.,The log storage of the data logger shall be at least 45 GB.
+ERS-061,ds-300:ERS-061,term format,The ground speed shall be smaller than 171.0 km/h.,The vehicle speed shall be smaller than 171 km/h.
+ERS-062,ds-300:ERS-062,term owner,The longitudinal accel shall be greater than 3.5 m/s^2.,The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+ERS-063,ds-300:ERS-063,term format owner,The brake distance shall be at most 42.0 m.,The stopping distance of the vehicle shall be at most 42 m.
+ERS-064,ds-300:ERS-064,term format owner,The curb to curb radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+ERS-065,ds-300:ERS-065,term format,The inflation pressure shall be at least 276.0 kPa.,The tire pressure shall be at least 276 kPa.
+ERS-066,ds-300:ERS-066,term format,The curb weight shall be smaller than 1360.0 kg.,The vehicle mass shall be smaller than 1360 kg.
+ERS-067,ds-300:ERS-067,term format owner,The axle distance shall be greater than 2430.0 mm.,The wheelbase of the vehicle shall be greater than 2430 mm.
+ERS-068,ds-300:ERS-068,term format owner,The ride height shall be at most 133.0 mm.,The ground clearance of the vehicle shall be at most 133 mm.
+ERS-069,ds-300:ERS-069,term format,The cargo capacity shall be at most 450.0 L.,The trunk volume shall be at most 450 L.
+ERS-070,ds-300:ERS-070,term unit format,The crank torque shall be at least 336.0 Nm.,The engine torque shall be at least 336 N·m.
+ERS-071,ds-300:ERS-071,term format,The output power shall be smaller than 165.0 kW.,The engine power shall be smaller than 165 kW.
+ERS-072,ds-300:ERS-072,term format,The tank volume shall be greater than 63.0 L.,The fuel tank capacity shall be greater than 63 L.
+ERS-073,ds-300:ERS-073,term format,The bus voltage shall be at most 340.0 V.,The battery voltage shall be at most 340 V.
+ERS-074,ds-300:ERS-074,term format,The bus current shall be at most 270.0 A.,The battery current shall be at most 270 A.
+ERS-075,ds-300:ERS-075,term owner,The SoC shall be at least 76 %.,The state of charge of the battery shall be at least 76 %.
+ERS-076,ds-300:ERS-076,term format,The sample frequency shall be smaller than 100.0 Hz.,The sensor sampling rate shall be smaller than 100 Hz.
+ERS-077,ds-300:ERS-077,term format,The bus speed shall be greater than 525.0 kbps.,The CAN bitrate shall be greater than 525 kbps.
+ERS-078,kit:k_premium,planted,,"For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA."
+ERS-079,ds-300:ERS-078,term format,The startup latency shall be at most 880.0 ms.,The ECU boot time shall be at most 880 ms.
+ERS-080,ds-300:ERS-079,term format owner,The RAM usage shall be at most 589.0 MB.,The memory usage of the software shall be at most 589 MB.
+ERS-081,ds-300:ERS-080,term,The processor load shall be at least 63.75 %.,The CPU utilization shall be at least 63.75 %.
+ERS-082,ds-300:ERS-081,term format owner,The latency shall be smaller than 45.0 ms.,The response time of the software shall be smaller than 45 ms.
+ERS-083,ds-300:ERS-082,term format,The link delay shall be greater than 19.0 ms.,The network latency shall be greater than 19 ms.
+ERS-084,ds-300:ERS-083,term owner,The frame drop rate shall be at most 0.1 %.,The packet loss of the network shall be at most 0.1 %.
+ERS-085,ds-300:ERS-084,term format,The image size shall be at most 2016000.0 px.,The camera resolution shall be at most 2016000 px.
+ERS-086,ds-300:ERS-085,term format owner,The render rate shall be at least 66.0 fps.,The frame rate of the camera shall be at least 66 fps.
+ERS-087,ds-300:ERS-086,term format owner,The control rate shall be smaller than 115.0 Hz.,The update frequency of the vehicle controller shall be smaller than 115 Hz.
+ERS-088,ds-300:ERS-087,term owner,The detection confidence shall be greater than 80.75 %.,The object detection confidence of the perception system shall be greater than 80.75 %.
+ERS-089,ds-300:ERS-088,term format owner,The map staleness shall be at most 6.0 days.,The map update age of the navigation map shall be at most 6 days.
+ERS-090,ds-300:ERS-089,term format owner,The download throughput shall be at most 11.0 MB/s.,The OTA download speed of the telematics unit shall be at most 11 MB/s.
+ERS-091,ds-300:ERS-090,term format owner,The telemetry storage shall be at least 50.0 GB.,The log storage of the data logger shall be at least 50 GB.
+ERS-092,ds-300:ERS-091,format,The vehicle speed shall be smaller than 189.0 km/h.,The vehicle speed shall be smaller than 189 km/h.
+ERS-093,kit:k_motor_current,planted,,The current of each adjustment motor shall not exceed 3.5 A.
+ERS-094,ds-300:ERS-092,owner,The acceleration shall be greater than 3.85 m/s^2.,The acceleration of the vehicle shall be greater than 3.85 m/s^2.
+ERS-095,ds-300:ERS-093,format owner,The stopping distance shall be at most 46.0 m.,The stopping distance of the vehicle shall be at most 46 m.
+ERS-096,kit:k_heater_power,planted,,The power of the seat heater shall not exceed 100 W.
+ERS-097,ds-300:ERS-094,format owner,The turning radius shall be at most 5.0 m.,The turning radius of the vehicle shall be at most 5 m.
+ERS-098,ds-300:ERS-095,format,The tire pressure shall be at least 216.0 kPa.,The tire pressure shall be at least 216 kPa.
+ERS-099,ds-300:ERS-096,format,The vehicle mass shall be smaller than 1520.0 kg.,The vehicle mass shall be smaller than 1520 kg.
+ERS-100,ds-300:ERS-097,format owner,The wheelbase shall be greater than 2700.0 mm.,The wheelbase of the vehicle shall be greater than 2700 mm.
+ERS-101,ds-300:ERS-098,format owner,The ground clearance shall be at most 147.0 mm.,The ground clearance of the vehicle shall be at most 147 mm.
+ERS-102,ds-300:ERS-099,format,The trunk volume shall be at most 495.0 L.,The trunk volume shall be at most 495 L.
+ERS-103,ds-300:ERS-100,unit format,The engine torque shall be at least 368.0 Nm.,The engine torque shall be at least 368 N·m.
+SRS-001,ds-300:SRS-001,term number,The ground speed shall be at least 200 km/h.,The vehicle speed shall be at least 132 km/h.
+SRS-002,ds-300:SRS-002,format,The vehicle speed shall be smaller than 153.0 km/h.,The vehicle speed shall be smaller than 153 km/h.
+SRS-003,ds-300:SRS-003,owner,The acceleration shall be greater than 3.15 m/s^2.,The acceleration of the vehicle shall be greater than 3.15 m/s^2.
+SRS-004,ds-300:SRS-004,format owner,The stopping distance shall be at most 38.0 m.,The stopping distance of the vehicle shall be at most 38 m.
+SRS-005,ds-300:SRS-005,format owner,The turning radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+SRS-006,ds-300:SRS-006,format,The tire pressure shall be at least 252.0 kPa.,The tire pressure shall be at least 252 kPa.
+SRS-007,ds-300:SRS-007,format,The vehicle mass shall be smaller than 1760.0 kg.,The vehicle mass shall be smaller than 1760 kg.
+SRS-008,ds-300:SRS-008,format owner,The wheelbase shall be greater than 3105.0 mm.,The wheelbase of the vehicle shall be greater than 3105 mm.
+SRS-009,ds-300:SRS-009,format owner,The ground clearance shall be at most 119.0 mm.,The ground clearance of the vehicle shall be at most 119 mm.
+SRS-010,ds-300:SRS-010,format,The trunk volume shall be at most 405.0 L.,The trunk volume shall be at most 405 L.
+SRS-011,ds-300:SRS-011,unit format,The engine torque shall be at least 304.0 Nm.,The engine torque shall be at least 304 N·m.
+SRS-012,ds-300:SRS-012,format,The engine power shall be smaller than 150.0 kW.,The engine power shall be smaller than 150 kW.
+SRS-013,ds-300:SRS-013,format,The fuel tank capacity shall be greater than 58.0 L.,The fuel tank capacity shall be greater than 58 L.
+SRS-014,ds-300:SRS-014,format,The battery voltage shall be at most 440.0 V.,The battery voltage shall be at most 440 V.
+SRS-015,ds-300:SRS-015,format,The battery current shall be at most 345.0 A.,The battery current shall be at most 345 A.
+SRS-016,ds-300:SRS-016,owner,The state of charge shall be at least 68 %.,The state of charge of the battery shall be at least 68 %.
+SRS-017,ds-300:SRS-017,format,The sensor sampling rate shall be smaller than 90.0 Hz.,The sensor sampling rate shall be smaller than 90 Hz.
+SRS-018,ds-300:SRS-018,term format,The can bitrate shall be greater than 475.0 kbps.,The CAN bitrate shall be greater than 475 kbps.
+SRS-019,ds-300:SRS-019,term format,The ecu boot time shall be at most 800.0 ms.,The ECU boot time shall be at most 800 ms.
+SRS-020,ds-300:SRS-020,format owner,The memory usage shall be at most 538.0 MB.,The memory usage of the software shall be at most 538 MB.
+SRS-021,ds-300:SRS-021,term,The cpu utilization shall be at least 82.5 %.,The CPU utilization shall be at least 82.5 %.
+SRS-022,ds-300:SRS-022,format owner,The response time shall be smaller than 57.0 ms.,The response time of the software shall be smaller than 57 ms.
+SRS-023,ds-300:SRS-023,format,The network latency shall be greater than 17.0 ms.,The network latency shall be greater than 17 ms.
+SRS-024,ds-300:SRS-024,owner,The packet loss shall be at most 0.09 %.,The packet loss of the network shall be at most 0.09 %.
+SRS-025,ds-300:SRS-025,format,The camera resolution shall be at most 1824000.0 px.,The camera resolution shall be at most 1824000 px.
+SRS-026,ds-300:SRS-026,format owner,The frame rate shall be at least 60.0 fps.,The frame rate of the camera shall be at least 60 fps.
+SRS-027,ds-300:SRS-027,format owner,The update frequency shall be smaller than 105.0 Hz.,The update frequency of the vehicle controller shall be smaller than 105 Hz.
+SRS-028,ds-300:SRS-028,number owner,The object detection confidence shall be greater than 104.5 %.,The object detection confidence of the perception system shall be greater than 81.88 %.
+SRS-029,ds-300:SRS-029,format owner,The map update age shall be at most 8.0 days.,The map update age of the navigation map shall be at most 8 days.
+SRS-030,ds-300:SRS-030,term format owner,The ota download speed shall be at most 10.0 MB/s.,The OTA download speed of the telematics unit shall be at most 10 MB/s.
+SRS-031,ds-300:SRS-031,format owner,The log storage shall be at least 45.0 GB.,The log storage of the data logger shall be at least 45 GB.
+SRS-032,ds-300:SRS-032,term format,The ground speed shall be smaller than 171.0 km/h.,The vehicle speed shall be smaller than 171 km/h.
+SRS-033,ds-300:SRS-033,term owner,The longitudinal accel shall be greater than 3.5 m/s^2.,The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+SRS-034,ds-300:SRS-034,term format owner,The brake distance shall be at most 42.0 m.,The stopping distance of the vehicle shall be at most 42 m.
+SRS-035,ds-300:SRS-035,term format owner,The curb to curb radius shall be at most 6.0 m.,The turning radius of the vehicle shall be at most 6 m.
+SRS-036,ds-300:SRS-036,term format,The inflation pressure shall be at least 276.0 kPa.,The tire pressure shall be at least 276 kPa.
+SRS-037,ds-300:SRS-037,term format,The curb weight shall be smaller than 1360.0 kg.,The vehicle mass shall be smaller than 1360 kg.
+SRS-038,ds-300:SRS-038,term format owner,The axle distance shall be greater than 2430.0 mm.,The wheelbase of the vehicle shall be greater than 2430 mm.
+SRS-039,ds-300:SRS-039,term format owner,The ride height shall be at most 133.0 mm.,The ground clearance of the vehicle shall be at most 133 mm.
+SRS-040,ds-300:SRS-040,term format,The cargo capacity shall be at most 450.0 L.,The trunk volume shall be at most 450 L.
+SRS-041,ds-300:SRS-041,term unit format,The crank torque shall be at least 336.0 Nm.,The engine torque shall be at least 336 N·m.
+SRS-042,ds-300:SRS-042,term format,The output power shall be smaller than 165.0 kW.,The engine power shall be smaller than 165 kW.
+SRS-043,ds-300:SRS-043,term format,The tank volume shall be greater than 63.0 L.,The fuel tank capacity shall be greater than 63 L.
+SRS-044,ds-300:SRS-044,term format,The bus voltage shall be at most 340.0 V.,The battery voltage shall be at most 340 V.
+SRS-045,ds-300:SRS-045,term format,The bus current shall be at most 270.0 A.,The battery current shall be at most 270 A.
+SRS-046,ds-300:SRS-046,term owner,The SoC shall be at least 76 %.,The state of charge of the battery shall be at least 76 %.
+SRS-047,ds-300:SRS-047,term format,The sample frequency shall be smaller than 100.0 Hz.,The sensor sampling rate shall be smaller than 100 Hz.
+SRS-048,ds-300:SRS-048,term format,The bus speed shall be greater than 525.0 kbps.,The CAN bitrate shall be greater than 525 kbps.
+SRS-049,ds-300:SRS-049,term format,The startup latency shall be at most 880.0 ms.,The ECU boot time shall be at most 880 ms.
+SRS-050,ds-300:SRS-050,term format owner,The RAM usage shall be at most 589.0 MB.,The memory usage of the software shall be at most 589 MB.
+SRS-051,ds-300:SRS-051,term,The processor load shall be at least 63.75 %.,The CPU utilization shall be at least 63.75 %.
+SRS-052,ds-300:SRS-052,term format owner,The latency shall be smaller than 45.0 ms.,The response time of the software shall be smaller than 45 ms.
+SRS-053,ds-300:SRS-053,term format,The link delay shall be greater than 19.0 ms.,The network latency shall be greater than 19 ms.
+SRS-054,ds-300:SRS-054,term owner,The frame drop rate shall be at most 0.1 %.,The packet loss of the network shall be at most 0.1 %.
+SRS-055,ds-300:SRS-055,term format,The image size shall be at most 2016000.0 px.,The camera resolution shall be at most 2016000 px.
+SRS-056,ds-300:SRS-056,term format owner,The render rate shall be at least 66.0 fps.,The frame rate of the camera shall be at least 66 fps.
+SRS-057,ds-300:SRS-057,term format owner,The control rate shall be smaller than 115.0 Hz.,The update frequency of the vehicle controller shall be smaller than 115 Hz.
+SRS-058,ds-300:SRS-058,term owner,The detection confidence shall be greater than 80.75 %.,The object detection confidence of the perception system shall be greater than 80.75 %.
+SRS-059,ds-300:SRS-059,term format owner,The map staleness shall be at most 6.0 days.,The map update age of the navigation map shall be at most 6 days.
+SRS-060,ds-300:SRS-060,term format owner,The download throughput shall be at most 11.0 MB/s.,The OTA download speed of the telematics unit shall be at most 11 MB/s.
+SRS-061,ds-300:SRS-061,term format owner,The telemetry storage shall be at least 50.0 GB.,The log storage of the data logger shall be at least 50 GB.
+SRS-062,ds-300:SRS-062,format,The vehicle speed shall be smaller than 189.0 km/h.,The vehicle speed shall be smaller than 189 km/h.
+SRS-063,ds-300:SRS-063,owner,The acceleration shall be greater than 3.85 m/s^2.,The acceleration of the vehicle shall be greater than 3.85 m/s^2.
+SRS-064,ds-300:SRS-064,format owner,The stopping distance shall be at most 46.0 m.,The stopping distance of the vehicle shall be at most 46 m.
+SRS-065,ds-300:SRS-065,format owner,The turning radius shall be at most 5.0 m.,The turning radius of the vehicle shall be at most 5 m.
+SRS-066,ds-300:SRS-066,format,The tire pressure shall be at least 216.0 kPa.,The tire pressure shall be at least 216 kPa.
+SRS-067,ds-300:SRS-067,format,The vehicle mass shall be smaller than 1520.0 kg.,The vehicle mass shall be smaller than 1520 kg.
+SRS-068,ds-300:SRS-068,format owner,The wheelbase shall be greater than 2700.0 mm.,The wheelbase of the vehicle shall be greater than 2700 mm.
+SRS-069,ds-300:SRS-069,format owner,The ground clearance shall be at most 147.0 mm.,The ground clearance of the vehicle shall be at most 147 mm.
+SRS-070,ds-300:SRS-070,format,The trunk volume shall be at most 495.0 L.,The trunk volume shall be at most 495 L.
+SRS-071,ds-300:SRS-071,unit format,The engine torque shall be at least 368.0 Nm.,The engine torque shall be at least 368 N·m.
+SRS-072,ds-300:SRS-072,format,The engine power shall be smaller than 128.0 kW.,The engine power shall be smaller than 128 kW.
+SRS-073,ds-300:SRS-073,format,The fuel tank capacity shall be greater than 50.0 L.,The fuel tank capacity shall be greater than 50 L.
+SRS-074,ds-300:SRS-074,format,The battery voltage shall be at most 380.0 V.,The battery voltage shall be at most 380 V.
+SRS-075,ds-300:SRS-075,format,The battery current shall be at most 300.0 A.,The battery current shall be at most 300 A.
+SRS-076,ds-300:SRS-076,owner,The state of charge shall be at least 84 %.,The state of charge of the battery shall be at least 84 %.
+SRS-077,ds-300:SRS-077,format,The sensor sampling rate shall be smaller than 110.0 Hz.,The sensor sampling rate shall be smaller than 110 Hz.
+SRS-078,ds-300:SRS-078,term format,The can bitrate shall be greater than 575.0 kbps.,The CAN bitrate shall be greater than 575 kbps.
+SRS-079,ds-300:SRS-079,term format,The ecu boot time shall be at most 680.0 ms.,The ECU boot time shall be at most 680 ms.
+SRS-080,ds-300:SRS-080,format owner,The memory usage shall be at most 461.0 MB.,The memory usage of the software shall be at most 461 MB.
+SRS-081,ds-300:SRS-081,term,The cpu utilization shall be at least 71.25 %.,The CPU utilization shall be at least 71.25 %.
+SRS-082,ds-300:SRS-082,format owner,The response time shall be smaller than 50.0 ms.,The response time of the software shall be smaller than 50 ms.
+SRS-083,ds-300:SRS-083,format,The network latency shall be greater than 21.0 ms.,The network latency shall be greater than 21 ms.
+SRS-084,ds-300:SRS-084,owner,The packet loss shall be at most 0.11 %.,The packet loss of the network shall be at most 0.11 %.
+SRS-085,ds-300:SRS-085,format,The camera resolution shall be at most 2208000.0 px.,The camera resolution shall be at most 2208000 px.
+SRS-086,ds-300:SRS-086,format owner,The frame rate shall be at least 51.0 fps.,The frame rate of the camera shall be at least 51 fps.
+SRS-087,ds-300:SRS-087,format owner,The update frequency shall be smaller than 90.0 Hz.,The update frequency of the vehicle controller shall be smaller than 90 Hz.
+SRS-088,ds-300:SRS-088,owner,The object detection confidence shall be greater than 90.25 %.,The object detection confidence of the perception system shall be greater than 90.25 %.
+SRS-089,ds-300:SRS-089,format owner,The map update age shall be at most 7.0 days.,The map update age of the navigation map shall be at most 7 days.
+SRS-090,ds-300:SRS-090,term format owner,The ota download speed shall be at most 13.0 MB/s.,The OTA download speed of the telematics unit shall be at most 13 MB/s.
+SRS-091,ds-300:SRS-091,format owner,The log storage shall be at least 55.0 GB.,The log storage of the data logger shall be at least 55 GB.
+SRS-092,ds-300:SRS-092,term format,The ground speed shall be smaller than 207.0 km/h.,The vehicle speed shall be smaller than 207 km/h.
+SRS-093,ds-300:SRS-093,term owner,The longitudinal accel shall be greater than 2.98 m/s^2.,The acceleration of the vehicle shall be greater than 2.98 m/s^2.
+SRS-094,ds-300:SRS-094,term format owner,The brake distance shall be at most 36.0 m.,The stopping distance of the vehicle shall be at most 36 m.
+SRS-095,ds-300:SRS-095,term format owner,The curb to curb radius shall be at most 5.0 m.,The turning radius of the vehicle shall be at most 5 m.
+SRS-096,ds-300:SRS-096,term format,The inflation pressure shall be at least 240.0 kPa.,The tire pressure shall be at least 240 kPa.
+SRS-097,ds-300:SRS-097,term format,The curb weight shall be smaller than 1680.0 kg.,The vehicle mass shall be smaller than 1680 kg.
+SRS-098,ds-300:SRS-098,term format owner,The axle distance shall be greater than 2970.0 mm.,The wheelbase of the vehicle shall be greater than 2970 mm.
+SRS-099,ds-300:SRS-099,term format owner,The ride height shall be at most 161.0 mm.,The ground clearance of the vehicle shall be at most 161 mm.
+SRS-100,ds-300:SRS-100,term format,The cargo capacity shall be at most 382.0 L.,The trunk volume shall be at most 382 L.
+TST-001,kit:k_heating_test,planted,,"In the heating test, the seat heater took up an energy of 4 Wh in 2 min."
+TST-002,kit:k_standby_test,planted,,"In the standby test, the seat heater took up an energy of 1500 J in 0.5 min."
