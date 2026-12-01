@@ -1,7 +1,7 @@
 """Compared approach "LLM alone" (RQ3): the chat model reads all documents and judges consistency.
 
     python scripts/llm_only.py benchmarks/<name>/input <out_dir> [--runs N] [--prompt guided|plain]
-                               [--config config.yaml] [--model NAME]
+                               [--config config.yaml] [--model NAME] [--per-file]
 
 Two prompts: ``guided`` names what to take into account (units, the parts of
 the system, physical relations) and how to check conditions (each separately,
@@ -15,6 +15,13 @@ documents arrive one by one, in one context), and the question. The model
 answers in JSON; the answer is written in the shape of our stage 08 report
 (``<run>/08_smt/report.json``), so that ``scripts/score_benchmark.py`` scores
 both the same way. Runtime and token use go to ``<run>/00_llm_only.json``.
+
+``--per-file`` simulates a short context, as for documents too large for one
+request (our pipeline's extraction also reads one text unit per request):
+first one request per document, each in a fresh context, in which the model
+writes notes on that document alone (the same neutral note prompt for both
+prompts); then one request with all the notes and the question. The notes
+go to ``<run>/notes/<document>.txt``. Token use covers all requests.
 """
 
 from __future__ import annotations
@@ -63,6 +70,18 @@ Answer with JSON only, in this form:
 (empty if consistent). List every condition that occurs in the documents, consistent or not."""
 
 
+NOTES = """Above is one document of a specification. You will not see this document again: later you
+will answer questions about the whole specification from your notes on each of its documents.
+
+Write notes on this document. Keep every numbered statement with its identifier, its numbers,
+units and conditions exactly as written, and every other fact the document gives (for example
+definitions, the parts of a system and how many there are, quantities and their values).
+
+Answer with JSON only, in this form: {"notes": "<your notes>"}"""
+
+NOTES_HEADER = ("The messages above are your notes on the documents of one specification, one message per "
+                "document; you wrote each while reading that document alone.")
+
 PLAIN = """The messages above are the documents of one specification, one document per message.
 
 Is this specification consistent? If not, which statements conflict, and under which conditions?
@@ -95,6 +114,29 @@ def _messages(input_dir: Path, question: str = QUESTION) -> List[Dict[str, str]]
         msgs.append({"role": "user", "content": f"Document {f.name}:\n{f.read_text(encoding='utf-8').strip()}"})
     msgs.append({"role": "user", "content": question})
     return msgs
+
+
+def _per_file(client, model: str, input_dir: Path, question: str, costs: TokenCosts, call_args,
+              notes_dir: Path) -> str:
+    """One request per document for notes, then the question over all notes."""
+    notes_dir.mkdir(parents=True, exist_ok=True)
+    final = [{"role": "system", "content": SYSTEM}]
+    for f in sorted(input_dir.glob("*.txt")):
+        raw = _ask(client, model, [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": f"Document {f.name}:\n{f.read_text(encoding='utf-8').strip()}"},
+            {"role": "user", "content": NOTES}], costs, call_args)
+        try:
+            notes = json.loads(raw).get("notes")
+            notes = notes if isinstance(notes, str) else json.dumps(notes, ensure_ascii=False)
+        except (json.JSONDecodeError, AttributeError):
+            notes = raw
+        (notes_dir / f.name).write_text(notes, encoding="utf-8")
+        final.append({"role": "user", "content": f"Notes on document {f.name}:\n{notes.strip()}"})
+    first, rest = question.split("\n", 1)
+    assert first.startswith("The messages above are the documents")
+    final.append({"role": "user", "content": NOTES_HEADER + "\n" + rest})
+    return _ask(client, model, final, costs, call_args)
 
 
 def _ask(client, model: str, messages, costs: TokenCosts, call_args: Dict[str, object] = None) -> str:
@@ -156,20 +198,26 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--config", type=Path, default=ROOT / "config.yaml")
     ap.add_argument("--prompt", choices=["guided", "plain"], default="guided")
     ap.add_argument("--model", help="chat model instead of the configured one (e.g. a non-reasoning model)")
+    ap.add_argument("--per-file", action="store_true",
+                    help="short context: notes per document in separate requests, then the question over the notes")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(os.path.expandvars(args.config.read_text(encoding="utf-8")))
     client, model = _client(cfg)
     model = args.model or model
     # Extra API arguments of the configured model (api.chat_model_call_args), e.g. reasoning_effort.
     call_args = dict((cfg.get("api") or {}).get("chat_model_call_args") or {}) if not args.model else {}
-    messages = _messages(args.input_dir, QUESTION if args.prompt == "guided" else PLAIN)
+    question = QUESTION if args.prompt == "guided" else PLAIN
+    messages = _messages(args.input_dir, question)
     convert = to_report if args.prompt == "guided" else plain_to_report
     for i in range(1, args.runs + 1):
         run = args.out_dir / f"run{i}" if args.runs > 1 else args.out_dir
         (run / "08_smt").mkdir(parents=True, exist_ok=True)
         costs = TokenCosts()
         t0 = time.perf_counter()
-        raw = _ask(client, model, messages, costs, call_args)
+        if args.per_file:
+            raw = _per_file(client, model, args.input_dir, question, costs, call_args, run / "notes")
+        else:
+            raw = _ask(client, model, messages, costs, call_args)
         elapsed = time.perf_counter() - t0
         try:
             answer = json.loads(raw)
@@ -180,7 +228,8 @@ def main(argv: List[str]) -> int:
         (run / "llm_answer.txt").write_text(raw, encoding="utf-8")
         summary = costs.summary()
         (run / "00_llm_only.json").write_text(json.dumps(
-            {"model": model, "call_args": call_args, "prompt": args.prompt, "duration_sec": round(elapsed, 3),
+            {"model": model, "call_args": call_args, "prompt": args.prompt,
+             "context": "per-file notes" if args.per_file else "all documents", "duration_sec": round(elapsed, 3),
              "api_cost": summary}, indent=2, default=str),
             encoding="utf-8")
         verdicts = ", ".join(f"{c['scenario'] or 'all'}: {c['result']}" for c in report["checks"])
