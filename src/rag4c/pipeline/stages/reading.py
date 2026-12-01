@@ -58,6 +58,7 @@ class Observable:
     unit: Optional[str]  # SI unit given by the LLM
     owners: List[str] = field(default_factory=list)  # system ids (HAS_OBSERVABLE)
     files: List[str] = field(default_factory=list)  # of the statements that use it
+    created: bool = False  # used in a formula, but the LLM wrote no record
 
 
 @dataclass
@@ -283,9 +284,11 @@ class _Reader:
         out: Dict[str, str] = {}
         for n in sorted(names(expr)) if expr is not None else []:
             o = unit.observables.get(n.lower())
-            if o is None:
-                self.issue(unit, record, f"{n} has no OBSERVABLE record")
-                continue
+            if o is None:  # the LLM used a name without writing its record
+                self.issue(unit, record, f"{n} has no OBSERVABLE record; created")
+                o = Observable(unit.id(n), n.lower(), None, None, created=True)
+                unit.observables[n.lower()] = o
+                self.out.observables.append(o)
             out[n] = o.id
             if file not in o.files:
                 o.files.append(file)
@@ -316,7 +319,7 @@ class _Reader:
             (self.requirement if type_ == "REQUIREMENT" else self.relation)(unit, name, attrs)
         self.completeness()
         for o in self.out.observables:
-            if not o.owners:
+            if not o.owners and not o.created:
                 self.out.issues.append(f"{o.id}: no system has this observable")
         return self.out
 

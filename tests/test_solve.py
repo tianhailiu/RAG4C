@@ -203,7 +203,9 @@ def test_a_consistent_result_says_if_it_is_not_complete():
 
 def test_a_relation_that_cannot_be_judged_is_a_gap():
     r = reading({"A": "v <= 2[m/s]"}, ["s = v * t"])
-    next(o for o in r.observables if o.name == "t").unit = None
+    for o in r.observables:
+        if o.name in ("s", "t"):
+            o.unit = None  # two unknown dimensions: nothing follows
     assert solve(r)[1][None].gaps == ["u:R_1"]
 
 

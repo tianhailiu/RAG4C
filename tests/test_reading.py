@@ -171,7 +171,8 @@ def test_unknown_names_types_and_numbers_are_reported(tmp_path):
               [HAS, ("pump", "valve", "CONTAINS: multiplicity: several"), ("pump", "ghost", "CARRIES:"),
                ("pump", "valve", "FEEDS:")])
     text = "\n".join(r.issues)
-    for expected in ("flow has no OBSERVABLE record", "unknown entity type THING", "multiplicity 'several'",
+    assert [o.name for o in r.observables if o.created] == ["flow"]
+    for expected in ("flow has no OBSERVABLE record; created", "unknown entity type THING", "multiplicity 'several'",
                      "GHOST has no SYSTEM record", "unknown relationship type in 'FEEDS:'", "R_1: expression"):
         assert expected in text
     assert r.parts[0].multiplicity is None

@@ -3,7 +3,8 @@
 The dimension of an observable comes from the SI unit the LLM gave it. A unit
 written next to it in a statement (``lid_volume <= 90[L]``) must have the same
 dimension; if not, the written unit counts, because it is from the text, and the
-mismatch is reported. A statement whose formula is not dimensionally consistent
+mismatch is reported. The dimension of an observable without any unit is inferred
+from the formulas that use it (``amount = rate * duration``). A statement whose formula is not dimensionally consistent
 is rejected: it is reported and not checked by the solver.
 
 Conversion is exact (fractions): ``si = factor * value + offset``.
@@ -211,6 +212,62 @@ def _written(e: Expr) -> Iterator[Tuple[str, str]]:
                     yield a.id, b.unit
 
 
+Form = Tuple[Dim, Dict[str, Fraction]]  # dimension times powers of observables with unknown dimension
+
+
+def _form(e: Expr, of: Dict[str, Dim], bindings: Dict[str, str], equations: List[Form]) -> Optional[Form]:
+    """The form of a term; what has to be dimensionless is added to ``equations``. None: the number 0."""
+    if isinstance(e, Num):
+        if e.unit is None:
+            return None if Fraction(e.value) == 0 else (ONE, {})
+        return parse_unit(e.unit).dimension, {}
+    if isinstance(e, Name):
+        o = bindings[e.id]
+        return (of[o], {}) if o in of else (ONE, {o: Fraction(1)})
+    if isinstance(e, (Neg, Not)):
+        return _form(e.operand, of, bindings, equations)
+    if isinstance(e, Arith) and e.op == "^":
+        base = _form(e.left, of, bindings, equations)
+        if base is None or not isinstance(e.right, Num):
+            return None
+        k = Fraction(e.right.value)
+        return tuple(x * k for x in base[0]), {o: p * k for o, p in base[1].items()}
+    left, right = (_form(x, of, bindings, equations) for x in (e.left, e.right))
+    if isinstance(e, Logic):
+        return None
+    if left is None or right is None:
+        return None if isinstance(e, Arith) and e.op in "*/" else (left or right)
+    sign = 1 if isinstance(e, Arith) and e.op == "*" else -1
+    both = multiply(left[0], right[0], sign), {
+        o: left[1].get(o, Fraction(0)) + sign * right[1].get(o, Fraction(0)) for o in {*left[1], *right[1]}}
+    if isinstance(e, Arith) and e.op in "*/":
+        return both
+    equations.append(both)  # sum, difference or comparison: both sides have the same dimension
+    return left
+
+
+def infer(r: Reading, of: Dict[str, Dim]) -> Dict[str, str]:
+    """Add the dimensions that follow from the formulas to ``of``; observable -> statement used."""
+    out: Dict[str, str] = {}
+    size = -1
+    while size != len(of):
+        size = len(of)
+        for sid, exprs, bindings in _statements(r):
+            equations: List[Form] = []
+            try:
+                for e in exprs:
+                    _form(e, of, bindings, equations)
+            except (ValueError, KeyError):
+                continue  # an unknown unit or name is reported with the statement
+            for dim, powers in equations:
+                unknown = [(o, k) for o, k in powers.items() if k]
+                if len(unknown) == 1 and unknown[0][0] not in of:
+                    o, k = unknown[0]
+                    of[o] = tuple(-x / k for x in dim)
+                    out[o] = sid
+    return out
+
+
 def analyse(r: Reading) -> Dimensions:
     out = Dimensions()
     written: Dict[str, List[Tuple[str, str]]] = {}  # observable id -> (statement, unit)
@@ -224,8 +281,6 @@ def analyse(r: Reading) -> Dimensions:
     for o in r.observables:
         try:
             given = parse_unit(o.unit).dimension if o.unit else None
-            if given is None:
-                out.issues.append(f"{o.id}: no SI unit")
         except ValueError as err:
             given = None
             out.issues.append(f"{o.id}: {err}")
@@ -247,6 +302,13 @@ def analyse(r: Reading) -> Dimensions:
             mixed.add(o.id)
         elif kinds:
             out.angular[o.id] = kinds.pop()
+
+    inferred = infer(r, out.of)
+    for o in r.observables:
+        if not o.unit:
+            how = (f"; dimension {dim_text(out.of[o.id])}" + (f" from {inferred[o.id]}" if o.id in inferred else "")
+                   if o.id in out.of else "")
+            out.issues.append(f"{o.id}: no SI unit{how}")
 
     for sid, exprs, bindings in _statements(r):
         try:

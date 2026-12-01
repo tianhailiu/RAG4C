@@ -113,6 +113,23 @@ def test_turns_and_angles_are_not_mixed():
 
 def test_missing_or_unknown_si_unit():
     d = analyse(reading({"a": None, "b": "widgets", "c": None}, ["a <= 5[kg]"], ["b >= a"]))
-    assert dim_text(d.of["a"]) == "M" and "c" not in d.of
-    assert list(d.rejected) == ["a:R_1"]
-    assert d.issues[:3] == ["a: no SI unit", "b: unit 'widgets' is unknown (UndefinedUnitError)", "c: no SI unit"]
+    assert dim_text(d.of["a"]) == dim_text(d.of["b"]) == "M" and "c" not in d.of
+    assert d.rejected == {}
+    assert d.issues == ["b: unit 'widgets' is unknown (UndefinedUnitError)", "a: no SI unit; dimension M",
+                        "c: no SI unit"]
+
+
+def test_dimensions_are_inferred_from_formulas():
+    d = analyse(reading({"n": "1", "t": "s", "rate": None, "x": None, "y": None, "z": None, "p": None, "q": None},
+                        relations=["n = rate * t", "x + y = z", "z <= 3[MB] + 2[kB]", "p = q * 2"]))
+    assert {k: dim_text(v) for k, v in d.of.items()} == {
+        "n": "1", "t": "T", "rate": "T^-1", "x": "1", "y": "1", "z": "1"}
+    assert "rate: no SI unit; dimension T^-1 from a:R_1" in d.issues
+    assert list(d.rejected) == ["a:R_4"]  # p and q stay unknown
+    d = analyse(reading({"v": None, "s": "m", "t": "s"}, relations=["s = v ^ 2 * t"]))
+    assert dim_text(d.of["v"]) == "L^1/2 T^-1/2"
+
+
+def test_a_contradiction_in_inferred_dimensions_is_rejected():
+    d = analyse(reading({"x": None}, ["x <= 5[kg]", "x >= 2[s]"]))
+    assert dim_text(d.of["x"]) == "M" and set(d.rejected) == {"AB-02"}

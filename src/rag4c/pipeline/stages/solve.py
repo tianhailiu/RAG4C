@@ -128,7 +128,7 @@ def build(r: Reading, d: Dimensions, s: Systems, checks: RelationChecks, obs: Ob
     out.not_checked.update(checks.rejected)
     # A relation that the checks refute is no gap, one that they cannot judge is.
     out.gaps += [(None, x.id) for x in r.relations if x.id in checks.rejected and (
-        x.expression is None or "unknown" in checks.rejected[x.id] or "no OBSERVABLE record" in checks.rejected[x.id])]
+        x.expression is None or "unknown" in checks.rejected[x.id])]
     out.gaps += [(None, i) for i in r.missing_numeric]
     seen: Dict[str, str] = {}
     single_unit = len({x.unit_id for x in r.relations}) <= 1

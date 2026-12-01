@@ -107,6 +107,8 @@ OBSERVABLE records of the same unit.
 - `when` becomes a **condition formula** if it compares known observables with
   values; otherwise it is a named **scenario** (`With the payload on board` →
   `payload_on_board`); absent means that the statement always applies.
+- A name that a formula uses but that has no OBSERVABLE record is **created** and
+  reported; its dimension is inferred (section 6).
 - Slips of the format are repaired and reported (`key>`, a stray delimiter).
 - **Completeness:** every identifier of the form `XXX-<number>` at the start of a
   line that has no REQUIREMENT record is reported. This reveals a shortened or
@@ -121,6 +123,9 @@ A dimension is a vector of rational exponents over the seven SI base dimensions.
 - The dimension of an observable comes from its SI unit. If a statement compares
   it with a value in a unit of another dimension, the written unit counts and the
   mismatch is reported.
+- The dimension of an observable without any unit (created, or the LLM left the unit
+  out) is **inferred**: every comparison and sum is an equation between dimensions,
+  solved as far as each has a single unknown (`count = rate * duration`).
 - A formula is **consistent** if both sides of every comparison and all summands
   have the same dimension. An inconsistent formula is rejected: reported and not
   given to the solver.
@@ -314,13 +319,14 @@ different prompts; the later stages were run again with the current code.
 
 | Round | drone_x4 | automotive_ev_battery | medical_hospital_bed | False alarms |
 |---|---|---|---|---|
-| 1 | 0 of 2 (units lost by a format slip, reported as not fully checked) | 3 of 3 | 3 of 3 | 0 |
+| 1 | 2 of 2 (all SI units lost by a format slip; 0 of 2 before dimensions were inferred) | 3 of 3 | 3 of 3 | 0 |
 | 2 | 2 of 2 | 3 of 3 | 3 of 3 | 0 |
 | 3 | 2 of 2 (one conditional) | 3 of 3 | 3 of 3 | 0 |
 
 The planted conflicts include one stretch conflict each in the automotive and the
 medical benchmark. The rounds were checked again after the change to QF_NRA and to
-comparing observables across systems: no result changed.
+comparing observables across systems (no result changed), and after missing records
+are created and dimensions inferred (round 1, drone: from 0 to 2 of 2).
 
 nasa_x38 (494 statements, 16 text units, about $0.11 and 12 min), one run per
 wording of the injected statements. *First wording:* all statements extracted, 79 of 88 quantitative ones with a formula; the stretch conflict C3
@@ -341,7 +347,11 @@ revision* (same noun and verb as the requirement), one run with the current code
 88 with a formula, 28 relations accepted; no certain conflict; C3 found (conditional);
 C1 reported with the expected statements, but because the power of all NEs was joined
 with the limit of one, so its decoy D1 is reported too; C2 missed (a relation names an
-observable without a record); 4 conditional conflicts that are not planted. The scorer
+observable without a record); 4 conditional conflicts that are not planted. With missing records created and dimensions
+inferred, on the same extractions: first wording as before; first revision C1 and C3
+found (conditional); second revision C2 found (conditional, right reason), C3 reported
+with another core because DRAM and ROM usage were joined, C1 as before; 3, 6 and 4
+conditional conflicts that are not planted; no certain false alarm. The scorer
 compares statement identifiers only and counts C1 as found; a reader has to look at
 the joins. The numbers were reached after the checks had
 been adapted on this benchmark, so it is a development benchmark so far.
