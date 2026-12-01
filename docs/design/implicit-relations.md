@@ -327,11 +327,18 @@ different prompts; the later stages were run again with the current code.
 The planted conflicts include one stretch conflict each in the automotive and the
 medical benchmark.
 
-nasa_x38 (494 statements, 16 text units, about $0.11 and 12 min): all statements
-extracted, 79 of 88 quantitative ones with a formula; the stretch conflict C3
+nasa_x38 (494 statements, 16 text units, about $0.11 and 12 min), one run per
+wording of the injected statements. *First wording:* all statements extracted, 79 of 88 quantitative ones with a formula; the stretch conflict C3
 found (certain, expected core), C1 and C2 missed because observables of different
 units were not joined; 4 joins withdrawn, 2 conditional conflicts that are not
-planted, no certain false alarm. These numbers were reached after the checks had
+planted, no certain false alarm. *Revised wording* (the document's own terms, see the
+benchmark's README; revised after the first run): all statements extracted, 82 of
+88 with a formula; C1, C2 and C3 missed; 5 withdrawals, 2 conditional conflicts
+that are not planted, no certain false alarm. C1 and C2 are missed although the terms
+now match, because the LLM wrote separate observables for each test
+(`thermal_vacuum_power_per_ne`) and its unit does not contain the limits; C3 is
+missed because the LLM wrote the sum without records for its observables. The
+first-wording numbers were reached after the checks had
 been adapted on this benchmark, so it is a development benchmark so far.
 
 ## 16. Modules

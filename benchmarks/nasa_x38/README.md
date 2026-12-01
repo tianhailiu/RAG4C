@@ -61,7 +61,7 @@ coulomb and gram. Marked `unit spelling` in `mapping.csv`.
 
 | Id | Scenario | Statements | Mechanism | Arithmetic |
 |---|---|---|---|---|
-| C1 | thermal vacuum test | TST-01, FTP-088 | aggregation over the five NEs (count from des.txt), E = mean(P)·t, kWh/min/kW | 108 kJ / 600 s = 180 W > 5 × 35 W (2.9 %) |
+| C1 | thermal vacuum test | TST-01, FTP-088 | aggregation over the five NEs, E = mean(P)·t, kWh/min/kW | 108 kJ / 600 s = 180 W > 5 × 35 W (2.9 %) |
 | C2 | scheduler timing test | TST-03 + one of SRS-035, FTP-164, SRS-181, FTP-166 | f = N/t, synonym minor frame = 50 Hz rate group, min/s (f = 1/T for the period cores) | 3060 / 60 s = 51 Hz ≠ 50 Hz |
 | C3 (stretch) | flight load | SRS-263, SRS-268 + SRS-258 or FTP-128 | sum named in the requirement ("the FTSS software and the VxWorks operating system"), kB/MB | 6600 kB + 2.8 MB = 9.4 MB > 9 MB, also with binary (9.245 MiB) or mixed prefixes (9.094, 9.558) |
 | D1 | thermal soak test | TST-02, FTP-088 | decoy, unit-unaware | 600 kJ / 1 h = 166.7 W ≤ 175 W |
@@ -80,6 +80,32 @@ Near-conflicts of the original, deliberately kept apart in the oracle: SRS-189
 at least 2.5 seconds" (after notification of receipt) start at different
 events; SRS-015 (from hardware reset) and FTP-008 (from power on of all five
 chassis) bound different intervals.
+
+## Wording of the injected statements (revised 2026-12-01)
+
+Rule, independent of any tool: *an injected statement uses the document's own
+term for each thing and names the system that the document names.* All eight
+injected statements were checked against it; four did not follow it and were
+reworded. Numbers, scenarios, cores and decoys are unchanged.
+
+| Id | First version | Revised | Reason |
+|---|---|---|---|
+| TST-01 (C1) | "In the thermal vacuum test of the flight FTPP set, the network elements together …" | "In the thermal vacuum test, the five flight NEs together …" | `ftp.txt` says "flight NE" (20 times); "flight FTPP set" occurred nowhere in the specification, so which network elements were meant was a guess |
+| TST-02 (D1) | "In the thermal soak test of the flight FTPP set, the network elements together …" | "In the thermal soak test, the five flight NEs together …" | same |
+| TST-03 (C2) | "the FCP virtual group counted 3,060 minor frame interrupts" | "the Scheduler issued 3,060 minor frame interrupts" | FTP-164, FTP-166 and SRS-181 attribute minor frames and their interrupt to the Scheduler |
+| TST-04 (D2) | "the FCP virtual group counted 2,160,000 minor frame interrupts" | "the Scheduler issued 2,160,000 minor frame interrupts" | same |
+
+SRS-263, SRS-268, SRS-273 and SRS-279 (C3, D3) use the document's terms ("FTSS
+software", "VxWorks operating system", "DRAM code and data space") and were kept.
+"Five" is written out because "FCC" names both the whole computer and one channel
+in this document.
+
+The revision was made **after** a run in which our pipeline missed C1 and C2 with
+the first wording (GPT-6 Luna, one run: C3 found, C1 and C2 missed, no certain
+false alarm). With the revised wording, one run found none of C1, C2 and C3, again without
+a certain false alarm; so the revision did not improve the result. Both have to be
+reported together with the results. Results of other
+approaches obtained with the first wording are not comparable.
 
 ## Ground truth and its limits
 

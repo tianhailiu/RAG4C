@@ -12,8 +12,8 @@ system_description: des.txt
 glossary: null
 statements: 494
 scenarios:
-  thermal_vacuum_test: In the thermal vacuum test of the flight FTPP set
-  thermal_soak_test: In the thermal soak test of the flight FTPP set
+  thermal_vacuum_test: In the thermal vacuum test
+  thermal_soak_test: In the thermal soak test
   scheduler_timing_test: In the scheduler timing test
   endurance_run: In the endurance run
   flight_load: In the flight load
@@ -39,8 +39,7 @@ conflicts:
     - DEF-mean-tvac
     - AGG-ne-flight
   needs:
-  - aggregation of a total over identical parts (five NEs, count from the system description; FTP-001 states it
-    too)
+  - aggregation of a total over identical parts (five NEs, count in TST-01, the system description and FTP-001)
   - definitional relation E = mean(P) * t (ISO 80000-5)
   - unit conversion kWh/min/kW (the limit is written 0.035 kW, a unit mutation)
   - 'flight NE versus prototype NE: same limit, different parts; three spare NEs are not in the set'

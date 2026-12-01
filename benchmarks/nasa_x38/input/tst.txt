@@ -1,5 +1,5 @@
 === Test Report (TST) ===
-TST-01: In the thermal vacuum test of the flight FTPP set, the network elements together dissipated an energy of 0.03 kWh in 10 min.
-TST-02: In the thermal soak test of the flight FTPP set, the network elements together dissipated an energy of 600 kJ in 1 h.
-TST-03: In the scheduler timing test, the FCP virtual group counted 3,060 minor frame interrupts in 1 min.
-TST-04: In the endurance run, the FCP virtual group counted 2,160,000 minor frame interrupts in 12 h.
+TST-01: In the thermal vacuum test, the five flight NEs together dissipated an energy of 0.03 kWh in 10 min.
+TST-02: In the thermal soak test, the five flight NEs together dissipated an energy of 600 kJ in 1 h.
+TST-03: In the scheduler timing test, the Scheduler issued 3,060 minor frame interrupts in 1 min.
+TST-04: In the endurance run, the Scheduler issued 2,160,000 minor frame interrupts in 12 h.

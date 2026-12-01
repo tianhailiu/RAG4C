@@ -95,6 +95,8 @@ for rows, doc_name in ((srs, "srs.txt"), (ftp, "ftp.txt")):
                         "kind": kind, "original": orig, "adapted": row[3]})
 
 # ---------------------------------------------------------------- injected statements
+# Rule: an injected statement uses the document's own term for each thing and names the
+# system that the document names (README, "Wording of the injected statements").
 INJECTED = [
     # file, id, insert after, text, item
     ("srs.txt", "SRS-263", "SRS-259",
@@ -106,15 +108,15 @@ INJECTED = [
     ("srs.txt", "SRS-279", "SRS-273",
      "In the engineering load, the FTSS software occupies 3 MB of DRAM code and data space.", "D3"),
     ("tst.txt", "TST-01", None,
-     "In the thermal vacuum test of the flight FTPP set, the network elements together dissipated an energy "
+     "In the thermal vacuum test, the five flight NEs together dissipated an energy "
      "of 0.03 kWh in 10 min.", "C1"),
     ("tst.txt", "TST-02", None,
-     "In the thermal soak test of the flight FTPP set, the network elements together dissipated an energy "
+     "In the thermal soak test, the five flight NEs together dissipated an energy "
      "of 600 kJ in 1 h.", "D1"),
     ("tst.txt", "TST-03", None,
-     "In the scheduler timing test, the FCP virtual group counted 3,060 minor frame interrupts in 1 min.", "C2"),
+     "In the scheduler timing test, the Scheduler issued 3,060 minor frame interrupts in 1 min.", "C2"),
     ("tst.txt", "TST-04", None,
-     "In the endurance run, the FCP virtual group counted 2,160,000 minor frame interrupts in 12 h.", "D2"),
+     "In the endurance run, the Scheduler issued 2,160,000 minor frame interrupts in 12 h.", "D2"),
 ]
 tst = []
 for f, sid, after, text, item in INJECTED:
@@ -274,8 +276,8 @@ gt = {
     "glossary": None,
     "statements": len(ids),
     "scenarios": {
-        "thermal_vacuum_test": "In the thermal vacuum test of the flight FTPP set",
-        "thermal_soak_test": "In the thermal soak test of the flight FTPP set",
+        "thermal_vacuum_test": "In the thermal vacuum test",
+        "thermal_soak_test": "In the thermal soak test",
         "scheduler_timing_test": "In the scheduler timing test",
         "endurance_run": "In the endurance run",
         "flight_load": "In the flight load",
@@ -288,8 +290,8 @@ gt = {
         {"id": "C1", "scenario": "thermal_vacuum_test", "in_scope": True,
          "cores": [{"statements": ["TST-01", F["3.2.3.1.2.11"]],
                     "implicit": ["DEF-energy-tvac", "DEF-mean-tvac", "AGG-ne-flight"]}],
-         "needs": ["aggregation of a total over identical parts (five NEs, count from the system description; "
-                   "FTP-001 states it too)",
+         "needs": ["aggregation of a total over identical parts (five NEs, count in TST-01, the system "
+                   "description and FTP-001)",
                    "definitional relation E = mean(P) * t (ISO 80000-5)",
                    "unit conversion kWh/min/kW (the limit is written 0.035 kW, a unit mutation)",
                    "flight NE versus prototype NE: same limit, different parts; three spare NEs are not in the set"],
