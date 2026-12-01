@@ -101,9 +101,7 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
         api=api_cfg,
         workflow=workflow_cfg,
         graphrag=gr_cfg or {},
-        units=(yml or {}).get("units", {}) or {},
         alignment=(yml or {}).get("alignment", {}) or {},
-        normalisation=(yml or {}).get("normalisation", {}) or {},
         smt=(yml or {}).get("smt", {}) or {},
     )
 

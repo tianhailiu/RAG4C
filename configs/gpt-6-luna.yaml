@@ -19,59 +19,26 @@ workflow:
   steps:
     - cleaning
     - vectorization
-    - graph_reading   # 03: occurrences, systems, statements from the raw snapshot
-    - units           # 04: units, kinds, dimensions
-    - alignment       # 05: systems and observables (embeddings)
-    - constraints     # 06: solver variables, literals in exact SI
-    - relations       # 07: stated, aggregation, compositional, definitional
-    - smt_check       # 08: Z3 per scenario, minimal cores
+    - graph_reading   # 03: systems, observables, requirements, relations
+    - units           # 04: dimensions
+    - alignment       # 05: systems, relation checks, observables (embeddings)
+    - smt_check       # 08: Z3 per scenario, one minimal core
   force_rerun: []
 
 graphrag:
-  use_default_prompts: false  # stages 03-08 need the RAG4C prompt
-  entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION, ENUMTYPE]
+  use_default_prompts: false  # the later stages need prompts/extract_graph_implicit.txt
+  entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION]
+  merge_inputs: true          # one document with a section per input file
+  # chunk_size: 8000          # tokens per text unit
 
-# Stage 04: kinds of quantity
-units:
-  # Kind words not in quantity_kinds.yaml (after the table, count-pattern and
-  # head rules): nearest kind name by embedding, if it is at least kind_margin
-  # (cosine similarity) closer than the second. kind_margin is untuned.
-  kind_embedding: true
-  kind_margin: 0.05
-
-# Alignment of systems and observables (stage 05)
+# Stage 05: clustering of systems and of the observables of one system
 alignment:
-  # Files whose systems are the anchors (the system description). Empty: a file
-  # with part-of relations and no requirements counts as a system description.
-  system_descriptions: [des.txt]
-  # Glossary files: definitions of the terms the documents use. Their records
-  # match document occurrences by term; occurrences with the same term are
-  # merged (GLOSS-<term> in cores). use_glossary: false ignores them (ablation).
-  glossaries: [gls.txt]
-  use_glossary: true
-  # Cosine distance below which compatible observable occurrences are merged.
+  # Cosine distance below which records that the structure, the dimensions and
+  # the relations do not keep apart are joined (marked as uncertain).
   distance_threshold: 0.35
-  # Fallback for mapping systems by name and definition only.
-  entity_similarity: 0.80
-  entity_margin: 0.05
-  # Rules switched off for ablations, e.g. [CL3, CL4].
-  disabled_rules: []
-  # What is embedded per observable occurrence (ablation): term | signature |
-  # signature+definition | definition. signature = term + aligned owner + kind + state.
-  embedding_text: signature
   # Embedding cache; default: 05_embeddings.json in the output directory.
-  # embedding_cache: tests/fixtures/x4/embeddings.json
+  # embedding_cache: embeddings.json
 
-# Stage 06: solver variables and SI normalisation
-normalisation:
-  # false = unit-unaware ablation: numbers are used as written, units ignored.
-  convert_units: true
-
-# Stage 08: SMT checking
+# Stage 08: SMT check
 smt:
-  max_cores: 3          # minimal cores reported per unsatisfiable check
   timeout_ms: 60000     # per solver call
-  # Ablations: leave out relation types (stated, aggregation, compositional,
-  # definitional) or the synonym equalities of uncertain merges.
-  exclude_relation_types: []
-  exclude_aliases: false

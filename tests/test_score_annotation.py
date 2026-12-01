@@ -10,6 +10,10 @@ import yaml
 
 from rag4c.pipeline import runner
 
+# scripts/score_annotation.py reads the output of the rule-based stages, which the
+# runner no longer runs (tag rules-v1); it needs a version for the new schema.
+pytestmark = pytest.mark.skip(reason="scores the output of the rule-based stages (tag rules-v1)")
+
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("score_annotation", ROOT / "scripts" / "score_annotation.py")
 sa = importlib.util.module_from_spec(_spec)

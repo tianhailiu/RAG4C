@@ -22,39 +22,26 @@ workflow:
   steps:
   - cleaning
   - vectorization
-  - graph_reading
-  - units
-  - alignment
-  - constraints
-  - relations
-  - smt_check
+  - graph_reading   # 03: systems, observables, requirements, relations
+  - units           # 04: dimensions
+  - alignment       # 05: systems, relation checks, observables (embeddings)
+  - smt_check       # 08: Z3 per scenario, one minimal core
   force_rerun: []
+
 graphrag:
-  use_default_prompts: false
-  entity_types:
-  - SYSTEM
-  - OBSERVABLE
-  - REQUIREMENT
-  - RELATION
-  - ENUMTYPE
-units:
-  kind_embedding: true
-  kind_margin: 0.05
+  use_default_prompts: false  # the later stages need prompts/extract_graph_implicit.txt
+  entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION]
+  merge_inputs: true          # one document with a section per input file
+  # chunk_size: 8000          # tokens per text unit
+
+# Stage 05: clustering of systems and of the observables of one system
 alignment:
-  system_descriptions:
-  - des.txt
-  glossaries:
-  - gls.txt
-  use_glossary: true
+  # Cosine distance below which records that the structure, the dimensions and
+  # the relations do not keep apart are joined (marked as uncertain).
   distance_threshold: 0.35
-  entity_similarity: 0.8
-  entity_margin: 0.05
-  disabled_rules: []
-  embedding_text: signature
-normalisation:
-  convert_units: true
+  # Embedding cache; default: 05_embeddings.json in the output directory.
+  # embedding_cache: embeddings.json
+
+# Stage 08: SMT check
 smt:
-  max_cores: 3
-  timeout_ms: 60000
-  exclude_relation_types: []
-  exclude_aliases: false
+  timeout_ms: 60000     # per solver call

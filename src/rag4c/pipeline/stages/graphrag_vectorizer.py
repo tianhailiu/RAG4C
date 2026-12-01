@@ -206,12 +206,12 @@ def _update_prompts(prompts_dir: Path, prompts: Optional[Dict[str, str]]) -> Non
 def _create_custom_extract_graph_prompt() -> str:
     """
     Create a custom entity extraction prompt that preserves original casing.
-    Reads the prompt content from <project-root>/prompts/extract_graph.txt.
+    Reads the prompt content from <project-root>/prompts/extract_graph_implicit.txt.
     Raises FileNotFoundError if the file doesn't exist.
     """
     # Get the project root (4 levels up from this file)
     project_root = Path(__file__).resolve().parents[4]
-    prompt_file = project_root / "prompts" / "extract_graph.txt"
+    prompt_file = project_root / "prompts" / "extract_graph_implicit.txt"
 
     if not prompt_file.exists():
         raise FileNotFoundError(f"Required prompt file not found: {prompt_file}")
@@ -348,8 +348,8 @@ def build_vector_space(
         if entity_types and isinstance(entity_types, str):
             entity_types = [entity_types]
         else:
-            # default RAG4C types, as listed in prompts/extract_graph.txt
-            entity_types = ["SYSTEM", "OBSERVABLE", "REQUIREMENT", "RELATION", "ENUMTYPE"]
+            # default RAG4C types, as listed in prompts/extract_graph_implicit.txt
+            entity_types = ["SYSTEM", "OBSERVABLE", "REQUIREMENT", "RELATION"]
 
     settings["extract_graph"]["entity_types"] = entity_types
     # Keep the per-text-unit records before GraphRAG merges entities by

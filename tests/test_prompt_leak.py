@@ -31,7 +31,7 @@ def test_quantities_in_text_and_prompt_notation_match():
 
 
 def test_prompt_has_no_unreviewed_hits():
-    prompt = ROOT / "prompts" / "extract_graph.txt"
+    prompt = ROOT / "prompts" / "extract_graph_implicit.txt"
     report = leak.check({prompt.name: leak.filled_prompt(prompt)}, *leak.benchmark_texts())
     assert report.failures == {}, leak.render(report)
 

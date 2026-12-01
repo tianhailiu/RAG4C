@@ -1,7 +1,7 @@
-"""Re-run stages 03-08 on finished runs, reusing their GraphRAG output (no LLM calls).
+"""Re-run the stages after extraction on finished runs, reusing their GraphRAG output (no LLM calls).
 
     python scripts/rerun_stages.py <run_dir> [<run_dir> ...] --out <dir> [--config config.yaml]
-                                   [--set alignment.use_glossary=false ...]
+                                   [--set alignment.distance_threshold=0.2 ...]
 
 Each run dir must contain 02_vector_space.json (its GraphRAG output directory
 must still exist). Embeddings are taken from the run's 05_embeddings.json;
@@ -33,7 +33,7 @@ def main():
     ap.add_argument("runs", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--config", type=Path, default=Path("config.yaml"))
-    ap.add_argument("--set", action="append", default=[], help="override a config key, e.g. smt.max_cores=1")
+    ap.add_argument("--set", action="append", default=[], help="override a config key, e.g. smt.timeout_ms=1000")
     args = ap.parse_args()
     raw = yaml.safe_load(os.path.expandvars(args.config.read_text(encoding="utf-8")))
     for a in args.set:
@@ -49,11 +49,9 @@ def main():
         runner.build_vector_space = lambda *a, _vs=vs, **k: _vs
         cfg = PipelineConfig(
             api=raw.get("api", {}),
-            workflow={"steps": ["vectorization", "graph_reading", "units", "alignment", "constraints",
-                                "relations", "smt_check"]},
-            units=raw.get("units") or {},
+            workflow={"steps": ["vectorization", "graph_reading", "units", "alignment", "smt_check"]},
             alignment={**(raw.get("alignment") or {}), "embedding_cache": str(cache)},
-            normalisation=raw.get("normalisation") or {}, smt=raw.get("smt") or {},
+            smt=raw.get("smt") or {},
         )
         print(f"=== {run} -> {out}")
         run_pipeline(input_dir_path=Path("input"), output_dir=out, config=cfg)

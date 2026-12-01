@@ -1,43 +1,36 @@
 # rag4c - consistency checking of requirement documents
 
 RAG4C checks natural-language requirement documents for consistency. An LLM
-(through GraphRAG) extracts the systems, observable occurrences, requirements
-and stated relations of each document; deterministic stages then align them
-across documents, normalise units, add the relations implied by units and by
-the system's composition, and check the result with Z3. A conflict is reported
-with the requirements and assumptions that cause it (a minimal unsatisfiable
-core). The approach is described in `docs/design/units-and-implicit-relations.md`.
+(through GraphRAG) extracts the systems, observables and requirements, and
+proposes the relations that the text does not write down but that must hold
+(whole and parts, totals, physical laws). RAG4C checks these relations against
+dimensions and the system structure, joins records that denote the same thing,
+converts all values to SI exactly, and checks the result with Z3. A conflict is
+reported with one minimal unsatisfiable core: the requirements, the relations
+and the uncertain merges that cause it.
 
-Input assumption: the documents are unambiguous (each statement has one
-reading); one of them is a system description with the system's parts
-(`alignment.system_descriptions`), and a glossary defines the terms the
-documents use (`alignment.glossaries`; optional). Both are read by GraphRAG
-like the other files; the glossary's records only define terms, so
-occurrences of the same term are merged and cited as `GLOSS-...` in conflicts.
+The input files are merged into one document with a section per file.
 
 ## Pipeline Stages
 
 Each stage writes its output under the output directory:
 
-1. **cleaning** (`01_cleaned/`): normalises the input text files.
-2. **vectorization** (`02_vector_space.json`, GraphRAG output): extracts
-   entities and relationships with the prompt in `prompts/extract_graph.txt`,
-   keeping GraphRAG's raw (unmerged) snapshot.
-3. **graph_reading** (`03_*.json`): observable occurrences, the system
-   structure, requirements and stated relations, each with its source
-   sentence; formulas are parsed and their names resolved.
-4. **units** (`04_units.json`): units, kinds of quantity and dimensions; the
-   dimension of an occurrence without a unit is inferred from the formulas.
-5. **alignment** (`05_alignment.json`): maps systems to the system
-   description and groups occurrences that denote the same quantity
-   (embeddings plus must-link and cannot-link rules).
-6. **constraints** (`06_constraints.json`): solver variables and all literals
-   in exact SI.
-7. **relations** (`07_relations.json`): stated relations plus the implied
-   ones: aggregation over identical parts, composition of extensive
-   quantities over the parts list, definitional relations of ISO 80000.
-8. **smt_check** (`08_smt/`): Z3 checks per scenario; minimal cores, the
-   source of each core label, and a witness in the units as written.
+1. **cleaning** (`01_cleaned/`, `01_merged.txt`): normalises and merges the
+   input text files.
+2. **vectorization** (`02_vector_space.json`, GraphRAG output): extracts the
+   records with the prompt in `prompts/extract_graph_implicit.txt`, keeping
+   GraphRAG's raw (unmerged) snapshot.
+3. **graph_reading** (`03_reading.json`): systems, observables, requirements
+   and relations; formulas are parsed and their names resolved. Whatever cannot
+   be read is reported.
+4. **units** (`04_dimensions.json`): the dimension of every observable;
+   statements with inconsistent dimensions are rejected.
+5. **alignment** (`05_alignment.json`): joins systems by the embedding of name
+   and definition, limited by the part-of structure; checks the relations; joins
+   observables of one system, unless their dimensions differ or a relation keeps
+   them apart.
+6. **smt_check** (`08_smt/`): Z3 checks per scenario with one minimal core. A
+   conflict that depends on an uncertain merge is reported as conditional.
 
 ## Installation
 

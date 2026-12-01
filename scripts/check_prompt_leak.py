@@ -7,7 +7,7 @@ both in a benchmark text and in a checked target:
   ``input/`` is absent), ``evaluation/datasets/**/*.txt``, and the inputs of
   the field benchmarks ``benchmarks/*/input/*.txt`` (``drone_x4`` is a copy of
   ``input/``);
-- targets: ``prompts/extract_graph.txt``, the aliases, ambiguous words and
+- targets: ``prompts/extract_graph_implicit.txt``, the aliases, ambiguous words and
   unit spellings of ``quantity_kinds.yaml``, and the names and kinds of
   ``definitional_relations.yaml`` (not their ``source`` citations).
 
@@ -230,7 +230,7 @@ def render(report: Report, verbose: bool = False) -> str:
 
 def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--prompt", type=Path, default=ROOT / "prompts" / "extract_graph.txt")
+    ap.add_argument("--prompt", type=Path, default=ROOT / "prompts" / "extract_graph_implicit.txt")
     ap.add_argument("--verbose", action="store_true", help="list the stop words that suppressed hits")
     args = ap.parse_args(argv)
     targets = {str(args.prompt.relative_to(ROOT)) if args.prompt.is_relative_to(ROOT) else str(args.prompt):

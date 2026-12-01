@@ -1,73 +1,73 @@
-"""The runner runs stages 03-08 after GraphRAG (GraphRAG replaced by a fixture)."""
+"""The runner runs the stages after GraphRAG (GraphRAG replaced by a recorded extraction)."""
 
 import json
 from pathlib import Path
 
+import numpy as np
+import pytest
+
 from rag4c.pipeline import runner
 
-FIXTURES = Path(__file__).parent / "fixtures" / "x4"
+FIXTURES = Path(__file__).parent / "fixtures" / "new"
+INPUT = Path(__file__).resolve().parent.parent / "benchmarks" / "drone_x4" / "input"
 
 
-def test_runner_writes_stage_03(tmp_path, monkeypatch):
-    def fake_build_vector_space(*args, **kwargs):
-        return {"status": {"success": True, "message": "fixture", "output_dir": str(FIXTURES / "final")},
-                "artifacts": {}}
+@pytest.fixture
+def offline(monkeypatch):
+    calls = []
 
+    def fake_build_vector_space(text, **kwargs):
+        calls.append((text, kwargs))
+        return {"status": {"success": True, "message": "fixture", "output_dir": str(FIXTURES / "drone")}, "artifacts": {}}
+
+    # Every text is orthogonal to every other one.
     monkeypatch.setattr(runner, "build_vector_space", fake_build_vector_space)
-    # No workflow.steps: the default steps are the new chain.
-    cfg = runner.PipelineConfig(
-        api={"embedding_model_name": "text-embedding-3-small"},
-        alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(FIXTURES / "embeddings.json")},
-    )
-    out = tmp_path / "out"
-    artifacts = runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
+    index = {}
+    monkeypatch.setattr(runner, "openai_backend", lambda *a, **k: lambda texts: [
+        np.eye(64, dtype=np.float32)[index.setdefault(t, len(index))] for t in texts])
+    return calls
 
-    for name in ("03_structure.json", "03_occurrences.json", "03_statements.json", "04_units.json",
-                 "05_alignment.json", "06_constraints.json", "07_relations.json",
-                 "08_smt/report.txt"):
+
+def _status(out):
+    return json.loads((out / "00_pipeline_status.json").read_text(encoding="utf-8"))["stages"]
+
+
+def test_default_steps_end_to_end(tmp_path, offline):
+    out = tmp_path / "out"
+    artifacts = runner.run_pipeline(input_dir_path=INPUT, output_dir=out, config=runner.PipelineConfig())
+    for name in ("01_merged.txt", "03_reading.json", "04_dimensions.json", "05_alignment.json", "08_smt/report.json"):
         assert (out / name).exists()
-    status = json.loads((out / "00_pipeline_status.json").read_text(encoding="utf-8"))
-    stage = status["stages"]["03_graph_reading"]
-    assert stage["success"] and stage["issues"] == []
-    assert stage["message"] == "14 occurrences, 9 requirements, 1 relations, 0 issues"
-    units = status["stages"]["04_units"]
-    assert units["success"] and units["issues"] == []
-    al = status["stages"]["05_alignment"]
-    assert al["success"] and al["issues"] == []
-    assert al["merged"] == [{"members": ["fcs:drone_all_up_weight", "sys:drone_take_off_mass"],
-                             "confidence": "medium"}]
-    assert status["stages"]["06_constraints"]["issues"] == []
-    assert status["stages"]["07_relations"]["relations"] == [
-        "FCS-01_R1", "FCS-01-agg", "SD-mass-fcs__drone_all_up_weight", "SD-mass-sys__drone_take_off_mass",
-        "DEF-rot-TST-01", "DEF-mean-PRS-03-TST-01"]
-    assert status["stages"]["08_smt"]["checks"] == {
-        "all": "sat", "payload_on_board": "unsat", "endurance_test_at_full_throttle": "unsat"}
-    assert artifacts.checks == status["stages"]["08_smt"]["checks"]
-    assert set(status["stages"]) == {"01_cleaning", "02_vector_space", "03_graph_reading", "04_units",
-                                     "05_alignment", "06_constraints", "07_relations", "08_smt", "99_summary"}
+    stages = _status(out)
+    assert set(stages) == {"01_cleaning", "02_vector_space", "03_graph_reading", "04_dimensions", "05_alignment",
+                           "08_smt", "99_summary"}
+    assert all(s["success"] for s in stages.values())
+    assert stages["03_graph_reading"]["message"] == "9 systems, 16 observables, 9 requirements, 6 relations"
+    assert stages["05_alignment"]["message"] == "9 systems, 16 variables, 6 relations accepted, 0 rejected"
+    assert artifacts.checks == {"all": "sat", "payload_on_board": "unsat", "endurance_test_at_full_throttle": "unsat"}
+    assert stages["08_smt"]["cores"]["endurance_test_at_full_throttle"] == ["PRS-03", "R_6", "TST-01"]
 
 
-def test_part_of_cycle_stops_the_pipeline(tmp_path, monkeypatch):
-    import pytest
-    from raw_helpers import ent, rel
-    from rag4c.pipeline.stages.alignment import StructureError
-    from rag4c.pipeline.stages.graph_reading import build_graph_reading
+def test_the_input_files_are_merged_by_default(tmp_path, offline):
+    runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=runner.PipelineConfig())
+    text, kwargs = offline[0]
+    assert text.count("=== FILE: ") == len(list(INPUT.glob("*.txt")))
+    assert kwargs["cleaned_dir"] is None and kwargs["settings_overrides"]["chunking"] == {"size": 8000}
 
-    def system(name):
-        return ent("des.txt", name, "SYSTEM", f"definition={name} ; parts_complete=yes ; evidence=e")
 
-    def contains(whole, part):
-        return rel("des.txt", whole, part, "CONTAINS", "multiplicity=1 ; identical=unknown ; evidence=e")
+def test_steps_of_an_old_config_still_work(tmp_path, offline):
+    cfg = runner.PipelineConfig(workflow={"steps": [
+        "cleaning", "vectorization", "graph_reading", "units", "alignment", "constraints", "relations", "smt_check"]})
+    assert runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=cfg).checks["all"] == "sat"
 
-    reading = build_graph_reading([system("rack"), system("shelf"), contains("rack", "shelf"), contains("shelf", "rack")])
-    monkeypatch.setattr(runner, "build_vector_space", lambda *a, **k: {"status": {"success": True, "output_dir": "x"}})
-    monkeypatch.setattr(runner, "read_graph", lambda *_: reading)
-    cfg = runner.PipelineConfig(alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(tmp_path / "e.json")},
-                                units={"kind_embedding": False})
-    out = tmp_path / "out"
-    with pytest.raises(StructureError, match="part-of cycle"):
-        runner.run_pipeline(input_dir_path=FIXTURES / "input", output_dir=out, config=cfg)
-    status = json.loads((out / "00_pipeline_status.json").read_text(encoding="utf-8"))
-    assert status["stages"]["05_alignment"]["success"] is False
-    assert "cannot contain itself" in status["stages"]["05_alignment"]["message"]
-    assert "06_constraints" not in status["stages"]
+
+def test_a_step_without_the_steps_before_it(tmp_path, offline):
+    cfg = runner.PipelineConfig(workflow={"steps": ["cleaning", "vectorization", "alignment"]})
+    with pytest.raises(RuntimeError, match="needs the steps before it"):
+        runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=cfg)
+    assert _status(tmp_path / "out")["05_alignment"]["success"] is False
+
+
+def test_the_pipeline_uses_the_new_prompt():
+    from rag4c.pipeline.stages.graphrag_vectorizer import _create_custom_extract_graph_prompt
+
+    assert "-Implicit relations-" in _create_custom_extract_graph_prompt()

@@ -9,20 +9,17 @@ import shutil
 from .stages.cleaning import clean_text
 from .stages.merging import DEFAULT_CHUNK_SIZE, MERGED_NAME, merge_documents
 from .stages.graphrag_vectorizer import build_vector_space
-from .stages.graph_reading import read_graph, write_graph_reading
-from .stages.glossary import separate_glossary, write_glossary
-from .stages.units import analyse_units, write_units
-from .stages.alignment import AlignmentConfig, align, write_alignment
-from .stages.normalisation import normalise, write_normalised
-from .stages.relations import build_relations, write_relations
-from .stages.smt_check import SmtConfig, check as smt_check, write_report as write_smt_report
+from .stages.reading import read, write_reading
+from .stages.dimensions import analyse, write_dimensions
+from .stages.align import align_observables, align_systems
+from .stages.relation_checks import check_relations
+from .stages.solve import Checker, build, write_report as write_smt_report
 from .utils.embeddings import EmbeddingCache, openai_backend
 from .utils.io import read_text_file, write_text_file, write_json as _write_json
 from .utils.token_costs import TokenCosts, format_cost_report, write_cost_report
 import time
 
-DEFAULT_STEPS = ["cleaning", "vectorization", "graph_reading", "units", "alignment",
-                 "constraints", "relations", "smt_check"]
+DEFAULT_STEPS = ["cleaning", "vectorization", "graph_reading", "units", "alignment", "smt_check"]
 
 
 def _clean_output_dir(output_dir: Path) -> None:
@@ -131,10 +128,8 @@ class PipelineConfig:
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
     graphrag: Dict[str, Any] = field(default_factory=dict)  # merge_inputs, chunk_size
-    units: Dict[str, Any] = field(default_factory=dict)  # stage 04 settings from YAML
-    alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
-    normalisation: Dict[str, Any] = field(default_factory=dict)  # stage 06 settings from YAML
-    smt: Dict[str, Any] = field(default_factory=dict)  # stage 08 settings from YAML
+    alignment: Dict[str, Any] = field(default_factory=dict)  # distance_threshold, embedding_cache
+    smt: Dict[str, Any] = field(default_factory=dict)  # timeout_ms
 
 
 @dataclass
@@ -153,9 +148,9 @@ def run_pipeline(
         config: Optional[PipelineConfig] = None,
 ) -> PipelineArtifacts:
     """
-    Run the pipeline: cleaning, GraphRAG extraction (raw snapshot), then the
-    deterministic stages 03-08 of the design note (graph reading, units,
-    alignment, constraints in SI, relations, SMT check).
+    Run the pipeline: cleaning, GraphRAG extraction of the merged input files
+    (raw snapshot), then reading, dimensions, alignment with the relation
+    checks, and the SMT check. Only the alignment calls a model (embeddings).
     Starts each invocation with a clean output directory and applies the
     configured workflow stages.
     Measures and reports time spent per step and total according to workflow config.
@@ -256,7 +251,7 @@ def run_pipeline(
             chunk_size = cfg.graphrag.get("chunk_size")
             source: Dict[str, Any] = {"cleaned_dir": cleaned_dir}
             text = cleaned
-            if cfg.graphrag.get("merge_inputs"):
+            if cfg.graphrag.get("merge_inputs", True):
                 # One document with a section per input file (see stages/merging.py).
                 text = merge_documents((p.name, read_text_file(p)) for p in sorted(cleaned_dir.glob("*.txt")))
                 write_text_file(output_dir / "01_merged.txt", text)
@@ -293,178 +288,77 @@ def run_pipeline(
         if vector_space is None:
             raise RuntimeError("Cannot proceed: No vector space data available and vectorization is disabled")
 
-    # 3) Graph reading: occurrences, system structure and statements from
-    #    GraphRAG's raw snapshot (design note §6.1.4). Deterministic.
-    reading = None
-    units_result = None
-    alignment = None
-    constraints = None
-    rels = None
-    glossary = None  # used by stages 04-06 only if alignment.use_glossary
-    embedder_box: List[EmbeddingCache] = []
+    # 3-8) The stages after extraction; each needs the ones before it.
+    reading = dims = systems = relation_checks = observables = None
 
-    def embedder() -> EmbeddingCache:
-        """One embedding cache for stages 04 and 05 (created on first use)."""
-        if not embedder_box:
-            api = cfg.api or {}
-            model = api.get("embedding_model_name") or "text-embedding-3-small"
-            cache_path = Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json")
-            embedder_box.append(EmbeddingCache(cache_path, model, openai_backend(
-                model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs)))
-        return embedder_box[0]
-    if "graph_reading" in enabled_steps:
-        print("Running: Graph reading...")
+    def stage(key: str, title: str, name: str, needs, run) -> None:
+        """Run one stage, report its issues and record its status."""
+        if name not in enabled_steps:
+            return
+        print(f"Running: {title}...")
         t0 = time.perf_counter()
         try:
-            graphrag_out = Path((vector_space or {}).get("status", {}).get("output_dir", ""))
-            reading = read_graph(graphrag_out, list(cfg.alignment.get("system_descriptions") or []),
-                                 list(cfg.alignment.get("glossaries") or []))
-            paths = write_graph_reading(reading, output_dir)
-            issues = reading.issues()
-            gls_files = list(cfg.alignment.get("glossaries") or [])
-            if gls_files:
-                # A glossary defines terms; its records are not statements about the system.
-                reading, gls = separate_glossary(reading, gls_files)
-                paths["glossary"] = write_glossary(gls, output_dir)
-                issues += [f"glossary: {i}" for i in gls.issues]
-                if cfg.alignment.get("use_glossary", True):
-                    glossary = gls
-            timings["03_graph_reading"] = time.perf_counter() - t0
-            _update_pipeline_status(
-                output_dir, "03_graph_reading", True,
-                f"{len(reading.occurrences)} occurrences, {len(reading.requirements)} requirements, "
-                f"{len(reading.relations)} relations, {len(issues)} issues",
-                {"duration_sec": round(timings["03_graph_reading"], 3),
-                 "outputs": [str(p) for p in paths.values()], "issues": issues},
-            )
-            for issue in issues:
-                print(f"  issue: {issue}")
+            if any(x is None for x in needs):
+                raise RuntimeError(f"the step {name} needs the steps before it in the same run")
+            message, issues, extra = run()
         except Exception as e:
-            _update_pipeline_status(output_dir, "03_graph_reading", False, f"Graph reading failed: {e}")
+            _update_pipeline_status(output_dir, key, False, f"{title} failed: {e}")
             raise
+        timings[key] = time.perf_counter() - t0
+        _update_pipeline_status(output_dir, key, True, message,
+                                {"duration_sec": round(timings[key], 3), "issues": issues, **extra})
+        for issue in issues:
+            print(f"  issue: {issue}")
+        print(f"  {message}")
 
-    # 4) Units, kinds of quantity and dimensions (design note §6.2). Deterministic.
-    if "units" in enabled_steps:
-        print("Running: Units and dimensions...")
-        t0 = time.perf_counter()
-        try:
-            if reading is None:
-                raise RuntimeError("the units stage needs graph_reading in the same run")
-            units_result = analyse_units(
-                reading, glossary.kind_hints() if glossary else None,
-                embedder=embedder() if cfg.units.get("kind_embedding", True) else None,
-                kind_margin=float(cfg.units.get("kind_margin", 0.05)))
-            path = write_units(units_result, output_dir)
-            issues = units_result.issues()
-            timings["04_units"] = time.perf_counter() - t0
-            _update_pipeline_status(
-                output_dir, "04_units", True,
-                f"{len(units_result.occurrences)} occurrences, {len(units_result.units)} units, "
-                f"{len(issues)} issues",
-                {"duration_sec": round(timings["04_units"], 3), "output": str(path), "issues": issues},
-            )
-            for issue in issues:
-                print(f"  issue: {issue}")
-        except Exception as e:
-            _update_pipeline_status(output_dir, "04_units", False, f"Units stage failed: {e}")
-            raise
+    def run_reading():
+        nonlocal reading
+        reading = read(Path((vector_space or {}).get("status", {}).get("output_dir", "")))
+        path = write_reading(reading, output_dir)
+        return (f"{len(reading.systems)} systems, {len(reading.observables)} observables, "
+                f"{len(reading.requirements)} requirements, {len(reading.relations)} relations",
+                reading.issues, {"output": str(path)})
 
-    # 5) Alignment of systems and observables (design note §6.3, §6.4).
-    if "alignment" in enabled_steps:
-        print("Running: Alignment...")
-        t0 = time.perf_counter()
-        try:
-            if reading is None or units_result is None:
-                raise RuntimeError("the alignment stage needs graph_reading and units in the same run")
-            align_cfg = AlignmentConfig.from_dict(cfg.alignment)
-            alignment = align(reading, units_result, embedder(), align_cfg, glossary=glossary)
-            path = write_alignment(alignment, output_dir)
-            issues = alignment.issues
-            merged = [g for g in alignment.observables if len(g["members"]) > 1]
-            timings["05_alignment"] = time.perf_counter() - t0
-            _update_pipeline_status(
-                output_dir, "05_alignment", True,
-                f"{len(alignment.observables)} observables from {len(alignment.owners)} occurrences, "
-                f"{len(merged)} merged groups, {len(issues)} issues",
-                {"duration_sec": round(timings["05_alignment"], 3), "output": str(path), "issues": issues,
-                 "merged": [{"members": g["members"], "confidence": g["confidence"]} for g in merged]},
-            )
-            for issue in issues:
-                print(f"  issue: {issue}")
-        except Exception as e:
-            _update_pipeline_status(output_dir, "05_alignment", False, f"Alignment failed: {e}")
-            raise
+    def run_dimensions():
+        nonlocal dims
+        dims = analyse(reading)
+        path = write_dimensions(dims, output_dir)
+        return f"{len(dims.of)} dimensions, {len(dims.rejected)} statements rejected", dims.issues, {"output": str(path)}
 
-    # 6) Solver variables and literals in exact SI (design note §6.5).
-    if "constraints" in enabled_steps:
-        print("Running: Constraints in SI...")
-        t0 = time.perf_counter()
-        try:
-            if alignment is None:
-                raise RuntimeError("the constraints stage needs alignment in the same run")
-            constraints = normalise(reading, units_result, alignment,
-                                    convert_units=bool(cfg.normalisation.get("convert_units", True)),
-                                    glossary=glossary)
-            path = write_normalised(constraints, output_dir)
-            timings["06_constraints"] = time.perf_counter() - t0
-            _update_pipeline_status(
-                output_dir, "06_constraints", True,
-                f"{len(constraints.variables)} variables, {len(constraints.aliases)} aliases, "
-                f"{len(constraints.scenarios)} scenarios, {len(constraints.issues)} issues",
-                {"duration_sec": round(timings["06_constraints"], 3), "output": str(path),
-                 "issues": constraints.issues},
-            )
-            for issue in constraints.issues:
-                print(f"  issue: {issue}")
-        except Exception as e:
-            _update_pipeline_status(output_dir, "06_constraints", False, f"Constraints stage failed: {e}")
-            raise
+    def run_alignment():
+        nonlocal systems, relation_checks, observables
+        api = cfg.api or {}
+        model = api.get("embedding_model_name") or "text-embedding-3-small"
+        embedder = EmbeddingCache(
+            Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json"), model, openai_backend(
+                model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
+        threshold = float(cfg.alignment.get("distance_threshold", 0.35))
+        systems = align_systems(reading, embedder, threshold)
+        relation_checks = check_relations(reading, dims, systems)
+        observables = align_observables(reading, dims, systems,
+                                        [c.relation.bindings for c in relation_checks.accepted], embedder, threshold)
+        path = output_dir / "05_alignment.json"
+        _write_json(path, {"systems": systems.to_dict(), "relations": relation_checks.to_dict(),
+                           "observables": observables.to_dict()})
+        joined = [v.members for v in observables.variables if len(v.members) > 1]
+        return (f"{len(systems.entities)} systems, {len(observables.variables)} variables, "
+                f"{len(relation_checks.accepted)} relations accepted, {len(relation_checks.rejected)} rejected",
+                systems.issues + relation_checks.issues, {"output": str(path), "joined": joined})
 
-    # 7) Stated, aggregation, compositional and definitional relations (design note §6.6).
-    if "relations" in enabled_steps:
-        print("Running: Relations...")
-        t0 = time.perf_counter()
-        try:
-            if constraints is None:
-                raise RuntimeError("the relations stage needs constraints in the same run")
-            rels = build_relations(reading, units_result, alignment, constraints)
-            path = write_relations(rels, output_dir)
-            timings["07_relations"] = time.perf_counter() - t0
-            _update_pipeline_status(
-                output_dir, "07_relations", True,
-                f"{len(rels.relations)} relations, {len(rels.axioms)} domain axioms, {len(rels.issues)} issues",
-                {"duration_sec": round(timings["07_relations"], 3), "output": str(path), "issues": rels.issues,
-                 "relations": [r["id"] for r in rels.relations]},
-            )
-            for issue in rels.issues:
-                print(f"  issue: {issue}")
-        except Exception as e:
-            _update_pipeline_status(output_dir, "07_relations", False, f"Relations stage failed: {e}")
-            raise
+    def run_smt():
+        problem = build(reading, dims, systems, relation_checks, observables)
+        checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
+        path = write_smt_report(problem, checks, output_dir)
+        summary.update({(c.scenario or "all"): c.result for c in checks})
+        issues = problem.issues + [f"not checked: {k}: {v}" for k, v in problem.not_checked.items()]
+        return ", ".join(f"{k}: {v}" for k, v in summary.items()), issues, {
+            "output": str(path), "checks": dict(summary),
+            "cores": {(c.scenario or "all"): c.core for c in checks if c.result == "unsat"}}
 
-    # 8) SMT encoding and checking per scenario, with cores (design note §6.7).
-    if "smt_check" in enabled_steps:
-        print("Running: SMT check...")
-        t0 = time.perf_counter()
-        try:
-            if rels is None:
-                raise RuntimeError("the smt_check stage needs relations in the same run")
-            report = smt_check(reading, units_result, constraints, rels, SmtConfig.from_dict(cfg.smt))
-            paths = write_smt_report(report, output_dir)
-            timings["08_smt"] = time.perf_counter() - t0
-            summary = {(c["scenario"] or "all"): c["result"] for c in report.checks}
-            _update_pipeline_status(
-                output_dir, "08_smt", not report.issues,
-                ", ".join(f"{k}: {v}" for k, v in summary.items()),
-                {"duration_sec": round(timings["08_smt"], 3), "outputs": [str(p) for p in paths.values()],
-                 "checks": summary, "not_encoded": report.not_encoded, "issues": report.issues,
-                 "cores": {(c["scenario"] or "all"): [k["labels"] for k in c.get("cores", [])]
-                           for c in report.checks if c["result"] == "unsat"}},
-            )
-            print(f"  {', '.join(f'{k}: {v}' for k, v in summary.items())} (see {paths['text']})")
-        except Exception as e:
-            _update_pipeline_status(output_dir, "08_smt", False, f"SMT check failed: {e}")
-            raise
+    stage("03_graph_reading", "Graph reading", "graph_reading", (), run_reading)
+    stage("04_dimensions", "Dimensions", "units", (reading,), run_dimensions)
+    stage("05_alignment", "Alignment and relation checks", "alignment", (reading, dims), run_alignment)
+    stage("08_smt", "SMT check", "smt_check", (observables,), run_smt)
 
     # Final timing summary
     total_time = time.perf_counter() - t0_total
