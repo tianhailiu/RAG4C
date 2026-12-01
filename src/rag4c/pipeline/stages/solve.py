@@ -8,6 +8,8 @@ relation as ``R_<n>``, an uncertain merge (alignment by embedding) as ``MERGE:``
   statements are otherwise implications.
 - If a check is unsatisfiable, it is repeated without the uncertain merges:
   still unsatisfiable means the conflict is certain, otherwise conditional.
+- If the unconditional statements conflict only because of uncertain merges, those
+  merges are withdrawn and reported, so they do not repeat in every scenario.
 - One minimal core is reported; minimality is verified by leaving out each label.
 
 **Rates.** ``amount = rate * duration`` holds for the mean of the rate, not for its
@@ -31,7 +33,7 @@ from ..utils.expr_parser import Arith, Compare, Expr, Logic, Name, Neg, Not, Num
 from .align import Observables, Systems, _phrase
 from .dimensions import Dimensions, parse_unit, to_si
 from .reading import Reading
-from .relation_checks import RelationChecks
+from .relation_checks import ADDITIVE, RelationChecks
 
 NONNEGATIVE = {parse_unit(u).dimension for u in ("kg", "m^3", "s")}
 
@@ -172,7 +174,7 @@ def build(r: Reading, d: Dimensions, s: Systems, checks: RelationChecks, obs: Ob
         if c.rate:
             rates.append((label, rate))
         if c.form == "sum":
-            out.nonnegative |= names(e)
+            out.nonnegative |= {v for v in names(e) if var_dim.get(v) in ADDITIVE}
         out.assertions.append(Assertion(label, e, "relation", source=f"{rel.origin}, {rel.file}: {rel.evidence or ''}"))
 
     _add_means(out, rates)
@@ -234,6 +236,8 @@ class Check:
 
     @property
     def summary(self) -> str:
+        if self.result == "unsat" and self.certain is not True:
+            return "unsat (conditional)"
         return f"{self.result} (not fully checked)" if self.result == "sat" and self.gaps else self.result
 
     def to_dict(self) -> Dict[str, object]:
@@ -249,6 +253,8 @@ class Check:
 class Checker:
     def __init__(self, p: Problem, timeout_ms: int = 60000):
         self.p, self.timeout_ms = p, timeout_ms
+        self.withdrawn: List[Check] = []  # conditional conflicts of the unconditional statements
+        self.dropped: Set[str] = set()  # labels of the merges in them
 
     def _solver(self, assertions: List[Assertion], given: Optional[Expr]) -> z3.Solver:
         s = z3.Solver()
@@ -294,7 +300,7 @@ class Checker:
 
     def _check(self, scenario: Optional[str]) -> Check:
         text, given = self.p.scenarios[scenario] if scenario is not None else (None, None)
-        active = [a for a in self.p.assertions if a.scenario in (None, scenario)]
+        active = [a for a in self.p.assertions if a.scenario in (None, scenario) and a.label not in self.dropped]
         if given is not None:
             others = [a for a in active if a.condition != given]
             if self._solver(others, given).check() == z3.unsat:
@@ -320,7 +326,14 @@ class Checker:
         return Check(scenario, text, "unsat", core, minimal, certain)
 
     def run(self) -> List[Check]:
-        return [self.check(n) for n in (None, *self.p.scenarios)]
+        while True:
+            c = self.check(None)
+            merges = {x for x in c.core if x.startswith("MERGE:")}
+            if c.result != "unsat" or c.certain is not False or not merges:
+                break
+            self.withdrawn.append(c)
+            self.dropped |= merges
+        return [c] + [self.check(n) for n in self.p.scenarios]
 
 
 def _value(v) -> str:
@@ -332,19 +345,21 @@ def _value(v) -> str:
 
 # ---------------------------------------------------------------- report
 
-def report(p: Problem, checks: List[Check]) -> Dict[str, object]:
+def report(p: Problem, checks: List[Check], withdrawn: Iterable[Check] = ()) -> Dict[str, object]:
     return {"checks": [c.to_dict() for c in checks],
+            "withdrawn_merges": [{"core": c.core, "merges": [x for x in c.core if x.startswith("MERGE:")]}
+                                 for c in withdrawn],
             "labels": {a.label: {"kind": a.kind, "formula": str(a.formula), "source": a.source}
                        for a in p.assertions},
             "not_checked": p.not_checked, "issues": p.issues}
 
 
-def render(p: Problem, checks: List[Check]) -> str:
+def render(p: Problem, checks: List[Check], withdrawn: Iterable[Check] = ()) -> str:
     by_label = {a.label: a for a in p.assertions}
     lines = []
     for c in checks:
         where = c.scenario_text or "all unconditional statements"
-        lines.append(f"{where}: {c.summary}" + ("" if c.result != "unsat" else {
+        lines.append(f"{where}: {c.result if c.result == 'unsat' else c.summary}" + ("" if c.result != "unsat" else {
             True: " (certain)", False: " (conditional: depends on an uncertain merge)",
             None: " (not decided whether it depends on an uncertain merge)"}[c.certain]))
         if c.minimal is False:
@@ -352,6 +367,9 @@ def render(p: Problem, checks: List[Check]) -> str:
         for label in c.core:
             a = by_label[label]
             lines.append(f"  {label}: {a.formula}   [{a.source}]")
+    for c in withdrawn:
+        lines.append("withdrawn, because it contradicts unconditional statements:")
+        lines += [f"  {label}: {by_label[label].formula}   [{by_label[label].source}]" for label in c.core]
     missing = [i for where, i in p.gaps if where is None and i not in p.not_checked]
     if missing:
         lines.append(f"not extracted, with a number in the text: {', '.join(missing)}")
@@ -360,10 +378,10 @@ def render(p: Problem, checks: List[Check]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_report(p: Problem, checks: List[Check], out_dir: Path) -> Path:
+def write_report(p: Problem, checks: List[Check], out_dir: Path, withdrawn: Iterable[Check] = ()) -> Path:
     out = Path(out_dir) / "08_smt"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "report.txt").write_text(render(p, checks), encoding="utf-8")
+    (out / "report.txt").write_text(render(p, checks, withdrawn), encoding="utf-8")
     path = out / "report.json"
-    path.write_text(json.dumps(report(p, checks), indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(report(p, checks, withdrawn), indent=2, ensure_ascii=False), encoding="utf-8")
     return path

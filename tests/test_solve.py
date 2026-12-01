@@ -19,13 +19,16 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = Path(__file__).parent / "fixtures" / "new"
 
 
-def solve(r, fake=Fake()):
+def solve(r, fake=Fake(), checker=None):
     d = analyse(r)
     s = align_systems(r, fake)
     c = check_relations(r, d, s)
     obs = align_observables(r, d, s, [x.relation.bindings for x in c.accepted], fake)
     p = build(r, d, s, c, obs)
-    return p, {x.scenario: x for x in Checker(p).run()}
+    ch = Checker(p)
+    if checker is not None:
+        checker.append(ch)
+    return p, {x.scenario: x for x in ch.run()}
 
 
 # one machine with two pumps, each with four blades
@@ -95,6 +98,11 @@ def test_parts_without_a_value_are_not_negative():
     assert core(c[None]) == {"A"}
 
 
+def test_summands_of_other_quantities_may_be_negative():
+    r = reading({"A": "a_speed <= -1[m/s]"}, ["v >= a_speed + b_speed"])
+    assert solve(r)[1][None].result == "sat"
+
+
 RATE = ["s = v * t"]
 TEST = ("In the test", "s = 40[m] AND t = 10[s]")
 
@@ -135,11 +143,23 @@ SIMILAR = Fake(("a speed", "b speed"))
 
 
 def test_conflict_that_depends_on_an_uncertain_merge_is_conditional():
-    p, c = solve(reading({"A": "a_speed <= 2[m/s]", "B": "b_speed >= 3[m/s]"}), SIMILAR)
-    merge = [x for x in c[None].core if x.startswith("MERGE:")]
-    assert c[None].certain is False and len(merge) == 1 and set(c[None].core) == {"A", "B", *merge}
-    assert "conditional" in render(p, list(c.values()))
-    assert solve(reading({"A": "a_speed <= 2[m/s]", "B": "b_speed >= 3[m/s]"}))[1][None].result == "sat"
+    p, c = solve(reading({"A": "a_speed <= 2[m/s]", "B": ("In the test", "b_speed >= 3[m/s]")}), SIMILAR)
+    assert c[None].result == "sat"
+    merge = [x for x in c["test"].core if x.startswith("MERGE:")]
+    assert c["test"].certain is False and len(merge) == 1 and set(c["test"].core) == {"A", "B", *merge}
+    assert c["test"].summary == "unsat (conditional)" and "conditional" in render(p, list(c.values()))
+    assert solve(reading({"A": "a_speed <= 2[m/s]", "B": ("In the test", "b_speed >= 3[m/s]")}))[1]["test"].result == "sat"
+
+
+def test_merge_that_contradicts_unconditional_statements_is_withdrawn():
+    got = []
+    p, c = solve(reading({"A": "a_speed <= 2[m/s]", "B": "b_speed >= 3[m/s]", "C": ("In the test", "m >= 4[kg]"),
+                          "D": "m <= 3[kg]"}), SIMILAR, got)
+    assert c[None].result == "sat" and core(c["test"]) == {"C", "D"} and c["test"].certain
+    assert len(got[0].withdrawn) == 1 and {"A", "B"} < set(got[0].withdrawn[0].core)
+    text = render(p, list(c.values()), got[0].withdrawn)
+    assert "withdrawn, because it contradicts unconditional statements" in text
+    assert report(p, list(c.values()), got[0].withdrawn)["withdrawn_merges"][0]["merges"] == sorted(got[0].dropped)
 
 
 def test_conflict_without_the_merge_is_certain_and_reported_without_it():

@@ -11,7 +11,7 @@ Observables are clustered in the same way within one system. Two observables
 never share a cluster if
 
 - their dimensions differ;
-- both occur in one accepted relation, or in one comparison of a statement;
+- both occur in one accepted relation or in one statement;
 - one is measured in turns and the other in angles.
 
 Records with the same name have distance 0. A cluster joined by embedding alone
@@ -27,7 +27,6 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set, Tupl
 import numpy as np
 
 from ..utils.embeddings import EmbeddingCache, cosine_distances
-from ..utils.expr_parser import Compare, names, walk
 from .dimensions import Dimensions
 from .reading import Reading, System
 
@@ -233,13 +232,8 @@ class Observables:
 
 
 def _together(r: Reading, accepted: Iterable[Dict[str, str]]) -> Set[frozenset]:
-    """Pairs of observables that occur in one accepted relation or in one comparison."""
-    groups = [set(b.values()) for b in accepted]
-    for q in r.requirements:
-        for e in (q.condition, q.then):
-            for c in walk(e) if e is not None else ():
-                if isinstance(c, Compare):
-                    groups.append({q.bindings[n] for n in names(c) if n in q.bindings})
+    """Pairs of observables that occur in one accepted relation or in one statement."""
+    groups = [set(b.values()) for b in accepted] + [set(q.bindings.values()) for q in r.requirements]
     return {frozenset(p) for g in groups for p in combinations(sorted(g), 2)}
 
 
@@ -259,7 +253,7 @@ def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[
         if d.of.get(o[i].id) is None or d.of.get(o[i].id) != d.of.get(o[j].id):
             return "different dimensions"
         if frozenset((o[i].id, o[j].id)) in together:
-            return "in one relation or comparison"
+            return "in one relation or statement"
         if {d.angular.get(o[i].id), d.angular.get(o[j].id)} == {"turns", "angles"}:
             return "turns and angles"
         return None

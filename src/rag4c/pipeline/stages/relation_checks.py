@@ -3,18 +3,21 @@
 The dimension check is done before (stage 04). Here the form of a relation
 decides what must hold:
 
-- **sum** ``whole = a + 3 * b``: an additive quantity; every summand belongs to
-  a part of the whole (its coefficient is the number of such parts in the part
-  tree), to an item carried by it, or to the whole itself (both coefficient 1);
-  no summand is contained in another one. What has no known system is not checked;
-- **total** ``total = 4 * item``: any quantity; the coefficient is the number of
-  the items in the part tree;
-- a sum with ``=`` that leaves out a listed part is weakened to ``>=``;
+- **sum** ``whole = a + 3 * b``: where the system of a summand is a part of the
+  system of the whole, its coefficient is the number of such parts in the part
+  tree; no summand is contained in another one; a whole is not at most the sum of
+  its parts;
+- **total** ``total = 4 * item``: likewise;
+- a sum of mass, volume, charge or energy with ``=`` that leaves out a listed part
+  is weakened to ``>=``;
 - **law** ``z = x * y`` or ``z = x / y``, also with constants: only the dimensions. Its observables may
   belong to different systems (the force of a wheel and the speed of the cart).
 
-The checks are necessary, not sufficient: they reject relations that cannot
-hold, and do not prove the others. A relation that the text states (with a
+A quantity is never rejected for its kind, only for its dimension. What the part
+tree does not contradict is not rejected: unknown systems, unknown numbers, and
+systems that are not whole and part. The
+checks are necessary, not sufficient: they reject relations that cannot hold,
+and do not prove the others. A relation that the text states (with a
 verbatim quote) is kept even if it has none of these forms.
 """
 
@@ -30,7 +33,7 @@ from .align import Systems
 from .dimensions import Dimensions, parse_unit
 from .reading import Reading, Relation
 
-# Quantities of a whole that are the sum over its parts.
+# Quantities that are never negative, so a sum over some of the parts is a lower bound.
 ADDITIVE = {parse_unit(u).dimension: n for u, n in
             (("kg", "mass"), ("m^3", "volume"), ("C", "electric charge"), ("J", "energy"))}
 DURATION = parse_unit("s").dimension
@@ -160,15 +163,13 @@ class _Checker:
         whole = next(iter(a))
         if whole in b:
             raise Rejected(f"{whole} occurs on both sides")
-        if op not in ("=", ">="):
+        if op not in ("=", ">=") and any(self.is_part(rel, whole, n) for n in b):
             raise Rejected(f"a whole is not {op} the sum of its parts")
         total = len(b) == 1 and op == "=" and next(iter(b.values())) != 1
-        if not total and self.dim(rel, whole) not in ADDITIVE:
-            raise Rejected(f"{whole} is not an additive quantity ({', '.join(ADDITIVE.values())})")
         if len(b) == 1 and not total and self.owner(rel, whole) & self.owner(rel, next(iter(b))):
             raise Rejected("equates two observables of one system; that is for the alignment")
         for name, k in b.items():
-            self.summand(rel, whole, name, k, op)
+            self.summand(rel, whole, name, k)
         for m, n in combinations(b, 2):
             for x, y in ((m, n), (n, m)):
                 if any(p in self.s.within(w) for w in self.owner(rel, x) for p in self.owner(rel, y)):
@@ -177,7 +178,7 @@ class _Checker:
         if expr.left != Name(whole):
             expr = Compare(op, expr.right, expr.left)
         note = None
-        if op == "=" and not total:
+        if op == "=" and not total and self.dim(rel, whole) in ADDITIVE:
             owners = set().union(*(self.owner(rel, n) for n in b))
             left_out = sorted({p for w in self.owner(rel, whole) for p in self.left_out(w, owners)})
             if left_out:
@@ -196,25 +197,21 @@ class _Checker:
                 out += below
         return out
 
-    def summand(self, rel: Relation, whole: str, name: str, k: Fraction, op: str) -> None:
+    def summand(self, rel: Relation, whole: str, name: str, k: Fraction) -> None:
+        """Reject a factor that contradicts the number of parts. Observables of systems that are
+        not whole and part, or of unknown systems, have no number to compare the factor with."""
         reasons = []
-        if not self.owner(rel, whole) or not self.owner(rel, name):
-            return  # nothing to compare the factor with
         for w in self.owner(rel, whole):
-            inside = self.s.within(w)
             for p in self.owner(rel, name):
-                if p in inside:
-                    n = self.s.count(w, p)
-                    if n == k or (n is None and k == 1 and op == ">="):
-                        return
-                    reasons.append(f"{name} has the factor {k}, but {w} contains {n or 'an unknown number'} of {p}")
-                elif p == w or any(i == p and (c == w or c in inside) for c, i in self.s.loads):
-                    if k == 1:
-                        return
-                    reasons.append(f"{name} has the factor {k}, but {p} is counted once")
-                else:
-                    reasons.append(f"{p} is neither a part of {w} nor carried by it")
-        raise Rejected(reasons[0])
+                n = self.s.count(w, p) if p in self.s.within(w) else None
+                if n is None or n == k:
+                    return
+                reasons.append(f"{name} has the factor {k}, but {w} contains {n} of {p}")
+        if reasons:
+            raise Rejected(reasons[0])
+
+    def is_part(self, rel: Relation, whole: str, name: str) -> bool:
+        return any(p in self.s.within(w) for w in self.owner(rel, whole) for p in self.owner(rel, name))
 
     def law(self, rel: Relation, x: Dict[str, int], y: Dict[str, int]) -> Checked:
         powers = dict(x)

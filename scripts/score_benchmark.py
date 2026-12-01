@@ -4,8 +4,9 @@
 
 Per run and per conflict: found (the scenario is unsat and a reported core's
 statement ids equal those of a listed core), unsat with a different core, or
-missed. Per scenario that the ground truth calls sat but the run reports
-unsat: a false positive. Per decoy: passed unless a reported core contains
+missed. A conflict that depends on an uncertain merge is marked (cond.). Per
+scenario that the ground truth calls sat but the run reports unsat: a false
+positive (conditional ones are counted apart). Per decoy: passed unless a reported core contains
 all its statements. Statement ids in a core are the labels of the form
 ``ABC-01``; derived labels (``FCS-01-agg``, ``FCS-01_R1``, ``GLOSS-...``) are
 implicit relations and not compared.
@@ -47,7 +48,7 @@ def score_run(gt: Dict[str, object], report: Dict[str, object], lenient_global: 
     def core_ids(check) -> List[frozenset]:
         return [frozenset(l for l in core["labels"] if _STATEMENT.match(l)) for core in check.get("cores", [])]
 
-    out = {"conflicts": {}, "false_positives": [], "decoys": {}, "scenarios_missing": []}
+    out = {"conflicts": {}, "false_positives": [], "conditional_false_positives": [], "decoys": {}, "scenarios_missing": []}
     for name in gt["scenarios"]:
         if check_of(name) is None:
             out["scenarios_missing"].append(name)
@@ -60,11 +61,13 @@ def score_run(gt: Dict[str, object], report: Dict[str, object], lenient_global: 
             status = "missed"
         else:
             status = "found" if listed & set(core_ids(check)) else "other core"
-        out["conflicts"][c["id"]] = {"status": status, "in_scope": c["in_scope"], "scenario": c["scenario"]}
+        out["conflicts"][c["id"]] = {"status": status, "in_scope": c["in_scope"], "scenario": c["scenario"],
+                                     "certain": None if check is None else check.get("certain", True)}
     for name, expected in gt["expected"].items():
         check = check_of(name)
         if expected == "sat" and check is not None and check["result"] == "unsat":
-            out["false_positives"].append(name)
+            certain = check.get("certain", True) is True
+            out["false_positives" if certain else "conditional_false_positives"].append(name)
     for d in gt.get("decoys") or []:
         need = set(d["statements"])
         hit = any(need <= set(ids) for c in report["checks"] for ids in core_ids(c))
@@ -82,13 +85,17 @@ def main(argv: List[str]) -> int:
     ids = [c["id"] for c in gt["conflicts"]] + [d["id"] for d in gt.get("decoys") or []]
     print(f"{bench.name}: " + ", ".join(f"{c['id']} {'in scope' if c['in_scope'] else 'stretch'} "
                                          f"({c['scenario']})" for c in gt["conflicts"]))
-    print("run".ljust(8) + "".join(i.ljust(12) for i in ids) + "false positives")
+    print("run".ljust(8) + "".join(i.ljust(16) for i in ids) + "false positives")
     for run, res in results.items():
-        cells = [res["conflicts"][c["id"]]["status"] for c in gt["conflicts"]]
+        cells = [res["conflicts"][c["id"]]["status"] + (
+            " (cond.)" if res["conflicts"][c["id"]]["status"] == "found"
+            and res["conflicts"][c["id"]]["certain"] is not True else "") for c in gt["conflicts"]]
         cells += [res["decoys"][d["id"]] for d in gt.get("decoys") or []]
         fp = ", ".join(res["false_positives"]) or "-"
+        if res["conditional_false_positives"]:
+            fp += f"  (conditional: {', '.join(res['conditional_false_positives'])})"
         miss = f"  (scenarios not reported: {', '.join(res['scenarios_missing'])})" if res["scenarios_missing"] else ""
-        print(run.ljust(8) + "".join(c.ljust(16 if lenient else 12) for c in cells) + fp + miss)
+        print(run.ljust(8) + "".join(c.ljust(16) for c in cells) + fp + miss)
     for c in gt["conflicts"]:
         n = sum(res["conflicts"][c["id"]]["status"] == "found" for res in results.values())
         print(f"  {c['id']}: found {n}/{len(results)}")

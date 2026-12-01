@@ -353,12 +353,14 @@ def run_pipeline(
 
     def run_smt():
         problem = build(reading, dims, systems, relation_checks, observables)
-        checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
-        path = write_smt_report(problem, checks, output_dir)
+        checker = Checker(problem, int(cfg.smt.get("timeout_ms", 60000)))
+        checks = checker.run()
+        path = write_smt_report(problem, checks, output_dir, checker.withdrawn)
         summary.update({(c.scenario or "all"): c.summary for c in checks})
         issues = problem.issues + [f"not checked: {k}: {v}" for k, v in problem.not_checked.items()]
         return ", ".join(f"{k}: {v}" for k, v in summary.items()), issues, {
             "output": str(path), "checks": dict(summary),
+            "withdrawn_merges": sorted(checker.dropped),
             "cores": {(c.scenario or "all"): c.core for c in checks if c.result == "unsat"}}
 
     stage("03_graph_reading", "Graph reading", "graph_reading", (), run_reading)

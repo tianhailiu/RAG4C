@@ -6,7 +6,7 @@ import numpy as np
 from rag4c.pipeline.stages.align import align_observables, align_systems, cluster
 from rag4c.pipeline.stages.dimensions import analyse
 from rag4c.pipeline.stages.reading import Load, Observable, Part, Reading, Requirement, System, read
-from rag4c.pipeline.utils.expr_parser import parse_formula
+from rag4c.pipeline.utils.expr_parser import names, parse_formula
 
 FIXTURES = Path(__file__).parent / "fixtures" / "new"
 
@@ -126,9 +126,10 @@ def observables(specs, accepted=(), then=None, fake=Fake(("a_", "b_")), threshol
     r = Reading(systems=[System(o, o.split(":")[1], None, []) for o in systems],
                 observables=[Observable(n, n.split(":")[1], None, u, [o] if o else [])
                              for n, (o, u) in specs.items()])
-    if then:
-        r.requirements.append(Requirement("AB-01", "u", None, None, parse_formula(then),
-                                          {n.split(":")[1]: n for n in specs}, None, "a.txt"))
+    for k, t in enumerate([then] if isinstance(then, str) else then or ()):
+        e = parse_formula(t)
+        r.requirements.append(Requirement(f"AB-{k}", "u", None, None, e, {
+            n.split(":")[1]: n for n in specs if n.split(":")[1] in names(e)}, None, "a.txt"))
     # The hand-made embeddings look at the start of the text: name with blanks.
     obs = align_observables(r, analyse(r), align_systems(r, Fake()), accepted, fake, threshold)
     return sorted(sorted(v.members) for v in obs.variables), obs
@@ -156,22 +157,23 @@ def test_never_joined():
     for specs in (other_system, other_dimension, no_system):
         assert len(observables(specs, fake=SIMILAR)[0]) == 2
     groups_, obs = observables(SPEED, accepted=[{"x": "u:a speed", "y": "u:b speed"}], fake=SIMILAR)
-    assert len(groups_) == 2 and obs.near[0]["why"] == "in one relation or comparison"
+    assert len(groups_) == 2 and obs.near[0]["why"] == "in one relation or statement"
 
 
-def test_names_of_one_comparison_are_different():
+def test_names_of_one_statement_are_different():
     specs = {"u:a_speed": ("u:pump", "m/s"), "u:b_speed": ("u:pump", "m/s")}
     fake = Fake(("a speed", "b speed"))
     assert len(observables(specs, fake=fake)[0]) == 1
     assert len(observables(specs, then="a_speed < b_speed", fake=fake)[0]) == 2
-    assert len(observables(specs, then="a_speed < 2[m/s] AND b_speed < 3[m/s]", fake=fake)[0]) == 1
+    assert len(observables(specs, then="a_speed < 2[m/s] AND b_speed < 3[m/s]", fake=fake)[0]) == 2
+    assert len(observables(specs, then="a_speed < 2[m/s]", fake=fake)[0]) == 1
 
 
 def test_turns_and_angles_are_different():
     specs = {"u:a_speed": ("u:pump", "1/s"), "u:b_speed": ("u:pump", "rad/s")}
     fake = Fake(("a speed", "b speed"))
-    assert len(observables(specs, then="a_speed < 2[rpm] AND b_speed < 3[Hz]", fake=fake)[0]) == 1
-    assert len(observables(specs, then="a_speed < 2[rpm] AND b_speed < 3[rad/s]", fake=fake)[0]) == 2
+    assert len(observables(specs, then=["a_speed < 2[rpm]", "b_speed < 3[Hz]"], fake=fake)[0]) == 1
+    assert len(observables(specs, then=["a_speed < 2[rpm]", "b_speed < 3[rad/s]"], fake=fake)[0]) == 2
 
 
 def test_drone_observables_stay_as_extracted():

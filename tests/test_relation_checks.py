@@ -37,7 +37,14 @@ def check(expression, origin="implicit", verbatim=True):
 
 @pytest.mark.parametrize("expression,form", [
     ("m_cart >= m_frame + 4 * m_wheel", "sum"),
-    ("m_cart = m_frame + m_wheel * 4 + m_hook", None),  # number of hooks unknown
+    ("m_cart = m_frame + m_wheel * 4 + m_hook", "sum"),  # number of hooks unknown
+    ("m_cart = m_frame + m_wheel * 4 + 3 * m_hook", "sum"),
+    ("m_cart >= m_frame + m_tower", "sum"),  # unrelated system
+    ("m_cart >= m_frame + 2 * m_box", "sum"),
+    ("m_tower <= m_cart + m_box", "sum"),
+    ("m_tower = 2 * m_cart", "total"),
+    ("m_loaded = 2 * m_cart", "total"),  # factor within one system
+    ("T_cart >= T_frame", "sum"),  # no quantity is rejected for its kind
     ("m_cart >= m_frame + m_hook", "sum"),  # at least one
     ("m_cart >= m_frame + 20 * m_bolt", "sum"),  # 4 wheels with 5 bolts each
     ("m_cart >= 4 * 5 * m_bolt", "sum"),
@@ -67,17 +74,14 @@ def test_accepted_forms(expression, form):
     ("m_cart >= m_frame + 4 * m_bolt", "factor 4, but cart contains 20 of bolt"),
     ("F_total = 6 * F_wheel", "factor 6"),
     ("m_cart >= m_x + 3 * m_wheel", "factor 3"),  # the known summand is still checked
-    ("m_cart >= m_frame + m_tower", "tower is neither a part of cart nor carried"),
-    ("m_cart >= m_frame + 2 * m_box", "box is counted once"),
     ("m_cart >= 4 * m_wheel + 20 * m_bolt", "m_bolt is already contained in m_wheel"),
-    ("T_cart >= T_frame", "not an additive quantity"),
     ("m_cart <= m_frame + 4 * m_wheel", "not <= the sum"),
     ("m_loaded = m_cart", "for the alignment"),
     ("m_cart = m_cart + m_box", "both sides"),
     ("m_cart + m_box = m_frame + m_wheel", "no single observable"),
     ("m_cart = F_wheel", "has dimension"),
     ("s = v * t + s * 2 + x", "neither a sum"),
-    ("m_cart = m_frame - m_box", "factor -1"),
+    ("m_cart = m_box - m_frame", "factor -1"),
     ("P = 2 * F * v + P", "neither a sum")])
 def test_rejected_with_reason(expression, reason):
     got, c = check(expression)

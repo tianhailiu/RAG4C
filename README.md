@@ -9,7 +9,9 @@ converts all values to SI exactly, and checks the result with Z3. A conflict is
 reported with one minimal unsatisfiable core: the requirements, the relations
 and the uncertain merges that cause it.
 
-The input files are merged into one document with a section per file.
+The input files are merged into one document with a section per file; the system
+description is put in front of every text unit. The approach is described in
+`docs/design/implicit-relations.md`.
 
 ## Pipeline Stages
 
