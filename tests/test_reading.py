@@ -224,3 +224,9 @@ def test_a_cut_off_answer_is_suspected(tmp_path):
     docs = (("a.txt", "AB-01: The pressure is 2 bar.\nAB-02: Ok."),)
     r = graph(tmp_path, [*SYS, PRESSURE, req("none")], [HAS], docs)
     assert r.issues[-1] == "the last statement AB-02 is missing: the answer may be cut off"
+
+
+def test_a_piece_of_the_delimiter_after_evidence(tmp_path):
+    r = graph(tmp_path, [*SYS, PRESSURE, ("AB-01", "REQUIREMENT",
+                                          "when: none ; then: none ; evidence: The pressure is 2 bar.>")], [HAS])
+    assert r.requirements[0].evidence == "The pressure is 2 bar." and r.issues == []

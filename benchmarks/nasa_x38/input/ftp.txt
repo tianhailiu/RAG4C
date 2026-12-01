@@ -5,18 +5,18 @@ FTP-003: The FTPP spare hardware shall include one (1) radiation hardened FTPP s
 FTP-004: The contractor shall develop a preliminary design for the FTPP Architecture.
 FTP-005: This system shall provide real time redundancy and fault tolerance among the four FCCs and the NEFU.
 FTP-006: The FTPP system shall not solely exceed these timing requirement budgets.
-FTP-007: In the presence of a maximum 2.5 second power-on skew, the FTPP system shall be capable of completing FCC system power-up and initialization without synchronization errors.
-FTP-008: Following power being applied to all five chassis, the FTPP system shall become operational in at most 1.5 minutes.
-FTP-009: The FTPP shall detect a babbling NE or ICP within 20 milliseconds of the receipt of the first erroneous packet.
-FTP-010: The FTPP shall recover from a babbling NE or ICP within 40 milliseconds after it is detected.
-FTP-011: An exchange of a single packet of data from an ICP to the FCPs via the NE shall take no longer than 200 microseconds.
-FTP-012: An exchange and broadcast of a single packet of data from the FCPs to the ICPs and the FCPs via the NE shall take no longer than 150 microseconds. A packet size is assumed to be 60 bytes
+FTP-007: In the presence of a maximum 2.5 s power-on skew, the FTPP system shall be capable of completing FCC system power-up and initialization without synchronization errors.
+FTP-008: Following power being applied to all five chassis, the FTPP system shall become operational in at most 1.5 min.
+FTP-009: The FTPP shall detect a babbling NE or ICP within 20 ms of the receipt of the first erroneous packet.
+FTP-010: The FTPP shall recover from a babbling NE or ICP within 40 ms after it is detected.
+FTP-011: An exchange of a single packet of data from an ICP to the FCPs via the NE shall take no longer than 200 µs.
+FTP-012: An exchange and broadcast of a single packet of data from the FCPs to the ICPs and the FCPs via the NE shall take no longer than 150 µs. A packet size is assumed to be 60 bytes
 FTP-013: Under no fault conditions, after initial power on, the FTPP system shall create six Virtual Groups (VGs), a fault masking FCP, and the five ICPs, and enter the data in the NE Configuration Table (CT).
-FTP-014: From the time that the NE failure has been identified, and the NE is recoverable, to the time the NE is recovered shall be no more than 1.5 minutes.
+FTP-014: From the time that the NE failure has been identified, and the NE is recoverable, to the time the NE is recovered shall be no more than 1.5 min.
 FTP-015: The FTPP shall be capable of restoring a corrected faulty computer into the flight critical computer set.
-FTP-016: The FTPP shall take no more than 1 second per Megabyte of data to be realigned.
-FTP-017: The failed channel, provided it is recoverable, shall be recovered in less than 1.5 minutes.
-FTP-018: The FTPP voting implementation shall isolate and remove a faulty computer from the flight critical computer set within 60 milliseconds, once the fault has manifested itself.
+FTP-016: The FTPP shall take no more than 1 s/MB of data to be realigned.
+FTP-017: The failed channel, provided it is recoverable, shall be recovered in less than 1.5 min.
+FTP-018: The FTPP voting implementation shall isolate and remove a faulty computer from the flight critical computer set within 60 ms, once the fault has manifested itself.
 FTP-019: The FTPP system shall be two fault tolerant for any two non-simultaneous hardware faults through out all phases of the X-38 mission (i.e., from power on to power off, without degradation).
 FTP-020: The FTPP system shall be capable of powering up and operating with any combination of 3 of the 5 FCR's active.
 FTP-021: The FTPP system shall be able to accommodate power up of all 5 channels and maintain all 5 NEs active, assuming no failures.
@@ -36,17 +36,17 @@ FTP-034: The NE shall start transmitting a sync message using class 2 exchanges 
 FTP-035: A time-out period shall be started when 3 NEs have joined in.
 FTP-036: The ISYNC procedure shall terminate when all 5 NEs are synchronized, four NEs are synchronized (when only four NEs are powered), or after the time-out period.
 FTP-037: The NE microcode shall initialize the time-outs and vote masks in the NE CT using values stored in the NE.
-FTP-038: The maximum time-out value shall be 327.68 microseconds (256 counts of the least significant bit of the fault tolerant clock which is 1.28 microseconds).
+FTP-038: The maximum time-out value shall be 327.68 µs (256 counts of the least significant bit of the fault tolerant clock which is 1.28 µs).
 FTP-039: An NE that fails to synchronize with other NEs during ISYNC after a pre-defined time-out period shall then enter TNR microcode.
 FTP-040: An NE shall directly enter TNR microcode after a voted reset or an NE watchdog timer reset.
 FTP-041: It shall stay in TNR mode indefinitely until a successful TNR exchange is observed.
 FTP-042: The operational NEs shall enter a "working group" TNR routine when the FCPs request to send a TNR packet.
-FTP-043: If no new NE is observed, the functioning NEs shall return to the operational mode within 500 microseconds.
+FTP-043: If no new NE is observed, the functioning NEs shall return to the operational mode within 500 µs.
 FTP-044: If there is a new NE, the state of the reintegrated NE shall be made congruent with the state of the operational NEs as follows.
 FTP-045: The Configuration Table shall be exchanged and voted into the newly recovered NE.
 FTP-046: Time-outs in the scoreboard shall be aligned by resetting all time-outs.
 FTP-047: The global synchronous timer shall be realigned by exchanging and voting the timer value. The timer value will stop incrementing until the realignment of the timer is complete.
-FTP-048: Provided the failed NE is in a recoverable state, recovery of a failed NE shall take no longer than 500 microseconds. This recovery requirement includes the time from which the FTSS software initiates the recovery to the time the recovery is complete.
+FTP-048: Provided the failed NE is in a recoverable state, recovery of a failed NE shall take no longer than 500 µs. This recovery requirement includes the time from which the FTSS software initiates the recovery to the time the recovery is complete.
 FTP-049: There shall be built-in support on the NE for voted resets, including a special packet type for executing the primitive.
 FTP-050: The NE shall provide the capability to perform a voted VME bus reset.
 FTP-051: The NE shall place error syndromes in the input information block whenever a packet is successfully delivered to the FCP.
@@ -63,17 +63,17 @@ FTP-061: The NE shall place a timestamp in the input information block of each p
 FTP-062: The timestamps shall be congruent across all members of the destination FCP.
 FTP-063: The timestamps shall also be congruent across all active processors in the case of a broadcast.
 FTP-064: The timestamp shall be a 32-bit quantity that indicates relative time within the FCC.
-FTP-065: The resolution of the timestamp shall be 1.28 microseconds.
-FTP-066: When the timestamp counter reaches the maximum value (Hex FFFFFFFF or approximately 5500 seconds), it shall wrap around to zero.
+FTP-065: The resolution of the timestamp shall be 1.28 µs.
+FTP-066: When the timestamp counter reaches the maximum value (Hex FFFFFFFF or approximately 5500 s), it shall wrap around to zero.
 FTP-067: The timestamp counter shall be initialized to zero during ISYNC.
 FTP-068: The counter shall increase monotonically after that, except during TNR.
 FTP-069: The timestamps shall be frozen during TNR until the realignment is complete.
 FTP-070: The NE shall implement in microcode support commands to aid in debugging new NEs and for performing stand-alone diagnostics and self-tests.
 FTP-071: As a minimum, the following diagnostic functionality shall be supported. 1. VMEbus Interface test 2. Message wraparound test 3. Class 1 Voter test 4. Class 2 Voter test 5. Input Buffer Test 6. Output Buffer test 7. CT entry test 8. CT update test 9. Timestamp test
 FTP-072: The prototype NE shall reside on a single commercial grade 6U VME board.
-FTP-073: The prototype NE shall dissipate no more than 35 Watts.
-FTP-074: The operating temperature range for the prototype NEs shall be from 0 to 32.2° C at the inlet to the cooling fans.
-FTP-075: The storage temperature range shall be from - 30° to + 60° C.
+FTP-073: The prototype NE shall dissipate no more than 35 W.
+FTP-074: The operating temperature range for the prototype NEs shall be from 0 to 32.2 °C at the inlet to the cooling fans.
+FTP-075: The storage temperature range shall be from - 30° to + 60 °C.
 FTP-076: The prototype NEs shall use convection cooling.
 FTP-077: The prototype NE shall be fabricated using commercial grade components.
 FTP-078: Each flight NE shall reside on a single ruggedized, wedge-locked, conduction-cooled 6U VME board.
@@ -93,41 +93,41 @@ FTP-091: Fabrication and assembly of the boards shall meet NAS 5300.4(3L), NAS 5
 FTP-092: The flight NE shall be capable of meeting all performance requirements specified herein during and after exposure to the environmental service conditions specified herein.
 FTP-093: The flight NE shall be designed and constructed so that no part of any component shifts in setting, position, or adjustment.
 FTP-094: No degradation shall be caused in the performance that is specified in Subsections 3.2.3.1.3.1 through 3.2.3.1.3.11
-FTP-095: The flight NE shall meet the following temperature requirement while operating, 32 F to 149 F (0 C to 65 C) at the card edge.
-FTP-096: The NE shall operate with a worst case card edge thermal interface temperature of +65 °C for greater than 10 hours.
+FTP-095: The flight NE shall meet the following temperature requirement while operating, 32 °F to 149 °F (0 °C to 65 °C) at the card edge.
+FTP-096: The NE shall operate with a worst case card edge thermal interface temperature of +65 °C for greater than 10 h.
 FTP-097: The storage (i.e., non-operating) temperature range for the flight NE shall be from -30 °C to 60 °C.
-FTP-098: For qualification testing, the flight NE shall meet the following temperature requirement while operating, 12 F to 152 F (-11 C to 66.7 C) at the card edge.
+FTP-098: For qualification testing, the flight NE shall meet the following temperature requirement while operating, 12 °F to 152 °F (-11 °C to 66.7 °C) at the card edge.
 FTP-099: The flight NE shall be capable of complying with all of the performance specified herein while not operating during all specified levels.
-FTP-100: The flight NE shall be capable of withstanding the following environment in non-operational mode: Frequency, Hz Qualification Level g2/Hz 20 0.026 20-50 +3 dB/Octave 50-800 0.16 800-2000 -3 dB/Octave 2000 0.026
-FTP-101: For qualification testing, the sweep time per axis shall be 3 minutes, 14.1 g-rms overall.
+FTP-100: The flight NE shall be capable of withstanding the following environment in non-operational mode: Frequency, Hz Qualification Level g_0^2/Hz 20 0.026 20-50 +3 dB/Octave 50-800 0.16 800-2000 -3 dB/Octave 2000 0.026
+FTP-101: For qualification testing, the sweep time per axis shall be 3 min, 14.1 g_0 rms overall.
 FTP-102: The flight NE shall be non operating during the application of this vibration in all axes.
 FTP-103: The flight NE shall be designed to be capable of complying with all the performance requirements specified herein while being subjected to the total dose, single event upset and latchup immune requirements in SSP 30512 Rev. C.
 FTP-104: All radiation test results shall be characterized and documented.
 FTP-105: The flight NE shall be designed to be capable of complying with all the performance requirements specified herein after being subjected to a total of six impact shocks, consisting of six shocks (one in each opposite direction) along each of three orthogonal axes.
-FTP-106: The waveform and amplitude of the shock pulses shall be sawtooth shock pulse 20g peak, 11 milliseconds nominal duration.
+FTP-106: The waveform and amplitude of the shock pulses shall be sawtooth shock pulse 20 g_0 peak, 11 ms nominal duration.
 FTP-107: The flight NE shall be designed to comply with all of the performance requirements specified herein while withstanding the effects of up to 90% relative humidity, non condensing while operating.
-FTP-108: The flight NE shall be designed to be capable of complying with all the performance requirements specified herein while non-operating in an atmosphere of 8 to 18 Psia.
+FTP-108: The flight NE shall be designed to be capable of complying with all the performance requirements specified herein while non-operating in an atmosphere of 8 to 18 psi.
 FTP-109: The flight NE shall be designed to be electromagnetically compatible with the Radstone Power PC 604R
 FTP-110: The design, manufacturing, and radiation environment composite failure rate/Mean Time Between Failures (MTBFs) of the flight NE shall be predicted using techniques in MIL-HDBK 217 or other commonly accepted procedures.
-FTP-111: The useful operating service life shall be a minimum of 30,000 hours.
+FTP-111: The useful operating service life shall be a minimum of 30,000 h.
 FTP-112: The useful operating life shall be determined by analysis and presented at the critical design review.
 FTP-113: The flight NE storage life shall be 5 years or better.
-FTP-114: For acceptance testing, the flight NE shall meet the following temperature requirement while operating, 32 F to 132 F (0 C to 55.6 C) at the card edge.
-FTP-115: The ESS random vibration Power Spectral Density for the flight NE shall be as follows: Total 10.8 grms ?[ Frequency, Hz Level g2/Hz 20 0.015 20-50 +3 dB/Octave 50-800 0.09 800-2000 -3 dB/Octave 2000 0.015
+FTP-114: For acceptance testing, the flight NE shall meet the following temperature requirement while operating, 32 °F to 132 °F (0 °C to 55.6 °C) at the card edge.
+FTP-115: The ESS random vibration Power Spectral Density for the flight NE shall be as follows: Total 10.8 g_0 rms ?[ Frequency, Hz Level g_0^2/Hz 20 0.015 20-50 +3 dB/Octave 50-800 0.09 800-2000 -3 dB/Octave 2000 0.015
 FTP-116: The X-38 NE shall be able to communicate with 4 other NEs.
 FTP-117: The NE shall support at least two physical processors per FCR.
 FTP-118: The NE shall support at least 6 virtual groups.
-FTP-119: The NE shall support class 1 and class 2 bandwidth of at least 1 Mbyte/sec.
-FTP-120: The skew between NEs, measured at delivery of messages to dual-port RAM accessible by the processors via the VME bus, shall be no more than 100 nsecs.
-FTP-121: The NEs shall be able to achieve phase-locked synchronization of the fault-tolerant clocks in less than 5 milliseconds from the time the last FCC powered up and exited the reset state
+FTP-119: The NE shall support class 1 and class 2 bandwidth of at least 1 MB/s.
+FTP-120: The skew between NEs, measured at delivery of messages to dual-port RAM accessible by the processors via the VME bus, shall be no more than 100 ns.
+FTP-121: The NEs shall be able to achieve phase-locked synchronization of the fault-tolerant clocks in less than 5 ms from the time the last FCC powered up and exited the reset state
 FTP-122: The contractor shall maintain a product identification and tracking system.
 FTP-123: Each NE and flight cable assembly shall be identified by a part or type number and a unique serial number, consistent with the configuration management system and the specification for the contract.
 FTP-124: The presence, or absence of, an NEFU ICP shall not impact the NE firmware (i.e., the NE firmware will not be different).
 FTP-125: Fault Tolerant System Services (FTSS) software shall use VxWorks Version 5.4 as the Operating System.
 FTP-126: The software shall be written in the C programming language, with the exception of the system loader software which may be written in scripts, and operate on a PowerPC 604R.
-FTP-127: The FTSS software and the VxWorks operating system, together, shall take up no more than 3 Megabytes of ROM, when loaded into FCP or ICP memory.
-FTP-128: The FTSS software and the VxWorks operating system shall utilize no more than 9 Megabytes of DRAM code and data space.
-FTP-129: Of the 9 Megabytes of DRAM allocation, only 4 Megabytes of FTSS/VxWork's DRAM shall be re-aligned during any re-alignment attempts.
+FTP-127: The FTSS software and the VxWorks operating system, together, shall take up no more than 3 MB of ROM, when loaded into FCP or ICP memory.
+FTP-128: The FTSS software and the VxWorks operating system shall utilize no more than 9 MB of DRAM code and data space.
+FTP-129: Of the 9 MB of DRAM allocation, only 4 MB of FTSS/VxWork's DRAM shall be re-aligned during any re-alignment attempts.
 FTP-130: Upon CPU reset caused by power on, watchdog timer or by other means, Start Up shall execute the initial BIT (IBIT).
 FTP-131: After successfully completing IBIT, the software shall continue with the initialization of VxWorks and FTSS software.
 FTP-132: If MPCC IBIT failed, the FTSS SW shall switch to using the redundant MPCC card in that C&T FCR.
@@ -151,7 +151,7 @@ FTP-149: In all MPCC IBIT cases, provided the hardware state permits, the FTSS s
 FTP-150: If IBIT fails, the FTSS SW shall handle the failure as stated in the preceding IBIT requirements and in requirement 3.3.5.29's table, FTPP Failure Response/Recovery Mechanisms.
 FTP-151: However, the FTSS SW shall notify the application software if the 5th ICP's heartbeat ceases to exist.
 FTP-152: The surviving triplex shall attempt to sync with the failed FCP.
-FTP-153: If the failed FCP has not synced in 2.5 seconds, after the surviving triplex has detected the loss of the FCP, then the surviving triplex shall send a voted VMEbus reset through the NE to the failed FCP.
+FTP-153: If the failed FCP has not synced in 2.5 s, after the surviving triplex has detected the loss of the FCP, then the surviving triplex shall send a voted VMEbus reset through the NE to the failed FCP.
 FTP-154: Start Up shall synchronize its FCP with other operational FCPs.
 FTP-155: Start Up shall make their state congruent.
 FTP-156: The FCP state shall include all volatile memory, read/write memory, registers, timers, and counters, except that part of the memory exclusively set aside for channel-unique information.
@@ -163,8 +163,8 @@ FTP-161: During start up the FCP watchdog timer shall be active.
 FTP-162: System Initialization shall initiate execution of FTSS and X-38 application code.
 FTP-163: The Mission Manager Template shall provide a mechanism for (but not limited to) creating and controlling task execution, creating message queues and other interprocessor communication mechanisms, and provide on/off capability for processor resynchronization.
 FTP-164: The Scheduler shall support three rate groups: 50 Hz (minor frame), 10 Hz (medium frame), and 1 Hz (major frame).
-FTP-165: The FTSS software shall take at most 1 msec of a 50 Hz minor frame.
-FTP-166: The Scheduler shall set the timer to a count down value so as to cause the next minor frame interrupt at 20 msec (+/- 330 usecs) from the previous interrupt congruently in all operational FCPs.
+FTP-165: The FTSS software shall take at most 1 ms of a 50 Hz minor frame.
+FTP-166: The Scheduler shall set the timer to a count down value so as to cause the next minor frame interrupt at 20 ms (+/- 330 µs) from the previous interrupt congruently in all operational FCPs.
 FTP-167: The FTSS software shall provide an API call which provides the application program the minor frame number.
 FTP-168: Process scheduling shall only be performed at certain controlled locations (synchronization points).
 FTP-169: The Scheduler shall place processing time bounds on all rate groups to ensure that no rate group monopolizes the FCC's processor.
@@ -188,8 +188,8 @@ FTP-186: The CBIT, at a minimum, shall include a "presence test" to ascertain th
 FTP-187: The presence test shall also ascertain that all processors are executing the same 50 Hz, 10 Hz, and 1 Hz frames.
 FTP-188: The CBIT shall also arm and reset the hardware watchdog timer.
 FTP-189: The CBIT shall be executed without interfering with the normal execution of the application tasks.
-FTP-190: The FDIR shall not take more than 2 msec per minor frame under nominal no-fault conditions.
-FTP-191: The FDIR shall not take more than 3 msec per minor frame while processing faults.
+FTP-190: The FDIR shall not take more than 2 ms per minor frame under nominal no-fault conditions.
+FTP-191: The FDIR shall not take more than 3 ms per minor frame while processing faults.
 FTP-192: The FDIR shall be able to discriminate between permanent and non-permanent faults.
 FTP-193: The FDIR shall reset and retry the failed entity, such as an FCP or an NE, to perform this discrimination.
 FTP-194: To clear the failure, FDIR shall request the Vehicle/Mission Manager to cycle power to that FCR.
@@ -198,10 +198,10 @@ FTP-196: The FDIR shall place all fault and recovery information in shared memor
 FTP-197: For the first permanent FCP failure, FDIR shall degrade the redundancy level of the FCP from 4 to 3.
 FTP-198: If a second permanent FCP failure occurs, then FDIR shall degrade the redundancy level of the FCP from 3 to 2 and operate in a degraded triplex mode.
 FTP-199: Additionally, FDIR shall reinitialize and integrate an FCP if permitted by the Vehicle/Mission Manager.
-FTP-200: FTSS shall notify the applications that memory re-alignment and re-integration of an FCP is going to occur in 1 second.
+FTP-200: FTSS shall notify the applications that memory re-alignment and re-integration of an FCP is going to occur in 1 s.
 FTP-201: FTSS shall wait for the ICP to signal that it has completed initialization before suspending the application for memory re-alignment.
 FTP-202: The FCP watchdog timer shall remain active during memory re-alignment.
-FTP-203: Reintegration of an FCP shall be completed in at most 1.5 minutes.
+FTP-203: Reintegration of an FCP shall be completed in at most 1.5 min.
 FTP-204: It shall be possible to perform voted VMEbus resets via the NEs.
 FTP-205: For a permanent NE failure, FDIR shall mask the failed NE.
 FTP-206: For a transient NE failure, FDIR shall mask the failed NE.
@@ -228,7 +228,7 @@ FTP-226: The Memory Management software shall periodically "scrub" volatile and 
 FTP-227: It shall not be necessary to scrub memory that is not used by the flight software.
 FTP-228: It shall not be necessary to scrub that area used to store telemetry data.
 FTP-229: Memory scrubbing shall be executed without interfering with normal execution of applications tasks.
-FTP-230: The memory scrubbing software shall be capable of scrubbing 10 Megabytes in 8 minutes.
+FTP-230: The memory scrubbing software shall be capable of scrubbing 10 MB in 8 min.
 FTP-231: The RAM scrub software shall at most use 1% of an FCP CPU duty cycle.
 FTP-232: Even though memory scrubbing is performed locally and the errors would not be congruent, the recording of errors shall be congruent.
 FTP-233: To support reintegrating a desynchronized channel, as specified in the FDIR requirements, the Memory Management software shall "re-align" all of the volatile and read/write congruent memory, registers, timers and other locations that fit the description of "volatile and read/write congruent locations".
@@ -238,23 +238,23 @@ FTP-236: Memory Management software shall include (but not be limited to) memory
 FTP-237: Memory shall be categorized into congruent (identical data) and non-congruent (data that is not identical) memory.
 FTP-238: Time Management shall provide MET.
 FTP-239: The MET shall be initialized to zero at the first 50 Hz frame.
-FTP-240: The MET shall measure real-time from this event with an accuracy of at most 50 Parts Per Million (PPM).
-FTP-241: The MET shall have a resolution of 20 msec. for 50 Hz tasks, 100 msec for 10 Hz tasks, and 1 second for 1 Hz tasks.
+FTP-240: The MET shall measure real-time from this event with an accuracy of at most 50 ppm.
+FTP-241: The MET shall have a resolution of 20 ms for 50 Hz tasks, 100 ms for 10 Hz tasks, and 1 s for 1 Hz tasks.
 FTP-242: The MET shall be able to increment to at least 30 days without rolling over.
 FTP-243: The MET shall be congruent across all FCP members.
 FTP-244: Following a processor recovery, during which time is frozen, the FTSS software shall account for the frozen time and update MET to its proper value.
 FTP-245: Time Management shall provide SEP.
 FTP-246: Time Management shall initialize SEP to zero within one minor cycle of the time when the vehicle/mission manager software has notified the FTSS software that the X-38 vehicle is released from the Space Shuttle Remote Manipulator System.
-FTP-247: The SEP shall measure real-time from this event with an accuracy of at most 50 Parts Per Million (PPM).
-FTP-248: The SEP shall have a resolution of 20 msec. for 50 Hz tasks, 100 msec for 10 Hz tasks, and 1 second for 1 Hz tasks.
+FTP-247: The SEP shall measure real-time from this event with an accuracy of at most 50 ppm.
+FTP-248: The SEP shall have a resolution of 20 ms for 50 Hz tasks, 100 ms for 10 Hz tasks, and 1 s for 1 Hz tasks.
 FTP-249: The SEP shall be able to increment to at least 1 day without rolling over.
 FTP-250: The SEP shall be congruent across all FCP members.
 FTP-251: Following a processor recovery, during which time is frozen, the FTSS software shall account for the frozen time and update SEP to its proper value.
 FTP-252: If the SEP API call is made prior to actual separation, the call shall return zero (0).
 FTP-253: The Time Services, if dealing with the year designation, shall be Year 2000-compliant. No year designation used in any requirement 3.3.10 Time Management Time Management shall (3.3.10.23) provide a utility timer.
 FTP-254: The utility timer shall be available via an FTSS API call(s).
-FTP-255: The utility timer shall have a resolution of 60.6 nanoseconds.
-FTP-256: The utility timer shall have an accuracy of at most 50 PPM.
+FTP-255: The utility timer shall have a resolution of 60.6 ns.
+FTP-256: The utility timer shall have an accuracy of at most 50 ppm.
 FTP-257: Load modules of the four FCPs shall be identical.
 FTP-258: Control flow of the four FCPs shall be similar, if not identical.
 FTP-259: Asymmetric I/O calls shall not be allowed to induce a large enough skew to force the FCPs to desynchronize.
@@ -271,22 +271,22 @@ FTP-269: An application programming interface shall be documented in a FTSS API 
 FTP-270: The presence, or absence of, an NEFU ICP shall not impact the FTSS software (i.e., the FTSS ICP load will not be different).
 FTP-271: FTSS services shall provide an API call which provides the capability to close and delete all communication mechanisms delete all rate groups, and suspend and delete all tasks.
 FTP-272: The FCP-ICP communications shall provide the following capabilities (these are written from the viewpoint of the FCP): 1. Signal the start of the 50 Hz rate group in the ICP. 2. Synchronize frames across the four ICPs. 3. Receive congruent sensor data from ICPs. 4. Send voted actuator and other output device commands to ICPs. 5. Receive health and status of the ICPs and all the FCC hardware for which the ICPs are responsible. 6. Provide the ICPs with current minor frame number, X-38 flight phase/segment number, vehicle mode number, MET, and SEP. 7. Provide the ICPs with notification of FCP memory alignment two minor frames prior to the start of the alignment.
-FTP-273: As part of start-up or after recovering from a transient fault: after completing IBIT, the FCP shall wait 15 seconds for the ICP to initialize all of its non-Radstone VME slave boards and its NE interface
+FTP-273: As part of start-up or after recovering from a transient fault: after completing IBIT, the FCP shall wait 15 s for the ICP to initialize all of its non-Radstone VME slave boards and its NE interface
 FTP-274: then the FCP VG shall send the FCP VG Ready Signal to the ICPs to indicate that the FCP VG is ready to begin FCP-ICP communications.
-FTP-275: To permit these task and pipe initializations in the ICPs, the FCP VG shall wait at least 2.5 seconds for the ICP Ready Signals after the FCP VG has been notified that the ICPs received the FCP VG Ready Signals.
+FTP-275: To permit these task and pipe initializations in the ICPs, the FCP VG shall wait at least 2.5 s for the ICP Ready Signals after the FCP VG has been notified that the ICPs received the FCP VG Ready Signals.
 FTP-276: The FCP shall signal the start of each minor frame in all ICPs by means of a VMEbus IRQ5 interrupt.
-FTP-277: The interrupts across all channels shall have a skew no greater than 330 microseconds.
+FTP-277: The interrupts across all channels shall have a skew no greater than 330 µs.
 FTP-278: Each interrupt shall be preceded by the FCP writing the information listed in 3.4.1.1.1-6 to a shared memory block over the VME backplane bus to its counterpart ICP.
 FTP-279: The FTSS software shall provide to the telemetry program the FTPP telemetry data which consists of the following elements: a. FCP status, b. NE status, c. # Transient Errors, d. Transient recovery attempts, e. Frame overruns, f. ICP status.
 FTP-280: The data mentioned in requirement 3.4.2.2 and any other Draper-provided telemetry data shall fit within Draper's allocated telemetry budget of 5000 bits/sec.
 FTP-281: In addition, the FTSS software shall provide up to 600 bits of start-up data that indicates the state of the FTPP system during start-up.
 FTP-282: Once every medium frame, the FTSS software shall accept a pointer from the telemetry program to the buffer space containing the telemetry data.
 FTP-283: The FTSS software shall move this buffer to the MPCC/CTC over the VMEbus.
-FTP-284: The FTSS software shall use no more than 5.2 milliseconds of FCP processing time to move the telemetry data to the MPCC/CTC board and complete communication and error handling for the MPCC/CTC board.
+FTP-284: The FTSS software shall use no more than 5.2 ms of FCP processing time to move the telemetry data to the MPCC/CTC board and complete communication and error handling for the MPCC/CTC board.
 FTP-285: The FTSS software shall receive telemetry commands from both CTCs via the MPCC/CTC once every medium frame.
 FTP-286: The FTSS software shall congruently decide which FCP channel should be the source of CTC data.
 FTP-287: This decision shall be made based on the health and status of all the physical links from the FCP to the CTC.
 FTP-288: The FTSS software shall deliver to the requisite NASA application program commands received from both CTCs.
-FTP-289: Draper shall not violate the 100 microseconds requirement.
+FTP-289: Draper shall not violate the 100 µs requirement.
 FTP-290: Draper shall deliver FTSS engineering release version 5/6, and any subsequent versions of the FTSS software, only after the release has been proven to work under Tornado 2 for the NT environment.
 FTP-291: Draper shall deliver FTSS engineering release version 5/6, and any subsequent versions of the FTSS software, via CD-ROM.

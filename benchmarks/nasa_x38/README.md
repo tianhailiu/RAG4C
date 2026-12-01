@@ -49,6 +49,14 @@ per second → 5 kbit/s; SRS-187 every 8 minutes → every 480 s; FTP-088 (fligh
 NE) 35 Watts → 0.035 kW. Their counterparts in the other document keep the
 original unit, so the same quantity appears in two units across documents.
 
+## Unit spellings (values unchanged)
+
+Unit words and non-standard symbols after a number are written as unit symbols
+(`UNIT_SPELLINGS` in `scripts/make_x38.py`): "20 msec" → "20 ms", "9 Megabytes"
+→ "9 MB", "35 Watts" → "35 W", "50 PPM" → "50 ppm", "65 C" → "65 °C", "10.8
+grms" → "10.8 g_0 rms". Without this, "F", "C" and "g" would be read as farad,
+coulomb and gram. Marked `unit spelling` in `mapping.csv`.
+
 ## Planted items
 
 | Id | Scenario | Statements | Mechanism | Arithmetic |

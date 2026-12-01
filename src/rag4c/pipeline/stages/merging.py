@@ -1,10 +1,13 @@
 """Merge the input files into one document, with a header per original file.
 
 ``graphrag.merge_inputs: true`` gives GraphRAG one document instead of one per
-file, so the LLM sees all files in one context.
+file, so the LLM sees the files together, as far as they fit into one text unit.
 Every file becomes a section under a header line::
 
     === FILE: sys.txt ===
+
+The system description is put in front of every text unit instead (GraphRAG's
+``prepend_metadata``), so every unit knows the parts and their numbers.
 
 The later stages depend on the file of a record (system description, glossary,
 provenance), so ``assign_sections`` maps each record of a merged text unit back
@@ -17,11 +20,27 @@ import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 MERGED_NAME = "merged.txt"
-DEFAULT_CHUNK_SIZE = 1_000_000  # tokens: the merged document is always one text unit
 
 _HEADER = re.compile(r"^=== FILE: (\S.*?) ===[ \t]*$", re.MULTILINE)
 
 Section = Tuple[int, int, str]  # start, end, file
+
+# End of the system description in a text unit; GraphRAG adds ".\n" after metadata.
+CONTEXT_END = "=== END OF SYSTEM DESCRIPTION ==="
+
+
+def context(name: str, text: str) -> str:
+    """The system description as it is put in front of every text unit."""
+    return f"\n{merge_documents([(name, text)])}{CONTEXT_END}"
+
+
+def context_length(unit_text: str) -> int:
+    """Length of the system description in front of a text unit (0: none)."""
+    i = unit_text.find(CONTEXT_END)
+    if i < 0:
+        return 0
+    i += len(CONTEXT_END)
+    return i + 2 if unit_text[i:i + 2] == ".\n" else i
 
 
 def merge_documents(docs: Iterable[Tuple[str, str]]) -> str:
@@ -37,6 +56,10 @@ def sections(text: str) -> List[Section]:
 
 def unit_sections(unit_text: str, document_text: str) -> List[Section]:
     """Sections of a text unit, in unit coordinates (a chunk may start inside a section)."""
+    k = context_length(unit_text)
+    if k:
+        return (sections(unit_text[:unit_text.find(CONTEXT_END)])
+                + [(s + k, e + k, f) for s, e, f in unit_sections(unit_text[k:], document_text)])
     secs = sections(document_text)
     if not secs:
         return []

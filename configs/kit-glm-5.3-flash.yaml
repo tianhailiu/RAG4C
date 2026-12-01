@@ -32,7 +32,9 @@ graphrag:
   use_default_prompts: false  # the later stages need prompts/extract_graph_implicit.txt
   entity_types: [SYSTEM, OBSERVABLE, REQUIREMENT, RELATION]
   merge_inputs: true          # one document with a section per input file
-  # chunk_size: 8000          # tokens per text unit; default: everything in one unit
+  system_description: des.txt # put in front of every text unit
+  # chunk_size: 1200          # tokens per text unit (GraphRAG default)
+  # max_gleanings: 1          # rounds that ask for missed records (GraphRAG default)
 
 # Stage 05: clustering of systems and of the observables of one system
 alignment:

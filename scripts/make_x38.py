@@ -9,6 +9,8 @@ Changes to the original, all listed in mapping.csv:
 - ids: [SRSnnn] -> SRS-nnn; FTPP system requirement (x.y.z) -> FTP-nnn in table order
   (duplicate rows of Table 5-1 merged, the longest copy kept);
 - unit mutations: values rewritten in another unit, meaning unchanged (UNIT_MUTATIONS);
+- unit spellings: words and non-standard symbols after a number become unit symbols, values
+  unchanged (UNIT_SPELLINGS: "20 msec" -> "20 ms", "65 C" -> "65 °C");
 - injected statements (INJECTED): three planted conflicts (C1-C3) and three decoys (D1-D3);
 - no glossary and no acronym list (Section 6 dropped); the system description is Section 1.2.
 """
@@ -58,6 +60,24 @@ UNIT_MUTATIONS = {
     "SRS-187": ("10 megabytes every 8 minutes", "10 megabytes every 480 s"),
     FTP_OF["3.2.3.1.2.11"]: ("35 Watts", "0.035 kW"),
 }
+
+# ---------------------------------------------------------------- unit spellings (values unchanged)
+NUM = r"(?<![\w.])([-+]?\d[\d,]*(?:\.\d+)?)"
+UNIT_SPELLINGS = [(re.compile(NUM + r"\s*-?\s*" + a), r"\1 " + b) for a, b in [
+    (r"seconds? per Megabyte\b", "s/MB"), (r"Mbyte/sec\b", "MB/s"), (r"[Mm]egabytes?\b", "MB"),
+    (r"(?:milliseconds?|msecs?)\b\.?(?=\s+(?:for|\())", "ms"), (r"(?:milliseconds?|msecs?)\b", "ms"),
+    (r"(?:microseconds?|usecs?)\b", "µs"), (r"(?:nanoseconds?|nsecs?)\b", "ns"),
+    (r"seconds?\b", "s"), (r"minutes?\b", "min"), (r"hours?\b", "h"), (r"[Ww]atts?\b", "W"), (r"hz\b", "Hz"),
+    (r"(?:Parts Per Million \(PPM\)|PPM\b)", "ppm"), (r"Psia\b", "psi"), (r"°?\s*C\b(?! programming)", "°C"),
+    (r"°?\s*F\b", "°F"), (r"g-?rms\b", "g_0 rms"), (r"g peak\b", "g_0 peak")]] + [(re.compile(r"\bg2/Hz\b"), "g_0^2/Hz")]
+
+
+def spell_units(text):
+    for pattern, symbol in UNIT_SPELLINGS:
+        text = pattern.sub(symbol, text)
+    return text
+
+
 mapping = []
 for rows, doc_name in ((srs, "srs.txt"), (ftp, "ftp.txt")):
     for row in rows:
@@ -68,6 +88,9 @@ for rows, doc_name in ((srs, "srs.txt"), (ftp, "ftp.txt")):
             assert a in orig, (row[0], a, orig)
             row[3] = orig.replace(a, b)
             kind = "unit mutation"
+        if spell_units(row[3]) != row[3]:
+            row[3] = spell_units(row[3])
+            kind = "unit spelling" if kind == "original" else kind + ", unit spelling"
         mapping.append({"id": row[0], "file": doc_name, "origin": row[1], "section": row[2],
                         "kind": kind, "original": orig, "adapted": row[3]})
 
@@ -118,7 +141,8 @@ write("ftp.txt", "FTPP System Requirements (FTP)", ftp)
 write("tst.txt", "Test Report (TST)", tst)
 
 with open(out / "mapping.csv", "w", newline="", encoding="utf-8") as fh:
-    w = csv.DictWriter(fh, fieldnames=["id", "file", "origin", "section", "kind", "original", "adapted"])
+    w = csv.DictWriter(fh, fieldnames=["id", "file", "origin", "section", "kind", "original", "adapted"],
+                       lineterminator="\n")
     w.writeheader()
     w.writerows(mapping)
 

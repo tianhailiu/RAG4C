@@ -1,5 +1,5 @@
 from rag4c.pipeline.stages.graph_reading import RawRecord, build_graph_reading, locate_evidence
-from rag4c.pipeline.stages.merging import assign_sections, merge_documents, sections, unit_sections
+from rag4c.pipeline.stages.merging import assign_sections, context, context_length, merge_documents, sections, unit_sections
 
 DOCS = [("des.txt", "The cart comprises four identical wheels."),
         ("gls.txt", "Cart mass: the mass of the cart.\nWheel: a round part of the cart."),
@@ -61,3 +61,15 @@ def test_names_resolve_across_the_sections_of_one_unit():
     g = build_graph_reading(recs)
     assert g.requirements[0]["file"] == "sys.txt"
     assert g.requirements[0]["then"]["bindings"]["cart_mass"] == {"kind": "occurrence", "target": "merged:cart_mass"}
+
+
+def test_system_description_in_front_of_a_unit():
+    doc = merge_documents(DOCS[1:])
+    prefix = "system_description: " + context(*DOCS[0]) + ".\n"  # as GraphRAG writes metadata
+    for start in (0, doc.index("Wheel: a round")):  # a unit may start inside a section
+        unit = prefix + doc[start:]
+        assert context_length(unit) == len(prefix)
+        assert [f for _, _, f in unit_sections(unit, doc)] == ["des.txt", "gls.txt", "sys.txt"]
+        assert {f: unit[s:e].strip() for s, e, f in unit_sections(unit, doc)}["sys.txt"] == DOCS[2][1]
+        assert unit[unit_sections(unit, doc)[1][0]:].strip().startswith("Wheel" if start else "Cart mass")
+    assert context_length(doc) == 0

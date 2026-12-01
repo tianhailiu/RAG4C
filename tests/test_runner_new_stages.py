@@ -50,8 +50,18 @@ def test_default_steps_end_to_end(tmp_path, offline):
 def test_the_input_files_are_merged_by_default(tmp_path, offline):
     runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=runner.PipelineConfig())
     text, kwargs = offline[0]
-    assert text.count("=== FILE: ") == len(list(INPUT.glob("*.txt")))
-    assert kwargs["cleaned_dir"] is None and kwargs["settings_overrides"]["chunking"] == {"size": 1_000_000}
+    files = len(list(INPUT.glob("*.txt")))
+    assert text.count("=== FILE: ") == files - 1 and "FILE: des.txt" not in text
+    assert "=== FILE: des.txt ===" in kwargs["context"]  # in front of every text unit
+    assert (tmp_path / "out" / "01_merged.txt").read_text(encoding="utf-8").count("=== FILE: ") == files
+    assert kwargs["cleaned_dir"] is None and "chunking" not in kwargs["settings_overrides"]  # GraphRAG's default
+
+
+def test_chunk_size_and_gleanings_can_be_set(tmp_path, offline):
+    cfg = runner.PipelineConfig(graphrag={"chunk_size": 3000, "max_gleanings": 0})
+    runner.run_pipeline(input_dir_path=INPUT, output_dir=tmp_path / "out", config=cfg)
+    overrides = offline[0][1]["settings_overrides"]
+    assert overrides["chunking"] == {"size": 3000} and overrides["max_gleanings"] == 0
 
 
 def test_steps_of_an_old_config_still_work(tmp_path, offline):

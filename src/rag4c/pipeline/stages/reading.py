@@ -390,6 +390,8 @@ class _Reader:
 
     def evidence(self, unit: _Unit, name: str, attrs: Dict[str, str]) -> Optional[str]:
         ev = _value(attrs, "evidence")
+        if ev and ev.endswith(">") and _located(ev, unit.text) is None:
+            ev = ev[:-1].rstrip()  # a piece of the delimiter <|>
         if ev and _located(ev, unit.text) is None:
             self.issue(unit, name, "evidence is not verbatim")
         return ev

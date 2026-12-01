@@ -7,7 +7,7 @@ import json
 import shutil
 
 from .stages.cleaning import clean_text
-from .stages.merging import DEFAULT_CHUNK_SIZE, MERGED_NAME, merge_documents
+from .stages.merging import MERGED_NAME, context, merge_documents
 from .stages.graphrag_vectorizer import build_vector_space
 from .stages.reading import read, write_reading
 from .stages.dimensions import analyse, write_dimensions
@@ -253,12 +253,18 @@ def run_pipeline(
             text = cleaned
             if cfg.graphrag.get("merge_inputs", True):
                 # One document with a section per input file (see stages/merging.py).
-                text = merge_documents((p.name, read_text_file(p)) for p in sorted(cleaned_dir.glob("*.txt")))
-                write_text_file(output_dir / "01_merged.txt", text)
+                docs = {p.name: read_text_file(p) for p in sorted(cleaned_dir.glob("*.txt"))}
+                write_text_file(output_dir / "01_merged.txt", merge_documents(docs.items()))
                 source = {"cleaned_dir": None, "input_name": MERGED_NAME}
-                chunk_size = chunk_size or DEFAULT_CHUNK_SIZE
+                # The system description goes in front of every text unit.
+                sd = cfg.graphrag.get("system_description", "des.txt")
+                if sd in docs and len(docs) > 1:
+                    source["context"] = context(sd, docs.pop(sd))
+                text = merge_documents(docs.items())
             if chunk_size:
                 settings_overrides["chunking"] = {"size": int(chunk_size)}
+            if cfg.graphrag.get("max_gleanings") is not None:
+                settings_overrides["max_gleanings"] = int(cfg.graphrag["max_gleanings"])
             vector_space = build_vector_space(
                 text,
                 settings_overrides=settings_overrides,

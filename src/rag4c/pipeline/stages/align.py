@@ -35,20 +35,29 @@ Members = Sequence[int]
 
 
 def cluster(dist: np.ndarray, threshold: float, allowed: Callable[[Members, Members], bool]) -> List[List[int]]:
-    """Average-linkage clustering that merges only pairs of clusters that ``allowed`` accepts."""
-    groups: List[List[int]] = [[i] for i in range(len(dist))]
-    while True:
-        pairs = sorted((float(dist[np.ix_(a, b)].mean()), i, j)
-                       for (i, a), (j, b) in combinations(enumerate(groups), 2))
-        for d, i, j in pairs:
-            if d > threshold:
-                return sorted(groups)
-            if allowed(groups[i], groups[j]):
-                groups[i] = sorted(groups[i] + groups[j])
-                del groups[j]
-                break
-        else:
-            return sorted(groups)
+    """Average-linkage clustering that merges only pairs of clusters that ``allowed`` accepts.
+
+    A refusal must be final: clusters that contain two refused ones are refused too.
+    """
+    n = len(dist)
+    groups: Dict[int, List[int]] = {i: [i] for i in range(n)}
+    d = np.array(dist, dtype=float)
+    np.fill_diagonal(d, np.inf)
+    while n > 1:
+        i, j = sorted(int(x) for x in np.unravel_index(int(np.argmin(d)), d.shape))
+        if not d[i, j] <= threshold:
+            break
+        a, b = groups[i], groups[j]
+        if not allowed(a, b):
+            d[i, j] = d[j, i] = np.inf
+            continue
+        row = (len(a) * d[i] + len(b) * d[j]) / (len(a) + len(b))  # a refused pair stays infinite
+        row[[i, j]] = np.inf
+        d[i, :] = d[:, i] = row
+        d[j, :] = d[:, j] = np.inf
+        groups[i] = sorted(a + b)
+        del groups[j]
+    return sorted(groups.values())
 
 
 @dataclass

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import random
@@ -275,6 +276,7 @@ def build_vector_space(
     settings_overrides: Optional[Dict[str, Any]] = None,
     cleaned_dir: Optional[Path] = None,
     input_name: str = "input.txt",
+    context: Optional[str] = None,
     use_default_prompts: bool = True,
     token_costs: TokenCosts | None = None,
 ) -> Dict[str, Any]:
@@ -287,7 +289,8 @@ def build_vector_space(
       3) Update .env and settings.yaml using the root config.yaml and optional overrides
       4) Write/override prompt txt files
       5) If cleaned_dir is provided, copy all .txt files from it to the project's input/ folder;
-         otherwise, save the given text into input/<input_name>
+         otherwise, save the given text into input/<input_name>; ``context`` is put in front of
+         every text unit (GraphRAG's chunking.prepend_metadata)
       6) Run GraphRAG index via Python API and report status
     """
     logger.info("vectorizer: start (cleaned_dir=%s, overrides=%s, use_default_prompts=%s)", 
@@ -339,7 +342,8 @@ def build_vector_space(
             )
         )
 
-    settings["extract_graph"]["max_gleanings"] = 0
+    if "max_gleanings" in (settings_overrides or {}):
+        settings["extract_graph"]["max_gleanings"] = settings_overrides["max_gleanings"]
 
     # Use entity types from config if available, otherwise use defaults
     gr_cfg = (root_cfg or {}).get("graphrag", {})
@@ -370,6 +374,10 @@ def build_vector_space(
     ]
     settings["cluster_graph"].update(max_cluster_size=10, use_lcc=True, seed=0)
 
+    if context:  # metadata needs a structured input file
+        settings["input"] = {**(settings.get("input") or {}), "type": "json", "title_column": "title"}
+        settings["chunking"]["prepend_metadata"] = ["system_description"]
+
     # Keep credentials in the runtime settings only. The generated .env still
     # contains GraphRAG's placeholder, so both run files can be inspected safely.
     saved_settings = dict(settings)
@@ -392,7 +400,11 @@ def build_vector_space(
 
     # Write or copy the input text files where GraphRAG expects them
     in_dir = dirs["input"]
-    if cleaned_dir and isinstance(cleaned_dir, Path) and cleaned_dir.exists():
+    if context:
+        document = {"title": input_name, "text": text, "system_description": context}
+        (in_dir / Path(input_name).with_suffix(".json")).write_text(
+            json.dumps(document, ensure_ascii=False), encoding="utf-8")
+    elif cleaned_dir and isinstance(cleaned_dir, Path) and cleaned_dir.exists():
         copied = 0
         for p in sorted(cleaned_dir.glob("*.txt")):
             try:

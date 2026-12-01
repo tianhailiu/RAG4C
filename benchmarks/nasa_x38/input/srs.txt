@@ -3,16 +3,16 @@ SRS-194: Whenever a power-on reset occurs, System Initialization shall perform t
 SRS-234: As part of System Initialization , the Boot ROM shall be configured to, after completing IBIT, call the manufacturer-supplied VxWorks Board Support Package (BSP) initialization software followed by a call to the FTSS System Initialization software.
 SRS-014: System Initialization shall initiate the watchdog timer.
 SRS-292: System Initialization shall enable and reset the processor's watchdog timer such that, in the absence of a fault, the watchdog timer does not expire and reset the processor..
-SRS-008: System Initialization shall synchronize the FCP virtual group in the presence of a power on skew of 2.5 seconds.
+SRS-008: System Initialization shall synchronize the FCP virtual group in the presence of a power on skew of 2.5 s.
 SRS-010: System Initialization shall configure the FCP virtual group to use all available synchronized processors, if at least 3 of the 5 FCRs are active.
 SRS-177: If any of the FCP processors are not synchronized, System Initialization in the surviving triplex shall attempt to sync with the failed FCP.
-SRS-178: If the failed FCP processor has not synced in 2.5 seconds after the surviving triplex has detected the loss of the FCP, then the surviving triplex shall, within 1 second, send a single voted VMEbus reset through the NE to the failed FCP.
+SRS-178: If the failed FCP processor has not synced in 2.5 s after the surviving triplex has detected the loss of the FCP, then the surviving triplex shall, within 1 s, send a single voted VMEbus reset through the NE to the failed FCP.
 SRS-011: System Initialization shall align processor state and congruent aligned memory locations.  Processor state includes all registers.  It also includes those timers used by FTSS.
 SRS-296: The FCP shall configure ICP simplex virtual groups for each channel in the FCP virtual group.
-SRS-297: The FCP shall wait up to 15 seconds, after configuring the ICP virtual groups, for communication to start from the ICP.  The application can use this time on the ICP to initialize I/O boards.
+SRS-297: The FCP shall wait up to 15 s, after configuring the ICP virtual groups, for communication to start from the ICP.  The application can use this time on the ICP to initialize I/O boards.
 SRS-215: System Initialization shall call an application initialization function to allow the application to (at least) create tasks, create communication sockets, initialize the vehicle mode, and initialize memory alignment allowance.
 SRS-221: The FCP shall, after application initialization is complete, send an FCP Ready Sync message to the ICP
-SRS-189: The FCP shall wait up to 2.5 seconds (from the sending of the FCP Ready Sync) for the ICP Ready signal.  Note that FTSS will not fail the FCR if this signal is not received within this time.  FTSS will wait until the normal ICP presence test fails.
+SRS-189: The FCP shall wait up to 2.5 s (from the sending of the FCP Ready Sync) for the ICP Ready signal.  Note that FTSS will not fail the FCR if this signal is not received within this time.  FTSS will wait until the normal ICP presence test fails.
 SRS-243: The FCP shall, if the NEFU ICP fails to send its ICP Ready signal, mask out that ICP, but continue to use the NE.
 SRS-199: System Initialization shall, when all other activities are completed, start the 50 Hz timer and enable the timer interrupt.  This will allow the interrupt handler to initiate normal activities.
 SRS-015: System Initialization, from hardware reset to starting of the 50 Hz timer, shall take no longer than 90 s.
@@ -23,7 +23,7 @@ SRS-197: The scheduler shall support up to 3 rate groups per vehicle mode.
 SRS-195: The scheduler shall support up to 5 vehicle modes.
 SRS-002: The FTSS software shall provide the identical services in all vehicle modes.
 SRS-019: The scheduler shall provide an API call for an FCP application task to alert the scheduler of a vehicle mode change.
-SRS-020: The scheduler shall complete the change from one vehicle mode to the next within 1.02 seconds. There is up to a full major frame from notification of an impending mode change to acting on it in minor frame 0 of the next major frame plus the time it takes during the next minor frame 0 to switch tasking.
+SRS-020: The scheduler shall complete the change from one vehicle mode to the next within 1.02 s. There is up to a full major frame from notification of an impending mode change to acting on it in minor frame 0 of the next major frame plus the time it takes during the next minor frame 0 to switch tasking.
 SRS-021: The scheduler shall process vehicle mode changes during minor frame 49.
 SRS-022: The scheduler shall execute cyclic tasks, providing an API call to allow the application to block until its next iteration.
 SRS-024: The scheduler shall execute as the highest priority FTSS or application task in the system.
@@ -37,9 +37,9 @@ SRS-181: The scheduler shall set the 50 Hz interval timer to a count down value 
 SRS-032: The scheduler shall issue a 50 Hz interrupt to the ICPs by means of a VMEbus IRQ5 interrupt.
 SRS-191: The scheduler shall issue the 50 Hz interrupt to all the ICPs with a skew no greater than 0.33 ms.
 SRS-033: The scheduler shall send the minor frame number, vehicle mode, mission elapsed time (MET), and separation elapsed time (SEP) to the ICP prior to the 50 Hz interrupt. Note: The NE unique identifier (NE ID) is available to the ICPs via the ftss_my_icp() API call.
-SRS-034: The scheduler shall take no longer than 1 millisecond to execute scheduler and Time Services FTSS overhead tasks in each rate group.  This means that the time from the 50 Hz timer interrupt to the start of the first task in the 50 Hz rate group will be less than or equal to 1 millisecond, assuming 27 packets of data need to be delivered.
+SRS-034: The scheduler shall take no longer than 1 ms to execute scheduler and Time Services FTSS overhead tasks in each rate group.  This means that the time from the 50 Hz timer interrupt to the start of the first task in the 50 Hz rate group will be less than or equal to 1 ms, assuming 27 packets of data need to be delivered.
 SRS-278: The FTSS software shall provide an API call that provides the application program the minor frame number.
-SRS-035: The scheduler shall provide rate groups that execute at 50 Hz, 10 Hz and 1 Hz., with a drift rate no greater than 50 microseconds per second, and with a jitter no greater than 330 microseconds.
+SRS-035: The scheduler shall provide rate groups that execute at 50 Hz, 10 Hz and 1 Hz., with a drift rate no greater than 50 µs per second, and with a jitter no greater than 330 µs.
 SRS-037: The scheduler shall provide a method to schedule tasks at a set rate and in a set order within the rate group.
 SRS-198: The scheduler shall execute all the tasks in each of the rate groups that have been installed in the current mode.
 SRS-039: The scheduler shall rely on the order used in adding tasks to a rate group to determine the task priorities.
@@ -59,15 +59,15 @@ SRS-051: Communication services shall detect message passing between application
 SRS-052: Communication services shall route messages to the proper virtual group(s) and socket.
 SRS-053: Communication services shall deliver messages in the same order at each member of a virtual group.
 SRS-054: Communication services shall perform synchronous message passing at rate group frame boundaries. This ensures that all redundant instantiations of a given rate group task have consistent messages throughout the rate group frame.
-SRS-235: Communication services shall detect a babbling NE or ICP within 20 milliseconds of the receipt of the first erroneous packet.
-SRS-255: FTSS shall mask out a babbling NE or ICP within 40 milliseconds after it is detected.
+SRS-235: Communication services shall detect a babbling NE or ICP within 20 ms of the receipt of the first erroneous packet.
+SRS-255: FTSS shall mask out a babbling NE or ICP within 40 ms after it is detected.
 SRS-055: Synchronous message passing sockets shall queue outgoing messages until they are transmitted at frame boundaries. The "create" and "open" API calls for synchronous sockets allow the application to specify the maximum message size and how many incoming messages the socket may buffer.
 SRS-059: If there is insufficient space to enqueue a message for transmission, Communication services shall return an error to the corresponding task. Sockets are non-blocking and place the burden of polling on the application task.
 SRS-062: Communication services shall provide a message queue communication mechanism that guarantees message delivery between a sending and receiving task.
 SRS-063: Communication services shall provide an API for "message queue" communication.
 SRS-064: Communication services shall provide the following error handling information as feedback to the "message queue" API calls: a) notification of invalid or out of range application specified parameters on all operations, b) notification of an attempt to create a broadcast message queue, c) message queue "open" of end point ( SENDER/RECEIVER ) by non-assigned virtual group, d) message queue is full when performing a send operation, e) connection/transmission error, f) FTSS unable to create/open message queue, and g) notification that a received message was truncated to the buffer size provided.
 SRS-066: The message queue "create" API requires the application to specify the sending and receiving virtual group identifiers. Communication services shall only allow a single task living on each specified virtual group to "open" the respective end of the queue.
-SRS-067: Communication services shall provide a "pipe" communication mechanism allowing immediate message passing through the network and allowing a 50hz FCP transfer task to poll until it can read an immediate message from the ICP.
+SRS-067: Communication services shall provide a "pipe" communication mechanism allowing immediate message passing through the network and allowing a 50 Hz FCP transfer task to poll until it can read an immediate message from the ICP.
 SRS-068: Communication services shall provide an API for "pipe" communication.
 SRS-069: Communication services shall provide the capability to create "pipe"s which "broadcast" their messages to all virtual groups.
 SRS-070: Communication services shall provide the following error handling information as feedback to the "pipe" API calls: a) notification of invalid or out of range application specified parameters on all operations, b) notification of an attempt to create a broadcast pipe with an ICP as the sending virtual group, c) pipe "open" of end point ( SENDER/RECEIVER ) by non-assigned virtual group, d) notification upon receiving a message that the previous message was overwritten, e) connection/transmission error, f) FTSS unable to create/open pipe, and g) notification that a received message was truncated to the buffer size provided.
@@ -86,18 +86,18 @@ SRS-267: The FTSS shall configure each MPCC to perform MPE Tests as shown in Tab
 SRS-239: When the IBIT is complete, the FTSS in the channels that are part of the fault masking group shall report the results of IBIT for all Radstone boards to the application software for telemetry.
 SRS-269: In IBIT failure cases that cause processing to halt, the failure shall be handled as described in Section 3.2.6.2, Recovery.
 SRS-290: FTSS shall, in ICP and FCP IBIT failure cases that allow processing to continue, after saving the results of IBIT for reporting to the application, in the first minor frame after Startup or recovery, consider the FCR to be failed, and start performing recovery actions for the FCR.
-SRS-091: Continuous BIT, in conjunction with Redundancy Management and Scheduler operations running in the 50 Hz rategroup after the application tasks, shall take less than 2 milliseconds under nominal no-fault conditions.
-SRS-183: Continuous BIT, in conjunction with Redundancy Management and Scheduler operations running in the 50 Hz rategroup after the application tasks, shall take less than 3 milliseconds while processing faults.
+SRS-091: Continuous BIT, in conjunction with Redundancy Management and Scheduler operations running in the 50 Hz rategroup after the application tasks, shall take less than 2 ms under nominal no-fault conditions.
+SRS-183: Continuous BIT, in conjunction with Redundancy Management and Scheduler operations running in the 50 Hz rategroup after the application tasks, shall take less than 3 ms while processing faults.
 SRS-093: Continuous BIT shall execute on the FCP virtual group.
-SRS-094: Continuous BIT shall reset the processor's built-in watchdog timer at 50 Hz. A failure to reset the watchdog timer within the allotted time (nominally 1.6 seconds) will generate a processor reset.
+SRS-094: Continuous BIT shall reset the processor's built-in watchdog timer at 50 Hz. A failure to reset the watchdog timer within the allotted time (nominally 1.6 s) will generate a processor reset.
 SRS-095: Continuous BIT shall exercise the presence test at 50 Hz to ensure that all processors in the FCP virtual group are synchronized.
 SRS-184: The presence test shall also ascertain that all processors are executing the same 50 Hz, 10 Hz and 1 Hz frames.
-SRS-096: Continuous BIT shall diagnose the faulty FCR within 1 second after detecting a failure.
+SRS-096: Continuous BIT shall diagnose the faulty FCR within 1 s after detecting a failure.
 SRS-097: Continuous BIT shall detect a failed ICP processor by detecting the absence of a periodic message for 2 consecutive minor cycles.
 SRS-098: Continuous BIT shall report all diagnosed failures and recovery actions to the application for incorporation in the telemetry stream.
 SRS-043: RAM scrub shall actively trigger the EDAC function by cyclically reading (and writing back if an error is found) all used RAM.
 SRS-044: RAM scrub shall report detected errors to the application, congruently on all channels, via an API service for inclusion in the telemetry stream.
-SRS-187: RAM scrub shall be capable of scrubbing at least 10 megabytes every 480 s, given at least 1% of the CPU is available for this processing.
+SRS-187: RAM scrub shall be capable of scrubbing at least 10 MB every 480 s, given at least 1% of the CPU is available for this processing.
 SRS-275: RAM scrub shall not scrub the area used for telemetry data.
 SRS-099: Redundancy Management shall provide an API call to enable the application to retrieve the health status of the processors, network elements, network element links, MPCCs, and ICP controlled interfaces.
 SRS-100: Redundancy Management shall provide an API call to enable the application to request that the FTSS RM software initiate a voted reset of a channel.
@@ -116,41 +116,41 @@ SRS-109: Redundancy Management shall degrade the FCP virtual group within 3 mino
 SRS-204: Redundancy Management shall issue a voted reset to the failed channel, if alignment is permitted. (Note that NEFU recovery does not depend on whether alignment is permitted.)
 SRS-129: Redundancy Management shall initiate transient NE recovery to restore Byzantine-resilient communications, if alignment is permitted. (Note that NEFU recovery does not depend on whether alignment is permitted.)
 SRS-110: Redundancy Management shall reintegrate a failed FCP processor with the FCP virtual group when alignment is permitted and when the processor failure is not permanent.
-SRS-205: From the time that the FCR failure has been identified, if the components of the FCR are recoverable and alignment is permitted, to the time the FCR is recovered, shall be no more than 1.5 minutes.
-SRS-208: Redundancy Management shall, within 60 milliseconds after 1.5 minutes has elapsed since the voted reset was sent to the failed channel, if the voted reset fails to recover the failed channel and alignment is still allowed, request from the application a power cycle of the channel. (Note that NEFU recovery does not depend on whether alignment is permitted.)
-SRS-209: Redundancy Management shall, within 60 milliseconds after 1.5 minutes has elapsed since the first power cycle request, if the FCR has not been recovered and alignment is still allowed, issue another request to the application for a power cycle of the channel. (Note that NEFU recovery does not depend on whether alignment is permitted.)
+SRS-205: From the time that the FCR failure has been identified, if the components of the FCR are recoverable and alignment is permitted, to the time the FCR is recovered, shall be no more than 1.5 min.
+SRS-208: Redundancy Management shall, within 60 ms after 1.5 min has elapsed since the voted reset was sent to the failed channel, if the voted reset fails to recover the failed channel and alignment is still allowed, request from the application a power cycle of the channel. (Note that NEFU recovery does not depend on whether alignment is permitted.)
+SRS-209: Redundancy Management shall, within 60 ms after 1.5 min has elapsed since the first power cycle request, if the FCR has not been recovered and alignment is still allowed, issue another request to the application for a power cycle of the channel. (Note that NEFU recovery does not depend on whether alignment is permitted.)
 SRS-211: Redundancy Management shall, if power cycle requests fail to result in a recovered channel, request the application to power down the channel and declare the channel to be permanently failed.  Note that the same result will occur if the application software ignores or fails to respond to power cycle requests.
 SRS-285: The application software shall have the capability to reset a permanently failed channel to its initial recovery state.
-SRS-117: Redundancy Management shall reintegrate a processor that is temporarily disabled during a time when alignment was not permitted, when alignment is subsequently permitted.  Redundancy Management picks up where it left off in these attempts.  For example, if Redundancy Management is at 1 minute in its 1.5 minute wait for a channel after the first power cycle request, and alignment is not allowed, when alignment is subsequently allowed Redundancy Management will wait another half minute and then try the next power cycle request.
+SRS-117: Redundancy Management shall reintegrate a processor that is temporarily disabled during a time when alignment was not permitted, when alignment is subsequently permitted.  Redundancy Management picks up where it left off in these attempts.  For example, if Redundancy Management is at 1 min in its 1.5 min wait for a channel after the first power cycle request, and alignment is not allowed, when alignment is subsequently allowed Redundancy Management will wait another half minute and then try the next power cycle request.
 SRS-274: An API call shall be provided that allows the application to notify FTSS that an FCR is intentionally being powered down.
 SRS-302: Redundancy Management shall provide an API call to allow the application to specify whether recovery and alignment of failed FCRs is permitted.  Note that recovery of the NEFU is always considered to be permitted.
 SRS-123: While synchronization is being attempted, the FCP virtual group shall maintain synchronous operations.
-SRS-124: Only when memory alignment is permitted, Redundancy Management shall initiate periodic re-synchronization attempts on the FCP virtual group at a 1 second rate.
+SRS-124: Only when memory alignment is permitted, Redundancy Management shall initiate periodic re-synchronization attempts on the FCP virtual group at a 1 s rate.
 SRS-125: Redundancy Management shall perform memory alignment on a major frame boundary upon successful synchronization of all members of the FCP virtual group.
 SRS-281: Redundancy Management shall, during memory alignment, configure the NE to mask out the processor being re-synchronized.
-SRS-271: Redundancy Management shall notify the application that alignment and reintegration of a processor will take place in 1 second.
+SRS-271: Redundancy Management shall notify the application that alignment and reintegration of a processor will take place in 1 s.
 SRS-272: Redundancy Management shall wait for the ICP to signal that it has completed initialization before suspending the application for memory re-alignment.
 SRS-126: During alignment, Redundancy Management shall update MET (and, by extension, SEP).
-SRS-214: Redundancy Management shall, if alignment is permitted, incorporate a new channel within 1.5 minutes after power is applied to the channel.
+SRS-214: Redundancy Management shall, if alignment is permitted, incorporate a new channel within 1.5 min after power is applied to the channel.
 SRS-236: Redundancy Management shall, if alignment is permitted, serially incorporate two new channels if they are powered on simultaneously.
 SRS-046: The FTSS API shall define a methodology for segregating and managing congruent aligned, congruent initialized, and non-congruent memory such that congruent aligned memory is aligned and congruent initialized memory is initialized during channel recovery.  Non-congruent memory is not modified during realignment.
 SRS-217: The FTSS API shall specify a memory map that provides the boundaries for congruent aligned memory, congruent initialized memory, and non-congruent memory.
 SRS-045: Memory alignment shall align processor state and congruent aligned memory locations.  Processor state includes all registers.  It also includes those timers used by FTSS.
 SRS-186: The re-align function shall write the voted value from the currently synchronized channels into the target channel.
 SRS-200: FTSS shall initialize congruent initialized memory locations from non-volatile memory.
-SRS-203: Memory alignment shall take no more than 1 second per Megabyte of data to be realigned.
+SRS-203: Memory alignment shall take no more than 1 s/MB of data to be realigned.
 SRS-293: The FCP watchdog timer shall remain active during memory re-alignment.
 SRS-294: Memory alignment shall reset the watchdog timer such that, in the absence of a fault, the timer never expires and resets the processor.
-SRS-142: Time Services shall provide Mission Elapsed Time and Separation Elapsed Time, with resolution partitioned as follows according to rate group, in order to guarantee identical copies of time representation across all FCPs: a) 50 Hz Mission Elapsed Time	20 milliseconds, b) 10 Hz Mission Elapsed Time	100 milliseconds, c) 1 Hz Mission Elapsed Time	1 second, d) 50 Hz Separation Elapsed Time	20 milliseconds, e) 10 Hz Separation Elapsed Time	100 milliseconds, and f) 1 Hz Separation Elapsed Time	1 second.
-SRS-218: The Mission Elapsed Time shall have a drift rate of at worst 50 PPM.
+SRS-142: Time Services shall provide Mission Elapsed Time and Separation Elapsed Time, with resolution partitioned as follows according to rate group, in order to guarantee identical copies of time representation across all FCPs: a) 50 Hz Mission Elapsed Time	20 ms, b) 10 Hz Mission Elapsed Time	100 ms, c) 1 Hz Mission Elapsed Time	1 s, d) 50 Hz Separation Elapsed Time	20 ms, e) 10 Hz Separation Elapsed Time	100 ms, and f) 1 Hz Separation Elapsed Time	1 s.
+SRS-218: The Mission Elapsed Time shall have a drift rate of at worst 50 ppm.
 SRS-144: The Mission Elapsed Time shall not rollover for 30 days.
 SRS-145: The Separation Elapsed Time shall not rollover for 1 day.
 SRS-165: The Mission Elapsed Time shall be initialized to zero at the first 50 Hz frame.
 SRS-161: The Separation Elapsed Time shall be initialized to zero at startup, and start counting up in the next frame after being notified via an API call that the X-38 vehicle has been released from the Space Shuttle Remote Manipulator System.
-SRS-219: The Separation Elapsed Time shall have a drift rate of at worst 50 PPM.
+SRS-219: The Separation Elapsed Time shall have a drift rate of at worst 50 ppm.
 SRS-246: Time Services shall provide a utility timer to the application.  Note that this timer is not voted, and must be assigned to a variable defined using non-congruent memory.
-SRS-247: The utility timer shall have an accuracy equal to or better than 50 PPM.
-SRS-256: The utility timer shall have a resolution equal to or better than 60.6 nanoseconds.
+SRS-247: The utility timer shall have an accuracy equal to or better than 50 ppm.
+SRS-256: The utility timer shall have a resolution equal to or better than 60.6 ns.
 SRS-248: The utility timer shall shall be set to zero prior to the first application task running in the first minor frame of each major frame.
 SRS-298: If transmission status indicates an error in telemetry and/or remote commanding operations 10 consecutive times, the following actions shall be taken:
 SRS-299: Support Services shall switch to the redundant MPCC device to continue telemetry and/or remote commanding operations.  Note that there are only two CTCs.  CTC1 is connected to FCC1 and FCC3.  CTC2 is connected to FCC2 and FCC4.
@@ -162,22 +162,22 @@ SRS-149: The telemetry capability shall transfer the telemetry block from the FC
 SRS-150: The telemetry capability shall signal the FCC-MPCC to transfer the telemetry block to the CTC.
 SRS-300: The telemetry capability shall provide status data to FTSS FDI about each FCC-MPCC RS-422 link to the CTC.
 SRS-151: Support Services shall provide an API call to specify the address and length of a telemetry buffer.
-SRS-257: Support Services shall use no more than 5.2 milliseconds of FCP processing time to move the telemetry data to the FCC-MPCC board and complete communication and error handling for the FCC-MPCC board.
-SRS-152: The Command Read capability shall check for the presence of a command and status message from each CTC on each FCC-MPCC at 10hz.
+SRS-257: Support Services shall use no more than 5.2 ms of FCP processing time to move the telemetry data to the FCC-MPCC board and complete communication and error handling for the FCC-MPCC board.
+SRS-152: The Command Read capability shall check for the presence of a command and status message from each CTC on each FCC-MPCC at 10 Hz.
 SRS-153: The Command Read capability on each FCP shall read the command data received from each CTC via the FCC-MPCC.
 SRS-304: FTSS shall provide status data to the application about each FCC-MPCC RS-422 link to the CTC used for command data.
 SRS-156: Support Services shall provide an API call to provide the current command data.
 SRS-249: FTSS shall provide an API call which closes and deletes all rate groups, deletes all communication mechanisms (including any internal to FTSS), and then deletes all tasks.
 SRS-164: The Application Programmer's Interface (API) to Fault Tolerant System Services (FTSS) shall be as defined in the Application Programmer's Interface, Draper Document #297752.
 SRS-158: The FTSS shall execute on the Radstone Power PC 604R.
-SRS-193: The FTSS software and the VxWorks operating system, together shall utilize no more than 3 megabytes of ROM.
-SRS-223: The largest single block of data transmitted on the VME Bus by the FTSS shall transmit in no longer than 100 microseconds.
+SRS-193: The FTSS software and the VxWorks operating system, together shall utilize no more than 3 MB of ROM.
+SRS-223: The largest single block of data transmitted on the VME Bus by the FTSS shall transmit in no longer than 100 µs.
 SRS-250: All FTSS data provided for telemetry (as specified in the requirements) shall fit within the allocated budget of 5 kbit/s.
 SRS-280: In addition, the FTSS software shall provide up to 600 bits of start-up data that indicates the state of the FTPP system during start-up.
 SRS-159: The FTSS software shall be written in the C programming language.
 SRS-160: FTSS shall use the VxWorks Operating System version 5.4.
-SRS-258: The FTSS software and the VxWorks operating system shall utilize no more than 9 Megabytes of DRAM code and data space.
-SRS-259: Of the 9 Megabytes of DRAM allocation, only 4 Megabytes of FTSS/VxWork's DRAM shall be re-aligned during any re-alignment attempts.
+SRS-258: The FTSS software and the VxWorks operating system shall utilize no more than 9 MB of DRAM code and data space.
+SRS-259: Of the 9 MB of DRAM allocation, only 4 MB of FTSS/VxWork's DRAM shall be re-aligned during any re-alignment attempts.
 SRS-263: In the flight load, the VxWorks operating system occupies 6,600 kB of DRAM code and data space.
 SRS-268: In the flight load, the FTSS software occupies 2.8 MB of DRAM code and data space.
 SRS-273: In the engineering load, the VxWorks operating system occupies 5,800 kB of DRAM code and data space.
