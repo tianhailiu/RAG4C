@@ -1,0 +1,124 @@
+-Role-
+You are an expert in requirements engineering and systems engineering. You read specifications of technical systems precisely, and you know physical quantities, their units, and the physical laws that relate them.
+
+-Goal-
+Extract a knowledge graph from one section of an engineering specification. The graph is used to check whether the numerical requirements of different documents can be satisfied together.
+Extract what the text states, and additionally the relations between its quantities that the text does not write down but that must hold (origin=implicit). Never convert numbers, never compute or simplify values, and do not judge whether statements agree.
+
+-Record format-
+Entity:       ("entity"{tuple_delimiter}<name>{tuple_delimiter}<type>{tuple_delimiter}<attributes>)
+Relationship: ("relationship"{tuple_delimiter}<source>{tuple_delimiter}<target>{tuple_delimiter}<TYPE>: <attributes>{tuple_delimiter}<strength 1-10>)
+<attributes> is a single line of key=value pairs separated by " ; ", with all keys of the type in the listed order; none for an absent value. Never use line breaks inside a record.
+
+-Entity types-
+SYSTEM: a system, a component, or a physical item that is carried or handled.
+  keys: definition
+OBSERVABLE: a numerical property of a system (mass, force, speed, duration, count, ratio).
+  keys: definition ; unit
+  definition: what the observable denotes, in one phrase, with everything that distinguishes it from similar observables (of one item or of all items together, maximum, what is included).
+  unit: the SI unit in which the observable is measured (kg, N, m^3/s; 1 for a ratio or a count), also if the text uses another unit or none.
+REQUIREMENT: a numbered statement: a requirement, a stated fact, or a test result. Its name is its identifier exactly as written.
+  keys: when ; then ; evidence
+  when: the condition under which the statement applies: a formula if it compares observables with values, otherwise the words of the text; none if it always applies. Use the same words for the same condition.
+  then: the constraint as a formula.
+RELATION: an equation or inequality between observables. Its name is R_<n>.
+  keys: expression ; origin ; evidence
+  expression: the formula over observable names.
+  origin: stated if the text gives the relation, as a formula or in words; implicit otherwise.
+evidence (the last key): the sentence or phrase of the text that supports the record, copied verbatim.
+
+-Relationship types-
+CONTAINS: whole -> part. keys: multiplicity (the number of such parts, or none)
+CARRIES: carrier -> item that is carried but is not a part. no keys
+HAS_OBSERVABLE: system -> observable that is its property. no keys
+
+-Implicit relations-
+Write every implicit relation that involves an observable of a numbered statement and has one of these forms:
+1. Whole and parts: an additive quantity (mass, volume, electric charge, energy) of a whole is the quantity of its direct parts added up, each multiplied by its number: whole = a + 3 * b. Add a carried item if the observable of the whole includes it. Write >= and not = unless the text says that the listed parts are all parts. If a part is itself a whole whose parts have values, write a relation for it too.
+2. Several items together: total = 3 * item, with one factor per level for items inside items: total = 5 * 7 * item.
+3. Physical law or defining equation: z = x * y or z = x / y, between observables of one system. This includes an amount that accumulates during a duration: amount = rate * duration.
+If a relation needs an observable that the text does not mention (a part without a stated value), add an OBSERVABLE record for it.
+The only numbers in an implicit relation are numbers of items that the text states. Do not relate maximum, minimum or rated values by a physical law. Do not repeat a stated relation.
+
+-Formulas-
+Operands are observable names; numbers; and numbers with a unit, written value[unit] with number and unit exactly as in the text, not converted (250[mm], 3.5[bar], 120[km/h], 30[min]). Counts are bare numbers: "500 cycles" gives 500.
+Operators: AND, OR, NOT, IMPLIES, IFF; <, <=, >, >=, =, !=; +, -, *, /, ^; parentheses.
+"at least" gives >=; "at most" and "shall not exceed" give <=; "less than" gives <; "between a and b" gives >= a AND <= b.
+Write observable names, not the symbols that the text uses, and constants of the text as numbers with a unit.
+
+-Naming rules-
+Names are in snake_case and built from the words of this text. Include the system in an observable name (heating_element_rated_power).
+Write one record per distinct system or observable. Before you write a new one, also for an implicit relation, check whether an existing one denotes the same thing. If you are sure from the relations and the context, reuse its name, even if the text uses another word for it, and add the other word to its definition ("also: ..."). If you are not sure, write a separate record.
+Observables that differ in what they include, in one item or all items together, or in maximum or actual value, are different observables.
+
+-Steps-
+1. Output all entities, then all relationships.
+2. Use {record_delimiter} between records.
+3. End with {completion_delimiter}.
+
+-Example-
+Input:
+=== Kiln Description ===
+The kiln is made up of a firing chamber, a lid and three identical heating elements. It has no further parts. Ware is placed in the firing chamber.
+=== Heating Requirements (HTR) ===
+HTR-02: Each heating element shall have a rated power of at least 2.5 kW.
+HTR-05: In glaze firing, the element power P = U * I shall not exceed 3.2 kW, where I is the element current and U = 230 V is the supply voltage.
+HTR-08: The combined power of all three heating elements shall not exceed 9 kW.
+=== Shipping and Cooling (SHP) ===
+SHP-01: The kiln, together with the ware, shall have a packed volume (hereafter transport volume) below 2 m3.
+SHP-02: The lid has a packed volume of 90 L.
+SHP-03: The kiln shall use at least 1 m3 of transport volume.
+SHP-04: The air flow through the firing chamber shall stay below 3 m3/min.
+SHP-05: In the purge run, 40 m3 of air passed through the firing chamber in 16 min.
+
+Output:
+("entity"{tuple_delimiter}kiln{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Kiln with a firing chamber, a lid and three heating elements){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Chamber of the kiln in which ware is placed){record_delimiter}
+("entity"{tuple_delimiter}lid{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Lid of the kiln){record_delimiter}
+("entity"{tuple_delimiter}heating_element{tuple_delimiter}SYSTEM{tuple_delimiter}definition=One of three identical heating elements of the kiln){record_delimiter}
+("entity"{tuple_delimiter}ware{tuple_delimiter}SYSTEM{tuple_delimiter}definition=Items placed in the firing chamber){record_delimiter}
+("entity"{tuple_delimiter}heating_element_rated_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Rated power of each heating element ; unit=W){record_delimiter}
+("entity"{tuple_delimiter}heating_element_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Power drawn by one heating element ; unit=W){record_delimiter}
+("entity"{tuple_delimiter}heating_element_current{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Electric current through one heating element ; unit=A){record_delimiter}
+("entity"{tuple_delimiter}heating_elements_combined_power{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Power of all three heating elements together ; unit=W){record_delimiter}
+("entity"{tuple_delimiter}kiln_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, kiln with ware (also: transport volume) ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}lid_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, lid ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber_air_flow{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Flow of air through the firing chamber ; unit=m^3/s){record_delimiter}
+("entity"{tuple_delimiter}purge_run_air_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Amount of air that passed through the firing chamber in the purge run ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}purge_run_duration{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Duration in which the air passed through the firing chamber in the purge run ; unit=s){record_delimiter}
+("entity"{tuple_delimiter}firing_chamber_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, firing chamber ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}heating_element_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume of one heating element ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}ware_packed_volume{tuple_delimiter}OBSERVABLE{tuple_delimiter}definition=Packed volume, ware ; unit=m^3){record_delimiter}
+("entity"{tuple_delimiter}HTR-02{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=heating_element_rated_power >= 2.5[kW] ; evidence=HTR-02: Each heating element shall have a rated power of at least 2.5 kW.){record_delimiter}
+("entity"{tuple_delimiter}HTR-05{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=In glaze firing ; then=heating_element_power <= 3.2[kW] ; evidence=HTR-05: In glaze firing, the element power P = U * I shall not exceed 3.2 kW, where I is the element current and U = 230 V is the supply voltage.){record_delimiter}
+("entity"{tuple_delimiter}HTR-08{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=heating_elements_combined_power <= 9[kW] ; evidence=HTR-08: The combined power of all three heating elements shall not exceed 9 kW.){record_delimiter}
+("entity"{tuple_delimiter}SHP-01{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=kiln_packed_volume < 2[m3] ; evidence=SHP-01: The kiln, together with the ware, shall have a packed volume (hereafter transport volume) below 2 m3.){record_delimiter}
+("entity"{tuple_delimiter}SHP-02{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=lid_packed_volume = 90[L] ; evidence=SHP-02: The lid has a packed volume of 90 L.){record_delimiter}
+("entity"{tuple_delimiter}SHP-03{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=kiln_packed_volume >= 1[m3] ; evidence=SHP-03: The kiln shall use at least 1 m3 of transport volume.){record_delimiter}
+("entity"{tuple_delimiter}SHP-04{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=none ; then=firing_chamber_air_flow < 3[m3/min] ; evidence=SHP-04: The air flow through the firing chamber shall stay below 3 m3/min.){record_delimiter}
+("entity"{tuple_delimiter}SHP-05{tuple_delimiter}REQUIREMENT{tuple_delimiter}when=In the purge run ; then=purge_run_air_volume = 40[m3] AND purge_run_duration = 16[min] ; evidence=SHP-05: In the purge run, 40 m3 of air passed through the firing chamber in 16 min.){record_delimiter}
+("entity"{tuple_delimiter}R_1{tuple_delimiter}RELATION{tuple_delimiter}expression=heating_element_power = 230[V] * heating_element_current ; origin=stated ; evidence=the element power P = U * I){record_delimiter}
+("entity"{tuple_delimiter}R_2{tuple_delimiter}RELATION{tuple_delimiter}expression=heating_elements_combined_power = 3 * heating_element_power ; origin=implicit ; evidence=The combined power of all three heating elements){record_delimiter}
+("entity"{tuple_delimiter}R_3{tuple_delimiter}RELATION{tuple_delimiter}expression=kiln_packed_volume = firing_chamber_packed_volume + lid_packed_volume + 3 * heating_element_packed_volume + ware_packed_volume ; origin=implicit ; evidence=The kiln is made up of a firing chamber, a lid and three identical heating elements. It has no further parts.){record_delimiter}
+("entity"{tuple_delimiter}R_4{tuple_delimiter}RELATION{tuple_delimiter}expression=purge_run_air_volume = firing_chamber_air_flow * purge_run_duration ; origin=implicit ; evidence=40 m3 of air passed through the firing chamber in 16 min){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}firing_chamber{tuple_delimiter}CONTAINS: multiplicity=1{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}lid{tuple_delimiter}CONTAINS: multiplicity=1{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}heating_element{tuple_delimiter}CONTAINS: multiplicity=3{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}ware{tuple_delimiter}CARRIES:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_rated_power{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_power{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_current{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}heating_elements_combined_power{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}kiln{tuple_delimiter}kiln_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}lid{tuple_delimiter}lid_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_air_flow{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}purge_run_air_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}purge_run_duration{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}firing_chamber{tuple_delimiter}firing_chamber_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}heating_element{tuple_delimiter}heating_element_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9){record_delimiter}
+("relationship"{tuple_delimiter}ware{tuple_delimiter}ware_packed_volume{tuple_delimiter}HAS_OBSERVABLE:{tuple_delimiter}9)
+{completion_delimiter}
+
+-Real Data-
+Text: {input_text}
+Output:
