@@ -20,9 +20,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import pandas as pd
+
+from .merging import assign_sections, unit_sections
 
 # Keys per record type, in the order the prompt asks for them.
 ENTITY_KEYS: Dict[str, List[str]] = {
@@ -56,6 +58,8 @@ class RawRecord:
     kind: str  # "entity" or "relationship"
     file: str
     text_unit_id: str
+    # GraphRAG's document; differs from file if the input files were merged (stage 02)
+    document: str = ""
     # entity: name and type; relationship: source, target and type
     name: str = ""
     type: str = ""
@@ -138,18 +142,24 @@ def _text_unit_files(output_dir: Path) -> Dict[str, Dict[str, str]]:
     tu = pd.read_parquet(output_dir / "text_units.parquet")
     docs = pd.read_parquet(output_dir / "documents.parquet")
     titles = dict(zip(docs["id"], docs["title"]))
+    texts = dict(zip(docs["id"], docs["text"])) if "text" in docs.columns else {}
     out: Dict[str, Dict[str, str]] = {}
     for _, row in tu.iterrows():
         doc_id = row.get("document_id")
         if doc_id is None and "document_ids" in tu.columns:
             ids = list(row["document_ids"])
             doc_id = ids[0] if ids else None
-        out[row["id"]] = {"file": str(titles.get(doc_id, doc_id)), "text": row["text"]}
+        out[row["id"]] = {"file": str(titles.get(doc_id, doc_id)), "text": row["text"],
+                          "sections": unit_sections(row["text"], texts.get(doc_id) or row["text"])}
     return out
 
 
-def read_raw_graph(output_dir: Path) -> List[RawRecord]:
-    """Read the raw snapshot of a GraphRAG output directory."""
+def read_raw_graph(output_dir: Path, system_descriptions: Sequence[str] = (),
+                   glossaries: Sequence[str] = ()) -> List[RawRecord]:
+    """Read the raw snapshot of a GraphRAG output directory.
+
+    The file names are only needed if the input files were merged (see .merging).
+    """
     output_dir = Path(output_dir)
     for name in ("raw_entities.parquet", "raw_relationships.parquet"):
         if not (output_dir / name).exists():
@@ -163,7 +173,7 @@ def read_raw_graph(output_dir: Path) -> List[RawRecord]:
     for _, row in ents.iterrows():
         unit = units.get(row["text_unit_ids"], {"file": "?", "text": ""})
         rec = RawRecord(
-            kind="entity", file=unit["file"], text_unit_id=row["text_unit_ids"],
+            kind="entity", file=unit["file"], document=unit["file"], text_unit_id=row["text_unit_ids"],
             name=row["title"], type=row["type"], description=row["description"],
         )
         rec.attributes = parse_attributes(rec.description)
@@ -182,7 +192,7 @@ def read_raw_graph(output_dir: Path) -> List[RawRecord]:
         unit = units.get(row["text_unit_ids"], {"file": "?", "text": ""})
         desc = row["description"]
         rec = RawRecord(
-            kind="relationship", file=unit["file"], text_unit_id=row["text_unit_ids"],
+            kind="relationship", file=unit["file"], document=unit["file"], text_unit_id=row["text_unit_ids"],
             source=row["source"], target=row["target"], description=desc,
         )
         m = _REL_TYPE.match(desc or "")
@@ -201,6 +211,11 @@ def read_raw_graph(output_dir: Path) -> List[RawRecord]:
                 rec.issues.append("missing keys: " + ", ".join(missing))
         _check_evidence(rec, unit["text"])
         records.append(rec)
+
+    for tu, unit in units.items():
+        if unit.get("sections"):
+            assign_sections([r for r in records if r.text_unit_id == tu], unit["sections"], unit["text"],
+                            system_descriptions, glossaries)
     return records
 
 
@@ -280,9 +295,10 @@ class _Unit:
 def _units(records: List[RawRecord]) -> List[_Unit]:
     order: Dict[str, List[str]] = {}
     for r in records:
-        order.setdefault(r.file, [])
-        if r.text_unit_id not in order[r.file]:
-            order[r.file].append(r.text_unit_id)
+        doc = r.document or r.file
+        order.setdefault(doc, [])
+        if r.text_unit_id not in order[doc]:
+            order[doc].append(r.text_unit_id)
     units: Dict[str, _Unit] = {}
     for file, tus in order.items():
         stem = Path(file).stem
@@ -576,7 +592,7 @@ def build_graph_reading(records: List[RawRecord]) -> GraphReading:
                 issues.append("then is missing")
             g.requirements.append({
                 "id": r.name,
-                "file": u.file,
+                "file": r.file,
                 "modality": modality,
                 "when": _formula(_val(r.attributes, "when"), resolver, "when", issues, occ),
                 "when_text": _val(r.attributes, "when_text"),
@@ -596,7 +612,7 @@ def build_graph_reading(records: List[RawRecord]) -> GraphReading:
             req = re.sub(r"_R\d+$", "", r.name)
             g.relations.append({
                 "id": r.name,
-                "file": u.file,
+                "file": r.file,
                 "requirement": req if any(q.name == req for q in u.requirements) else None,
                 "expression": expression,
                 "symbols": symbols,
@@ -635,9 +651,10 @@ def _deduplicate_requirements(g: GraphReading) -> None:
     g.requirements = kept
 
 
-def read_graph(output_dir: Path) -> GraphReading:
+def read_graph(output_dir: Path, system_descriptions: Sequence[str] = (),
+               glossaries: Sequence[str] = ()) -> GraphReading:
     """Stage 03: read GraphRAG's raw snapshot in ``output_dir``."""
-    return build_graph_reading(read_raw_graph(output_dir))
+    return build_graph_reading(read_raw_graph(output_dir, system_descriptions, glossaries))
 
 
 def write_graph_reading(g: GraphReading, out_dir: Path) -> Dict[str, Path]:

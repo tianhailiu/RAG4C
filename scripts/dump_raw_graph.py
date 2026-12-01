@@ -47,10 +47,12 @@ def main() -> None:
     ap.add_argument("--json", type=Path, help="also write all records as JSON")
     ap.add_argument("--all-keys", action="store_true", help="also print keys whose value is none/unknown")
     ap.add_argument("--evidence", action="store_true", help="print the evidence of every record")
+    ap.add_argument("--system-descriptions", nargs="*", default=[], help="for merged inputs: file names")
+    ap.add_argument("--glossaries", nargs="*", default=[], help="for merged inputs: file names")
     args = ap.parse_args()
 
     out_dir = _resolve(args.path)
-    records = read_raw_graph(out_dir)
+    records = read_raw_graph(out_dir, args.system_descriptions, args.glossaries)
     by_file = defaultdict(list)
     for r in records:
         by_file[r.file].append(r)

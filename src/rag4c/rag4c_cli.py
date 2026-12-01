@@ -100,6 +100,7 @@ def _load_config(path: Optional[Path]) -> PipelineConfig:
         use_default_prompts=use_default_prompts,
         api=api_cfg,
         workflow=workflow_cfg,
+        graphrag=gr_cfg or {},
         units=(yml or {}).get("units", {}) or {},
         alignment=(yml or {}).get("alignment", {}) or {},
         normalisation=(yml or {}).get("normalisation", {}) or {},

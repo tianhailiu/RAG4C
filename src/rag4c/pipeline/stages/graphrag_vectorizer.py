@@ -155,6 +155,7 @@ def _merge_settings_with_config(
     tokenizer = overrides.get("llm", {}).get("encoding_model") or api_cfg.get("chat_model_tokenizer")
     if tokenizer:
         settings["chunking"]["encoding_model"] = tokenizer
+    settings["chunking"].update(overrides.get("chunking") or {})
 
     max_requests = app_cfg.get("max_concurrent_requests", 4)
     if not isinstance(max_requests, int) or max_requests < 1:
@@ -273,6 +274,7 @@ def build_vector_space(
     *,
     settings_overrides: Optional[Dict[str, Any]] = None,
     cleaned_dir: Optional[Path] = None,
+    input_name: str = "input.txt",
     use_default_prompts: bool = True,
     token_costs: TokenCosts | None = None,
 ) -> Dict[str, Any]:
@@ -285,7 +287,7 @@ def build_vector_space(
       3) Update .env and settings.yaml using the root config.yaml and optional overrides
       4) Write/override prompt txt files
       5) If cleaned_dir is provided, copy all .txt files from it to the project's input/ folder;
-         otherwise, save the given text into input/input.txt
+         otherwise, save the given text into input/<input_name>
       6) Run GraphRAG index via Python API and report status
     """
     logger.info("vectorizer: start (cleaned_dir=%s, overrides=%s, use_default_prompts=%s)", 
@@ -401,9 +403,9 @@ def build_vector_space(
                 pass
         if copied == 0:
             # Fallback to single file if folder empty/unreadable
-            (in_dir / "input.txt").write_text(text, encoding="utf-8")
+            (in_dir / input_name).write_text(text, encoding="utf-8")
     else:
-        (in_dir / "input.txt").write_text(text, encoding="utf-8")
+        (in_dir / input_name).write_text(text, encoding="utf-8")
 
     # Execute GraphRAG index via Python API
     api_success = False

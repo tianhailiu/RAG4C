@@ -61,7 +61,7 @@ def test_part_of_cycle_stops_the_pipeline(tmp_path, monkeypatch):
 
     reading = build_graph_reading([system("rack"), system("shelf"), contains("rack", "shelf"), contains("shelf", "rack")])
     monkeypatch.setattr(runner, "build_vector_space", lambda *a, **k: {"status": {"success": True, "output_dir": "x"}})
-    monkeypatch.setattr(runner, "read_graph", lambda _: reading)
+    monkeypatch.setattr(runner, "read_graph", lambda *_: reading)
     cfg = runner.PipelineConfig(alignment={"system_descriptions": ["des.txt"], "embedding_cache": str(tmp_path / "e.json")},
                                 units={"kind_embedding": False})
     out = tmp_path / "out"

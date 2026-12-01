@@ -71,7 +71,7 @@ def main(argv=None) -> int:
         shutil.copy(args.base_run / "05_embeddings.json", cache)
     vs = json.loads((args.base_run / "02_vector_space.json").read_text(encoding="utf-8"))
     runner.build_vector_space = lambda *a, _vs=vs, **k: _vs
-    runner.read_graph = lambda _dir: build_graph_reading(records)
+    runner.read_graph = lambda *_: build_graph_reading(records)
     cfg = PipelineConfig(
         api=raw.get("api", {}),
         workflow={"steps": ["vectorization", "graph_reading", "units", "alignment", "constraints",

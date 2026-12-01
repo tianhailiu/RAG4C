@@ -7,6 +7,7 @@ import json
 import shutil
 
 from .stages.cleaning import clean_text
+from .stages.merging import DEFAULT_CHUNK_SIZE, MERGED_NAME, merge_documents
 from .stages.graphrag_vectorizer import build_vector_space
 from .stages.graph_reading import read_graph, write_graph_reading
 from .stages.glossary import separate_glossary, write_glossary
@@ -129,6 +130,7 @@ class PipelineConfig:
     use_default_prompts: bool = False
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
+    graphrag: Dict[str, Any] = field(default_factory=dict)  # merge_inputs, chunk_size
     units: Dict[str, Any] = field(default_factory=dict)  # stage 04 settings from YAML
     alignment: Dict[str, Any] = field(default_factory=dict)  # alignment settings from YAML
     normalisation: Dict[str, Any] = field(default_factory=dict)  # stage 06 settings from YAML
@@ -251,10 +253,21 @@ def run_pipeline(
             print("Running: GraphRAG vectorization...")
             t0 = time.perf_counter()
             settings_overrides = _build_graphrag_overrides_from_api_cfg(cfg.api)
+            chunk_size = cfg.graphrag.get("chunk_size")
+            source: Dict[str, Any] = {"cleaned_dir": cleaned_dir}
+            text = cleaned
+            if cfg.graphrag.get("merge_inputs"):
+                # One document with a section per input file (see stages/merging.py).
+                text = merge_documents((p.name, read_text_file(p)) for p in sorted(cleaned_dir.glob("*.txt")))
+                write_text_file(output_dir / "01_merged.txt", text)
+                source = {"cleaned_dir": None, "input_name": MERGED_NAME}
+                chunk_size = chunk_size or DEFAULT_CHUNK_SIZE
+            if chunk_size:
+                settings_overrides["chunking"] = {"size": int(chunk_size)}
             vector_space = build_vector_space(
-                cleaned,
+                text,
                 settings_overrides=settings_overrides,
-                cleaned_dir=cleaned_dir,
+                **source,
                 use_default_prompts=cfg.use_default_prompts,
                 token_costs=token_costs,
             )
@@ -304,7 +317,8 @@ def run_pipeline(
         t0 = time.perf_counter()
         try:
             graphrag_out = Path((vector_space or {}).get("status", {}).get("output_dir", ""))
-            reading = read_graph(graphrag_out)
+            reading = read_graph(graphrag_out, list(cfg.alignment.get("system_descriptions") or []),
+                                 list(cfg.alignment.get("glossaries") or []))
             paths = write_graph_reading(reading, output_dir)
             issues = reading.issues()
             gls_files = list(cfg.alignment.get("glossaries") or [])
