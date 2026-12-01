@@ -53,7 +53,10 @@ def check(expression, origin="implicit", verbatim=True):
     ("P = F * v", "law"),
     ("P = F * v_wheel", "law"),  # observables of different systems
     ("x = v_wheel * t", "law"),  # system of x unknown
-    ("v = s / t", "law")])
+    ("v = s / t", "law"),
+    ("P = 2 * F * v", "law"),
+    ("F = m_cart * 9.81[m/s^2]", "law"),
+    ("s = 0.5 * v * t", "law")])
 def test_accepted_forms(expression, form):
     got, c = check(expression)
     assert (None if isinstance(got, str) else got.form) == form
@@ -75,7 +78,7 @@ def test_accepted_forms(expression, form):
     ("m_cart = F_wheel", "has dimension"),
     ("s = v * t + s * 2 + x", "neither a sum"),
     ("m_cart = m_frame - m_box", "factor -1"),
-    ("P = 2 * F * v", "neither a sum")])
+    ("P = 2 * F * v + P", "neither a sum")])
 def test_rejected_with_reason(expression, reason):
     got, c = check(expression)
     assert isinstance(got, str) and reason in got
@@ -98,12 +101,13 @@ def test_rate_is_found_in_every_form(expression):
 
 def test_a_law_without_duration_has_no_rate():
     assert check("P = F * v")[0].rate is None
+    assert check("s = 0.5 * v * t")[0].rate is None
 
 
 def test_stated_relations():
     got, c = check("m_cart = m_frame + 3 * m_wheel", "stated")
     assert got.form == "stated" and "stated in the text, but" in c.issues[0]
-    assert check("P = 2 * F * v", "stated")[1].issues == []
+    assert check("P = 2 * F * v + P", "stated")[1].issues == []
     # not a quote from the text, or wrong dimensions: no exception
     assert isinstance(check("m_cart = m_frame + 3 * m_wheel", "stated", verbatim=False)[0], str)
     assert isinstance(check("m_cart = F_wheel", "stated")[0], str)

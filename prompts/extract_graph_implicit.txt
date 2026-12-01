@@ -36,7 +36,7 @@ Write every implicit relation that involves an observable of a numbered statemen
 2. Several items together: total = 3 * item, with one factor per level for items inside items: total = 5 * 7 * item.
 3. Physical law or defining equation: z = x * y or z = x / y. This includes an amount that accumulates during a duration: amount = rate * duration.
 If a relation needs an observable that the text does not mention (a part without a stated value), add an OBSERVABLE record for it.
-The only numbers in an implicit relation are numbers of items that the text states. Do not relate maximum, minimum or rated values by a physical law. Do not repeat a stated relation.
+The only numbers in an implicit relation are numbers of items that the text states and constants of a law. Do not relate maximum, minimum or rated values by a physical law. Do not repeat a stated relation.
 
 -Formulas-
 Operands are observable names; numbers; and numbers with a unit, written value[unit] with number and unit exactly as in the text, not converted (250[mm], 3.5[bar], 120[km/h], 30[min]). Counts are bare numbers: "500 cycles" gives 500.

@@ -10,7 +10,7 @@ decides what must hold:
 - **total** ``total = 4 * item``: any quantity; the coefficient is the number of
   the items in the part tree;
 - a sum with ``=`` that leaves out a listed part is weakened to ``>=``;
-- **law** ``z = x * y`` or ``z = x / y``: only the dimensions. Its observables may
+- **law** ``z = x * y`` or ``z = x / y``, also with constants: only the dimensions. Its observables may
   belong to different systems (the force of a wheel and the speed of the cart).
 
 The checks are necessary, not sufficient: they reject relations that cannot
@@ -25,7 +25,7 @@ from fractions import Fraction
 from itertools import combinations
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
-from ..utils.expr_parser import Arith, Compare, Expr, Name, Neg, Num, names
+from ..utils.expr_parser import Arith, Compare, Expr, Name, Neg, Num, names, walk
 from .align import Systems
 from .dimensions import Dimensions, parse_unit
 from .reading import Reading, Relation
@@ -96,9 +96,11 @@ def _number(e: Expr) -> Optional[Fraction]:
 
 
 def monomial(e: Expr) -> Optional[Dict[str, int]]:
-    """Exponents of a product or quotient of names; None for any other term."""
+    """Exponents of the names in a product or quotient; None for any other term."""
     if isinstance(e, Name):
         return {e.id: 1}
+    if isinstance(e, Num):
+        return {}
     if isinstance(e, Arith) and e.op in "*/":
         a, b = monomial(e.left), monomial(e.right)
         if a is None or b is None:
@@ -219,9 +221,11 @@ class _Checker:
         for n, k in y.items():
             powers[n] = powers.get(n, 0) - k
         powers = {n: k for n, k in powers.items() if k}
-        if len(powers) < 3:
-            raise Rejected("a law relates at least three observables")
-        return Checked(rel, "law", rel.expression, _rate(powers, lambda n: self.dim(rel, n)))
+        if len(powers) < 2:
+            raise Rejected("a law relates at least two observables")
+        # A constant factor (E = 0.5 * P * t) is no mean of a rate.
+        constant = any(isinstance(n, Num) for n in walk(rel.expression))
+        return Checked(rel, "law", rel.expression, None if constant else _rate(powers, lambda n: self.dim(rel, n)))
 
 
 def check_relations(r: Reading, d: Dimensions, s: Systems) -> RelationChecks:
