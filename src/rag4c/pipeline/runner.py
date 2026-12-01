@@ -466,29 +466,6 @@ def run_pipeline(
             _update_pipeline_status(output_dir, "08_smt", False, f"SMT check failed: {e}")
             raise
 
-    # 9) Class diagram of GraphRAG's merged graph (PlantUML, optional)
-    if "visualization" in enabled_steps:
-        stage_completed = _is_stage_completed(output_dir, "09_visualization")
-        should_run = not skip_completed or not stage_completed or "visualization" in force_rerun
-        if should_run:
-            print("Running: Class diagram visualization (PlantUML)...")
-            t0 = time.perf_counter()
-            try:
-                from .stages import visualization as viz
-                puml_path, image_path = viz.run(vector_space_json=str(output_dir / "02_vector_space.json"),
-                                              out_dir=str(output_dir / "09_visualization"))
-                timings["09_visualization"] = time.perf_counter() - t0
-                _update_pipeline_status(output_dir, "09_visualization", True,
-                                        "Visualization generated",
-                                        {"puml": puml_path, "image": image_path or "", "duration_sec": round(timings["09_visualization"], 3)})
-            except Exception as e:
-                _update_pipeline_status(output_dir, "09_visualization", False, f"Visualization failed: {e}")
-                raise
-        else:
-            print("Skipping: Class diagram visualization (already completed)")
-    else:
-        print("Skipping: Class diagram visualization (disabled in workflow)")
-
     # Final timing summary
     total_time = time.perf_counter() - t0_total
     timings["total"] = total_time

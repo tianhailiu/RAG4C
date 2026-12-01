@@ -39,9 +39,6 @@ Each stage writes its output under the output directory:
 8. **smt_check** (`08_smt/`): Z3 checks per scenario; minimal cores, the
    source of each core label, and a witness in the units as written.
 
-Optional: **visualization** (`09_visualization/`) draws GraphRAG's merged graph
-as a PlantUML class diagram (it uses the public PlantUML server).
-
 ## Installation
 
 ### Prerequisites
