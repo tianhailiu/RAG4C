@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The server rack comprises a rack frame, two identical power distribution units, and ten identical servers. The server rack has no further components. The cabling is carried by the server rack; the cabling is not a component of the server rack.

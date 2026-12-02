@@ -1,0 +1,9 @@
+=== Electrical (ELE) ===
+ELE-01: The power taken up by each memory module shall not exceed 12 W.
+ELE-02: The power taken up by each processor shall not exceed 350 W.
+ELE-03: The power taken up by the server rack shall not exceed 28 kW.
+ELE-04: The rated output power of every power supply unit shall be at least 3 kW.
+ELE-05: The power taken up by the top-of-rack switch shall not exceed 450 W.
+ELE-06: In the load test, the power taken up by the server rack amounted to an energy of 95.4 kWh in 204 min.
+ELE-07: In the endurance test, the power taken up by the server rack amounted to an energy of 333 kWh in 11.9 h.
+ELE-08: In the stress test, the total power taken up by all processors of the server rack amounted to an energy of 15.75 kWh in 42 min.

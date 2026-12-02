@@ -1,0 +1,1001 @@
+=== Software Requirements Specification (SRS) ===
+SRS-0001: The execution time of the main task shall be greater than 17.7 ms.
+SRS-0002: The response latency of the user interface shall be at least 87 ms.
+SRS-0003: The memory usage of the software shall not exceed 554 MB.
+SRS-0004: The stack size of the main task shall be less than 71.7 kB.
+SRS-0005: The heap size shall be no more than 105 MB.
+SRS-0006: The frame rate of the display shall be greater than 12 1/s.
+SRS-0007: The data throughput of the software shall be at least 1 Mbit/s.
+SRS-0008: The message delay of the communication stack shall be greater than 16.1 ms.
+SRS-0009: The retry count of the communication stack shall be less than 7.
+SRS-0010: The error rate of the communication stack shall not exceed 7.11 %.
+SRS-0011: The CPU utilization shall not exceed 73.7 %.
+SRS-0012: The GPU utilization shall be less than 78.5 %.
+SRS-0013: The cache hit rate shall be at least 36.7 %.
+SRS-0014: The cache miss rate shall be less than 10.5 %.
+SRS-0015: The thread count of the software shall be no more than 63.
+SRS-0016: The process ID limit of the operating system shall be greater than 4600.
+SRS-0017: The priority level of the main task shall be greater than 1.
+SRS-0018: The scheduling latency of the operating system shall be less than 54.5 µs.
+SRS-0019: The deadline miss count of the main task shall be less than 10.
+SRS-0020: The jitter of the main task shall be less than 2.29 ms.
+SRS-0021: The context switch time of the operating system shall be less than 10.7 µs.
+SRS-0022: The interrupt latency of the operating system shall be at least 9.3 µs.
+SRS-0023: The boot time of the software shall not exceed 1100 ms.
+SRS-0024: The shutdown time of the software shall be no more than 1878 ms.
+SRS-0025: The log file size shall be no more than 54.1 MB.
+SRS-0026: The event queue length shall be no more than 119.
+SRS-0027: The transaction rate of the database shall be at least 178 1/s.
+SRS-0028: The database connection time shall not exceed 51 ms.
+SRS-0029: The SQL query execution time of the database shall be at least 29.1 ms.
+SRS-0030: The API response time shall be less than 303 ms.
+SRS-0031: The HTTP request timeout shall not exceed 34.1 s.
+SRS-0032: The packet loss rate of the network shall not exceed 2.58 %.
+SRS-0033: The bandwidth utilization of the network shall be greater than 51.1 %.
+SRS-0034: The disk I/O rate shall be no more than 103 MB/s.
+SRS-0035: The network jitter shall not exceed 9.9 ms.
+SRS-0036: The garbage collection pause of the software shall be less than 81.4 ms.
+SRS-0037: The serialization time of the communication stack shall be at least 4.84 ms.
+SRS-0038: The deserialization time of the communication stack shall be no more than 5.7 ms.
+SRS-0039: The buffer size of the communication stack shall be no more than 67.3 kB.
+SRS-0040: The frame size of the network shall be at least 1356 B.
+SRS-0041: The window size of the communication stack shall be greater than 31.2 kB.
+SRS-0042: The session timeout shall be greater than 27.2 min.
+SRS-0043: The login attempt count shall be less than 6.
+SRS-0044: The password length shall be less than 39.
+SRS-0045: The key rotation period shall be no more than 231 days.
+SRS-0046: The certificate validity shall be at least 340 days.
+SRS-0047: The hash computation time of the security module shall be less than 37 µs.
+SRS-0048: The encryption time of the security module shall be no more than 2.15 ms.
+SRS-0049: The decryption time of the security module shall be at least 1.94 ms.
+SRS-0050: The signature verification time of the security module shall be at least 4.43 ms.
+SRS-0051: The message authentication delay of the security module shall be greater than 46 µs.
+SRS-0052: The heartbeat interval of the communication stack shall be at least 486 ms.
+SRS-0053: The watchdog trigger time of the software shall be no more than 108.6 ms.
+SRS-0054: The checkpoint interval of the database shall be at least 54 s.
+SRS-0055: The rollback time of the update manager shall be less than 156 ms.
+SRS-0056: The transaction rollback depth of the database shall be at least 8.
+SRS-0057: The retransmission count of the network shall be at least 3.
+SRS-0058: The acknowledgment delay of the network shall not exceed 22.7 ms.
+SRS-0059: The round trip time of the network shall be no more than 56 ms.
+SRS-0060: The queue processing time of the event queue shall be greater than 51 ms.
+SRS-0061: The latency threshold of the network shall be no more than 128 ms.
+SRS-0062: The max parallel connections of the server shall be at least 401.
+SRS-0063: The object count of the software shall not exceed 15253.
+SRS-0064: The class file size shall be less than 197 kB.
+SRS-0065: The bytecode length shall be at least 895 B.
+SRS-0066: The method call depth of the software shall be greater than 52.
+SRS-0067: The recursion depth of the software shall be greater than 42.
+SRS-0068: The pointer offset shall not exceed 1634 B.
+SRS-0069: The heap fragmentation shall be less than 21.8 %.
+SRS-0070: The memory leak threshold of the software shall be less than 50.3 MB.
+SRS-0071: The garbage object count of the software shall not exceed 8220.
+SRS-0072: The thread pool size shall be greater than 31.
+SRS-0073: The service availability shall not exceed 100 %.
+SRS-0074: The uptime of the vehicle computer shall be less than 1111 h.
+SRS-0075: The downtime of the service shall be no more than 47.8 min.
+SRS-0076: The CPU cycle count shall be no more than 1933000.
+SRS-0077: The instruction cache size shall be no more than 67.4 kB.
+SRS-0078: The branch misprediction rate of the CPU shall not exceed 5.45 %.
+SRS-0079: The pipeline flush count of the CPU shall be less than 1158.
+SRS-0080: The register file size of the CPU shall not exceed 93.
+SRS-0081: The virtual memory size shall be less than 2347 MB.
+SRS-0082: The page fault count of the operating system shall be greater than 470.
+SRS-0083: The swap space usage shall be no more than 790 MB.
+SRS-0084: The file descriptor count of the operating system shall be greater than 465.
+SRS-0085: The socket backlog length shall be less than 140.
+SRS-0086: The TLS handshake time shall be at least 100 ms.
+SRS-0087: The certificate chain length shall be no more than 7.
+SRS-0088: The token expiration time shall not exceed 64.9 min.
+SRS-0089: The JWT size shall be greater than 150 B.
+SRS-0090: The refresh interval of the display shall not exceed 278 ms.
+SRS-0091: The execution time of the main task shall be no more than 70.9 ms.
+SRS-0092: The response latency of the user interface shall not exceed 193 ms.
+SRS-0093: The memory usage of the software shall be no more than 569 MB.
+SRS-0094: The stack size of the main task shall be greater than 23.8 kB.
+SRS-0095: The heap size shall be greater than 75 MB.
+SRS-0096: The frame rate of the display shall be less than 52.6 1/s.
+SRS-0097: The data throughput of the software shall be less than 99.1 Mbit/s.
+SRS-0098: The message delay of the communication stack shall not exceed 93.6 ms.
+SRS-0099: The retry count of the communication stack shall be at least 1.
+SRS-0100: The error rate of the communication stack shall not exceed 1.02 %.
+SRS-0101: The CPU utilization shall not exceed 96.1 %.
+SRS-0102: The GPU utilization shall be greater than 39.2 %.
+SRS-0103: The cache hit rate shall be greater than 76.6 %.
+SRS-0104: The cache miss rate shall be no more than 10.4 %.
+SRS-0105: The thread count of the software shall be no more than 57.
+SRS-0106: The process ID limit of the operating system shall be no more than 35163.
+SRS-0107: The priority level of the main task shall be at least 4.
+SRS-0108: The scheduling latency of the operating system shall be less than 68.4 µs.
+SRS-0109: The deadline miss count of the main task shall be greater than 0.
+SRS-0110: The jitter of the main task shall be no more than 7.14 ms.
+SRS-0111: The context switch time of the operating system shall be no more than 62.2 µs.
+SRS-0112: The interrupt latency of the operating system shall be no more than 17.1 µs.
+SRS-0113: The boot time of the software shall be at least 931 ms.
+SRS-0114: The shutdown time of the software shall be at least 159 ms.
+SRS-0115: The log file size shall not exceed 55.8 MB.
+SRS-0116: The event queue length shall be greater than 89.
+SRS-0117: The transaction rate of the database shall be less than 206 1/s.
+SRS-0118: The database connection time shall be no more than 82 ms.
+SRS-0119: The SQL query execution time of the database shall be no more than 57.6 ms.
+SRS-0120: The API response time shall be greater than 191 ms.
+SRS-0121: The HTTP request timeout shall be at least 28.2 s.
+SRS-0122: The packet loss rate of the network shall be greater than 0.48 %.
+SRS-0123: The bandwidth utilization of the network shall be less than 60.8 %.
+SRS-0124: The disk I/O rate shall be greater than 91 MB/s.
+SRS-0125: The network jitter shall be less than 16.8 ms.
+SRS-0126: The garbage collection pause of the software shall be at least 1.7 ms.
+SRS-0127: The serialization time of the communication stack shall be no more than 16.3 ms.
+SRS-0128: The deserialization time of the communication stack shall be no more than 5.13 ms.
+SRS-0129: The buffer size of the communication stack shall be no more than 66.9 kB.
+SRS-0130: The frame size of the network shall be no more than 1592 B.
+SRS-0131: The window size of the communication stack shall be at least 30.3 kB.
+SRS-0132: The session timeout shall be no more than 52.7 min.
+SRS-0133: The login attempt count shall not exceed 9.
+SRS-0134: The password length shall be less than 29.
+SRS-0135: The key rotation period shall not exceed 364 days.
+SRS-0136: The certificate validity shall be less than 846 days.
+SRS-0137: The hash computation time of the security module shall be greater than 17.8 µs.
+SRS-0138: The encryption time of the security module shall be no more than 2.81 ms.
+SRS-0139: The decryption time of the security module shall be less than 3.07 ms.
+SRS-0140: The signature verification time of the security module shall not exceed 15.84 ms.
+SRS-0141: The message authentication delay of the security module shall be no more than 157 µs.
+SRS-0142: The heartbeat interval of the communication stack shall be no more than 676 ms.
+SRS-0143: The watchdog trigger time of the software shall be no more than 108.8 ms.
+SRS-0144: The checkpoint interval of the database shall not exceed 62 s.
+SRS-0145: The rollback time of the update manager shall not exceed 187 ms.
+SRS-0146: The transaction rollback depth of the database shall be less than 11.
+SRS-0147: The retransmission count of the network shall be less than 8.
+SRS-0148: The acknowledgment delay of the network shall be greater than 17.5 ms.
+SRS-0149: The round trip time of the network shall not exceed 180 ms.
+SRS-0150: The queue processing time of the event queue shall not exceed 61.8 ms.
+SRS-0151: The latency threshold of the network shall not exceed 108 ms.
+SRS-0152: The max parallel connections of the server shall be less than 563.
+SRS-0153: The object count of the software shall be no more than 15274.
+SRS-0154: The class file size shall be no more than 52 kB.
+SRS-0155: The bytecode length shall be no more than 1028 B.
+SRS-0156: The method call depth of the software shall be at least 35.
+SRS-0157: The recursion depth of the software shall be no more than 74.
+SRS-0158: The pointer offset shall not exceed 1164 B.
+SRS-0159: The heap fragmentation shall be at least 18.8 %.
+SRS-0160: The memory leak threshold of the software shall be greater than 28 MB.
+SRS-0161: The garbage object count of the software shall not exceed 19320.
+SRS-0162: The thread pool size shall be at least 10.
+SRS-0163: The service availability shall be greater than 23.6 %.
+SRS-0164: The uptime of the vehicle computer shall be at least 618 h.
+SRS-0165: The downtime of the service shall be no more than 45.9 min.
+SRS-0166: The CPU cycle count shall be less than 1362000.
+SRS-0167: The instruction cache size shall be less than 67.5 kB.
+SRS-0168: The branch misprediction rate of the CPU shall not exceed 5.57 %.
+SRS-0169: The pipeline flush count of the CPU shall be at least 849.
+SRS-0170: The register file size of the CPU shall be greater than 28.
+SRS-0171: The virtual memory size shall be less than 2249 MB.
+SRS-0172: The page fault count of the operating system shall be no more than 525.
+SRS-0173: The swap space usage shall be greater than 176 MB.
+SRS-0174: The file descriptor count of the operating system shall be at least 439.
+SRS-0175: The socket backlog length shall be less than 193.
+SRS-0176: The TLS handshake time shall be at least 69 ms.
+SRS-0177: The certificate chain length shall not exceed 8.
+SRS-0178: The token expiration time shall be at least 5 min.
+SRS-0179: The JWT size shall not exceed 828 B.
+SRS-0180: The refresh interval of the display shall be no more than 124 ms.
+SRS-0181: The execution time of the main task shall be less than 45.2 ms.
+SRS-0182: The response latency of the user interface shall be no more than 113 ms.
+SRS-0183: The memory usage of the software shall be at least 441 MB.
+SRS-0184: The stack size of the main task shall be at least 36.6 kB.
+SRS-0185: The heap size shall be at least 88 MB.
+SRS-0186: The frame rate of the display shall be at least 5.6 1/s.
+SRS-0187: The data throughput of the software shall be greater than 48.5 Mbit/s.
+SRS-0188: The message delay of the communication stack shall not exceed 34.8 ms.
+SRS-0189: The retry count of the communication stack shall be greater than 1.
+SRS-0190: The error rate of the communication stack shall not exceed 3.4 %.
+SRS-0191: The CPU utilization shall be greater than 23.5 %.
+SRS-0192: The GPU utilization shall be at least 49.9 %.
+SRS-0193: The cache hit rate shall be at least 4.6 %.
+SRS-0194: The cache miss rate shall be at least 8 %.
+SRS-0195: The thread count of the software shall be greater than 44.
+SRS-0196: The process ID limit of the operating system shall be at least 26160.
+SRS-0197: The priority level of the main task shall be greater than 1.
+SRS-0198: The scheduling latency of the operating system shall be no more than 159 µs.
+SRS-0199: The deadline miss count of the main task shall be greater than 1.
+SRS-0200: The jitter of the main task shall be greater than 1.71 ms.
+SRS-0201: The context switch time of the operating system shall be greater than 9.1 µs.
+SRS-0202: The interrupt latency of the operating system shall be at least 8.9 µs.
+SRS-0203: The boot time of the software shall not exceed 1121 ms.
+SRS-0204: The shutdown time of the software shall be greater than 768 ms.
+SRS-0205: The log file size shall be no more than 106.7 MB.
+SRS-0206: The event queue length shall be greater than 16.
+SRS-0207: The transaction rate of the database shall be at least 179 1/s.
+SRS-0208: The database connection time shall be greater than 48 ms.
+SRS-0209: The SQL query execution time of the database shall be no more than 158.5 ms.
+SRS-0210: The API response time shall be at least 85 ms.
+SRS-0211: The HTTP request timeout shall be less than 31.3 s.
+SRS-0212: The packet loss rate of the network shall be no more than 1.14 %.
+SRS-0213: The bandwidth utilization of the network shall be greater than 53.8 %.
+SRS-0214: The disk I/O rate shall be at least 86 MB/s.
+SRS-0215: The network jitter shall be greater than 4.6 ms.
+SRS-0216: The garbage collection pause of the software shall be greater than 19.4 ms.
+SRS-0217: The serialization time of the communication stack shall be less than 5.64 ms.
+SRS-0218: The deserialization time of the communication stack shall not exceed 5.29 ms.
+SRS-0219: The buffer size of the communication stack shall not exceed 73.6 kB.
+SRS-0220: The frame size of the network shall be no more than 1532 B.
+SRS-0221: The window size of the communication stack shall not exceed 34.2 kB.
+SRS-0222: The session timeout shall be no more than 30.8 min.
+SRS-0223: The login attempt count shall be greater than 2.
+SRS-0224: The password length shall not exceed 13.
+SRS-0225: The key rotation period shall not exceed 137 days.
+SRS-0226: The certificate validity shall be less than 869 days.
+SRS-0227: The hash computation time of the security module shall be at least 18 µs.
+SRS-0228: The encryption time of the security module shall be less than 4 ms.
+SRS-0229: The decryption time of the security module shall be greater than 1.79 ms.
+SRS-0230: The signature verification time of the security module shall be less than 11.01 ms.
+SRS-0231: The message authentication delay of the security module shall be less than 120 µs.
+SRS-0232: The heartbeat interval of the communication stack shall be at least 163 ms.
+SRS-0233: The watchdog trigger time of the software shall not exceed 111 ms.
+SRS-0234: The checkpoint interval of the database shall be greater than 56 s.
+SRS-0235: The rollback time of the update manager shall be at least 135 ms.
+SRS-0236: The transaction rollback depth of the database shall be less than 20.
+SRS-0237: The retransmission count of the network shall be no more than 3.
+SRS-0238: The acknowledgment delay of the network shall be less than 75 ms.
+SRS-0239: The round trip time of the network shall be greater than 44 ms.
+SRS-0240: The queue processing time of the event queue shall be no more than 63.5 ms.
+SRS-0241: The latency threshold of the network shall be at least 93 ms.
+SRS-0242: The max parallel connections of the server shall be at least 415.
+SRS-0243: The object count of the software shall not exceed 15841.
+SRS-0244: The class file size shall be no more than 63 kB.
+SRS-0245: The bytecode length shall be no more than 1082 B.
+SRS-0246: The method call depth of the software shall be no more than 106.
+SRS-0247: The recursion depth of the software shall be at least 41.
+SRS-0248: The pointer offset shall be greater than 46 B.
+SRS-0249: The heap fragmentation shall not exceed 22.1 %.
+SRS-0250: The memory leak threshold of the software shall be greater than 48.4 MB.
+SRS-0251: The garbage object count of the software shall be greater than 5448.
+SRS-0252: The thread pool size shall be greater than 25.
+SRS-0253: The service availability shall be no more than 100 %.
+SRS-0254: The uptime of the vehicle computer shall be greater than 944 h.
+SRS-0255: The downtime of the service shall be no more than 89.6 min.
+SRS-0256: The CPU cycle count shall be less than 1148968.
+SRS-0257: The instruction cache size shall be less than 72.9 kB.
+SRS-0258: The branch misprediction rate of the CPU shall not exceed 5.23 %.
+SRS-0259: The pipeline flush count of the CPU shall be greater than 618.
+SRS-0260: The register file size of the CPU shall not exceed 63.
+SRS-0261: The virtual memory size shall be greater than 1518 MB.
+SRS-0262: The page fault count of the operating system shall be less than 529.
+SRS-0263: The swap space usage shall be at least 172 MB.
+SRS-0264: The file descriptor count of the operating system shall be at least 94.
+SRS-0265: The socket backlog length shall be greater than 113.
+SRS-0266: The TLS handshake time shall be greater than 143 ms.
+SRS-0267: The certificate chain length shall not exceed 4.
+SRS-0268: The token expiration time shall not exceed 65.1 min.
+SRS-0269: The JWT size shall be no more than 858 B.
+SRS-0270: The refresh interval of the display shall be no more than 18 ms.
+SRS-0271: The execution time of the main task shall not exceed 26.6 ms.
+SRS-0272: The response latency of the user interface shall not exceed 150 ms.
+SRS-0273: The memory usage of the software shall be less than 577 MB.
+SRS-0274: The stack size of the main task shall be at least 56 kB.
+SRS-0275: The heap size shall be less than 105 MB.
+SRS-0276: The frame rate of the display shall be less than 53.1 1/s.
+SRS-0277: The data throughput of the software shall be no more than 52.1 Mbit/s.
+SRS-0278: The message delay of the communication stack shall not exceed 20.7 ms.
+SRS-0279: The retry count of the communication stack shall be less than 6.
+SRS-0280: The error rate of the communication stack shall be no more than 9.75 %.
+SRS-0281: The CPU utilization shall be at least 31.5 %.
+SRS-0282: The GPU utilization shall be no more than 67.5 %.
+SRS-0283: The cache hit rate shall not exceed 100 %.
+SRS-0284: The cache miss rate shall not exceed 17.6 %.
+SRS-0285: The thread count of the software shall not exceed 59.
+SRS-0286: The process ID limit of the operating system shall be at least 21580.
+SRS-0287: The priority level of the main task shall be less than 9.
+SRS-0288: The scheduling latency of the operating system shall not exceed 55.9 µs.
+SRS-0289: The deadline miss count of the main task shall be no more than 10.
+SRS-0290: The jitter of the main task shall not exceed 2.15 ms.
+SRS-0291: The context switch time of the operating system shall not exceed 38.9 µs.
+SRS-0292: The interrupt latency of the operating system shall be greater than 9.6 µs.
+SRS-0293: The boot time of the software shall be no more than 1394 ms.
+SRS-0294: The shutdown time of the software shall be less than 824 ms.
+SRS-0295: The log file size shall be less than 144.6 MB.
+SRS-0296: The event queue length shall be at least 80.
+SRS-0297: The transaction rate of the database shall be less than 223 1/s.
+SRS-0298: The database connection time shall be greater than 45 ms.
+SRS-0299: The SQL query execution time of the database shall be less than 98.6 ms.
+SRS-0300: The API response time shall not exceed 214 ms.
+SRS-0301: The HTTP request timeout shall be greater than 2 s.
+SRS-0302: The packet loss rate of the network shall be no more than 3.26 %.
+SRS-0303: The bandwidth utilization of the network shall not exceed 61 %.
+SRS-0304: The disk I/O rate shall be at least 86 MB/s.
+SRS-0305: The network jitter shall be greater than 4.6 ms.
+SRS-0306: The garbage collection pause of the software shall not exceed 98.4 ms.
+SRS-0307: The serialization time of the communication stack shall be less than 5.12 ms.
+SRS-0308: The deserialization time of the communication stack shall be no more than 17.96 ms.
+SRS-0309: The buffer size of the communication stack shall not exceed 127.2 kB.
+SRS-0310: The frame size of the network shall be at least 1361 B.
+SRS-0311: The window size of the communication stack shall be less than 69 kB.
+SRS-0312: The session timeout shall be greater than 7.4 min.
+SRS-0313: The login attempt count shall be at least 4.
+SRS-0314: The password length shall be greater than 6.
+SRS-0315: The key rotation period shall be at least 32 days.
+SRS-0316: The certificate validity shall be at least 336 days.
+SRS-0317: The hash computation time of the security module shall be no more than 21.9 µs.
+SRS-0318: The encryption time of the security module shall be no more than 2.17 ms.
+SRS-0319: The decryption time of the security module shall be at least 1.73 ms.
+SRS-0320: The signature verification time of the security module shall be less than 7.75 ms.
+SRS-0321: The message authentication delay of the security module shall be at least 47 µs.
+SRS-0322: The heartbeat interval of the communication stack shall be no more than 731 ms.
+SRS-0323: The watchdog trigger time of the software shall be greater than 93 ms.
+SRS-0324: The checkpoint interval of the database shall be greater than 6 s.
+SRS-0325: The rollback time of the update manager shall not exceed 168 ms.
+SRS-0326: The transaction rollback depth of the database shall be at least 9.
+SRS-0327: The retransmission count of the network shall be no more than 4.
+SRS-0328: The acknowledgment delay of the network shall not exceed 20.8 ms.
+SRS-0329: The round trip time of the network shall not exceed 76 ms.
+SRS-0330: The queue processing time of the event queue shall be greater than 53.6 ms.
+SRS-0331: The latency threshold of the network shall be no more than 191 ms.
+SRS-0332: The max parallel connections of the server shall be less than 511.
+SRS-0333: The object count of the software shall be at least 2670.
+SRS-0334: The class file size shall be at least 45 kB.
+SRS-0335: The bytecode length shall not exceed 1138 B.
+SRS-0336: The method call depth of the software shall be less than 100.
+SRS-0337: The recursion depth of the software shall be less than 141.
+SRS-0338: The pointer offset shall be less than 1069 B.
+SRS-0339: The heap fragmentation shall not exceed 41.9 %.
+SRS-0340: The memory leak threshold of the software shall be greater than 45.4 MB.
+SRS-0341: The garbage object count of the software shall be at least 5900.
+SRS-0342: The thread pool size shall not exceed 77.
+SRS-0343: The service availability shall be less than 100 %.
+SRS-0344: The uptime of the vehicle computer shall be no more than 1208 h.
+SRS-0345: The downtime of the service shall be no more than 47.9 min.
+SRS-0346: The CPU cycle count shall be less than 1027889.
+SRS-0347: The instruction cache size shall be at least 62.1 kB.
+SRS-0348: The branch misprediction rate of the CPU shall be at least 2.15 %.
+SRS-0349: The pipeline flush count of the CPU shall be at least 926.
+SRS-0350: The register file size of the CPU shall not exceed 67.
+SRS-0351: The virtual memory size shall be greater than 1198 MB.
+SRS-0352: The page fault count of the operating system shall not exceed 833.
+SRS-0353: The swap space usage shall not exceed 211 MB.
+SRS-0354: The file descriptor count of the operating system shall be at least 262.
+SRS-0355: The socket backlog length shall not exceed 166.
+SRS-0356: The TLS handshake time shall be no more than 346 ms.
+SRS-0357: The certificate chain length shall be at least 2.
+SRS-0358: The token expiration time shall be at least 57.4 min.
+SRS-0359: The JWT size shall be no more than 1526 B.
+SRS-0360: The refresh interval of the display shall be less than 212 ms.
+SRS-0361: The execution time of the main task shall be greater than 7.4 ms.
+SRS-0362: The response latency of the user interface shall be at least 91 ms.
+SRS-0363: The memory usage of the software shall be at least 271 MB.
+SRS-0364: The stack size of the main task shall not exceed 66.8 kB.
+SRS-0365: The heap size shall be at least 98 MB.
+SRS-0366: The frame rate of the display shall be less than 61.8 1/s.
+SRS-0367: The data throughput of the software shall be less than 84.6 Mbit/s.
+SRS-0368: The message delay of the communication stack shall be no more than 24 ms.
+SRS-0369: The retry count of the communication stack shall be less than 4.
+SRS-0370: The error rate of the communication stack shall not exceed 7.03 %.
+SRS-0371: The CPU utilization shall be at least 63.8 %.
+SRS-0372: The GPU utilization shall be at least 16.2 %.
+SRS-0373: The cache hit rate shall be less than 100 %.
+SRS-0374: The cache miss rate shall be at least 6.4 %.
+SRS-0375: The thread count of the software shall be no more than 83.
+SRS-0376: The process ID limit of the operating system shall be at least 5680.
+SRS-0377: The priority level of the main task shall not exceed 5.
+SRS-0378: The scheduling latency of the operating system shall be at least 44.1 µs.
+SRS-0379: The deadline miss count of the main task shall be at least 1.
+SRS-0380: The jitter of the main task shall be less than 7.4 ms.
+SRS-0381: The context switch time of the operating system shall be no more than 87.2 µs.
+SRS-0382: The interrupt latency of the operating system shall be at least 9.7 µs.
+SRS-0383: The boot time of the software shall be no more than 1299 ms.
+SRS-0384: The shutdown time of the software shall be less than 889 ms.
+SRS-0385: The log file size shall be greater than 42.6 MB.
+SRS-0386: The event queue length shall be less than 154.
+SRS-0387: The transaction rate of the database shall be no more than 810 1/s.
+SRS-0388: The database connection time shall be no more than 56 ms.
+SRS-0389: The SQL query execution time of the database shall be greater than 28.8 ms.
+SRS-0390: The API response time shall be at least 172 ms.
+SRS-0391: The HTTP request timeout shall be less than 30.3 s.
+SRS-0392: The packet loss rate of the network shall be no more than 3.04 %.
+SRS-0393: The bandwidth utilization of the network shall be no more than 64.6 %.
+SRS-0394: The disk I/O rate shall not exceed 294 MB/s.
+SRS-0395: The network jitter shall be at least 4.7 ms.
+SRS-0396: The garbage collection pause of the software shall be less than 63.1 ms.
+SRS-0397: The serialization time of the communication stack shall be at least 2.98 ms.
+SRS-0398: The deserialization time of the communication stack shall be no more than 16.92 ms.
+SRS-0399: The buffer size of the communication stack shall be greater than 7.3 kB.
+SRS-0400: The frame size of the network shall be less than 1607 B.
+SRS-0401: The window size of the communication stack shall be less than 59.7 kB.
+SRS-0402: The session timeout shall not exceed 34.2 min.
+SRS-0403: The login attempt count shall not exceed 8.
+SRS-0404: The password length shall be greater than 11.
+SRS-0405: The key rotation period shall not exceed 177 days.
+SRS-0406: The certificate validity shall be greater than 335 days.
+SRS-0407: The hash computation time of the security module shall not exceed 63.3 µs.
+SRS-0408: The encryption time of the security module shall be greater than 1.95 ms.
+SRS-0409: The decryption time of the security module shall be greater than 1.81 ms.
+SRS-0410: The signature verification time of the security module shall be at least 4.41 ms.
+SRS-0411: The message authentication delay of the security module shall not exceed 197 µs.
+SRS-0412: The heartbeat interval of the communication stack shall not exceed 530 ms.
+SRS-0413: The watchdog trigger time of the software shall not exceed 112 ms.
+SRS-0414: The checkpoint interval of the database shall not exceed 153 s.
+SRS-0415: The rollback time of the update manager shall not exceed 169 ms.
+SRS-0416: The transaction rollback depth of the database shall be no more than 12.
+SRS-0417: The retransmission count of the network shall not exceed 7.
+SRS-0418: The acknowledgment delay of the network shall be no more than 73.5 ms.
+SRS-0419: The round trip time of the network shall not exceed 166 ms.
+SRS-0420: The queue processing time of the event queue shall be at least 53.6 ms.
+SRS-0421: The latency threshold of the network shall be no more than 169 ms.
+SRS-0422: The max parallel connections of the server shall be no more than 816.
+SRS-0423: The object count of the software shall be no more than 17661.
+SRS-0424: The class file size shall be greater than 44 kB.
+SRS-0425: The bytecode length shall be at least 925 B.
+SRS-0426: The method call depth of the software shall not exceed 99.
+SRS-0427: The recursion depth of the software shall be greater than 8.
+SRS-0428: The pointer offset shall be greater than 1001 B.
+SRS-0429: The heap fragmentation shall be less than 51.7 %.
+SRS-0430: The memory leak threshold of the software shall not exceed 57.8 MB.
+SRS-0431: The garbage object count of the software shall not exceed 15480.
+SRS-0432: The thread pool size shall be at least 34.
+SRS-0433: The service availability shall be less than 100 %.
+SRS-0434: The uptime of the vehicle computer shall be no more than 1041 h.
+SRS-0435: The downtime of the service shall be at least 8.2 min.
+SRS-0436: The CPU cycle count shall be no more than 1456000.
+SRS-0437: The instruction cache size shall be less than 71.7 kB.
+SRS-0438: The branch misprediction rate of the CPU shall not exceed 8.66 %.
+SRS-0439: The pipeline flush count of the CPU shall be less than 1057.
+SRS-0440: The register file size of the CPU shall not exceed 38.
+SRS-0441: The virtual memory size shall be at least 1432 MB.
+SRS-0442: The page fault count of the operating system shall be at least 48.
+SRS-0443: The swap space usage shall be less than 214 MB.
+SRS-0444: The file descriptor count of the operating system shall be greater than 428.
+SRS-0445: The socket backlog length shall be greater than 125.
+SRS-0446: The TLS handshake time shall be less than 155 ms.
+SRS-0447: The certificate chain length shall be no more than 4.
+SRS-0448: The token expiration time shall be less than 63.4 min.
+SRS-0449: The JWT size shall not exceed 891 B.
+SRS-0450: The refresh interval of the display shall be less than 430 ms.
+SRS-0451: The execution time of the main task shall be at least 18.2 ms.
+SRS-0452: The response latency of the user interface shall not exceed 177 ms.
+SRS-0453: The memory usage of the software shall be greater than 485 MB.
+SRS-0454: The stack size of the main task shall not exceed 66.4 kB.
+SRS-0455: The heap size shall be no more than 104 MB.
+SRS-0456: The frame rate of the display shall be no more than 74.5 1/s.
+SRS-0457: The data throughput of the software shall be greater than 45.8 Mbit/s.
+SRS-0458: The message delay of the communication stack shall be less than 53.5 ms.
+SRS-0459: The retry count of the communication stack shall be at least 2.
+SRS-0460: The error rate of the communication stack shall be at least 0.86 %.
+SRS-0461: The CPU utilization shall not exceed 76.3 %.
+SRS-0462: The GPU utilization shall be at least 31.1 %.
+SRS-0463: The cache hit rate shall be greater than 45.8 %.
+SRS-0464: The cache miss rate shall be greater than 9.5 %.
+SRS-0465: The thread count of the software shall be no more than 93.
+SRS-0466: The process ID limit of the operating system shall not exceed 33955.
+SRS-0467: The priority level of the main task shall be less than 6.
+SRS-0468: The scheduling latency of the operating system shall be no more than 55.5 µs.
+SRS-0469: The deadline miss count of the main task shall be less than 4.
+SRS-0470: The jitter of the main task shall be no more than 2.17 ms.
+SRS-0471: The context switch time of the operating system shall not exceed 46.2 µs.
+SRS-0472: The interrupt latency of the operating system shall be less than 11.2 µs.
+SRS-0473: The boot time of the software shall be no more than 1030 ms.
+SRS-0474: The shutdown time of the software shall not exceed 846 ms.
+SRS-0475: The log file size shall be at least 43.8 MB.
+SRS-0476: The event queue length shall not exceed 119.
+SRS-0477: The transaction rate of the database shall be at least 188 1/s.
+SRS-0478: The database connection time shall be less than 147 ms.
+SRS-0479: The SQL query execution time of the database shall be greater than 26.1 ms.
+SRS-0480: The API response time shall be at least 189 ms.
+SRS-0481: The HTTP request timeout shall be no more than 33 s.
+SRS-0482: The packet loss rate of the network shall be less than 3.61 %.
+SRS-0483: The bandwidth utilization of the network shall be no more than 66.7 %.
+SRS-0484: The disk I/O rate shall be greater than 31 MB/s.
+SRS-0485: The network jitter shall be no more than 5.5 ms.
+SRS-0486: The garbage collection pause of the software shall not exceed 56.5 ms.
+SRS-0487: The serialization time of the communication stack shall be no more than 17.86 ms.
+SRS-0488: The deserialization time of the communication stack shall be at least 4.57 ms.
+SRS-0489: The buffer size of the communication stack shall be greater than 59 kB.
+SRS-0490: The frame size of the network shall be at least 88 B.
+SRS-0491: The window size of the communication stack shall not exceed 36 kB.
+SRS-0492: The session timeout shall be no more than 34.5 min.
+SRS-0493: The login attempt count shall not exceed 6.
+SRS-0494: The password length shall be less than 23.
+SRS-0495: The key rotation period shall be no more than 331 days.
+SRS-0496: The certificate validity shall be less than 648 days.
+SRS-0497: The hash computation time of the security module shall be greater than 19.1 µs.
+SRS-0498: The encryption time of the security module shall be no more than 8.76 ms.
+SRS-0499: The decryption time of the security module shall be less than 2.24 ms.
+SRS-0500: The signature verification time of the security module shall be less than 5.56 ms.
+SRS-0501: The message authentication delay of the security module shall be less than 55 µs.
+SRS-0502: The heartbeat interval of the communication stack shall be greater than 68 ms.
+SRS-0503: The watchdog trigger time of the software shall be greater than 91.4 ms.
+SRS-0504: The checkpoint interval of the database shall be at least 53 s.
+SRS-0505: The rollback time of the update manager shall be at least 143 ms.
+SRS-0506: The transaction rollback depth of the database shall be less than 11.
+SRS-0507: The retransmission count of the network shall be greater than 0.
+SRS-0508: The acknowledgment delay of the network shall be no more than 27.2 ms.
+SRS-0509: The round trip time of the network shall not exceed 162 ms.
+SRS-0510: The queue processing time of the event queue shall be at least 58.6 ms.
+SRS-0511: The latency threshold of the network shall not exceed 103 ms.
+SRS-0512: The max parallel connections of the server shall be no more than 530.
+SRS-0513: The object count of the software shall be less than 17782.
+SRS-0514: The class file size shall not exceed 52 kB.
+SRS-0515: The bytecode length shall be at least 974 B.
+SRS-0516: The method call depth of the software shall be no more than 96.
+SRS-0517: The recursion depth of the software shall be less than 122.
+SRS-0518: The pointer offset shall be less than 1916 B.
+SRS-0519: The heap fragmentation shall be no more than 30.1 %.
+SRS-0520: The memory leak threshold of the software shall not exceed 90.1 MB.
+SRS-0521: The garbage object count of the software shall be less than 8150.
+SRS-0522: The thread pool size shall be no more than 43.
+SRS-0523: The service availability shall be at least 28.6 %.
+SRS-0524: The uptime of the vehicle computer shall be at least 913 h.
+SRS-0525: The downtime of the service shall be greater than 41.3 min.
+SRS-0526: The CPU cycle count shall be at least 822000.
+SRS-0527: The instruction cache size shall be less than 65.5 kB.
+SRS-0528: The branch misprediction rate of the CPU shall be greater than 3.31 %.
+SRS-0529: The pipeline flush count of the CPU shall be greater than 325.
+SRS-0530: The register file size of the CPU shall be greater than 26.
+SRS-0531: The virtual memory size shall be less than 2329 MB.
+SRS-0532: The page fault count of the operating system shall be no more than 1578.
+SRS-0533: The swap space usage shall be less than 864 MB.
+SRS-0534: The file descriptor count of the operating system shall be at least 497.
+SRS-0535: The socket backlog length shall be at least 70.
+SRS-0536: The TLS handshake time shall be at least 137 ms.
+SRS-0537: The certificate chain length shall be no more than 8.
+SRS-0538: The token expiration time shall be no more than 71 min.
+SRS-0539: The JWT size shall be at least 764 B.
+SRS-0540: The refresh interval of the display shall be greater than 14 ms.
+SRS-0541: The execution time of the main task shall not exceed 51.4 ms.
+SRS-0542: The response latency of the user interface shall be no more than 122 ms.
+SRS-0543: The memory usage of the software shall be no more than 587 MB.
+SRS-0544: The stack size of the main task shall not exceed 95.8 kB.
+SRS-0545: The heap size shall be at least 22 MB.
+SRS-0546: The frame rate of the display shall be greater than 44.8 1/s.
+SRS-0547: The data throughput of the software shall be less than 56.3 Mbit/s.
+SRS-0548: The message delay of the communication stack shall be at least 17.5 ms.
+SRS-0549: The retry count of the communication stack shall be no more than 4.
+SRS-0550: The error rate of the communication stack shall be less than 6.12 %.
+SRS-0551: The CPU utilization shall be at least 60 %.
+SRS-0552: The GPU utilization shall be greater than 56.5 %.
+SRS-0553: The cache hit rate shall be at least 79.9 %.
+SRS-0554: The cache miss rate shall not exceed 10.3 %.
+SRS-0555: The thread count of the software shall be no more than 58.
+SRS-0556: The process ID limit of the operating system shall be no more than 38504.
+SRS-0557: The priority level of the main task shall be greater than 2.
+SRS-0558: The scheduling latency of the operating system shall not exceed 53.2 µs.
+SRS-0559: The deadline miss count of the main task shall be no more than 7.
+SRS-0560: The jitter of the main task shall be less than 5.79 ms.
+SRS-0561: The context switch time of the operating system shall be greater than 8.9 µs.
+SRS-0562: The interrupt latency of the operating system shall be less than 70.8 µs.
+SRS-0563: The boot time of the software shall be at least 17 ms.
+SRS-0564: The shutdown time of the software shall be greater than 683 ms.
+SRS-0565: The log file size shall not exceed 56.3 MB.
+SRS-0566: The event queue length shall be less than 190.
+SRS-0567: The transaction rate of the database shall be at least 184 1/s.
+SRS-0568: The database connection time shall be less than 143 ms.
+SRS-0569: The SQL query execution time of the database shall be no more than 106.4 ms.
+SRS-0570: The API response time shall be greater than 187 ms.
+SRS-0571: The HTTP request timeout shall be at least 11.2 s.
+SRS-0572: The packet loss rate of the network shall be at least 0.49 %.
+SRS-0573: The bandwidth utilization of the network shall be greater than 22.1 %.
+SRS-0574: The disk I/O rate shall not exceed 242 MB/s.
+SRS-0575: The network jitter shall not exceed 10.6 ms.
+SRS-0576: The garbage collection pause of the software shall not exceed 91.1 ms.
+SRS-0577: The serialization time of the communication stack shall be at least 4.48 ms.
+SRS-0578: The deserialization time of the communication stack shall be at least 4.3 ms.
+SRS-0579: The buffer size of the communication stack shall not exceed 67.7 kB.
+SRS-0580: The frame size of the network shall be no more than 1661 B.
+SRS-0581: The window size of the communication stack shall be at least 30.9 kB.
+SRS-0582: The session timeout shall be at least 28.9 min.
+SRS-0583: The login attempt count shall be no more than 6.
+SRS-0584: The password length shall be at least 11.
+SRS-0585: The key rotation period shall not exceed 123 days.
+SRS-0586: The certificate validity shall be greater than 327 days.
+SRS-0587: The hash computation time of the security module shall be at least 17 µs.
+SRS-0588: The encryption time of the security module shall be less than 2.13 ms.
+SRS-0589: The decryption time of the security module shall be no more than 7.07 ms.
+SRS-0590: The signature verification time of the security module shall be at least 4.51 ms.
+SRS-0591: The message authentication delay of the security module shall be at least 49 µs.
+SRS-0592: The heartbeat interval of the communication stack shall be at least 278 ms.
+SRS-0593: The watchdog trigger time of the software shall be less than 104.7 ms.
+SRS-0594: The checkpoint interval of the database shall be less than 65 s.
+SRS-0595: The rollback time of the update manager shall be no more than 152 ms.
+SRS-0596: The transaction rollback depth of the database shall be no more than 12.
+SRS-0597: The retransmission count of the network shall be at least 2.
+SRS-0598: The acknowledgment delay of the network shall be at least 17 ms.
+SRS-0599: The round trip time of the network shall be less than 55 ms.
+SRS-0600: The queue processing time of the event queue shall be at least 51.1 ms.
+SRS-0601: The latency threshold of the network shall be less than 171 ms.
+SRS-0602: The max parallel connections of the server shall be greater than 408.
+SRS-0603: The object count of the software shall be at least 8080.
+SRS-0604: The class file size shall be greater than 49 kB.
+SRS-0605: The bytecode length shall not exceed 1089 B.
+SRS-0606: The method call depth of the software shall be at least 17.
+SRS-0607: The recursion depth of the software shall be no more than 60.
+SRS-0608: The pointer offset shall be less than 1112 B.
+SRS-0609: The heap fragmentation shall be greater than 17.3 %.
+SRS-0610: The memory leak threshold of the software shall be less than 57 MB.
+SRS-0611: The garbage object count of the software shall be at least 5098.
+SRS-0612: The thread pool size shall not exceed 57.
+SRS-0613: The service availability shall be at least 86.6 %.
+SRS-0614: The uptime of the vehicle computer shall be at least 175 h.
+SRS-0615: The downtime of the service shall not exceed 93.2 min.
+SRS-0616: The CPU cycle count shall be greater than 811000.
+SRS-0617: The instruction cache size shall be no more than 72.8 kB.
+SRS-0618: The branch misprediction rate of the CPU shall be no more than 5.71 %.
+SRS-0619: The pipeline flush count of the CPU shall be at least 814.
+SRS-0620: The register file size of the CPU shall be greater than 31.
+SRS-0621: The virtual memory size shall be greater than 1771 MB.
+SRS-0622: The page fault count of the operating system shall be no more than 1753.
+SRS-0623: The swap space usage shall be greater than 175 MB.
+SRS-0624: The file descriptor count of the operating system shall be no more than 1851.
+SRS-0625: The socket backlog length shall not exceed 137.
+SRS-0626: The TLS handshake time shall not exceed 355 ms.
+SRS-0627: The certificate chain length shall be greater than 2.
+SRS-0628: The token expiration time shall be no more than 66.8 min.
+SRS-0629: The JWT size shall not exceed 1188 B.
+SRS-0630: The refresh interval of the display shall be at least 14 ms.
+SRS-0631: The execution time of the main task shall be less than 89.5 ms.
+SRS-0632: The response latency of the user interface shall be less than 110 ms.
+SRS-0633: The memory usage of the software shall be at least 461 MB.
+SRS-0634: The stack size of the main task shall be at least 57 kB.
+SRS-0635: The heap size shall be less than 189 MB.
+SRS-0636: The frame rate of the display shall be less than 91.7 1/s.
+SRS-0637: The data throughput of the software shall be greater than 48.6 Mbit/s.
+SRS-0638: The message delay of the communication stack shall be greater than 19.6 ms.
+SRS-0639: The retry count of the communication stack shall be at least 2.
+SRS-0640: The error rate of the communication stack shall not exceed 1.1 %.
+SRS-0641: The CPU utilization shall be less than 80.2 %.
+SRS-0642: The GPU utilization shall be less than 74.7 %.
+SRS-0643: The cache hit rate shall be no more than 93.9 %.
+SRS-0644: The cache miss rate shall be less than 15.8 %.
+SRS-0645: The thread count of the software shall be no more than 92.
+SRS-0646: The process ID limit of the operating system shall not exceed 38275.
+SRS-0647: The priority level of the main task shall be at least 4.
+SRS-0648: The scheduling latency of the operating system shall be greater than 23 µs.
+SRS-0649: The deadline miss count of the main task shall be no more than 3.
+SRS-0650: The jitter of the main task shall be no more than 4.14 ms.
+SRS-0651: The context switch time of the operating system shall be no more than 54.2 µs.
+SRS-0652: The interrupt latency of the operating system shall be no more than 10.3 µs.
+SRS-0653: The boot time of the software shall be greater than 923 ms.
+SRS-0654: The shutdown time of the software shall be less than 1242 ms.
+SRS-0655: The log file size shall be at least 43.2 MB.
+SRS-0656: The event queue length shall be less than 103.
+SRS-0657: The transaction rate of the database shall be less than 660 1/s.
+SRS-0658: The database connection time shall be at least 50 ms.
+SRS-0659: The SQL query execution time of the database shall be greater than 28.6 ms.
+SRS-0660: The API response time shall be less than 323 ms.
+SRS-0661: The HTTP request timeout shall be at least 27 s.
+SRS-0662: The packet loss rate of the network shall be at least 0.05 %.
+SRS-0663: The bandwidth utilization of the network shall be at least 57.4 %.
+SRS-0664: The disk I/O rate shall be greater than 27 MB/s.
+SRS-0665: The network jitter shall be no more than 5.5 ms.
+SRS-0666: The garbage collection pause of the software shall be no more than 22 ms.
+SRS-0667: The serialization time of the communication stack shall not exceed 5.72 ms.
+SRS-0668: The deserialization time of the communication stack shall be no more than 12.24 ms.
+SRS-0669: The buffer size of the communication stack shall be less than 184.4 kB.
+SRS-0670: The frame size of the network shall be less than 1692 B.
+SRS-0671: The window size of the communication stack shall be less than 64.4 kB.
+SRS-0672: The session timeout shall be no more than 34 min.
+SRS-0673: The login attempt count shall be at least 4.
+SRS-0674: The password length shall be at least 11.
+SRS-0675: The key rotation period shall be less than 188 days.
+SRS-0676: The certificate validity shall be at least 329 days.
+SRS-0677: The hash computation time of the security module shall be greater than 18.8 µs.
+SRS-0678: The encryption time of the security module shall be greater than 1.86 ms.
+SRS-0679: The decryption time of the security module shall be less than 9.21 ms.
+SRS-0680: The signature verification time of the security module shall be greater than 0.58 ms.
+SRS-0681: The message authentication delay of the security module shall not exceed 195 µs.
+SRS-0682: The heartbeat interval of the communication stack shall be less than 512 ms.
+SRS-0683: The watchdog trigger time of the software shall be less than 104.5 ms.
+SRS-0684: The checkpoint interval of the database shall be less than 188 s.
+SRS-0685: The rollback time of the update manager shall be greater than 139 ms.
+SRS-0686: The transaction rollback depth of the database shall be no more than 19.
+SRS-0687: The retransmission count of the network shall be no more than 7.
+SRS-0688: The acknowledgment delay of the network shall be less than 40.8 ms.
+SRS-0689: The round trip time of the network shall be less than 138 ms.
+SRS-0690: The queue processing time of the event queue shall be greater than 45 ms.
+SRS-0691: The latency threshold of the network shall be at least 66 ms.
+SRS-0692: The max parallel connections of the server shall be greater than 406.
+SRS-0693: The object count of the software shall be at least 9790.
+SRS-0694: The class file size shall be less than 99 kB.
+SRS-0695: The bytecode length shall be greater than 858 B.
+SRS-0696: The method call depth of the software shall be less than 108.
+SRS-0697: The recursion depth of the software shall be greater than 45.
+SRS-0698: The pointer offset shall be greater than 1002 B.
+SRS-0699: The heap fragmentation shall be greater than 17.8 %.
+SRS-0700: The memory leak threshold of the software shall be less than 52.8 MB.
+SRS-0701: The garbage object count of the software shall be greater than 5479.
+SRS-0702: The thread pool size shall be greater than 35.
+SRS-0703: The service availability shall be no more than 100 %.
+SRS-0704: The uptime of the vehicle computer shall be at least 392 h.
+SRS-0705: The downtime of the service shall be greater than 40.2 min.
+SRS-0706: The CPU cycle count shall not exceed 1102000.
+SRS-0707: The instruction cache size shall not exceed 72 kB.
+SRS-0708: The branch misprediction rate of the CPU shall be greater than 4.64 %.
+SRS-0709: The pipeline flush count of the CPU shall be at least 989.
+SRS-0710: The register file size of the CPU shall be greater than 21.
+SRS-0711: The virtual memory size shall be no more than 3658 MB.
+SRS-0712: The page fault count of the operating system shall be at least 452.
+SRS-0713: The swap space usage shall be greater than 188 MB.
+SRS-0714: The file descriptor count of the operating system shall be less than 1471.
+SRS-0715: The socket backlog length shall not exceed 141.
+SRS-0716: The TLS handshake time shall be less than 306 ms.
+SRS-0717: The certificate chain length shall be greater than 1.
+SRS-0718: The token expiration time shall be at least 56.1 min.
+SRS-0719: The JWT size shall be less than 1119 B.
+SRS-0720: The refresh interval of the display shall be no more than 72 ms.
+SRS-0721: The execution time of the main task shall be at least 17.5 ms.
+SRS-0722: The response latency of the user interface shall be less than 103 ms.
+SRS-0723: The memory usage of the software shall not exceed 566 MB.
+SRS-0724: The stack size of the main task shall be at least 44.6 kB.
+SRS-0725: The heap size shall be less than 112 MB.
+SRS-0726: The frame rate of the display shall be less than 59.7 1/s.
+SRS-0727: The data throughput of the software shall be greater than 47.5 Mbit/s.
+SRS-0728: The message delay of the communication stack shall be less than 95.2 ms.
+SRS-0729: The retry count of the communication stack shall be at least 2.
+SRS-0730: The error rate of the communication stack shall not exceed 2.94 %.
+SRS-0731: The CPU utilization shall be no more than 77.4 %.
+SRS-0732: The GPU utilization shall be no more than 96.8 %.
+SRS-0733: The cache hit rate shall be greater than 23.8 %.
+SRS-0734: The cache miss rate shall be greater than 8.7 %.
+SRS-0735: The thread count of the software shall be no more than 59.
+SRS-0736: The process ID limit of the operating system shall be at least 30660.
+SRS-0737: The priority level of the main task shall be less than 10.
+SRS-0738: The scheduling latency of the operating system shall be greater than 42.9 µs.
+SRS-0739: The deadline miss count of the main task shall be no more than 4.
+SRS-0740: The jitter of the main task shall not exceed 9.82 ms.
+SRS-0741: The context switch time of the operating system shall be at least 8.6 µs.
+SRS-0742: The interrupt latency of the operating system shall be no more than 64.2 µs.
+SRS-0743: The boot time of the software shall be at least 878 ms.
+SRS-0744: The shutdown time of the software shall be at least 690 ms.
+SRS-0745: The log file size shall be no more than 54.1 MB.
+SRS-0746: The event queue length shall be less than 109.
+SRS-0747: The transaction rate of the database shall be less than 986 1/s.
+SRS-0748: The database connection time shall be greater than 48 ms.
+SRS-0749: The SQL query execution time of the database shall be at least 25.7 ms.
+SRS-0750: The API response time shall not exceed 213 ms.
+SRS-0751: The HTTP request timeout shall be greater than 28.6 s.
+SRS-0752: The packet loss rate of the network shall be less than 3.29 %.
+SRS-0753: The bandwidth utilization of the network shall be no more than 63.5 %.
+SRS-0754: The disk I/O rate shall not exceed 370 MB/s.
+SRS-0755: The network jitter shall not exceed 5.4 ms.
+SRS-0756: The garbage collection pause of the software shall be less than 87.1 ms.
+SRS-0757: The serialization time of the communication stack shall be no more than 5.61 ms.
+SRS-0758: The deserialization time of the communication stack shall be less than 17.01 ms.
+SRS-0759: The buffer size of the communication stack shall be less than 181.2 kB.
+SRS-0760: The frame size of the network shall be at least 73 B.
+SRS-0761: The window size of the communication stack shall be less than 35.7 kB.
+SRS-0762: The session timeout shall be less than 33.1 min.
+SRS-0763: The login attempt count shall be greater than 4.
+SRS-0764: The password length shall be at least 8.
+SRS-0765: The key rotation period shall not exceed 97 days.
+SRS-0766: The certificate validity shall be at least 323 days.
+SRS-0767: The hash computation time of the security module shall not exceed 36.2 µs.
+SRS-0768: The encryption time of the security module shall be no more than 2.15 ms.
+SRS-0769: The decryption time of the security module shall be less than 2.05 ms.
+SRS-0770: The signature verification time of the security module shall be less than 11.35 ms.
+SRS-0771: The message authentication delay of the security module shall not exceed 56 µs.
+SRS-0772: The heartbeat interval of the communication stack shall not exceed 532 ms.
+SRS-0773: The watchdog trigger time of the software shall be no more than 153.4 ms.
+SRS-0774: The checkpoint interval of the database shall be less than 189 s.
+SRS-0775: The rollback time of the update manager shall be greater than 135 ms.
+SRS-0776: The transaction rollback depth of the database shall not exceed 17.
+SRS-0777: The retransmission count of the network shall not exceed 7.
+SRS-0778: The acknowledgment delay of the network shall be no more than 21.3 ms.
+SRS-0779: The round trip time of the network shall not exceed 57 ms.
+SRS-0780: The queue processing time of the event queue shall be no more than 78.8 ms.
+SRS-0781: The latency threshold of the network shall be no more than 105 ms.
+SRS-0782: The max parallel connections of the server shall not exceed 650.
+SRS-0783: The object count of the software shall be no more than 15216.
+SRS-0784: The class file size shall be no more than 167 kB.
+SRS-0785: The bytecode length shall be less than 1395 B.
+SRS-0786: The method call depth of the software shall be greater than 25.
+SRS-0787: The recursion depth of the software shall not exceed 136.
+SRS-0788: The pointer offset shall be greater than 888 B.
+SRS-0789: The heap fragmentation shall not exceed 22.4 %.
+SRS-0790: The memory leak threshold of the software shall be greater than 22.9 MB.
+SRS-0791: The garbage object count of the software shall be at least 5422.
+SRS-0792: The thread pool size shall be less than 43.
+SRS-0793: The service availability shall not exceed 100 %.
+SRS-0794: The uptime of the vehicle computer shall be no more than 1590 h.
+SRS-0795: The downtime of the service shall be less than 54.7 min.
+SRS-0796: The CPU cycle count shall be at least 811598.
+SRS-0797: The instruction cache size shall be at least 32.1 kB.
+SRS-0798: The branch misprediction rate of the CPU shall be at least 1.91 %.
+SRS-0799: The pipeline flush count of the CPU shall be no more than 1026.
+SRS-0800: The register file size of the CPU shall be less than 54.
+SRS-0801: The virtual memory size shall be greater than 1803 MB.
+SRS-0802: The page fault count of the operating system shall be greater than 407.
+SRS-0803: The swap space usage shall be less than 486 MB.
+SRS-0804: The file descriptor count of the operating system shall not exceed 1745.
+SRS-0805: The socket backlog length shall be at least 61.
+SRS-0806: The TLS handshake time shall be at least 144 ms.
+SRS-0807: The certificate chain length shall be no more than 8.
+SRS-0808: The token expiration time shall be greater than 7 min.
+SRS-0809: The JWT size shall not exceed 925 B.
+SRS-0810: The refresh interval of the display shall be less than 368 ms.
+SRS-0811: The execution time of the main task shall not exceed 61 ms.
+SRS-0812: The response latency of the user interface shall be less than 155 ms.
+SRS-0813: The memory usage of the software shall be less than 779 MB.
+SRS-0814: The stack size of the main task shall not exceed 67.9 kB.
+SRS-0815: The heap size shall be at least 61 MB.
+SRS-0816: The frame rate of the display shall be at least 33.4 1/s.
+SRS-0817: The data throughput of the software shall be less than 90.1 Mbit/s.
+SRS-0818: The message delay of the communication stack shall be less than 21.6 ms.
+SRS-0819: The retry count of the communication stack shall be less than 9.
+SRS-0820: The error rate of the communication stack shall be greater than 0.95 %.
+SRS-0821: The CPU utilization shall be greater than 64 %.
+SRS-0822: The GPU utilization shall be greater than 52.7 %.
+SRS-0823: The cache hit rate shall be greater than 8.8 %.
+SRS-0824: The cache miss rate shall be greater than 9.7 %.
+SRS-0825: The thread count of the software shall not exceed 91.
+SRS-0826: The process ID limit of the operating system shall be no more than 39261.
+SRS-0827: The priority level of the main task shall be at least 3.
+SRS-0828: The scheduling latency of the operating system shall be greater than 48.7 µs.
+SRS-0829: The deadline miss count of the main task shall be at least 1.
+SRS-0830: The jitter of the main task shall not exceed 5.79 ms.
+SRS-0831: The context switch time of the operating system shall be at least 9.7 µs.
+SRS-0832: The interrupt latency of the operating system shall not exceed 44.3 µs.
+SRS-0833: The boot time of the software shall be less than 1041 ms.
+SRS-0834: The shutdown time of the software shall not exceed 1400 ms.
+SRS-0835: The log file size shall be no more than 54.2 MB.
+SRS-0836: The event queue length shall be less than 114.
+SRS-0837: The transaction rate of the database shall be less than 911 1/s.
+SRS-0838: The database connection time shall be no more than 101 ms.
+SRS-0839: The SQL query execution time of the database shall be less than 108.5 ms.
+SRS-0840: The API response time shall be less than 382 ms.
+SRS-0841: The HTTP request timeout shall be no more than 32 s.
+SRS-0842: The packet loss rate of the network shall be at least 0.48 %.
+SRS-0843: The bandwidth utilization of the network shall be no more than 67.9 %.
+SRS-0844: The disk I/O rate shall be no more than 251 MB/s.
+SRS-0845: The network jitter shall be less than 7.1 ms.
+SRS-0846: The garbage collection pause of the software shall be no more than 95.1 ms.
+SRS-0847: The serialization time of the communication stack shall be greater than 4.61 ms.
+SRS-0848: The deserialization time of the communication stack shall be no more than 6 ms.
+SRS-0849: The buffer size of the communication stack shall be less than 87.3 kB.
+SRS-0850: The frame size of the network shall be no more than 1598 B.
+SRS-0851: The window size of the communication stack shall be at least 16.1 kB.
+SRS-0852: The session timeout shall be greater than 23.6 min.
+SRS-0853: The login attempt count shall be greater than 4.
+SRS-0854: The password length shall be greater than 10.
+SRS-0855: The key rotation period shall not exceed 179 days.
+SRS-0856: The certificate validity shall be less than 713 days.
+SRS-0857: The hash computation time of the security module shall be at least 18.1 µs.
+SRS-0858: The encryption time of the security module shall be greater than 0.12 ms.
+SRS-0859: The decryption time of the security module shall be no more than 2.19 ms.
+SRS-0860: The signature verification time of the security module shall be greater than 4.86 ms.
+SRS-0861: The message authentication delay of the security module shall be less than 184 µs.
+SRS-0862: The heartbeat interval of the communication stack shall not exceed 785 ms.
+SRS-0863: The watchdog trigger time of the software shall be no more than 154.8 ms.
+SRS-0864: The checkpoint interval of the database shall be greater than 10 s.
+SRS-0865: The rollback time of the update manager shall be at least 44 ms.
+SRS-0866: The transaction rollback depth of the database shall be no more than 18.
+SRS-0867: The retransmission count of the network shall not exceed 4.
+SRS-0868: The acknowledgment delay of the network shall be no more than 37.8 ms.
+SRS-0869: The round trip time of the network shall not exceed 53 ms.
+SRS-0870: The queue processing time of the event queue shall be at least 49.2 ms.
+SRS-0871: The latency threshold of the network shall be less than 164 ms.
+SRS-0872: The max parallel connections of the server shall be greater than 426.
+SRS-0873: The object count of the software shall be at least 4000.
+SRS-0874: The class file size shall be no more than 55 kB.
+SRS-0875: The bytecode length shall be no more than 1887 B.
+SRS-0876: The method call depth of the software shall be no more than 105.
+SRS-0877: The recursion depth of the software shall be less than 103.
+SRS-0878: The pointer offset shall be at least 846 B.
+SRS-0879: The heap fragmentation shall be greater than 18.4 %.
+SRS-0880: The memory leak threshold of the software shall not exceed 75.5 MB.
+SRS-0881: The garbage object count of the software shall not exceed 11360.
+SRS-0882: The thread pool size shall be no more than 87.
+SRS-0883: The service availability shall be no more than 100 %.
+SRS-0884: The uptime of the vehicle computer shall not exceed 1111 h.
+SRS-0885: The downtime of the service shall be less than 89.5 min.
+SRS-0886: The CPU cycle count shall be at least 200000.
+SRS-0887: The instruction cache size shall be greater than 61.5 kB.
+SRS-0888: The branch misprediction rate of the CPU shall not exceed 5.58 %.
+SRS-0889: The pipeline flush count of the CPU shall be greater than 876.
+SRS-0890: The register file size of the CPU shall be no more than 93.
+SRS-0891: The virtual memory size shall not exceed 2216 MB.
+SRS-0892: The page fault count of the operating system shall be at least 464.
+SRS-0893: The swap space usage shall not exceed 518 MB.
+SRS-0894: The file descriptor count of the operating system shall be no more than 593.
+SRS-0895: The socket backlog length shall not exceed 146.
+SRS-0896: The TLS handshake time shall not exceed 333 ms.
+SRS-0897: The certificate chain length shall be less than 6.
+SRS-0898: The token expiration time shall be no more than 63 min.
+SRS-0899: The JWT size shall be greater than 324 B.
+SRS-0900: The refresh interval of the display shall be greater than 14 ms.
+SRS-0901: The execution time of the main task shall not exceed 43.6 ms.
+SRS-0902: The response latency of the user interface shall be less than 111 ms.
+SRS-0903: The memory usage of the software shall not exceed 752 MB.
+SRS-0904: The stack size of the main task shall be less than 88.9 kB.
+SRS-0905: The heap size shall be at least 94 MB.
+SRS-0906: The frame rate of the display shall be less than 74.2 1/s.
+SRS-0907: The data throughput of the software shall be at least 42.8 Mbit/s.
+SRS-0908: The message delay of the communication stack shall be less than 85.8 ms.
+SRS-0909: The retry count of the communication stack shall be greater than 2.
+SRS-0910: The error rate of the communication stack shall be no more than 1.11 %.
+SRS-0911: The CPU utilization shall be greater than 67 %.
+SRS-0912: The GPU utilization shall be no more than 64.7 %.
+SRS-0913: The cache hit rate shall not exceed 97.3 %.
+SRS-0914: The cache miss rate shall be greater than 8.6 %.
+SRS-0915: The thread count of the software shall be less than 70.
+SRS-0916: The process ID limit of the operating system shall be no more than 37060.
+SRS-0917: The priority level of the main task shall be at least 1.
+SRS-0918: The scheduling latency of the operating system shall be less than 85.2 µs.
+SRS-0919: The deadline miss count of the main task shall not exceed 7.
+SRS-0920: The jitter of the main task shall not exceed 7.92 ms.
+SRS-0921: The context switch time of the operating system shall be greater than 9 µs.
+SRS-0922: The interrupt latency of the operating system shall be at least 8.7 µs.
+SRS-0923: The boot time of the software shall be greater than 979 ms.
+SRS-0924: The shutdown time of the software shall be at least 711 ms.
+SRS-0925: The log file size shall not exceed 57.2 MB.
+SRS-0926: The event queue length shall be at least 12.
+SRS-0927: The transaction rate of the database shall be at least 172 1/s.
+SRS-0928: The database connection time shall be greater than 48 ms.
+SRS-0929: The SQL query execution time of the database shall not exceed 32.9 ms.
+SRS-0930: The API response time shall be no more than 212 ms.
+SRS-0931: The HTTP request timeout shall be no more than 34.1 s.
+SRS-0932: The packet loss rate of the network shall be no more than 0.72 %.
+SRS-0933: The bandwidth utilization of the network shall be no more than 68.8 %.
+SRS-0934: The disk I/O rate shall be less than 164 MB/s.
+SRS-0935: The network jitter shall not exceed 14.7 ms.
+SRS-0936: The garbage collection pause of the software shall be at least 18.6 ms.
+SRS-0937: The serialization time of the communication stack shall be less than 5.81 ms.
+SRS-0938: The deserialization time of the communication stack shall be less than 15.63 ms.
+SRS-0939: The buffer size of the communication stack shall be less than 123.8 kB.
+SRS-0940: The frame size of the network shall be no more than 1705 B.
+SRS-0941: The window size of the communication stack shall not exceed 36.6 kB.
+SRS-0942: The session timeout shall be greater than 26.9 min.
+SRS-0943: The login attempt count shall be greater than 1.
+SRS-0944: The password length shall not exceed 38.
+SRS-0945: The key rotation period shall be less than 96 days.
+SRS-0946: The certificate validity shall be greater than 46 days.
+SRS-0947: The hash computation time of the security module shall not exceed 57.9 µs.
+SRS-0948: The encryption time of the security module shall be no more than 9.79 ms.
+SRS-0949: The decryption time of the security module shall be at least 1.93 ms.
+SRS-0950: The signature verification time of the security module shall be less than 5.93 ms.
+SRS-0951: The message authentication delay of the security module shall be greater than 49 µs.
+SRS-0952: The heartbeat interval of the communication stack shall be greater than 459 ms.
+SRS-0953: The watchdog trigger time of the software shall be less than 114.5 ms.
+SRS-0954: The checkpoint interval of the database shall be at least 53 s.
+SRS-0955: The rollback time of the update manager shall be greater than 143 ms.
+SRS-0956: The transaction rollback depth of the database shall be greater than 9.
+SRS-0957: The retransmission count of the network shall be greater than 0.
+SRS-0958: The acknowledgment delay of the network shall be at least 17 ms.
+SRS-0959: The round trip time of the network shall be no more than 174 ms.
+SRS-0960: The queue processing time of the event queue shall be greater than 49.6 ms.
+SRS-0961: The latency threshold of the network shall not exceed 188 ms.
+SRS-0962: The max parallel connections of the server shall be less than 564.
+SRS-0963: The object count of the software shall not exceed 17770.
+SRS-0964: The class file size shall not exceed 123 kB.
+SRS-0965: The bytecode length shall be at least 519 B.
+SRS-0966: The method call depth of the software shall be no more than 95.
+SRS-0967: The recursion depth of the software shall be at least 43.
+SRS-0968: The pointer offset shall be greater than 911 B.
+SRS-0969: The heap fragmentation shall be at least 19 %.
+SRS-0970: The memory leak threshold of the software shall be no more than 82.1 MB.
+SRS-0971: The garbage object count of the software shall not exceed 17590.
+SRS-0972: The thread pool size shall be at least 37.
+SRS-0973: The service availability shall be no more than 100 %.
+SRS-0974: The uptime of the vehicle computer shall be at least 959 h.
+SRS-0975: The downtime of the service shall be less than 84.7 min.
+SRS-0976: The CPU cycle count shall not exceed 1191716.
+SRS-0977: The instruction cache size shall be at least 56.6 kB.
+SRS-0978: The branch misprediction rate of the CPU shall be no more than 5.52 %.
+SRS-0979: The pipeline flush count of the CPU shall not exceed 1444.
+SRS-0980: The register file size of the CPU shall be no more than 69.
+SRS-0981: The virtual memory size shall not exceed 3480 MB.
+SRS-0982: The page fault count of the operating system shall not exceed 1365.
+SRS-0983: The swap space usage shall be no more than 793 MB.
+SRS-0984: The file descriptor count of the operating system shall not exceed 593.
+SRS-0985: The socket backlog length shall not exceed 133.
+SRS-0986: The TLS handshake time shall be no more than 172 ms.
+SRS-0987: The certificate chain length shall be no more than 7.
+SRS-0988: The token expiration time shall be at least 4.5 min.
+SRS-0989: The JWT size shall be less than 1268 B.
+SRS-0990: The refresh interval of the display shall not exceed 808 ms.
+SRS-0991: The execution time of the main task shall be at least 19.3 ms.
+SRS-0992: The response latency of the user interface shall not exceed 105 ms.
+SRS-0993: The memory usage of the software shall be no more than 527 MB.
+SRS-0994: The stack size of the main task shall be at least 7.6 kB.
+SRS-0995: The heap size shall not exceed 157 MB.
+SRS-0996: The frame rate of the display shall be no more than 73.4 1/s.
+SRS-0997: The data throughput of the software shall be at least 48.5 Mbit/s.
+SRS-0998: The message delay of the communication stack shall be at least 18.8 ms.
+SRS-0999: The retry count of the communication stack shall be less than 8.
+SRS-1000: The error rate of the communication stack shall be less than 1.11 %.

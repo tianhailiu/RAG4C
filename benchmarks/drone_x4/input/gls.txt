@@ -1,0 +1,19 @@
+=== Glossary (GLS) ===
+Drone: the X4 delivery quadcopter, an unmanned aircraft that transports a payload.
+Airframe: the load-bearing structure of the drone.
+Payload bay: the compartment of the airframe in which the payload is carried.
+Battery pack: the rechargeable battery that supplies electrical energy to the drone.
+Propulsion unit: an assembly that produces thrust to lift the drone.
+Motor: the electric motor of a propulsion unit that turns the propeller.
+Propeller: the rotating blades of a propulsion unit.
+Speed controller: the electronic controller of a propulsion unit that sets the motor speed.
+Payload: the goods that the drone transports.
+Take-off mass: the total mass of the drone at take-off.
+Maximum static thrust: the largest thrust that a propulsion unit produces while the drone does not move.
+Total maximum static thrust: the sum of the maximum static thrusts of all propulsion units of the drone.
+Thrust-to-weight ratio (TWR): the ratio of the total maximum static thrust of the drone to its weight.
+Rotational speed: the number of revolutions of a propeller per unit of time.
+Revolution: one complete turn of a propeller.
+Endurance test: a test in which the drone operates continuously to check its durability.
+Full throttle: the operating condition in which the motors receive the maximum command.
+Landing loads: the forces that act on the airframe during landing.

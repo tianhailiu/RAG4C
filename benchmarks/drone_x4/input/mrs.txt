@@ -1,0 +1,2 @@
+=== Mechanical (MRS) ===
+MRS-01: The airframe mass shall be at least 1000 g to withstand the specified landing loads.

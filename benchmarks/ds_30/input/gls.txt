@@ -1,0 +1,49 @@
+=== Glossary (GLS) ===
+Adaptive cruise control: the function that keeps the speed and the distance to the vehicle ahead.
+Adjustment motor: an electric motor that moves the front seat.
+Alternator current output: the electric current that the alternator delivers.
+Autonomous driving function: the function that drives the vehicle without the driver.
+Backrest: the part of the front seat against which the occupant leans.
+Battery voltage: the voltage of the low-voltage battery.
+Braking distance: the distance the vehicle travels from the start of braking to standstill.
+Cabin circuit: the electric circuit that supplies the passenger cabin.
+CAN bus data rate: the data rate of the CAN bus.
+Collision warning system: the function that warns the driver of an imminent collision.
+Curb weight: the mass of the vehicle ready to drive, without occupants and load.
+Deceleration: the rate at which the vehicle reduces its speed.
+Diagnostic trouble code logging memory: the memory that stores diagnostic trouble codes.
+Door opening angle: the angle by which a door opens.
+ECU response time: the time between an input to the ECU and its output.
+Electronic control unit (ECU): the computer that controls a vehicle function.
+Energy storage pack capacity: the energy that the Li-ion energy storage pack stores.
+Energy taken up: the electrical energy that the seat heater takes up during a test.
+Front seat: the adjustable seat of the driver.
+Fuse rating: the rated current of a fuse.
+Ground clearance: the distance between the road and the lowest point of the vehicle body.
+Headlamp luminous intensity: the luminous intensity of a headlamp.
+Headway time: the time gap to the vehicle ahead.
+Heating test: a test of the seat heater at full heating power.
+Horn sound pressure level: the sound pressure level of the horn.
+Human–machine interface response latency: the time between an input of the driver and the reaction of the human–machine interface.
+Infotainment display brightness: the luminance of the infotainment display.
+Lane keeping assist: the function that keeps the vehicle in its lane.
+Li-ion energy storage pack: the traction battery of the vehicle.
+Load capacity: the largest mass of occupants and load that the vehicle may carry.
+Maximum velocity: the highest speed at which a function operates.
+Navigation route recalculation time: the time the navigation system needs to compute a new route.
+Occupant: the person who sits in the front seat.
+Over-the-air update size: the amount of data of one over-the-air software update.
+Premium variant: the vehicle variant with the most comfort functions.
+Regenerative braking control: the function that brakes the vehicle with the electric machine.
+Relative distance: the distance to the object ahead.
+Roof height: the height of the vehicle roof above the road.
+Seat cushion: the padded part of the front seat on which the occupant sits.
+Seat frame: the load-bearing structure of the front seat.
+Seat heater: the electric heating element of the front seat.
+Sensor sampling rate: the number of samples a sensor takes per second.
+Standby test: a test of the seat heater in standby.
+Steering wheel rotation: the angle by which the steering wheel turns from one end stop to the other.
+Trunk volume: the volume of the luggage compartment.
+Voice recognition accuracy: the share of voice commands that are recognised correctly.
+Wheel diameter: the outer diameter of a wheel.
+Windshield thickness: the thickness of the windshield glass.

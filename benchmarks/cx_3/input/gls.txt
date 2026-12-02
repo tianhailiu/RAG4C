@@ -1,0 +1,25 @@
+=== Glossary (GLS) ===
+Blade chassis: an enclosure in the server rack that holds blade servers.
+Blade server: a computer on a single board in a blade chassis.
+Cabling: the power and network cables routed in the server rack.
+Chassis frame: the housing of a blade chassis.
+Endurance test: a test of the server rack at high load over a long time.
+Energy taken up: the electrical energy that a component takes up during a test.
+High-memory variant: the variant of the server rack with the most working memory.
+Load test: a test of the server rack at full computing load.
+Management module: the module that monitors and controls a blade chassis.
+Memory module: a module of working memory of a server.
+Operating state: the state in which the server rack is installed, cabled and in operation.
+Power: of a component, the electrical power that it takes up.
+Power distribution unit: a unit that distributes electrical power to the equipment of the server rack.
+Power supply unit: a unit of a blade chassis that converts the supply voltage for the blade servers.
+Processor: a central processing unit of a server.
+Rack frame: the steel frame of the server rack.
+Rated output power: the largest power that a power supply unit delivers.
+Server board: the main board of a blade server.
+Server rack: the cabinet that holds the servers of a data centre row, with its equipment.
+Solid-state drive: a flash storage device of a server.
+Standard variant: the variant of the server rack with the standard equipment.
+Stress test: a test in which all processors run at full load.
+Top-of-rack switch: the network switch at the top of the server rack.
+Transport state: the state in which the server rack is shipped, without cabling.

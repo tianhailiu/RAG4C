@@ -1,0 +1,11 @@
+=== Software Requirements Specification (SRS) ===
+SRS-001: The adaptive cruise control shall maintain a headway time of at least 2 s.
+SRS-002: The navigation route recalculation time shall not exceed 3 s.
+SRS-003: The lane keeping assist shall operate between speeds of 60 km/h and 180 km/h.
+SRS-004: The voice recognition accuracy shall be at least 90 percent.
+SRS-005: The diagnostic trouble code logging memory shall support at least 2000 entries.
+SRS-006: The over-the-air update size shall not exceed 500 MB.
+SRS-007: The human–machine interface response latency shall be less than 200 ms.
+SRS-008: The collision warning system shall trigger at a relative distance of 20 m.
+SRS-009: The regenerative braking control shall provide a deceleration of at least 2 m/s2.
+SRS-010: The autonomous driving function shall operate up to a maximum velocity of 140 km/h.

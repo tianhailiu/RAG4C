@@ -1,0 +1,5 @@
+=== Vehicle Integration (VIS) ===
+VIS-01: Each battery module has a mass of 14.2 kg.
+VIS-02: The coolant has a mass of 2.8 kg.
+VIS-03: In the operating state, the mass of the battery pack, including the coolant, shall be less than 127 kg.
+VIS-04: For the long-range variant, the total nominal energy of all cells of the battery pack shall be at least 21 kWh.

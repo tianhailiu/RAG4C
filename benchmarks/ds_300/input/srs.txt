@@ -1,0 +1,101 @@
+=== Software Requirements Specification (SRS) ===
+SRS-001: The vehicle speed shall be at least 132 km/h.
+SRS-002: The vehicle speed shall be smaller than 153 km/h.
+SRS-003: The acceleration of the vehicle shall be greater than 3.15 m/s^2.
+SRS-004: The stopping distance of the vehicle shall be at most 38 m.
+SRS-005: The turning radius of the vehicle shall be at most 6 m.
+SRS-006: The tire pressure shall be at least 252 kPa.
+SRS-007: The vehicle mass shall be smaller than 1760 kg.
+SRS-008: The wheelbase of the vehicle shall be greater than 3105 mm.
+SRS-009: The ground clearance of the vehicle shall be at most 119 mm.
+SRS-010: The trunk volume shall be at most 405 L.
+SRS-011: The engine torque shall be at least 304 N·m.
+SRS-012: The engine power shall be smaller than 150 kW.
+SRS-013: The fuel tank capacity shall be greater than 58 L.
+SRS-014: The battery voltage shall be at most 440 V.
+SRS-015: The battery current shall be at most 345 A.
+SRS-016: The state of charge of the battery shall be at least 68 %.
+SRS-017: The sensor sampling rate shall be smaller than 90 Hz.
+SRS-018: The CAN bitrate shall be greater than 475 kbps.
+SRS-019: The ECU boot time shall be at most 800 ms.
+SRS-020: The memory usage of the software shall be at most 538 MB.
+SRS-021: The CPU utilization shall be at least 82.5 %.
+SRS-022: The response time of the software shall be smaller than 57 ms.
+SRS-023: The network latency shall be greater than 17 ms.
+SRS-024: The packet loss of the network shall be at most 0.09 %.
+SRS-025: The camera resolution shall be at most 1824000 px.
+SRS-026: The frame rate of the camera shall be at least 60 fps.
+SRS-027: The update frequency of the vehicle controller shall be smaller than 105 Hz.
+SRS-028: The object detection confidence of the perception system shall be greater than 81.88 %.
+SRS-029: The map update age of the navigation map shall be at most 8 days.
+SRS-030: The OTA download speed of the telematics unit shall be at most 10 MB/s.
+SRS-031: The log storage of the data logger shall be at least 45 GB.
+SRS-032: The vehicle speed shall be smaller than 171 km/h.
+SRS-033: The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+SRS-034: The stopping distance of the vehicle shall be at most 42 m.
+SRS-035: The turning radius of the vehicle shall be at most 6 m.
+SRS-036: The tire pressure shall be at least 276 kPa.
+SRS-037: The vehicle mass shall be smaller than 1360 kg.
+SRS-038: The wheelbase of the vehicle shall be greater than 2430 mm.
+SRS-039: The ground clearance of the vehicle shall be at most 133 mm.
+SRS-040: The trunk volume shall be at most 450 L.
+SRS-041: The engine torque shall be at least 336 N·m.
+SRS-042: The engine power shall be smaller than 165 kW.
+SRS-043: The fuel tank capacity shall be greater than 63 L.
+SRS-044: The battery voltage shall be at most 340 V.
+SRS-045: The battery current shall be at most 270 A.
+SRS-046: The state of charge of the battery shall be at least 76 %.
+SRS-047: The sensor sampling rate shall be smaller than 100 Hz.
+SRS-048: The CAN bitrate shall be greater than 525 kbps.
+SRS-049: The ECU boot time shall be at most 880 ms.
+SRS-050: The memory usage of the software shall be at most 589 MB.
+SRS-051: The CPU utilization shall be at least 63.75 %.
+SRS-052: The response time of the software shall be smaller than 45 ms.
+SRS-053: The network latency shall be greater than 19 ms.
+SRS-054: The packet loss of the network shall be at most 0.1 %.
+SRS-055: The camera resolution shall be at most 2016000 px.
+SRS-056: The frame rate of the camera shall be at least 66 fps.
+SRS-057: The update frequency of the vehicle controller shall be smaller than 115 Hz.
+SRS-058: The object detection confidence of the perception system shall be greater than 80.75 %.
+SRS-059: The map update age of the navigation map shall be at most 6 days.
+SRS-060: The OTA download speed of the telematics unit shall be at most 11 MB/s.
+SRS-061: The log storage of the data logger shall be at least 50 GB.
+SRS-062: The vehicle speed shall be smaller than 189 km/h.
+SRS-063: The acceleration of the vehicle shall be greater than 3.85 m/s^2.
+SRS-064: The stopping distance of the vehicle shall be at most 46 m.
+SRS-065: The turning radius of the vehicle shall be at most 5 m.
+SRS-066: The tire pressure shall be at least 216 kPa.
+SRS-067: The vehicle mass shall be smaller than 1520 kg.
+SRS-068: The wheelbase of the vehicle shall be greater than 2700 mm.
+SRS-069: The ground clearance of the vehicle shall be at most 147 mm.
+SRS-070: The trunk volume shall be at most 495 L.
+SRS-071: The engine torque shall be at least 368 N·m.
+SRS-072: The engine power shall be smaller than 128 kW.
+SRS-073: The fuel tank capacity shall be greater than 50 L.
+SRS-074: The battery voltage shall be at most 380 V.
+SRS-075: The battery current shall be at most 300 A.
+SRS-076: The state of charge of the battery shall be at least 84 %.
+SRS-077: The sensor sampling rate shall be smaller than 110 Hz.
+SRS-078: The CAN bitrate shall be greater than 575 kbps.
+SRS-079: The ECU boot time shall be at most 680 ms.
+SRS-080: The memory usage of the software shall be at most 461 MB.
+SRS-081: The CPU utilization shall be at least 71.25 %.
+SRS-082: The response time of the software shall be smaller than 50 ms.
+SRS-083: The network latency shall be greater than 21 ms.
+SRS-084: The packet loss of the network shall be at most 0.11 %.
+SRS-085: The camera resolution shall be at most 2208000 px.
+SRS-086: The frame rate of the camera shall be at least 51 fps.
+SRS-087: The update frequency of the vehicle controller shall be smaller than 90 Hz.
+SRS-088: The object detection confidence of the perception system shall be greater than 90.25 %.
+SRS-089: The map update age of the navigation map shall be at most 7 days.
+SRS-090: The OTA download speed of the telematics unit shall be at most 13 MB/s.
+SRS-091: The log storage of the data logger shall be at least 55 GB.
+SRS-092: The vehicle speed shall be smaller than 207 km/h.
+SRS-093: The acceleration of the vehicle shall be greater than 2.98 m/s^2.
+SRS-094: The stopping distance of the vehicle shall be at most 36 m.
+SRS-095: The turning radius of the vehicle shall be at most 5 m.
+SRS-096: The tire pressure shall be at least 240 kPa.
+SRS-097: The vehicle mass shall be smaller than 1680 kg.
+SRS-098: The wheelbase of the vehicle shall be greater than 2970 mm.
+SRS-099: The ground clearance of the vehicle shall be at most 161 mm.
+SRS-100: The trunk volume shall be at most 382 L.

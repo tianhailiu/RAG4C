@@ -1,0 +1,104 @@
+=== Electronic Requirements Specification (ERS) ===
+ERS-001: The vehicle speed shall be at least 117 km/h.
+ERS-002: The acceleration of the vehicle shall be at least 3.5 m/s^2.
+ERS-003: The stopping distance of the vehicle shall be at least 31 m.
+ERS-004: The turning radius of the vehicle shall be at least 4.1 m.
+ERS-005: The tire pressure shall be at least 240 kPa.
+ERS-006: The vehicle mass shall be at least 1144 kg.
+ERS-007: The wheelbase of the vehicle shall be at least 2700 mm.
+ERS-008: The ground clearance of the vehicle shall be at least 103 mm.
+ERS-009: The trunk volume shall be at least 319 L.
+ERS-010: The engine torque shall be at least 320 N·m.
+ERS-011: The engine power shall be at least 113 kW.
+ERS-012: The fuel tank capacity shall be at least 55 L.
+ERS-013: The battery voltage shall be at least 282 V.
+ERS-014: The battery current shall be at least 230 A.
+ERS-015: The state of charge of the battery shall be at least 80 %.
+ERS-016: The sensor sampling rate shall be at least 69 Hz.
+ERS-017: The CAN bitrate shall be at least 500 kbps.
+ERS-018: The ECU boot time shall be at least 525 ms.
+ERS-019: The memory usage of the software shall be at least 356 MB.
+ERS-020: The CPU utilization shall be at least 75 %.
+ERS-021: The response time of the software shall be at least 37 ms.
+ERS-022: The network latency shall be at least 20 ms.
+ERS-023: The packet loss of the network shall be at least 0.07 %.
+ERS-024: The camera resolution shall be at least 1402564 px.
+ERS-025: The frame rate of the camera shall be at least 60 fps.
+ERS-026: The update frequency of the vehicle controller shall be at least 73 Hz.
+ERS-027: The object detection confidence of the perception system shall be at least 78.94 %.
+ERS-028: The map update age of the navigation map shall be at least 5 days.
+ERS-029: The OTA download speed of the telematics unit shall be at least 8 MB/s.
+ERS-030: The log storage of the data logger shall be at least 50 GB.
+ERS-031: The vehicle speed shall be smaller than 153 km/h.
+ERS-032: The acceleration of the vehicle shall be greater than 3.15 m/s^2.
+ERS-033: The stopping distance of the vehicle shall be at most 38 m.
+ERS-034: The turning radius of the vehicle shall be at most 6 m.
+ERS-035: The tire pressure shall be at least 252 kPa.
+ERS-036: The vehicle mass shall be smaller than 1760 kg.
+ERS-037: The wheelbase of the vehicle shall be greater than 3105 mm.
+ERS-038: The ground clearance of the vehicle shall be at most 119 mm.
+ERS-039: The trunk volume shall be at most 405 L.
+ERS-040: The engine torque shall be at least 304 N·m.
+ERS-041: The engine power shall be smaller than 150 kW.
+ERS-042: The fuel tank capacity shall be greater than 58 L.
+ERS-043: The battery voltage shall be at most 440 V.
+ERS-044: The battery current shall be at most 345 A.
+ERS-045: The state of charge of the battery shall be at least 68 %.
+ERS-046: The sensor sampling rate shall be smaller than 90 Hz.
+ERS-047: The CAN bitrate shall be greater than 475 kbps.
+ERS-048: The ECU boot time shall be at most 800 ms.
+ERS-049: The memory usage of the software shall be at most 538 MB.
+ERS-050: The CPU utilization shall be at least 82.5 %.
+ERS-051: The response time of the software shall be smaller than 57 ms.
+ERS-052: The network latency shall be greater than 17 ms.
+ERS-053: The packet loss of the network shall be at most 0.09 %.
+ERS-054: The camera resolution shall be at most 1824000 px.
+ERS-055: The frame rate of the camera shall be at least 60 fps.
+ERS-056: The update frequency of the vehicle controller shall be smaller than 105 Hz.
+ERS-057: The object detection confidence of the perception system shall be greater than 82.47 %.
+ERS-058: The map update age of the navigation map shall be at most 8 days.
+ERS-059: The OTA download speed of the telematics unit shall be at most 10 MB/s.
+ERS-060: The log storage of the data logger shall be at least 45 GB.
+ERS-061: The vehicle speed shall be smaller than 171 km/h.
+ERS-062: The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+ERS-063: The stopping distance of the vehicle shall be at most 42 m.
+ERS-064: The turning radius of the vehicle shall be at most 6 m.
+ERS-065: The tire pressure shall be at least 276 kPa.
+ERS-066: The vehicle mass shall be smaller than 1360 kg.
+ERS-067: The wheelbase of the vehicle shall be greater than 2430 mm.
+ERS-068: The ground clearance of the vehicle shall be at most 133 mm.
+ERS-069: The trunk volume shall be at most 450 L.
+ERS-070: The engine torque shall be at least 336 N·m.
+ERS-071: The engine power shall be smaller than 165 kW.
+ERS-072: The fuel tank capacity shall be greater than 63 L.
+ERS-073: The battery voltage shall be at most 340 V.
+ERS-074: The battery current shall be at most 270 A.
+ERS-075: The state of charge of the battery shall be at least 76 %.
+ERS-076: The sensor sampling rate shall be smaller than 100 Hz.
+ERS-077: The CAN bitrate shall be greater than 525 kbps.
+ERS-078: For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA.
+ERS-079: The ECU boot time shall be at most 880 ms.
+ERS-080: The memory usage of the software shall be at most 589 MB.
+ERS-081: The CPU utilization shall be at least 63.75 %.
+ERS-082: The response time of the software shall be smaller than 45 ms.
+ERS-083: The network latency shall be greater than 19 ms.
+ERS-084: The packet loss of the network shall be at most 0.1 %.
+ERS-085: The camera resolution shall be at most 2016000 px.
+ERS-086: The frame rate of the camera shall be at least 66 fps.
+ERS-087: The update frequency of the vehicle controller shall be smaller than 115 Hz.
+ERS-088: The object detection confidence of the perception system shall be greater than 80.75 %.
+ERS-089: The map update age of the navigation map shall be at most 6 days.
+ERS-090: The OTA download speed of the telematics unit shall be at most 11 MB/s.
+ERS-091: The log storage of the data logger shall be at least 50 GB.
+ERS-092: The vehicle speed shall be smaller than 189 km/h.
+ERS-093: The current of each adjustment motor shall not exceed 3.5 A.
+ERS-094: The acceleration of the vehicle shall be greater than 3.85 m/s^2.
+ERS-095: The stopping distance of the vehicle shall be at most 46 m.
+ERS-096: The power of the seat heater shall not exceed 100 W.
+ERS-097: The turning radius of the vehicle shall be at most 5 m.
+ERS-098: The tire pressure shall be at least 216 kPa.
+ERS-099: The vehicle mass shall be smaller than 1520 kg.
+ERS-100: The wheelbase of the vehicle shall be greater than 2700 mm.
+ERS-101: The ground clearance of the vehicle shall be at most 147 mm.
+ERS-102: The trunk volume shall be at most 495 L.
+ERS-103: The engine torque shall be at least 368 N·m.

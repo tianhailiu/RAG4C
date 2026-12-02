@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The front seat of the vehicle comprises a seat frame, a seat cushion, a backrest, a seat heater, and four identical adjustment motors. The front seat has no further components. The occupant is supported by the front seat; the occupant is not a component of the front seat.

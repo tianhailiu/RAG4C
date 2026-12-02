@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The hospital bed is made up of a bed frame, a mattress platform, a control box, a battery, and four identical lifting actuators. Apart from these, the hospital bed has no components. Each lifting actuator is made up of a motor and a spindle drive. The mattress and the patient are supported by the mattress platform; neither is a component of the hospital bed.

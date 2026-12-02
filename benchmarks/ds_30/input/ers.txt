@@ -1,0 +1,14 @@
+=== Electronic Requirements Specification (ERS) ===
+ERS-001: The current of each adjustment motor shall not exceed 3.5 A.
+ERS-002: The battery voltage shall remain between 11.5 V and 14.5 V.
+ERS-003: The maximum alternator current output shall be 120 A.
+ERS-004: The headlamp luminous intensity shall be at least 1200 cd.
+ERS-005: The infotainment display brightness shall not exceed 500 cd/m2.
+ERS-006: The electronic control unit (ECU) response time shall be less than 10 ms.
+ERS-007: The sensor sampling rate shall be at least 100 Hz.
+ERS-008: The maximum fuse rating for the cabin circuit shall be 30 A.
+ERS-009: The CAN bus data rate shall not exceed 1 Mbps.
+ERS-010: The horn sound pressure level shall be at least 105 dB.
+ERS-011: The Li-ion energy storage pack capacity shall be at least 40 kWh.
+ERS-012: For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA.
+ERS-013: The power of the seat heater shall not exceed 100 W.

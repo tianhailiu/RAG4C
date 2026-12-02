@@ -1,0 +1,4 @@
+=== Electrical (ELE) ===
+ELE-01: The control box has a mass of 1.6 kg.
+ELE-02: The battery has a mass of 3200 g.
+ELE-03: The mass of the battery shall not exceed 4 kg.

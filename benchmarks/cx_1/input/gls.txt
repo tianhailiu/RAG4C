@@ -1,0 +1,12 @@
+=== Glossary (GLS) ===
+Cabling: the power and network cables routed in the server rack.
+Energy taken up: the electrical energy that a component takes up during a test.
+High-performance variant: the variant of the server rack with the most computing power.
+Load test: a test of the server rack at full computing load.
+Operating state: the state in which the server rack is installed, cabled and in operation.
+Power: of a component, the electrical power that it takes up.
+Power distribution unit: a unit that distributes electrical power to the equipment of the server rack.
+Rack frame: the steel frame of the server rack.
+Server: a computer mounted in the server rack.
+Server rack: the cabinet that holds the servers of a data centre row, with its equipment.
+Transport state: the state in which the server rack is shipped, without cabling.

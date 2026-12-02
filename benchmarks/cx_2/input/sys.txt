@@ -1,0 +1,5 @@
+=== System (SYS) ===
+SYS-01: In the operating state, the mass of the server rack, including the cabling, shall not exceed 306.8 kg.
+SYS-02: In the transport state, the mass of the server rack shall not exceed 301.8 kg.
+SYS-03: For the high-memory variant, the total power taken up by all memory modules of the server rack shall be at least 0.81 kW.
+SYS-04: For the standard variant, the total power taken up by all processors of the server rack shall be at least 5.9 kW.

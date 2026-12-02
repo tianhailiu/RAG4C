@@ -1,0 +1,19 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001: The vehicle curb weight shall not exceed 1500 kg.
+MRS-002: Each adjustment motor has a mass of 1.2 kg.
+MRS-003: The maximum wheel diameter shall be 0.7 m.
+MRS-004: The minimum trunk volume shall be 450 L.
+MRS-005: The ground clearance shall be at least 150 mm.
+MRS-006: The seat cushion has a mass of 2600 g.
+MRS-007: The seat frame has a mass of 9.4 kg.
+MRS-008: The occupant has a mass of 100 kg.
+MRS-009: The maximum door opening angle shall be 65 deg.
+MRS-010: The steering wheel rotation shall not exceed 720 deg.
+MRS-011: The maximum load capacity shall be 550 kg.
+MRS-012: When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg.
+MRS-013: The minimum windshield thickness shall be 4 mm.
+MRS-014: The mass of the seat cushion shall not exceed 3 kg.
+MRS-015: The mass of the seat heater shall be at least 400 g.
+MRS-016: The backrest has a mass of 4.1 kg.
+MRS-017: The vehicle roof height shall be at least 1.2 m.
+MRS-018: The braking distance at 100 km/h shall not exceed 42 m.

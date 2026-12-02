@@ -1,0 +1,5 @@
+=== Mechanical (MEC) ===
+MEC-01: The rack frame has a mass of 120 kg.
+MEC-02: Each power distribution unit has a mass of 8 kg.
+MEC-03: Each server has a mass of 16 kg.
+MEC-04: The cabling has a mass of 12 kg.

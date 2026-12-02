@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The server rack comprises a rack frame, two identical power distribution units, a network switch, and ten identical servers. The server rack has no further components. Each server comprises a server chassis, two identical processors, eight identical memory modules, and two identical solid-state drives. The server has no further components. The cabling is carried by the server rack; the cabling is not a component of the server rack.

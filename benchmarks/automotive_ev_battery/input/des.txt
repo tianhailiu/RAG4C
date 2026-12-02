@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The battery pack comprises a pack housing, a battery management system, a cooling plate, and six identical battery modules. The battery pack has no further components. Each battery module comprises a module frame and twelve identical cells. The battery module has no further components. The coolant is carried in the cooling plate; the coolant is not a component of the battery pack.

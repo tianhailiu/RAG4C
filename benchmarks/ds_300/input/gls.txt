@@ -1,0 +1,60 @@
+=== Glossary (GLS) ===
+Acceleration: the longitudinal acceleration of the vehicle.
+Adjustment motor: an electric motor that moves the front seat.
+Backrest: the part of the front seat against which the occupant leans.
+Battery: the traction battery of the vehicle.
+Battery current: the electric current of the battery.
+Battery voltage: the voltage of the battery.
+Camera: the front camera of the vehicle.
+Camera resolution: the number of pixels of an image of the camera.
+CAN bitrate: the data rate of the CAN bus.
+CAN bus: the controller area network of the vehicle.
+CPU: the central processing unit of an ECU.
+CPU utilization: the share of time the CPU is busy.
+Data logger: the unit that records vehicle data.
+ECU: an electronic control unit of the vehicle.
+ECU boot time: the time the ECU needs to start.
+Energy taken up: the electrical energy that the seat heater takes up during a test.
+Engine: the combustion engine of the vehicle.
+Engine power: the mechanical power that the engine delivers.
+Engine torque: the torque at the crankshaft of the engine.
+Frame rate: the number of images the camera takes per second.
+Front seat: the adjustable seat of the driver.
+Fuel tank: the tank that holds the fuel of the vehicle.
+Fuel tank capacity: the volume of fuel the fuel tank holds.
+Ground clearance: the distance between the road and the lowest point of the vehicle body.
+Heating test: a test of the seat heater at full heating power.
+Log storage: the amount of data the data logger can store.
+Map update age: the time since the navigation map was last updated.
+Memory usage: the amount of working memory the software uses.
+Navigation map: the map data of the navigation system.
+Network: the in-vehicle communication network.
+Network latency: the time a message needs to cross the network.
+Object detection confidence: the confidence with which the perception system detects an object.
+Occupant: the person who sits in the front seat.
+OTA download speed: the data rate at which the telematics unit downloads an over-the-air update.
+Packet loss: the share of messages that the network loses.
+Perception system: the system that detects objects around the vehicle.
+Premium variant: the vehicle variant with the most comfort functions.
+Response time: the time between a request to the software and its answer.
+Seat cushion: the padded part of the front seat on which the occupant sits.
+Seat frame: the load-bearing structure of the front seat.
+Seat heater: the electric heating element of the front seat.
+Sensor: an environment sensor of the vehicle.
+Sensor sampling rate: the number of samples a sensor takes per second.
+Software: the application software of the vehicle.
+Standby test: a test of the seat heater in standby.
+State of charge: the charge left in the battery as a share of its full charge.
+Stopping distance: the distance the vehicle travels from the start of braking to standstill.
+Telematics unit: the ECU that connects the vehicle to the internet.
+Tire: a pneumatic tire of the vehicle.
+Tire pressure: the inflation pressure of a tire.
+Trunk: the luggage compartment of the vehicle.
+Trunk volume: the volume of the trunk.
+Turning radius: the radius of the smallest circle the vehicle can turn on.
+Update frequency: the number of control updates of the vehicle controller per second.
+Vehicle: the passenger car that this specification describes.
+Vehicle controller: the ECU that controls the motion of the vehicle.
+Vehicle mass: the mass of the vehicle ready to drive.
+Vehicle speed: the speed of the vehicle over the road.
+Wheelbase: the distance between the front and the rear axle of the vehicle.

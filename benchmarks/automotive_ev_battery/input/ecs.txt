@@ -1,0 +1,8 @@
+=== Electrical (ECS) ===
+ECS-01: Each cell has a mass of 1.15 kg.
+ECS-02: The nominal energy of each cell shall not exceed 280 Wh.
+ECS-03: The battery management system has a mass of 1800 g.
+ECS-04: The mass of the battery management system shall not exceed 2.5 kg.
+ECS-05: The charging current of the battery pack shall not exceed 250 A.
+ECS-06: In the fast-charging test, the charging current of the battery pack delivered an electric charge of 52 Ah in 12 min.
+ECS-07: In the standard charging test, the charging current of the battery pack delivered an electric charge of 16000 mAh in 8 min.

@@ -1,0 +1,3 @@
+=== Test Report (TST) ===
+TST-001: In the standby test, the seat heater took up an energy of 1500 J in 0.5 min.
+TST-002: In the heating test, the seat heater took up an energy of 4 Wh in 2 min.

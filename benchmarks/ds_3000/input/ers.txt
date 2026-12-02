@@ -1,0 +1,1004 @@
+=== Electronic Requirements Specification (ERS) ===
+ERS-0001: The supply voltage of the ECU shall be less than 12.8 V.
+ERS-0002: The current draw of the ECU shall be no more than 14.3 A.
+ERS-0003: The resistance of wiring shall not exceed 1.97 ohm.
+ERS-0004: The capacitance of filter shall be at least 758 uF.
+ERS-0005: The inductance of coil shall be greater than 9.3 mH.
+ERS-0006: The signal frequency shall be greater than 916 Hz.
+ERS-0007: The oscillator accuracy shall be greater than 2 ppm.
+ERS-0008: The pulse width of the control pulse shall be greater than 8.86 ms.
+ERS-0009: The duty cycle of the PWM signal shall be greater than 38.1 %.
+ERS-0010: The logic high voltage of the logic input shall be greater than 2.95 V.
+ERS-0011: The logic low voltage of the logic input shall not exceed 0.908 V.
+ERS-0012: The input impedance of the amplifier shall be no more than 1035 ohm.
+ERS-0013: The output impedance of the amplifier shall be at least 11.9 ohm.
+ERS-0014: The gain of amplifier shall be at least 36.6 dB.
+ERS-0015: The bandwidth of filter shall be no more than 77 kHz.
+ERS-0016: The sampling rate of the ADC shall be no more than 105.8 kHz.
+ERS-0017: The ADC resolution shall not exceed 13 bit.
+ERS-0018: The DAC resolution shall not exceed 12 bit.
+ERS-0019: The PWM frequency shall be greater than 19.5 kHz.
+ERS-0020: The rise time of the output signal shall be greater than 4.5 µs.
+ERS-0021: The fall time of the output signal shall not exceed 5.41 µs.
+ERS-0022: The clock jitter shall be at least 13 ps.
+ERS-0023: The propagation delay of the logic gate shall be at least 44 ns.
+ERS-0024: The memory bus voltage shall be at least 0.383 V.
+ERS-0025: The sensor voltage output shall be no more than 5.16 V.
+ERS-0026: The thermistor resistance shall be less than 10918 ohm.
+ERS-0027: The light sensor sensitivity shall be at least 9.2 mV/lx.
+ERS-0028: The hall sensor threshold shall be greater than 8.6 mT.
+ERS-0029: The CAN bus speed shall be greater than 106 kbps.
+ERS-0030: The LIN bus voltage shall be at least 11 V.
+ERS-0031: The Ethernet latency shall be greater than 19.3 µs.
+ERS-0032: The USB current shall be less than 1.87 A.
+ERS-0033: The HDMI voltage swing shall be greater than 338 mV.
+ERS-0034: The LVDS differential voltage shall not exceed 408 mV.
+ERS-0035: The I2C pull-up resistance shall be no more than 5006 ohm.
+ERS-0036: The SPI clock frequency shall be at least 8.7 MHz.
+ERS-0037: The UART baud rate shall be less than 800 kbit/s.
+ERS-0038: The battery voltage shall be greater than 31 V.
+ERS-0039: The charging current of the battery shall be less than 172 A.
+ERS-0040: The discharging current of the battery shall be no more than 298 A.
+ERS-0041: The cell balancing voltage shall be greater than 2.75 V.
+ERS-0042: The fuse rating shall be greater than 2.9 A.
+ERS-0043: The relay coil resistance shall be at least 70 ohm.
+ERS-0044: The contact resistance of the relay contact shall not exceed 0.0609 ohm.
+ERS-0045: The switch debounce time shall be less than 36.8 ms.
+ERS-0046: The PCB trace width shall not exceed 1.47 mm.
+ERS-0047: The PCB copper thickness shall not exceed 38.3 µm.
+ERS-0048: The connector pin count shall not exceed 99.
+ERS-0049: The pin spacing of the connector shall be at least 2.47 mm.
+ERS-0050: The solder joint resistance shall be no more than 0.0147 ohm.
+ERS-0051: The ground impedance of the ground connection shall be at least 0.089 ohm.
+ERS-0052: The shielding effectiveness of the shield shall be no more than 89.5 dB.
+ERS-0053: The antenna gain shall be less than 11.76 dB.
+ERS-0054: The antenna impedance shall be greater than 11.2 ohm.
+ERS-0055: The signal-to-noise ratio of the radio receiver shall not exceed 67.9 dB.
+ERS-0056: The modulation index of the radio transmitter shall be at least 0.43.
+ERS-0057: The carrier frequency of the radio transmitter shall be at least 94 MHz.
+ERS-0058: The phase noise of the oscillator shall be at least 15.2 dB.
+ERS-0059: The amplitude error of the output signal shall be at least 1.29 %.
+ERS-0060: The harmonic distortion of the output signal shall be less than 7.92 %.
+ERS-0061: The EMI emission level of the ECU shall be greater than 9.7 dB.
+ERS-0062: The ESD withstand voltage of the ECU pin shall be less than 10.21 kV.
+ERS-0063: The light intensity of LED shall not exceed 19.2 cd.
+ERS-0064: The response time of sensor shall be less than 173 ms.
+ERS-0065: The sensor accuracy shall not exceed 3.51 %.
+ERS-0066: The sensor drift shall be at least 9 mV.
+ERS-0067: The reference voltage of the ADC shall be no more than 3.43 V.
+ERS-0068: The brown-out voltage of the microcontroller shall not exceed 3.47 V.
+ERS-0069: The reset pulse width of the microcontroller shall be greater than 199 µs.
+ERS-0070: The watchdog timeout shall be less than 535 ms.
+ERS-0071: The oscilloscope probe capacitance shall be greater than 9.2 pF.
+ERS-0072: The power-on delay of the ECU shall be less than 108 ms.
+ERS-0073: The inrush current of the ECU shall be less than 40.8 A.
+ERS-0074: The standby power consumption of the ECU shall be no more than 54.3 mW.
+ERS-0075: The quiescent current of the ECU shall be no more than 110.1 µA.
+ERS-0076: The voltage regulator efficiency shall be no more than 96.9 %.
+ERS-0077: The load regulation of the voltage regulator shall be at least 0.92 %.
+ERS-0078: The line regulation of the voltage regulator shall be no more than 1.372 %.
+ERS-0079: The thermal resistance of the semiconductor package shall be less than 98.2 K/W.
+ERS-0080: The junction temperature of the semiconductor package shall be less than 138.7 °C.
+ERS-0081: The ambient temperature of the ECU shall be no more than 45.8 °C.
+ERS-0082: The heatsink resistance shall not exceed 5.14 K/W.
+ERS-0083: The fan speed shall be at least 922 rpm.
+ERS-0084: The coil temperature rise shall be greater than 34.5 K.
+ERS-0085: The transformer efficiency shall be at least 6.3 %.
+ERS-0086: The rectifier voltage drop shall be at least 0.04 V.
+ERS-0087: The diode forward voltage shall be greater than 0.602 V.
+ERS-0088: The zener voltage shall be greater than 4.7 V.
+ERS-0089: The op-amp offset voltage shall be greater than 4.29 mV.
+ERS-0090: The comparator response time shall be greater than 98 ns.
+ERS-0091: The driver current capacity shall be at least 1.9 A.
+ERS-0092: The transistor gain shall be less than 23.7 dB.
+ERS-0093: The MOSFET threshold voltage shall be no more than 2.1 V.
+ERS-0094: The IGBT saturation voltage shall not exceed 2.01 V.
+ERS-0095: The SCR holding current shall not exceed 78.3 mA.
+ERS-0096: The thyristor breakover voltage shall be no more than 617 V.
+ERS-0097: The triac on-state voltage shall be at least 0.013 V.
+ERS-0098: The relay switching time shall be no more than 14.3 ms.
+ERS-0099: The supply voltage of the ECU shall be greater than 2.6 V.
+ERS-0100: The current draw of the ECU shall not exceed 12.8 A.
+ERS-0101: The resistance of wiring shall not exceed 0.51 ohm.
+ERS-0102: The capacitance of filter shall be at least 871 uF.
+ERS-0103: The inductance of coil shall be no more than 10.6 mH.
+ERS-0104: The signal frequency shall be at least 771 Hz.
+ERS-0105: The oscillator accuracy shall be less than 56.5 ppm.
+ERS-0106: The pulse width of the control pulse shall be greater than 5.35 ms.
+ERS-0107: The duty cycle of the PWM signal shall be greater than 13.8 %.
+ERS-0108: The logic high voltage of the logic input shall be no more than 3.54 V.
+ERS-0109: The logic low voltage of the logic input shall be no more than 0.71 V.
+ERS-0110: The input impedance of the amplifier shall be no more than 1144 ohm.
+ERS-0111: The output impedance of the amplifier shall be at least 9 ohm.
+ERS-0112: The gain of amplifier shall not exceed 42.5 dB.
+ERS-0113: The bandwidth of filter shall be less than 143.3 kHz.
+ERS-0114: The sampling rate of the ADC shall be at least 95.2 kHz.
+ERS-0115: The ADC resolution shall be less than 13 bit.
+ERS-0116: The DAC resolution shall be less than 12 bit.
+ERS-0117: The PWM frequency shall be at least 9.2 kHz.
+ERS-0118: The rise time of the output signal shall be no more than 15 µs.
+ERS-0119: The fall time of the output signal shall be no more than 9.73 µs.
+ERS-0120: The clock jitter shall be greater than 43 ps.
+ERS-0121: The propagation delay of the logic gate shall not exceed 137 ns.
+ERS-0122: The memory bus voltage shall not exceed 1.373 V.
+ERS-0123: The sensor voltage output shall be less than 2.73 V.
+ERS-0124: The thermistor resistance shall be greater than 9359 ohm.
+ERS-0125: The light sensor sensitivity shall be greater than 9.5 mV/lx.
+ERS-0126: The hall sensor threshold shall not exceed 25 mT.
+ERS-0127: The CAN bus speed shall not exceed 742 kbps.
+ERS-0128: The LIN bus voltage shall be greater than 10.6 V.
+ERS-0129: The Ethernet latency shall be no more than 51.6 µs.
+ERS-0130: The USB current shall be no more than 2.52 A.
+ERS-0131: The HDMI voltage swing shall be at least 432 mV.
+ERS-0132: The LVDS differential voltage shall be at least 313 mV.
+ERS-0133: The I2C pull-up resistance shall be at least 4228 ohm.
+ERS-0134: The SPI clock frequency shall be no more than 18.5 MHz.
+ERS-0135: The UART baud rate shall be no more than 192 kbit/s.
+ERS-0136: The battery voltage shall be greater than 375 V.
+ERS-0137: The charging current of the battery shall be less than 172 A.
+ERS-0138: The discharging current of the battery shall not exceed 270 A.
+ERS-0139: The cell balancing voltage shall not exceed 4.06 V.
+ERS-0140: The fuse rating shall be at least 12.2 A.
+ERS-0141: The relay coil resistance shall not exceed 140 ohm.
+ERS-0142: The contact resistance of the relay contact shall be less than 0.0907 ohm.
+ERS-0143: The switch debounce time shall be no more than 20.4 ms.
+ERS-0144: The PCB trace width shall be less than 0.32 mm.
+ERS-0145: The PCB copper thickness shall be less than 36.7 µm.
+ERS-0146: The connector pin count shall be at least 37.
+ERS-0147: The pin spacing of the connector shall not exceed 3.21 mm.
+ERS-0148: The solder joint resistance shall not exceed 0.0286 ohm.
+ERS-0149: The ground impedance of the ground connection shall be less than 0.134 ohm.
+ERS-0150: The shielding effectiveness of the shield shall be no more than 85.7 dB.
+ERS-0151: The antenna gain shall not exceed 5.41 dB.
+ERS-0152: The antenna impedance shall be less than 53.1 ohm.
+ERS-0153: The signal-to-noise ratio of the radio receiver shall not exceed 64.5 dB.
+ERS-0154: The modulation index of the radio transmitter shall be greater than 0.25.
+ERS-0155: The carrier frequency of the radio transmitter shall be greater than 85 MHz.
+ERS-0156: The phase noise of the oscillator shall be at least 91.4 dB.
+ERS-0157: The amplitude error of the output signal shall be no more than 9.71 %.
+ERS-0158: The harmonic distortion of the output signal shall be no more than 3.1 %.
+ERS-0159: The EMI emission level of the ECU shall be no more than 64.6 dB.
+ERS-0160: The ESD withstand voltage of the ECU pin shall be no more than 9.13 kV.
+ERS-0161: The light intensity of LED shall be greater than 3.66 cd.
+ERS-0162: The response time of sensor shall be no more than 104 ms.
+ERS-0163: The sensor accuracy shall not exceed 1.07 %.
+ERS-0164: The sensor drift shall be greater than 25.7 mV.
+ERS-0165: The reference voltage of the ADC shall be less than 3.41 V.
+ERS-0166: The brown-out voltage of the microcontroller shall be at least 2.39 V.
+ERS-0167: The reset pulse width of the microcontroller shall be greater than 473 µs.
+ERS-0168: The watchdog timeout shall be no more than 523 ms.
+ERS-0169: The oscilloscope probe capacitance shall not exceed 11.2 pF.
+ERS-0170: The power-on delay of the ECU shall be greater than 63 ms.
+ERS-0171: The inrush current of the ECU shall be less than 77.6 A.
+ERS-0172: The standby power consumption of the ECU shall be no more than 55 mW.
+ERS-0173: The quiescent current of the ECU shall be greater than 87.2 µA.
+ERS-0174: The voltage regulator efficiency shall be at least 40.3 %.
+ERS-0175: The load regulation of the voltage regulator shall be greater than 0.92 %.
+ERS-0176: The line regulation of the voltage regulator shall not exceed 0.9 %.
+ERS-0177: The thermal resistance of the semiconductor package shall not exceed 57.6 K/W.
+ERS-0178: The junction temperature of the semiconductor package shall be at least 89 °C.
+ERS-0179: The ambient temperature of the ECU shall not exceed 43.7 °C.
+ERS-0180: The heatsink resistance shall be at least 4.94 K/W.
+ERS-0181: The fan speed shall be at least 1178 rpm.
+ERS-0182: The coil temperature rise shall be no more than 68.3 K.
+ERS-0183: The transformer efficiency shall be at least 45.9 %.
+ERS-0184: The rectifier voltage drop shall be greater than 0.67 V.
+ERS-0185: The diode forward voltage shall not exceed 0.79 V.
+ERS-0186: The zener voltage shall be no more than 5.5 V.
+ERS-0187: The op-amp offset voltage shall be at least 3.68 mV.
+ERS-0188: The comparator response time shall be less than 115 ns.
+ERS-0189: The driver current capacity shall be at least 1.91 A.
+ERS-0190: The transistor gain shall be greater than 3.6 dB.
+ERS-0191: The MOSFET threshold voltage shall be less than 3.42 V.
+ERS-0192: The IGBT saturation voltage shall be at least 0.57 V.
+ERS-0193: The SCR holding current shall be less than 64.4 mA.
+ERS-0194: The thyristor breakover voltage shall be less than 641 V.
+ERS-0195: The triac on-state voltage shall be at least 1.402 V.
+ERS-0196: The relay switching time shall not exceed 10.5 ms.
+ERS-0197: The supply voltage of the ECU shall be at least 1.2 V.
+ERS-0198: The current draw of the ECU shall be at least 4.3 A.
+ERS-0199: The resistance of wiring shall be at least 0.45 ohm.
+ERS-0200: The capacitance of filter shall be no more than 1902 uF.
+ERS-0201: The inductance of coil shall be no more than 12.6 mH.
+ERS-0202: The signal frequency shall be at least 501 Hz.
+ERS-0203: The oscillator accuracy shall not exceed 79.4 ppm.
+ERS-0204: The pulse width of the control pulse shall be at least 0.81 ms.
+ERS-0205: The duty cycle of the PWM signal shall be less than 57 %.
+ERS-0206: The logic high voltage of the logic input shall be at least 0.17 V.
+ERS-0207: The logic low voltage of the logic input shall be greater than 0.364 V.
+ERS-0208: The input impedance of the amplifier shall be no more than 1369 ohm.
+ERS-0209: The output impedance of the amplifier shall be less than 53.1 ohm.
+ERS-0210: The gain of amplifier shall be greater than 32.6 dB.
+ERS-0211: The bandwidth of filter shall be no more than 38.2 kHz.
+ERS-0212: The sampling rate of the ADC shall be less than 128.1 kHz.
+ERS-0213: The ADC resolution shall be greater than 10 bit.
+ERS-0214: The DAC resolution shall not exceed 11 bit.
+ERS-0215: The PWM frequency shall be less than 27.2 kHz.
+ERS-0216: The rise time of the output signal shall be less than 9.4 µs.
+ERS-0217: The fall time of the output signal shall be no more than 12.1 µs.
+ERS-0218: The clock jitter shall not exceed 91 ps.
+ERS-0219: The propagation delay of the logic gate shall not exceed 130 ns.
+ERS-0220: The memory bus voltage shall be at least 1.074 V.
+ERS-0221: The sensor voltage output shall be no more than 3.21 V.
+ERS-0222: The thermistor resistance shall be at least 9020 ohm.
+ERS-0223: The light sensor sensitivity shall be greater than 8.6 mV/lx.
+ERS-0224: The hall sensor threshold shall be at least 7.3 mT.
+ERS-0225: The CAN bus speed shall not exceed 571 kbps.
+ERS-0226: The LIN bus voltage shall not exceed 12.8 V.
+ERS-0227: The Ethernet latency shall be at least 21.5 µs.
+ERS-0228: The USB current shall be less than 1.56 A.
+ERS-0229: The HDMI voltage swing shall be greater than 478 mV.
+ERS-0230: The LVDS differential voltage shall be greater than 321 mV.
+ERS-0231: The I2C pull-up resistance shall be no more than 5361 ohm.
+ERS-0232: The SPI clock frequency shall be at least 9 MHz.
+ERS-0233: The UART baud rate shall be less than 248 kbit/s.
+ERS-0234: The battery voltage shall be at least 225 V.
+ERS-0235: The charging current of the battery shall be at least 80 A.
+ERS-0236: The discharging current of the battery shall be at least 53 A.
+ERS-0237: The cell balancing voltage shall be greater than 3.32 V.
+ERS-0238: The fuse rating shall be at least 14.5 A.
+ERS-0239: The relay coil resistance shall be at least 69 ohm.
+ERS-0240: The contact resistance of the relay contact shall not exceed 0.1781 ohm.
+ERS-0241: The switch debounce time shall be at least 1.6 ms.
+ERS-0242: The PCB trace width shall be at least 0.28 mm.
+ERS-0243: The PCB copper thickness shall be greater than 33.6 µm.
+ERS-0244: The connector pin count shall not exceed 95.
+ERS-0245: The pin spacing of the connector shall be greater than 2.36 mm.
+ERS-0246: The solder joint resistance shall be less than 0.0113 ohm.
+ERS-0247: The ground impedance of the ground connection shall be greater than 0.086 ohm.
+ERS-0248: The shielding effectiveness of the shield shall be less than 65.8 dB.
+ERS-0249: The antenna gain shall not exceed 5.8 dB.
+ERS-0250: The antenna impedance shall be at least 47.8 ohm.
+ERS-0251: The signal-to-noise ratio of the radio receiver shall be at least 44.9 dB.
+ERS-0252: The modulation index of the radio transmitter shall be greater than 0.03.
+ERS-0253: The carrier frequency of the radio transmitter shall be at least 11 MHz.
+ERS-0254: The phase noise of the oscillator shall not exceed 105.6 dB.
+ERS-0255: The amplitude error of the output signal shall be less than 2.77 %.
+ERS-0256: The harmonic distortion of the output signal shall be greater than 2.63 %.
+ERS-0257: The EMI emission level of the ECU shall be at least 24.5 dB.
+ERS-0258: The ESD withstand voltage of the ECU pin shall not exceed 8.71 kV.
+ERS-0259: The light intensity of LED shall be at least 6.29 cd.
+ERS-0260: The response time of sensor shall not exceed 53 ms.
+ERS-0261: The sensor accuracy shall be less than 1.24 %.
+ERS-0262: The sensor drift shall be less than 77.3 mV.
+ERS-0263: The reference voltage of the ADC shall be less than 3.53 V.
+ERS-0264: The brown-out voltage of the microcontroller shall be no more than 2.79 V.
+ERS-0265: The reset pulse width of the microcontroller shall be at least 466 µs.
+ERS-0266: The watchdog timeout shall be less than 552 ms.
+ERS-0267: The oscilloscope probe capacitance shall be greater than 7.4 pF.
+ERS-0268: The power-on delay of the ECU shall be less than 114 ms.
+ERS-0269: The inrush current of the ECU shall be at least 10.5 A.
+ERS-0270: The standby power consumption of the ECU shall be less than 50.8 mW.
+ERS-0271: The quiescent current of the ECU shall be no more than 103.1 µA.
+ERS-0272: The voltage regulator efficiency shall be at least 82.2 %.
+ERS-0273: The load regulation of the voltage regulator shall not exceed 1.82 %.
+ERS-0274: The line regulation of the voltage regulator shall not exceed 0.887 %.
+ERS-0275: The thermal resistance of the semiconductor package shall be no more than 42.1 K/W.
+ERS-0276: The junction temperature of the semiconductor package shall be greater than 110 °C.
+ERS-0277: The ambient temperature of the ECU shall be less than 44.3 °C.
+ERS-0278: The heatsink resistance shall not exceed 5.67 K/W.
+ERS-0279: The fan speed shall not exceed 3347 rpm.
+ERS-0280: The coil temperature rise shall be less than 43 K.
+ERS-0281: The transformer efficiency shall be less than 93.6 %.
+ERS-0282: The rectifier voltage drop shall be greater than 0.18 V.
+ERS-0283: The diode forward voltage shall be greater than 0.681 V.
+ERS-0284: The zener voltage shall not exceed 14.5 V.
+ERS-0285: The op-amp offset voltage shall be greater than 4.69 mV.
+ERS-0286: The comparator response time shall not exceed 370 ns.
+ERS-0287: The driver current capacity shall be less than 7.5 A.
+ERS-0288: The transistor gain shall not exceed 31.8 dB.
+ERS-0289: The MOSFET threshold voltage shall not exceed 3.2 V.
+ERS-0290: The IGBT saturation voltage shall be at least 1.64 V.
+ERS-0291: The SCR holding current shall be at least 2.1 mA.
+ERS-0292: The thyristor breakover voltage shall be less than 667 V.
+ERS-0293: The triac on-state voltage shall be less than 1.587 V.
+ERS-0294: The relay switching time shall be greater than 8.7 ms.
+ERS-0295: The supply voltage of the ECU shall be less than 13.3 V.
+ERS-0296: The current draw of the ECU shall be greater than 3.2 A.
+ERS-0297: The resistance of wiring shall be greater than 0.48 ohm.
+ERS-0298: The capacitance of filter shall not exceed 1130 uF.
+ERS-0299: The inductance of coil shall be at least 8.7 mH.
+ERS-0300: The signal frequency shall be no more than 1057 Hz.
+ERS-0301: The oscillator accuracy shall be less than 57 ppm.
+ERS-0302: The pulse width of the control pulse shall be greater than 6.22 ms.
+ERS-0303: The duty cycle of the PWM signal shall be at least 48.3 %.
+ERS-0304: The logic high voltage of the logic input shall be greater than 2.87 V.
+ERS-0305: The logic low voltage of the logic input shall be no more than 0.895 V.
+ERS-0306: The input impedance of the amplifier shall be less than 1075 ohm.
+ERS-0307: The output impedance of the amplifier shall be no more than 145.7 ohm.
+ERS-0308: The gain of amplifier shall be at least 36.8 dB.
+ERS-0309: The bandwidth of filter shall be less than 92.7 kHz.
+ERS-0310: The sampling rate of the ADC shall be no more than 106.8 kHz.
+ERS-0311: The ADC resolution shall be no more than 13 bit.
+ERS-0312: The DAC resolution shall be at least 1 bit.
+ERS-0313: The PWM frequency shall be less than 21.5 kHz.
+ERS-0314: The rise time of the output signal shall be greater than 3.5 µs.
+ERS-0315: The fall time of the output signal shall be greater than 4.62 µs.
+ERS-0316: The clock jitter shall be at least 43 ps.
+ERS-0317: The propagation delay of the logic gate shall be no more than 191 ns.
+ERS-0318: The memory bus voltage shall not exceed 1.317 V.
+ERS-0319: The sensor voltage output shall be greater than 1.84 V.
+ERS-0320: The thermistor resistance shall be greater than 8719 ohm.
+ERS-0321: The light sensor sensitivity shall be greater than 2.8 mV/lx.
+ERS-0322: The hall sensor threshold shall be less than 33.7 mT.
+ERS-0323: The CAN bus speed shall be at least 426 kbps.
+ERS-0324: The LIN bus voltage shall be greater than 7.6 V.
+ERS-0325: The Ethernet latency shall be less than 91.7 µs.
+ERS-0326: The USB current shall be at least 1.45 A.
+ERS-0327: The HDMI voltage swing shall not exceed 686 mV.
+ERS-0328: The LVDS differential voltage shall be at least 342 mV.
+ERS-0329: The I2C pull-up resistance shall be at least 4321 ohm.
+ERS-0330: The SPI clock frequency shall be no more than 10.8 MHz.
+ERS-0331: The UART baud rate shall not exceed 498 kbit/s.
+ERS-0332: The battery voltage shall be less than 440 V.
+ERS-0333: The charging current of the battery shall be at least 56 A.
+ERS-0334: The discharging current of the battery shall be no more than 265 A.
+ERS-0335: The cell balancing voltage shall not exceed 4.02 V.
+ERS-0336: The fuse rating shall be greater than 14.5 A.
+ERS-0337: The relay coil resistance shall be greater than 69 ohm.
+ERS-0338: The contact resistance of the relay contact shall be less than 0.1989 ohm.
+ERS-0339: The switch debounce time shall be greater than 12.9 ms.
+ERS-0340: The PCB trace width shall be no more than 0.34 mm.
+ERS-0341: The PCB copper thickness shall be no more than 84 µm.
+ERS-0342: The connector pin count shall be no more than 92.
+ERS-0343: The pin spacing of the connector shall be less than 3.67 mm.
+ERS-0344: The solder joint resistance shall be greater than 0.0038 ohm.
+ERS-0345: The ground impedance of the ground connection shall not exceed 0.339 ohm.
+ERS-0346: The shielding effectiveness of the shield shall be at least 55.2 dB.
+ERS-0347: The antenna gain shall be less than 7.82 dB.
+ERS-0348: The antenna impedance shall be less than 94.4 ohm.
+ERS-0349: The signal-to-noise ratio of the radio receiver shall be no more than 66.4 dB.
+ERS-0350: The modulation index of the radio transmitter shall be no more than 0.54.
+ERS-0351: The carrier frequency of the radio transmitter shall be greater than 96 MHz.
+ERS-0352: The phase noise of the oscillator shall be greater than 84.2 dB.
+ERS-0353: The amplitude error of the output signal shall be less than 3.85 %.
+ERS-0354: The harmonic distortion of the output signal shall be no more than 3.39 %.
+ERS-0355: The EMI emission level of the ECU shall be no more than 45 dB.
+ERS-0356: The ESD withstand voltage of the ECU pin shall be at least 6.95 kV.
+ERS-0357: The light intensity of LED shall be less than 10.65 cd.
+ERS-0358: The response time of sensor shall be at least 43 ms.
+ERS-0359: The sensor accuracy shall not exceed 3.59 %.
+ERS-0360: The sensor drift shall be less than 71.4 mV.
+ERS-0361: The reference voltage of the ADC shall not exceed 3.47 V.
+ERS-0362: The brown-out voltage of the microcontroller shall be at least 0.17 V.
+ERS-0363: The reset pulse width of the microcontroller shall be less than 553 µs.
+ERS-0364: The watchdog timeout shall be less than 527 ms.
+ERS-0365: The oscilloscope probe capacitance shall not exceed 11.2 pF.
+ERS-0366: For the premium variant, the total current of all adjustment motors of the front seat shall be at least 15000 mA.
+ERS-0367: The power-on delay of the ECU shall be at least 91 ms.
+ERS-0368: The inrush current of the ECU shall be greater than 11.1 A.
+ERS-0369: The standby power consumption of the ECU shall be at least 32.5 mW.
+ERS-0370: The quiescent current of the ECU shall not exceed 102.6 µA.
+ERS-0371: The voltage regulator efficiency shall be at least 40.9 %.
+ERS-0372: The load regulation of the voltage regulator shall be no more than 1.04 %.
+ERS-0373: The line regulation of the voltage regulator shall be at least 0.48 %.
+ERS-0374: The thermal resistance of the semiconductor package shall be greater than 36.3 K/W.
+ERS-0375: The junction temperature of the semiconductor package shall be less than 136 °C.
+ERS-0376: The ambient temperature of the ECU shall be greater than 5 °C.
+ERS-0377: The heatsink resistance shall be at least 2.55 K/W.
+ERS-0378: The fan speed shall be less than 3278 rpm.
+ERS-0379: The coil temperature rise shall be at least 35 K.
+ERS-0380: The transformer efficiency shall be at least 46.4 %.
+ERS-0381: The rectifier voltage drop shall be no more than 1.29 V.
+ERS-0382: The diode forward voltage shall not exceed 0.75 V.
+ERS-0383: The zener voltage shall not exceed 12.8 V.
+ERS-0384: The op-amp offset voltage shall be greater than 4.7 mV.
+ERS-0385: The comparator response time shall be less than 276 ns.
+ERS-0386: The driver current capacity shall be less than 6.74 A.
+ERS-0387: The transistor gain shall be at least 17.6 dB.
+ERS-0388: The MOSFET threshold voltage shall be less than 2.22 V.
+ERS-0389: The IGBT saturation voltage shall be less than 1.92 V.
+ERS-0390: The SCR holding current shall not exceed 62.8 mA.
+ERS-0391: The thyristor breakover voltage shall be greater than 480 V.
+ERS-0392: The triac on-state voltage shall be at least 1.367 V.
+ERS-0393: The relay switching time shall be greater than 9.5 ms.
+ERS-0394: The supply voltage of the ECU shall be at least 11.1 V.
+ERS-0395: The current draw of the ECU shall be at least 4.3 A.
+ERS-0396: The resistance of wiring shall be less than 0.79 ohm.
+ERS-0397: The capacitance of filter shall not exceed 1028 uF.
+ERS-0398: The inductance of coil shall be no more than 10.4 mH.
+ERS-0399: The signal frequency shall be greater than 974 Hz.
+ERS-0400: The oscillator accuracy shall be at least 45.5 ppm.
+ERS-0401: The pulse width of the control pulse shall be less than 18.34 ms.
+ERS-0402: The duty cycle of the PWM signal shall be no more than 95.4 %.
+ERS-0403: The logic high voltage of the logic input shall not exceed 3.5 V.
+ERS-0404: The logic low voltage of the logic input shall be at least 0.247 V.
+ERS-0405: The input impedance of the amplifier shall be less than 1136 ohm.
+ERS-0406: The output impedance of the amplifier shall be less than 82.9 ohm.
+ERS-0407: The gain of amplifier shall not exceed 45.9 dB.
+ERS-0408: The bandwidth of filter shall be no more than 85.3 kHz.
+ERS-0409: The sampling rate of the ADC shall be greater than 95.9 kHz.
+ERS-0410: The ADC resolution shall be at least 1 bit.
+ERS-0411: The DAC resolution shall be at least 9 bit.
+ERS-0412: The PWM frequency shall be at least 16.9 kHz.
+ERS-0413: The rise time of the output signal shall be less than 18.2 µs.
+ERS-0414: The fall time of the output signal shall not exceed 11.46 µs.
+ERS-0415: The clock jitter shall be no more than 55 ps.
+ERS-0416: The propagation delay of the logic gate shall be less than 164 ns.
+ERS-0417: The memory bus voltage shall be less than 1.237 V.
+ERS-0418: The sensor voltage output shall not exceed 5.37 V.
+ERS-0419: The thermistor resistance shall be greater than 9367 ohm.
+ERS-0420: The light sensor sensitivity shall be greater than 9 mV/lx.
+ERS-0421: The hall sensor threshold shall be less than 23.6 mT.
+ERS-0422: The CAN bus speed shall be greater than 426 kbps.
+ERS-0423: The LIN bus voltage shall be greater than 10.8 V.
+ERS-0424: The Ethernet latency shall be at least 45.9 µs.
+ERS-0425: The USB current shall be less than 1.6 A.
+ERS-0426: The HDMI voltage swing shall be less than 962 mV.
+ERS-0427: The LVDS differential voltage shall be no more than 393 mV.
+ERS-0428: The I2C pull-up resistance shall be greater than 3815 ohm.
+ERS-0429: The SPI clock frequency shall not exceed 15.7 MHz.
+ERS-0430: The UART baud rate shall not exceed 975 kbit/s.
+ERS-0431: The battery voltage shall be greater than 311 V.
+ERS-0432: The charging current of the battery shall be at least 136 A.
+ERS-0433: The discharging current of the battery shall be no more than 263 A.
+ERS-0434: The cell balancing voltage shall be at least 2.79 V.
+ERS-0435: The fuse rating shall not exceed 22.6 A.
+ERS-0436: The relay coil resistance shall be at least 1 ohm.
+ERS-0437: The contact resistance of the relay contact shall be less than 0.1164 ohm.
+ERS-0438: The switch debounce time shall be at least 19.4 ms.
+ERS-0439: The PCB trace width shall be no more than 1.4 mm.
+ERS-0440: The PCB copper thickness shall be at least 32.4 µm.
+ERS-0441: The connector pin count shall be no more than 41.
+ERS-0442: The pin spacing of the connector shall not exceed 2.76 mm.
+ERS-0443: The solder joint resistance shall be no more than 0.0205 ohm.
+ERS-0444: The ground impedance of the ground connection shall be greater than 0.062 ohm.
+ERS-0445: The shielding effectiveness of the shield shall be greater than 45.1 dB.
+ERS-0446: The antenna gain shall be at least 4.45 dB.
+ERS-0447: The antenna impedance shall be no more than 52.4 ohm.
+ERS-0448: The signal-to-noise ratio of the radio receiver shall be less than 65.8 dB.
+ERS-0449: The modulation index of the radio transmitter shall be at least 0.46.
+ERS-0450: The carrier frequency of the radio transmitter shall be at least 98 MHz.
+ERS-0451: The phase noise of the oscillator shall be less than 112.5 dB.
+ERS-0452: The amplitude error of the output signal shall not exceed 2.71 %.
+ERS-0453: The harmonic distortion of the output signal shall be greater than 2.6 %.
+ERS-0454: The EMI emission level of the ECU shall not exceed 45.9 dB.
+ERS-0455: The ESD withstand voltage of the ECU pin shall be at least 7.59 kV.
+ERS-0456: The light intensity of LED shall be at least 7.19 cd.
+ERS-0457: The response time of sensor shall be at least 44 ms.
+ERS-0458: The sensor accuracy shall be less than 1.07 %.
+ERS-0459: The sensor drift shall be at least 28.8 mV.
+ERS-0460: The reference voltage of the ADC shall be greater than 2.81 V.
+ERS-0461: The brown-out voltage of the microcontroller shall be less than 3.05 V.
+ERS-0462: The reset pulse width of the microcontroller shall be at least 483 µs.
+ERS-0463: The watchdog timeout shall be less than 680 ms.
+ERS-0464: The oscilloscope probe capacitance shall not exceed 15.1 pF.
+ERS-0465: The power-on delay of the ECU shall be no more than 192 ms.
+ERS-0466: The inrush current of the ECU shall be at least 10.2 A.
+ERS-0467: The standby power consumption of the ECU shall be no more than 52.1 mW.
+ERS-0468: The quiescent current of the ECU shall be greater than 69.6 µA.
+ERS-0469: The voltage regulator efficiency shall not exceed 93.8 %.
+ERS-0470: The load regulation of the voltage regulator shall be greater than 0.8 %.
+ERS-0471: The line regulation of the voltage regulator shall be less than 0.541 %.
+ERS-0472: The thermal resistance of the semiconductor package shall be less than 44.9 K/W.
+ERS-0473: The junction temperature of the semiconductor package shall not exceed 138.4 °C.
+ERS-0474: The ambient temperature of the ECU shall be at least 38.5 °C.
+ERS-0475: The heatsink resistance shall be less than 5.18 K/W.
+ERS-0476: The fan speed shall be no more than 3268 rpm.
+ERS-0477: The coil temperature rise shall not exceed 41.7 K.
+ERS-0478: The transformer efficiency shall not exceed 89 %.
+ERS-0479: The rectifier voltage drop shall be greater than 0.67 V.
+ERS-0480: The diode forward voltage shall be at least 0.681 V.
+ERS-0481: The zener voltage shall be less than 17.7 V.
+ERS-0482: The op-amp offset voltage shall not exceed 9.71 mV.
+ERS-0483: The comparator response time shall not exceed 108 ns.
+ERS-0484: The driver current capacity shall be greater than 1.21 A.
+ERS-0485: The transistor gain shall be at least 4.3 dB.
+ERS-0486: The MOSFET threshold voltage shall not exceed 2.04 V.
+ERS-0487: The IGBT saturation voltage shall be no more than 2.01 V.
+ERS-0488: The SCR holding current shall be no more than 95.4 mA.
+ERS-0489: The thyristor breakover voltage shall not exceed 621 V.
+ERS-0490: The triac on-state voltage shall be at least 1.409 V.
+ERS-0491: The relay switching time shall be no more than 12.1 ms.
+ERS-0492: The supply voltage of the ECU shall be greater than 10.6 V.
+ERS-0493: The current draw of the ECU shall be greater than 4.3 A.
+ERS-0494: The resistance of wiring shall be less than 1.65 ohm.
+ERS-0495: The capacitance of filter shall be no more than 1086 uF.
+ERS-0496: The inductance of coil shall be at least 3.6 mH.
+ERS-0497: The signal frequency shall be at least 476 Hz.
+ERS-0498: The oscillator accuracy shall be at least 46.4 ppm.
+ERS-0499: The pulse width of the control pulse shall be at least 7.75 ms.
+ERS-0500: The duty cycle of the PWM signal shall be at least 47.2 %.
+ERS-0501: The logic high voltage of the logic input shall be less than 3.61 V.
+ERS-0502: The logic low voltage of the logic input shall be no more than 0.914 V.
+ERS-0503: The input impedance of the amplifier shall be no more than 1508 ohm.
+ERS-0504: The output impedance of the amplifier shall be at least 45.6 ohm.
+ERS-0505: The gain of amplifier shall be at least 30.9 dB.
+ERS-0506: The bandwidth of filter shall be less than 21.3 kHz.
+ERS-0507: The sampling rate of the ADC shall be less than 113.7 kHz.
+ERS-0508: The ADC resolution shall be no more than 13 bit.
+ERS-0509: The DAC resolution shall be less than 20 bit.
+ERS-0510: The PWM frequency shall be no more than 26.6 kHz.
+ERS-0511: The rise time of the output signal shall not exceed 15.9 µs.
+ERS-0512: The fall time of the output signal shall be at least 0.96 µs.
+ERS-0513: The clock jitter shall not exceed 56 ps.
+ERS-0514: The propagation delay of the logic gate shall be at least 24 ns.
+ERS-0515: The memory bus voltage shall be no more than 1.291 V.
+ERS-0516: The sensor voltage output shall be no more than 3.59 V.
+ERS-0517: The thermistor resistance shall not exceed 17580 ohm.
+ERS-0518: The light sensor sensitivity shall be greater than 6.5 mV/lx.
+ERS-0519: The hall sensor threshold shall be no more than 23.9 mT.
+ERS-0520: The CAN bus speed shall be at least 434 kbps.
+ERS-0521: The LIN bus voltage shall be less than 12.8 V.
+ERS-0522: The Ethernet latency shall be greater than 42.6 µs.
+ERS-0523: The USB current shall be greater than 0.45 A.
+ERS-0524: The HDMI voltage swing shall not exceed 510 mV.
+ERS-0525: The LVDS differential voltage shall be greater than 186 mV.
+ERS-0526: The I2C pull-up resistance shall be less than 4929 ohm.
+ERS-0527: The SPI clock frequency shall be no more than 16.7 MHz.
+ERS-0528: The UART baud rate shall be less than 228 kbit/s.
+ERS-0529: The battery voltage shall not exceed 429 V.
+ERS-0530: The charging current of the battery shall not exceed 162 A.
+ERS-0531: The discharging current of the battery shall be greater than 48 A.
+ERS-0532: The cell balancing voltage shall not exceed 3.89 V.
+ERS-0533: The fuse rating shall be no more than 16.8 A.
+ERS-0534: The relay coil resistance shall not exceed 201 ohm.
+ERS-0535: The contact resistance of the relay contact shall be greater than 0.0477 ohm.
+ERS-0536: The switch debounce time shall be less than 37.4 ms.
+ERS-0537: The PCB trace width shall not exceed 1.54 mm.
+ERS-0538: The PCB copper thickness shall not exceed 44.2 µm.
+ERS-0539: The connector pin count shall be at least 30.
+ERS-0540: The pin spacing of the connector shall not exceed 2.57 mm.
+ERS-0541: The solder joint resistance shall be at least 0.0096 ohm.
+ERS-0542: The ground impedance of the ground connection shall not exceed 0.239 ohm.
+ERS-0543: The shielding effectiveness of the shield shall be greater than 59 dB.
+ERS-0544: The antenna gain shall be at least 1.16 dB.
+ERS-0545: The antenna impedance shall be no more than 57 ohm.
+ERS-0546: The signal-to-noise ratio of the radio receiver shall not exceed 61.8 dB.
+ERS-0547: The modulation index of the radio transmitter shall be less than 0.92.
+ERS-0548: The carrier frequency of the radio transmitter shall be greater than 89 MHz.
+ERS-0549: The phase noise of the oscillator shall be no more than 107.2 dB.
+ERS-0550: The amplitude error of the output signal shall be greater than 0.82 %.
+ERS-0551: The harmonic distortion of the output signal shall be less than 8.98 %.
+ERS-0552: The EMI emission level of the ECU shall be at least 26 dB.
+ERS-0553: The ESD withstand voltage of the ECU pin shall be greater than 7.09 kV.
+ERS-0554: The light intensity of LED shall be at least 9.17 cd.
+ERS-0555: The response time of sensor shall be at least 44 ms.
+ERS-0556: The sensor accuracy shall be no more than 3.68 %.
+ERS-0557: The sensor drift shall be less than 49.8 mV.
+ERS-0558: The reference voltage of the ADC shall be no more than 3.75 V.
+ERS-0559: The brown-out voltage of the microcontroller shall be greater than 2.32 V.
+ERS-0560: The reset pulse width of the microcontroller shall be no more than 702 µs.
+ERS-0561: The watchdog timeout shall be less than 782 ms.
+ERS-0562: The oscilloscope probe capacitance shall be at least 8.9 pF.
+ERS-0563: The power-on delay of the ECU shall be at least 10 ms.
+ERS-0564: The inrush current of the ECU shall be no more than 13 A.
+ERS-0565: The standby power consumption of the ECU shall be less than 72 mW.
+ERS-0566: The quiescent current of the ECU shall be greater than 92.1 µA.
+ERS-0567: The voltage regulator efficiency shall be at least 8.5 %.
+ERS-0568: The load regulation of the voltage regulator shall be less than 3.81 %.
+ERS-0569: The line regulation of the voltage regulator shall be no more than 1.233 %.
+ERS-0570: The thermal resistance of the semiconductor package shall be greater than 36.2 K/W.
+ERS-0571: The junction temperature of the semiconductor package shall be no more than 157 °C.
+ERS-0572: The ambient temperature of the ECU shall be at least 38.5 °C.
+ERS-0573: The heatsink resistance shall be at least 4.85 K/W.
+ERS-0574: The fan speed shall be greater than 2623 rpm.
+ERS-0575: The coil temperature rise shall not exceed 54.8 K.
+ERS-0576: The transformer efficiency shall be no more than 95.8 %.
+ERS-0577: The rectifier voltage drop shall be less than 1.58 V.
+ERS-0578: The diode forward voltage shall be less than 0.764 V.
+ERS-0579: The zener voltage shall be less than 14.1 V.
+ERS-0580: The op-amp offset voltage shall be at least 4.84 mV.
+ERS-0581: The comparator response time shall not exceed 244 ns.
+ERS-0582: The driver current capacity shall be no more than 3.89 A.
+ERS-0583: The transistor gain shall be at least 0.3 dB.
+ERS-0584: The MOSFET threshold voltage shall be at least 1.75 V.
+ERS-0585: The IGBT saturation voltage shall be no more than 2.05 V.
+ERS-0586: The SCR holding current shall be greater than 12.6 mA.
+ERS-0587: The thyristor breakover voltage shall be greater than 86 V.
+ERS-0588: The triac on-state voltage shall not exceed 1.55 V.
+ERS-0589: The relay switching time shall be at least 8.6 ms.
+ERS-0590: The supply voltage of the ECU shall be no more than 12.7 V.
+ERS-0591: The current draw of the ECU shall be at least 4.9 A.
+ERS-0592: The resistance of wiring shall be at least 0.06 ohm.
+ERS-0593: The capacitance of filter shall not exceed 1121 uF.
+ERS-0594: The inductance of coil shall be at least 3.3 mH.
+ERS-0595: The signal frequency shall be no more than 1108 Hz.
+ERS-0596: The oscillator accuracy shall be greater than 31.1 ppm.
+ERS-0597: The pulse width of the control pulse shall be less than 11.21 ms.
+ERS-0598: The duty cycle of the PWM signal shall be at least 22 %.
+ERS-0599: The logic high voltage of the logic input shall be no more than 3.5 V.
+ERS-0600: The logic low voltage of the logic input shall be greater than 0.347 V.
+ERS-0601: The input impedance of the amplifier shall be greater than 548 ohm.
+ERS-0602: The output impedance of the amplifier shall be no more than 130.2 ohm.
+ERS-0603: The gain of amplifier shall be greater than 35.8 dB.
+ERS-0604: The bandwidth of filter shall not exceed 48.6 kHz.
+ERS-0605: The sampling rate of the ADC shall be at least 77.2 kHz.
+ERS-0606: The ADC resolution shall be less than 17 bit.
+ERS-0607: The DAC resolution shall not exceed 11 bit.
+ERS-0608: The PWM frequency shall be greater than 19.6 kHz.
+ERS-0609: The rise time of the output signal shall not exceed 5.5 µs.
+ERS-0610: The fall time of the output signal shall not exceed 5.66 µs.
+ERS-0611: The clock jitter shall not exceed 143 ps.
+ERS-0612: The propagation delay of the logic gate shall be less than 191 ns.
+ERS-0613: The memory bus voltage shall be at least 0.611 V.
+ERS-0614: The sensor voltage output shall be no more than 2.79 V.
+ERS-0615: The thermistor resistance shall not exceed 16810 ohm.
+ERS-0616: The light sensor sensitivity shall be at least 7.2 mV/lx.
+ERS-0617: The hall sensor threshold shall not exceed 11.3 mT.
+ERS-0618: The CAN bus speed shall be less than 531 kbps.
+ERS-0619: The LIN bus voltage shall be at least 10.8 V.
+ERS-0620: The Ethernet latency shall be greater than 45.3 µs.
+ERS-0621: The USB current shall be at least 1.41 A.
+ERS-0622: The HDMI voltage swing shall be greater than 456 mV.
+ERS-0623: The LVDS differential voltage shall be less than 388 mV.
+ERS-0624: The I2C pull-up resistance shall be less than 4815 ohm.
+ERS-0625: The SPI clock frequency shall be less than 11.2 MHz.
+ERS-0626: The UART baud rate shall not exceed 193 kbit/s.
+ERS-0627: The battery voltage shall be greater than 97 V.
+ERS-0628: The charging current of the battery shall be greater than 59 A.
+ERS-0629: The discharging current of the battery shall be greater than 242 A.
+ERS-0630: The cell balancing voltage shall be less than 4.09 V.
+ERS-0631: The fuse rating shall be less than 16.9 A.
+ERS-0632: The relay coil resistance shall be greater than 74 ohm.
+ERS-0633: The contact resistance of the relay contact shall be no more than 0.0556 ohm.
+ERS-0634: The switch debounce time shall be no more than 23.9 ms.
+ERS-0635: The PCB trace width shall be greater than 0.05 mm.
+ERS-0636: The PCB copper thickness shall not exceed 93.6 µm.
+ERS-0637: The connector pin count shall not exceed 44.
+ERS-0638: The pin spacing of the connector shall be at least 2.27 mm.
+ERS-0639: The solder joint resistance shall be at least 0.0096 ohm.
+ERS-0640: The ground impedance of the ground connection shall be no more than 0.363 ohm.
+ERS-0641: The shielding effectiveness of the shield shall be at least 0.2 dB.
+ERS-0642: The antenna gain shall be at least 4.5 dB.
+ERS-0643: The antenna impedance shall be greater than 6.3 ohm.
+ERS-0644: The signal-to-noise ratio of the radio receiver shall be no more than 89.7 dB.
+ERS-0645: The modulation index of the radio transmitter shall be at least 0.46.
+ERS-0646: The carrier frequency of the radio transmitter shall not exceed 496 MHz.
+ERS-0647: The phase noise of the oscillator shall be no more than 126.6 dB.
+ERS-0648: The amplitude error of the output signal shall be less than 2.14 %.
+ERS-0649: The harmonic distortion of the output signal shall be at least 2.68 %.
+ERS-0650: The EMI emission level of the ECU shall be less than 42.2 dB.
+ERS-0651: The ESD withstand voltage of the ECU pin shall be at least 7.02 kV.
+ERS-0652: The light intensity of LED shall be no more than 13.84 cd.
+ERS-0653: The response time of sensor shall not exceed 53 ms.
+ERS-0654: The sensor accuracy shall be greater than 0.86 %.
+ERS-0655: The sensor drift shall be less than 32.3 mV.
+ERS-0656: The reference voltage of the ADC shall be at least 2.72 V.
+ERS-0657: The brown-out voltage of the microcontroller shall be at least 1.2 V.
+ERS-0658: The reset pulse width of the microcontroller shall be less than 512 µs.
+ERS-0659: The watchdog timeout shall be less than 517 ms.
+ERS-0660: The oscilloscope probe capacitance shall be no more than 10.6 pF.
+ERS-0661: The power-on delay of the ECU shall not exceed 140 ms.
+ERS-0662: The inrush current of the ECU shall be greater than 11.3 A.
+ERS-0663: The standby power consumption of the ECU shall be less than 57 mW.
+ERS-0664: The quiescent current of the ECU shall be at least 93.9 µA.
+ERS-0665: The voltage regulator efficiency shall be greater than 77.5 %.
+ERS-0666: The load regulation of the voltage regulator shall be less than 2.33 %.
+ERS-0667: The line regulation of the voltage regulator shall be less than 0.554 %.
+ERS-0668: The thermal resistance of the semiconductor package shall be less than 75.2 K/W.
+ERS-0669: The junction temperature of the semiconductor package shall be less than 147.8 °C.
+ERS-0670: The ambient temperature of the ECU shall not exceed 44.8 °C.
+ERS-0671: The heatsink resistance shall be no more than 5.5 K/W.
+ERS-0672: The fan speed shall be greater than 2847 rpm.
+ERS-0673: The coil temperature rise shall be greater than 38.6 K.
+ERS-0674: The transformer efficiency shall be no more than 93.6 %.
+ERS-0675: The rectifier voltage drop shall not exceed 1.45 V.
+ERS-0676: The diode forward voltage shall not exceed 1.379 V.
+ERS-0677: The zener voltage shall be greater than 4.5 V.
+ERS-0678: The op-amp offset voltage shall be at least 3.27 mV.
+ERS-0679: The comparator response time shall not exceed 392 ns.
+ERS-0680: The driver current capacity shall be at least 0.52 A.
+ERS-0681: The transistor gain shall be less than 21.9 dB.
+ERS-0682: The MOSFET threshold voltage shall not exceed 2.72 V.
+ERS-0683: The IGBT saturation voltage shall be no more than 2.46 V.
+ERS-0684: The SCR holding current shall be at least 18.1 mA.
+ERS-0685: The thyristor breakover voltage shall not exceed 756 V.
+ERS-0686: The triac on-state voltage shall be at least 0.848 V.
+ERS-0687: The relay switching time shall be less than 11.1 ms.
+ERS-0688: The supply voltage of the ECU shall be at least 10.4 V.
+ERS-0689: The current draw of the ECU shall not exceed 7.6 A.
+ERS-0690: The resistance of wiring shall be no more than 0.86 ohm.
+ERS-0691: The capacitance of filter shall be no more than 1049 uF.
+ERS-0692: The inductance of coil shall be no more than 13.6 mH.
+ERS-0693: The signal frequency shall be greater than 901 Hz.
+ERS-0694: The oscillator accuracy shall be greater than 39 ppm.
+ERS-0695: The pulse width of the control pulse shall be greater than 8.91 ms.
+ERS-0696: The duty cycle of the PWM signal shall be greater than 42.7 %.
+ERS-0697: The logic high voltage of the logic input shall not exceed 3.63 V.
+ERS-0698: The logic low voltage of the logic input shall be less than 0.63 V.
+ERS-0699: The input impedance of the amplifier shall be less than 1042 ohm.
+ERS-0700: The output impedance of the amplifier shall be less than 55.4 ohm.
+ERS-0701: The gain of amplifier shall be greater than 37.9 dB.
+ERS-0702: The bandwidth of filter shall be at least 17.2 kHz.
+ERS-0703: The sampling rate of the ADC shall be at least 91.4 kHz.
+ERS-0704: The ADC resolution shall be less than 14 bit.
+ERS-0705: The DAC resolution shall be at least 7 bit.
+ERS-0706: The PWM frequency shall be at least 9.5 kHz.
+ERS-0707: The rise time of the output signal shall not exceed 11.1 µs.
+ERS-0708: The fall time of the output signal shall be less than 5.55 µs.
+ERS-0709: The clock jitter shall not exceed 169 ps.
+ERS-0710: The propagation delay of the logic gate shall be at least 47 ns.
+ERS-0711: The memory bus voltage shall be no more than 1.394 V.
+ERS-0712: The sensor voltage output shall be no more than 4.54 V.
+ERS-0713: The thermistor resistance shall not exceed 18250 ohm.
+ERS-0714: The light sensor sensitivity shall not exceed 10.8 mV/lx.
+ERS-0715: The hall sensor threshold shall not exceed 12.9 mT.
+ERS-0716: The CAN bus speed shall not exceed 764 kbps.
+ERS-0717: The LIN bus voltage shall be at least 10.6 V.
+ERS-0718: The Ethernet latency shall not exceed 56 µs.
+ERS-0719: The USB current shall be greater than 1.32 A.
+ERS-0720: The HDMI voltage swing shall be greater than 454 mV.
+ERS-0721: The LVDS differential voltage shall be less than 398 mV.
+ERS-0722: The I2C pull-up resistance shall be less than 9000 ohm.
+ERS-0723: The SPI clock frequency shall be no more than 19.5 MHz.
+ERS-0724: The UART baud rate shall be at least 110 kbit/s.
+ERS-0725: The battery voltage shall be at least 361 V.
+ERS-0726: The charging current of the battery shall be at least 134 A.
+ERS-0727: The discharging current of the battery shall be no more than 286 A.
+ERS-0728: The cell balancing voltage shall be at least 2.18 V.
+ERS-0729: The fuse rating shall not exceed 38 A.
+ERS-0730: The relay coil resistance shall not exceed 366 ohm.
+ERS-0731: The contact resistance of the relay contact shall be greater than 0.0097 ohm.
+ERS-0732: The switch debounce time shall be at least 18 ms.
+ERS-0733: The PCB trace width shall be at least 0.26 mm.
+ERS-0734: The PCB copper thickness shall be less than 71.1 µm.
+ERS-0735: The connector pin count shall be no more than 92.
+ERS-0736: The pin spacing of the connector shall be less than 3.13 mm.
+ERS-0737: The solder joint resistance shall be less than 0.0107 ohm.
+ERS-0738: The ground impedance of the ground connection shall be less than 0.117 ohm.
+ERS-0739: The shielding effectiveness of the shield shall be no more than 77.8 dB.
+ERS-0740: The antenna gain shall be less than 5.48 dB.
+ERS-0741: The antenna impedance shall not exceed 69.6 ohm.
+ERS-0742: The signal-to-noise ratio of the radio receiver shall be greater than 57.5 dB.
+ERS-0743: The modulation index of the radio transmitter shall be no more than 0.55.
+ERS-0744: The carrier frequency of the radio transmitter shall be greater than 92 MHz.
+ERS-0745: The phase noise of the oscillator shall be no more than 102.8 dB.
+ERS-0746: The amplitude error of the output signal shall be less than 6.83 %.
+ERS-0747: The harmonic distortion of the output signal shall not exceed 7.62 %.
+ERS-0748: The EMI emission level of the ECU shall be at least 27 dB.
+ERS-0749: The ESD withstand voltage of the ECU pin shall be at least 0.66 kV.
+ERS-0750: The light intensity of LED shall not exceed 10.34 cd.
+ERS-0751: The response time of sensor shall be no more than 67 ms.
+ERS-0752: The sensor accuracy shall be at least 0.86 %.
+ERS-0753: The sensor drift shall be no more than 30.8 mV.
+ERS-0754: The reference voltage of the ADC shall not exceed 3.71 V.
+ERS-0755: The brown-out voltage of the microcontroller shall be no more than 2.87 V.
+ERS-0756: The reset pulse width of the microcontroller shall be greater than 494 µs.
+ERS-0757: The watchdog timeout shall be greater than 316 ms.
+ERS-0758: The oscilloscope probe capacitance shall be less than 15.9 pF.
+ERS-0759: The power-on delay of the ECU shall be no more than 180 ms.
+ERS-0760: The inrush current of the ECU shall not exceed 80.4 A.
+ERS-0761: The standby power consumption of the ECU shall be greater than 48 mW.
+ERS-0762: The quiescent current of the ECU shall be greater than 94.5 µA.
+ERS-0763: The voltage regulator efficiency shall be no more than 91.8 %.
+ERS-0764: The load regulation of the voltage regulator shall be less than 1.31 %.
+ERS-0765: The line regulation of the voltage regulator shall be greater than 0.453 %.
+ERS-0766: The thermal resistance of the semiconductor package shall be greater than 37.1 K/W.
+ERS-0767: The junction temperature of the semiconductor package shall be at least 6.5 °C.
+ERS-0768: The power of the seat heater shall not exceed 100 W.
+ERS-0769: The ambient temperature of the ECU shall not exceed 51.2 °C.
+ERS-0770: The heatsink resistance shall not exceed 9.48 K/W.
+ERS-0771: The fan speed shall be greater than 2617 rpm.
+ERS-0772: The coil temperature rise shall be greater than 38.8 K.
+ERS-0773: The transformer efficiency shall not exceed 94.2 %.
+ERS-0774: The rectifier voltage drop shall not exceed 0.79 V.
+ERS-0775: The diode forward voltage shall be less than 0.872 V.
+ERS-0776: The zener voltage shall be less than 18.1 V.
+ERS-0777: The op-amp offset voltage shall not exceed 5.28 mV.
+ERS-0778: The comparator response time shall be at least 87 ns.
+ERS-0779: The driver current capacity shall be at least 1.82 A.
+ERS-0780: The transistor gain shall not exceed 20.8 dB.
+ERS-0781: The MOSFET threshold voltage shall not exceed 2.09 V.
+ERS-0782: The IGBT saturation voltage shall be at least 1.59 V.
+ERS-0783: The SCR holding current shall be less than 36.6 mA.
+ERS-0784: The thyristor breakover voltage shall be at least 284 V.
+ERS-0785: The triac on-state voltage shall be less than 1.574 V.
+ERS-0786: The relay switching time shall be no more than 14.9 ms.
+ERS-0787: The supply voltage of the ECU shall be no more than 12.9 V.
+ERS-0788: The current draw of the ECU shall be greater than 4.4 A.
+ERS-0789: The resistance of wiring shall be less than 1.71 ohm.
+ERS-0790: The capacitance of filter shall not exceed 1139 uF.
+ERS-0791: The inductance of coil shall be no more than 15.3 mH.
+ERS-0792: The signal frequency shall be less than 1541 Hz.
+ERS-0793: The oscillator accuracy shall not exceed 86.7 ppm.
+ERS-0794: The pulse width of the control pulse shall not exceed 12.14 ms.
+ERS-0795: The duty cycle of the PWM signal shall not exceed 79.5 %.
+ERS-0796: The logic high voltage of the logic input shall be no more than 3.58 V.
+ERS-0797: The logic low voltage of the logic input shall be at least 0.37 V.
+ERS-0798: The input impedance of the amplifier shall be greater than 357 ohm.
+ERS-0799: The output impedance of the amplifier shall be no more than 102.2 ohm.
+ERS-0800: The gain of amplifier shall be at least 34.3 dB.
+ERS-0801: The bandwidth of filter shall be at least 17.3 kHz.
+ERS-0802: The sampling rate of the ADC shall be at least 89.9 kHz.
+ERS-0803: The ADC resolution shall be less than 17 bit.
+ERS-0804: The DAC resolution shall be greater than 7 bit.
+ERS-0805: The PWM frequency shall not exceed 22.2 kHz.
+ERS-0806: The rise time of the output signal shall be no more than 5.1 µs.
+ERS-0807: The fall time of the output signal shall be no more than 11.74 µs.
+ERS-0808: The clock jitter shall be greater than 44 ps.
+ERS-0809: The propagation delay of the logic gate shall not exceed 57 ns.
+ERS-0810: The memory bus voltage shall be greater than 0.686 V.
+ERS-0811: The sensor voltage output shall be greater than 2.24 V.
+ERS-0812: The thermistor resistance shall be at least 9490 ohm.
+ERS-0813: The light sensor sensitivity shall be greater than 9.2 mV/lx.
+ERS-0814: The hall sensor threshold shall be less than 27.1 mT.
+ERS-0815: The CAN bus speed shall be greater than 486 kbps.
+ERS-0816: The LIN bus voltage shall be less than 12.4 V.
+ERS-0817: The Ethernet latency shall be no more than 52 µs.
+ERS-0818: The USB current shall be at least 1.49 A.
+ERS-0819: The HDMI voltage swing shall be greater than 86 mV.
+ERS-0820: The LVDS differential voltage shall be no more than 389 mV.
+ERS-0821: The I2C pull-up resistance shall be greater than 4577 ohm.
+ERS-0822: The SPI clock frequency shall be less than 18.9 MHz.
+ERS-0823: The UART baud rate shall be less than 545 kbit/s.
+ERS-0824: The current of each adjustment motor shall not exceed 3.5 A.
+ERS-0825: The battery voltage shall not exceed 423 V.
+ERS-0826: The charging current of the battery shall be less than 165 A.
+ERS-0827: The discharging current of the battery shall be no more than 260 A.
+ERS-0828: The cell balancing voltage shall not exceed 3.93 V.
+ERS-0829: The fuse rating shall be no more than 15.7 A.
+ERS-0830: The relay coil resistance shall be less than 129 ohm.
+ERS-0831: The contact resistance of the relay contact shall be greater than 0.045 ohm.
+ERS-0832: The switch debounce time shall be less than 22.3 ms.
+ERS-0833: The PCB trace width shall be no more than 1.49 mm.
+ERS-0834: The PCB copper thickness shall be greater than 30.7 µm.
+ERS-0835: The connector pin count shall be less than 47.
+ERS-0836: The pin spacing of the connector shall be at least 2.17 mm.
+ERS-0837: The solder joint resistance shall be no more than 0.0361 ohm.
+ERS-0838: The ground impedance of the ground connection shall be less than 0.157 ohm.
+ERS-0839: The shielding effectiveness of the shield shall be less than 87.5 dB.
+ERS-0840: The antenna gain shall not exceed 5.52 dB.
+ERS-0841: The antenna impedance shall be greater than 45.1 ohm.
+ERS-0842: The signal-to-noise ratio of the radio receiver shall be no more than 67.8 dB.
+ERS-0843: The modulation index of the radio transmitter shall be greater than 0.43.
+ERS-0844: The carrier frequency of the radio transmitter shall be at least 87 MHz.
+ERS-0845: The phase noise of the oscillator shall be greater than 72.2 dB.
+ERS-0846: The amplitude error of the output signal shall not exceed 7.72 %.
+ERS-0847: The harmonic distortion of the output signal shall be greater than 1.92 %.
+ERS-0848: The EMI emission level of the ECU shall be no more than 45.3 dB.
+ERS-0849: The ESD withstand voltage of the ECU pin shall be at least 7.75 kV.
+ERS-0850: The light intensity of LED shall be no more than 17.05 cd.
+ERS-0851: The response time of sensor shall not exceed 53 ms.
+ERS-0852: The sensor accuracy shall be at least 0.91 %.
+ERS-0853: The sensor drift shall be less than 68.7 mV.
+ERS-0854: The reference voltage of the ADC shall not exceed 3.58 V.
+ERS-0855: The brown-out voltage of the microcontroller shall be at least 2.57 V.
+ERS-0856: The reset pulse width of the microcontroller shall be no more than 535 µs.
+ERS-0857: The watchdog timeout shall be less than 602 ms.
+ERS-0858: The oscilloscope probe capacitance shall not exceed 10.5 pF.
+ERS-0859: The power-on delay of the ECU shall be no more than 106 ms.
+ERS-0860: The inrush current of the ECU shall be greater than 10.3 A.
+ERS-0861: The standby power consumption of the ECU shall be no more than 55.2 mW.
+ERS-0862: The quiescent current of the ECU shall be greater than 9.7 µA.
+ERS-0863: The voltage regulator efficiency shall not exceed 95.5 %.
+ERS-0864: The load regulation of the voltage regulator shall be greater than 0.82 %.
+ERS-0865: The line regulation of the voltage regulator shall not exceed 0.567 %.
+ERS-0866: The thermal resistance of the semiconductor package shall not exceed 45.3 K/W.
+ERS-0867: The junction temperature of the semiconductor package shall be greater than 56.2 °C.
+ERS-0868: The ambient temperature of the ECU shall be less than 59.7 °C.
+ERS-0869: The heatsink resistance shall be at least 4.3 K/W.
+ERS-0870: The fan speed shall be greater than 2664 rpm.
+ERS-0871: The coil temperature rise shall be no more than 73.6 K.
+ERS-0872: The transformer efficiency shall be at least 11.8 %.
+ERS-0873: The rectifier voltage drop shall be at least 0.63 V.
+ERS-0874: The diode forward voltage shall be greater than 0.081 V.
+ERS-0875: The zener voltage shall not exceed 18.9 V.
+ERS-0876: The op-amp offset voltage shall be no more than 9.21 mV.
+ERS-0877: The comparator response time shall be no more than 110 ns.
+ERS-0878: The driver current capacity shall be at least 1.87 A.
+ERS-0879: The transistor gain shall be greater than 7 dB.
+ERS-0880: The MOSFET threshold voltage shall be at least 0.08 V.
+ERS-0881: The IGBT saturation voltage shall be no more than 1.95 V.
+ERS-0882: The SCR holding current shall be at least 18.8 mA.
+ERS-0883: The thyristor breakover voltage shall not exceed 683 V.
+ERS-0884: The triac on-state voltage shall not exceed 1.507 V.
+ERS-0885: The relay switching time shall be less than 11.3 ms.
+ERS-0886: The supply voltage of the ECU shall be less than 13.3 V.
+ERS-0887: The current draw of the ECU shall be at least 4.5 A.
+ERS-0888: The resistance of wiring shall be greater than 0.49 ohm.
+ERS-0889: The capacitance of filter shall not exceed 1041 uF.
+ERS-0890: The inductance of coil shall be less than 17.4 mH.
+ERS-0891: The signal frequency shall be at least 298 Hz.
+ERS-0892: The oscillator accuracy shall be no more than 53.9 ppm.
+ERS-0893: The pulse width of the control pulse shall not exceed 14.81 ms.
+ERS-0894: The duty cycle of the PWM signal shall be no more than 55 %.
+ERS-0895: The logic high voltage of the logic input shall not exceed 3.93 V.
+ERS-0896: The logic low voltage of the logic input shall be greater than 0.388 V.
+ERS-0897: The input impedance of the amplifier shall not exceed 1093 ohm.
+ERS-0898: The output impedance of the amplifier shall not exceed 68.4 ohm.
+ERS-0899: The gain of amplifier shall be less than 69.9 dB.
+ERS-0900: The bandwidth of filter shall not exceed 68.7 kHz.
+ERS-0901: The sampling rate of the ADC shall be at least 94.8 kHz.
+ERS-0902: The ADC resolution shall be greater than 10 bit.
+ERS-0903: The DAC resolution shall be greater than 8 bit.
+ERS-0904: The PWM frequency shall be at least 17.4 kHz.
+ERS-0905: The rise time of the output signal shall be no more than 13.7 µs.
+ERS-0906: The fall time of the output signal shall not exceed 12.95 µs.
+ERS-0907: The clock jitter shall be greater than 48 ps.
+ERS-0908: The propagation delay of the logic gate shall not exceed 57 ns.
+ERS-0909: The memory bus voltage shall not exceed 1.394 V.
+ERS-0910: The sensor voltage output shall be greater than 2.13 V.
+ERS-0911: The thermistor resistance shall be less than 10765 ohm.
+ERS-0912: The light sensor sensitivity shall be no more than 17.1 mV/lx.
+ERS-0913: The hall sensor threshold shall be greater than 9 mT.
+ERS-0914: The CAN bus speed shall not exceed 992 kbps.
+ERS-0915: The LIN bus voltage shall be at least 6.5 V.
+ERS-0916: The Ethernet latency shall not exceed 187.3 µs.
+ERS-0917: The USB current shall be greater than 1.39 A.
+ERS-0918: The HDMI voltage swing shall be at least 434 mV.
+ERS-0919: The LVDS differential voltage shall be less than 498 mV.
+ERS-0920: The I2C pull-up resistance shall be greater than 4346 ohm.
+ERS-0921: The SPI clock frequency shall not exceed 12.5 MHz.
+ERS-0922: The UART baud rate shall be greater than 103 kbit/s.
+ERS-0923: The battery voltage shall be greater than 340 V.
+ERS-0924: The charging current of the battery shall not exceed 197 A.
+ERS-0925: The discharging current of the battery shall be less than 255 A.
+ERS-0926: The cell balancing voltage shall be less than 3.79 V.
+ERS-0927: The fuse rating shall be less than 16.1 A.
+ERS-0928: The relay coil resistance shall not exceed 163 ohm.
+ERS-0929: The contact resistance of the relay contact shall be greater than 0.0478 ohm.
+ERS-0930: The switch debounce time shall be less than 21 ms.
+ERS-0931: The PCB trace width shall be at least 0.26 mm.
+ERS-0932: The PCB copper thickness shall be at least 30.3 µm.
+ERS-0933: The connector pin count shall be no more than 45.
+ERS-0934: The pin spacing of the connector shall not exceed 2.58 mm.
+ERS-0935: The solder joint resistance shall not exceed 0.0115 ohm.
+ERS-0936: The ground impedance of the ground connection shall be no more than 0.239 ohm.
+ERS-0937: The shielding effectiveness of the shield shall be less than 62.3 dB.
+ERS-0938: The antenna gain shall be no more than 16.72 dB.
+ERS-0939: The antenna impedance shall not exceed 86.5 ohm.
+ERS-0940: The signal-to-noise ratio of the radio receiver shall be at least 37.7 dB.
+ERS-0941: The modulation index of the radio transmitter shall be at least 0.3.
+ERS-0942: The carrier frequency of the radio transmitter shall be less than 714 MHz.
+ERS-0943: The phase noise of the oscillator shall be less than 110.7 dB.
+ERS-0944: The amplitude error of the output signal shall be greater than 1.75 %.
+ERS-0945: The harmonic distortion of the output signal shall not exceed 3.85 %.
+ERS-0946: The EMI emission level of the ECU shall be less than 42.9 dB.
+ERS-0947: The ESD withstand voltage of the ECU pin shall not exceed 8.47 kV.
+ERS-0948: The light intensity of LED shall be no more than 10.99 cd.
+ERS-0949: The response time of sensor shall not exceed 56 ms.
+ERS-0950: The sensor accuracy shall not exceed 1.11 %.
+ERS-0951: The sensor drift shall be less than 81.5 mV.
+ERS-0952: The reference voltage of the ADC shall be no more than 3.68 V.
+ERS-0953: The brown-out voltage of the microcontroller shall be less than 3.07 V.
+ERS-0954: The reset pulse width of the microcontroller shall be no more than 566 µs.
+ERS-0955: The watchdog timeout shall not exceed 524 ms.
+ERS-0956: The oscilloscope probe capacitance shall be greater than 8.6 pF.
+ERS-0957: The power-on delay of the ECU shall not exceed 192 ms.
+ERS-0958: The inrush current of the ECU shall be less than 85.2 A.
+ERS-0959: The standby power consumption of the ECU shall be greater than 11.8 mW.
+ERS-0960: The quiescent current of the ECU shall be greater than 80.9 µA.
+ERS-0961: The voltage regulator efficiency shall be at least 49.4 %.
+ERS-0962: The load regulation of the voltage regulator shall be no more than 2.39 %.
+ERS-0963: The line regulation of the voltage regulator shall be less than 0.814 %.
+ERS-0964: The thermal resistance of the semiconductor package shall not exceed 42.4 K/W.
+ERS-0965: The junction temperature of the semiconductor package shall not exceed 138.5 °C.
+ERS-0966: The ambient temperature of the ECU shall be no more than 42 °C.
+ERS-0967: The heatsink resistance shall be less than 6.49 K/W.
+ERS-0968: The fan speed shall not exceed 3277 rpm.
+ERS-0969: The coil temperature rise shall be no more than 82.7 K.
+ERS-0970: The transformer efficiency shall be at least 78 %.
+ERS-0971: The rectifier voltage drop shall not exceed 0.77 V.
+ERS-0972: The diode forward voltage shall not exceed 0.8 V.
+ERS-0973: The zener voltage shall be greater than 3 V.
+ERS-0974: The op-amp offset voltage shall be greater than 3.29 mV.
+ERS-0975: The comparator response time shall be less than 193 ns.
+ERS-0976: The driver current capacity shall not exceed 9.36 A.
+ERS-0977: The transistor gain shall be greater than 18.8 dB.
+ERS-0978: The MOSFET threshold voltage shall be at least 1.45 V.
+ERS-0979: The IGBT saturation voltage shall be less than 1.95 V.
+ERS-0980: The SCR holding current shall be no more than 36.2 mA.
+ERS-0981: The thyristor breakover voltage shall be greater than 555 V.
+ERS-0982: The triac on-state voltage shall be greater than 0.173 V.
+ERS-0983: The relay switching time shall be no more than 11.2 ms.
+ERS-0984: The supply voltage of the ECU shall be at least 2.3 V.
+ERS-0985: The current draw of the ECU shall be less than 5.3 A.
+ERS-0986: The resistance of wiring shall be greater than 0.46 ohm.
+ERS-0987: The capacitance of filter shall be no more than 1030 uF.
+ERS-0988: The inductance of coil shall not exceed 16.6 mH.
+ERS-0989: The signal frequency shall be no more than 1113 Hz.
+ERS-0990: The oscillator accuracy shall be at least 49.5 ppm.
+ERS-0991: The pulse width of the control pulse shall not exceed 11.48 ms.
+ERS-0992: The duty cycle of the PWM signal shall not exceed 98.7 %.
+ERS-0993: The logic high voltage of the logic input shall be no more than 3.66 V.
+ERS-0994: The logic low voltage of the logic input shall be at least 0.378 V.
+ERS-0995: The input impedance of the amplifier shall be at least 853 ohm.
+ERS-0996: The output impedance of the amplifier shall not exceed 51.4 ohm.
+ERS-0997: The gain of amplifier shall be less than 43.8 dB.
+ERS-0998: The bandwidth of filter shall be at least 17 kHz.
+ERS-0999: The sampling rate of the ADC shall be no more than 112.2 kHz.
+ERS-1000: The ADC resolution shall be at least 2 bit.
+ERS-1001: The DAC resolution shall be at least 9 bit.
+ERS-1002: The PWM frequency shall not exceed 20.5 kHz.
+ERS-1003: The rise time of the output signal shall not exceed 16.8 µs.

@@ -1,0 +1,109 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-001: The vehicle speed shall be at most 180 km/h.
+MRS-002: The acceleration of the vehicle shall be at most 4.71 m/s2.
+MRS-003: The stopping distance of the vehicle shall be at most 40 m.
+MRS-004: The seat frame has a mass of 9.4 kg.
+MRS-005: The turning radius of the vehicle shall be at most 5.5 m.
+MRS-006: The tire pressure shall be at most 313 kPa.
+MRS-007: The vehicle mass shall be at most 1600 kg.
+MRS-008: The wheelbase of the vehicle shall be at most 3803 mm.
+MRS-009: The ground clearance of the vehicle shall be at most 140 mm.
+MRS-010: The occupant has a mass of 100 kg.
+MRS-011: The trunk volume shall be at most 450 L.
+MRS-012: The engine torque shall be at most 452 N·m.
+MRS-013: The engine power shall be at most 150 kW.
+MRS-014: The fuel tank capacity shall be at most 76 L.
+MRS-015: The battery voltage shall be at most 400 V.
+MRS-016: The battery current shall be at most 300 A.
+MRS-017: The state of charge of the battery shall be at most 100 %.
+MRS-018: The sensor sampling rate shall be at most 100 Hz.
+MRS-019: The CAN bitrate shall be at most 689 kbps.
+MRS-020: The ECU boot time shall be at most 800 ms.
+MRS-021: The memory usage of the software shall be at most 512 MB.
+MRS-022: The CPU utilization shall be at most 92.8 %.
+MRS-023: The response time of the software shall be at most 50 ms.
+MRS-024: The network latency shall be at most 26 ms.
+MRS-025: The packet loss of the network shall be at most 0.1 %.
+MRS-026: The camera resolution shall be at most 1920000 px.
+MRS-027: The frame rate of the camera shall be at most 77 fps.
+MRS-028: The update frequency of the vehicle controller shall be at most 100 Hz.
+MRS-029: The object detection confidence of the perception system shall be at most 95 %.
+MRS-030: The map update age of the navigation map shall be at most 7 days.
+MRS-031: The OTA download speed of the telematics unit shall be at most 12 MB/s.
+MRS-032: The log storage of the data logger shall be at most 67 GB.
+MRS-033: The vehicle speed shall be smaller than 153 km/h.
+MRS-034: The acceleration of the vehicle shall be greater than 3.15 m/s2.
+MRS-035: The stopping distance of the vehicle shall be at most 38 m.
+MRS-036: The turning radius of the vehicle shall be at most 6 m.
+MRS-037: The tire pressure shall be at least 252 kPa.
+MRS-038: The vehicle mass shall be smaller than 1760 kg.
+MRS-039: The wheelbase of the vehicle shall be greater than 3105 mm.
+MRS-040: The ground clearance of the vehicle shall be at most 119 mm.
+MRS-041: The trunk volume shall be at most 405 L.
+MRS-042: The engine torque shall be at least 304 N·m.
+MRS-043: The engine power shall be smaller than 150 kW.
+MRS-044: The fuel tank capacity shall be greater than 58 L.
+MRS-045: The battery voltage shall be at most 440 V.
+MRS-046: The battery current shall be at most 345 A.
+MRS-047: The state of charge of the battery shall be at least 68 %.
+MRS-048: The sensor sampling rate shall be smaller than 90 Hz.
+MRS-049: The CAN bitrate shall be greater than 475 kbps.
+MRS-050: The ECU boot time shall be at most 800 ms.
+MRS-051: The memory usage of the software shall be at most 538 MB.
+MRS-052: The CPU utilization shall be at least 82.5 %.
+MRS-053: The response time of the software shall be smaller than 57 ms.
+MRS-054: The network latency shall be greater than 17 ms.
+MRS-055: The packet loss of the network shall be at most 0.09 %.
+MRS-056: The camera resolution shall be at most 1824000 px.
+MRS-057: The frame rate of the camera shall be at least 60 fps.
+MRS-058: The update frequency of the vehicle controller shall be smaller than 105 Hz.
+MRS-059: The object detection confidence of the perception system shall be greater than 90.2 %.
+MRS-060: The map update age of the navigation map shall be at most 8 days.
+MRS-061: The OTA download speed of the telematics unit shall be at most 10 MB/s.
+MRS-062: The log storage of the data logger shall be at least 45 GB.
+MRS-063: The vehicle speed shall be smaller than 171 km/h.
+MRS-064: The acceleration of the vehicle shall be greater than 3.5 m/s^2.
+MRS-065: The stopping distance of the vehicle shall be at most 42 m.
+MRS-066: The turning radius of the vehicle shall be at most 6 m.
+MRS-067: The tire pressure shall be at least 276 kPa.
+MRS-068: The vehicle mass shall be smaller than 1360 kg.
+MRS-069: Each adjustment motor has a mass of 1.2 kg.
+MRS-070: The wheelbase of the vehicle shall be greater than 2430 mm.
+MRS-071: The ground clearance of the vehicle shall be at most 133 mm.
+MRS-072: The mass of the seat heater shall be at least 400 g.
+MRS-073: The trunk volume shall be at most 450 L.
+MRS-074: The engine torque shall be at least 336 N·m.
+MRS-075: The engine power shall be smaller than 165 kW.
+MRS-076: The fuel tank capacity shall be greater than 63 L.
+MRS-077: The battery voltage shall be at most 340 V.
+MRS-078: The battery current shall be at most 270 A.
+MRS-079: The state of charge of the battery shall be at least 76 %.
+MRS-080: The sensor sampling rate shall be smaller than 100 Hz.
+MRS-081: The CAN bitrate shall be greater than 525 kbps.
+MRS-082: The ECU boot time shall be at most 880 ms.
+MRS-083: The memory usage of the software shall be at most 589 MB.
+MRS-084: When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg.
+MRS-085: The CPU utilization shall be at least 63.75 %.
+MRS-086: The response time of the software shall be smaller than 45 ms.
+MRS-087: The network latency shall be greater than 19 ms.
+MRS-088: The packet loss of the network shall be at most 0.1 %.
+MRS-089: The mass of the seat cushion shall not exceed 3 kg.
+MRS-090: The camera resolution shall be at most 2016000 px.
+MRS-091: The frame rate of the camera shall be at least 66 fps.
+MRS-092: The update frequency of the vehicle controller shall be smaller than 115 Hz.
+MRS-093: The object detection confidence of the perception system shall be greater than 80.75 %.
+MRS-094: The map update age of the navigation map shall be at most 6 days.
+MRS-095: The OTA download speed of the telematics unit shall be at most 11 MB/s.
+MRS-096: The backrest has a mass of 4.1 kg.
+MRS-097: The seat cushion has a mass of 2600 g.
+MRS-098: The log storage of the data logger shall be at least 50 GB.
+MRS-099: The vehicle speed shall be smaller than 189 km/h.
+MRS-100: The acceleration of the vehicle shall be greater than 3.85 m/s2.
+MRS-101: The stopping distance of the vehicle shall be at most 46 m.
+MRS-102: The turning radius of the vehicle shall be at most 5 m.
+MRS-103: The tire pressure shall be at least 216 kPa.
+MRS-104: The vehicle mass shall be smaller than 1520 kg.
+MRS-105: The wheelbase of the vehicle shall be greater than 2700 mm.
+MRS-106: The ground clearance of the vehicle shall be at most 147 mm.
+MRS-107: The trunk volume shall be at most 495 L.
+MRS-108: The engine torque shall be at least 368 N·m.

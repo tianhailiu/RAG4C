@@ -1,0 +1,1009 @@
+=== Mechanical Requirements Specification (MRS) ===
+MRS-0001: The wheel diameter shall be at least 603 mm.
+MRS-0002: The tire pressure shall be less than 267 kPa.
+MRS-0003: The brake disc thickness shall be no more than 31.2 mm.
+MRS-0004: The clutch pedal force shall be at least 28.6 N.
+MRS-0005: The steering wheel rotation angle shall be greater than 865 deg.
+MRS-0006: The front axle load shall be greater than 179 kg.
+MRS-0007: The rear axle load shall be at least 647 kg.
+MRS-0008: The hood opening angle shall be at least 3.1 deg.
+MRS-0009: The trunk volume shall be no more than 470 L.
+MRS-0010: The door closing force shall be greater than 58 N.
+MRS-0011: The windshield thickness shall be greater than 0.28 mm.
+MRS-0012: The bumper height shall be greater than 163 mm.
+MRS-0013: The ground clearance of the vehicle shall be no more than 166 mm.
+MRS-0014: The roof load capacity shall be greater than 66.3 kg.
+MRS-0015: The seat recline angle shall be at least 28.5 deg.
+MRS-0016: The seat slide travel shall be no more than 311 mm.
+MRS-0017: The fuel tank volume shall not exceed 71.5 L.
+MRS-0018: The radiator thickness shall be less than 34.9 mm.
+MRS-0019: The exhaust pipe outer diameter shall be no more than 67.6 mm.
+MRS-0020: The suspension spring rate shall be less than 98.1 N/mm.
+MRS-0021: The brake pedal travel shall be at least 21 mm.
+MRS-0022: The gear lever throw shall be at least 58.3 mm.
+MRS-0023: The shock absorber stroke shall be less than 156 mm.
+MRS-0024: The engine mount stiffness shall be less than 618 N/mm.
+MRS-0025: The crankshaft mass shall be at least 12.9 kg.
+MRS-0026: The flywheel inertia shall not exceed 0.299 kg·m².
+MRS-0027: The camshaft lift shall be at least 6.59 mm.
+MRS-0028: The piston stroke shall not exceed 99.7 mm.
+MRS-0029: The connecting rod length shall be greater than 19.4 mm.
+MRS-0030: The valve diameter shall be greater than 12 mm.
+MRS-0031: The timing chain tension shall be less than 907 N.
+MRS-0032: The oil pump capacity shall be no more than 59.2 L/min.
+MRS-0033: The water pump flow rate shall be at least 114 L/min.
+MRS-0034: The seat cushion has a mass of 2600 g.
+MRS-0035: The turbocharger boost pressure shall be no more than 103 kPa.
+MRS-0036: The intercooler efficiency shall be less than 79.2 %.
+MRS-0037: The air filter restriction shall be no more than 2.76 kPa.
+MRS-0038: The cylinder bore shall be at least 76.2 mm.
+MRS-0039: The compression ratio of the engine shall be less than 11.72.
+MRS-0040: The engine displacement shall be less than 1.86 L.
+MRS-0041: The fuel injector flow rate shall be less than 283.9 mL/min.
+MRS-0042: The exhaust gas temperature shall be no more than 856 °C.
+MRS-0043: The catalyst light-off temperature shall be less than 412 °C.
+MRS-0044: The muffler length shall be at least 395 mm.
+MRS-0045: The driveshaft torque capacity shall be no more than 2774 N·m.
+MRS-0046: The differential gear ratio shall be no more than 4.16.
+MRS-0047: The universal joint angle shall not exceed 8.9 deg.
+MRS-0048: The propeller shaft diameter shall be less than 73.6 mm.
+MRS-0049: The wheel bearing clearance shall be greater than 0.0437 mm.
+MRS-0050: The hub bolt torque shall be less than 129 N·m.
+MRS-0051: The rim width shall be at least 162.3 mm.
+MRS-0052: The tread depth of the tire shall be at least 2.35 mm.
+MRS-0053: The spare wheel weight shall be less than 24.7 kg.
+MRS-0054: The jack lifting capacity shall be less than 1070 kg.
+MRS-0055: The tow hook strength shall be no more than 33.8 kN.
+MRS-0056: The roof rail load shall be greater than 73.3 kg.
+MRS-0057: The side mirror area shall be less than 538 cm².
+MRS-0058: The wiper blade length shall not exceed 678 mm.
+MRS-0059: The washer fluid tank volume shall not exceed 4.05 L.
+MRS-0060: The door handle force shall be less than 42 N.
+MRS-0061: The window glass thickness shall be no more than 4.38 mm.
+MRS-0062: The sunroof area shall be greater than 0.342 m².
+MRS-0063: The antenna length shall be less than 415 mm.
+MRS-0064: The spoiler angle shall be greater than 8.7 deg.
+MRS-0065: The aerodynamic drag coefficient of the vehicle shall be greater than 0.263.
+MRS-0066: The frontal area of the vehicle shall be less than 2.44 m².
+MRS-0067: The lift coefficient of the vehicle shall be no more than 0.16.
+MRS-0068: The downforce at speed of the vehicle shall not exceed 1044 N.
+MRS-0069: The chassis torsional stiffness shall be at least 3740 N·m/deg.
+MRS-0070: The bending stiffness of the body shall be at least 10634 N/mm.
+MRS-0071: The body panel thickness shall be no more than 0.87 mm.
+MRS-0072: The paint layer thickness shall not exceed 162.3 µm.
+MRS-0073: The undercarriage clearance shall be at least 155 mm.
+MRS-0074: The skid plate thickness shall not exceed 4.6 mm.
+MRS-0075: The cargo load floor height shall not exceed 720 mm.
+MRS-0076: The tailgate opening angle shall be less than 98.1 deg.
+MRS-0077: The hinge torque shall be greater than 18.1 N·m.
+MRS-0078: The seatbelt webbing strength shall be at least 21.3 kN.
+MRS-0079: The airbag deployment time shall be at least 25.8 ms.
+MRS-0080: The crumple zone length shall be greater than 532 mm.
+MRS-0081: The side impact beam thickness shall be less than 3.08 mm.
+MRS-0082: The roll cage diameter shall be less than 63 mm.
+MRS-0083: The roof crush resistance shall be less than 45.5 kN.
+MRS-0084: The door intrusion resistance shall be no more than 11.41 kN.
+MRS-0085: The pedal force limit shall be at least 279 N.
+MRS-0086: The steering column collapse distance shall be less than 195 mm.
+MRS-0087: The gearshift knob mass shall be greater than 215 g.
+MRS-0088: The handbrake lever travel shall be no more than 156 mm.
+MRS-0089: The clutch disc diameter shall be at least 156 mm.
+MRS-0090: The flywheel thickness shall be less than 35.7 mm.
+MRS-0091: The gear tooth width shall be greater than 18.2 mm.
+MRS-0092: The bearing preload shall be no more than 1248 N.
+MRS-0093: The spline length shall be less than 45.2 mm.
+MRS-0094: The wheel diameter shall be no more than 781 mm.
+MRS-0095: The tire pressure shall be greater than 229 kPa.
+MRS-0096: The brake disc thickness shall be at least 25.1 mm.
+MRS-0097: The clutch pedal force shall be less than 122.7 N.
+MRS-0098: The steering wheel rotation angle shall be at least 931 deg.
+MRS-0099: The front axle load shall be less than 974 kg.
+MRS-0100: The rear axle load shall be less than 1800 kg.
+MRS-0101: The hood opening angle shall be at least 24.6 deg.
+MRS-0102: The trunk volume shall be greater than 247 L.
+MRS-0103: The door closing force shall be at least 57 N.
+MRS-0104: The windshield thickness shall not exceed 5.27 mm.
+MRS-0105: The bumper height shall be at least 426 mm.
+MRS-0106: The ground clearance of the vehicle shall be greater than 139 mm.
+MRS-0107: The roof load capacity shall be no more than 156.9 kg.
+MRS-0108: The seat recline angle shall not exceed 43.6 deg.
+MRS-0109: The seat slide travel shall be greater than 221 mm.
+MRS-0110: The fuel tank volume shall be less than 62.3 L.
+MRS-0111: The radiator thickness shall be greater than 27.9 mm.
+MRS-0112: The exhaust pipe outer diameter shall be no more than 86.7 mm.
+MRS-0113: The suspension spring rate shall be greater than 26.1 N/mm.
+MRS-0114: The brake pedal travel shall be no more than 154.7 mm.
+MRS-0115: The gear lever throw shall be less than 146.1 mm.
+MRS-0116: The shock absorber stroke shall be less than 163 mm.
+MRS-0117: The engine mount stiffness shall be greater than 256 N/mm.
+MRS-0118: The crankshaft mass shall be at least 12.8 kg.
+MRS-0119: The flywheel inertia shall be no more than 0.16 kg·m².
+MRS-0120: The camshaft lift shall be less than 10.29 mm.
+MRS-0121: The piston stroke shall be greater than 2.2 mm.
+MRS-0122: The connecting rod length shall be no more than 149.7 mm.
+MRS-0123: The valve diameter shall be no more than 33.5 mm.
+MRS-0124: The timing chain tension shall be at least 8 N.
+MRS-0125: The oil pump capacity shall be at least 35 L/min.
+MRS-0126: The water pump flow rate shall be at least 47 L/min.
+MRS-0127: The turbocharger boost pressure shall be at least 92 kPa.
+MRS-0128: The intercooler efficiency shall be less than 88.1 %.
+MRS-0129: The air filter restriction shall be greater than 0.73 kPa.
+MRS-0130: The cylinder bore shall be less than 84.6 mm.
+MRS-0131: The compression ratio of the engine shall not exceed 13.71.
+MRS-0132: The engine displacement shall be greater than 0.88 L.
+MRS-0133: The fuel injector flow rate shall be greater than 54.2 mL/min.
+MRS-0134: The exhaust gas temperature shall not exceed 787 °C.
+MRS-0135: The catalyst light-off temperature shall not exceed 307 °C.
+MRS-0136: The muffler length shall not exceed 662 mm.
+MRS-0137: The driveshaft torque capacity shall be at least 780 N·m.
+MRS-0138: The differential gear ratio shall not exceed 4.14.
+MRS-0139: The occupant has a mass of 100 kg.
+MRS-0140: The universal joint angle shall not exceed 10.9 deg.
+MRS-0141: The propeller shaft diameter shall not exceed 73.3 mm.
+MRS-0142: The wheel bearing clearance shall be at least 0.0452 mm.
+MRS-0143: The hub bolt torque shall be at least 113 N·m.
+MRS-0144: The rim width shall not exceed 198.8 mm.
+MRS-0145: The tread depth of the tire shall be less than 7.46 mm.
+MRS-0146: The spare wheel weight shall be at least 14.4 kg.
+MRS-0147: The jack lifting capacity shall be no more than 1150 kg.
+MRS-0148: The tow hook strength shall be greater than 19.5 kN.
+MRS-0149: The roof rail load shall be no more than 91.9 kg.
+MRS-0150: The side mirror area shall be no more than 260 cm².
+MRS-0151: The wiper blade length shall not exceed 669 mm.
+MRS-0152: The washer fluid tank volume shall be at least 2.56 L.
+MRS-0153: The door handle force shall be greater than 38.3 N.
+MRS-0154: The window glass thickness shall be at least 0.6 mm.
+MRS-0155: The sunroof area shall be greater than 0.348 m².
+MRS-0156: The antenna length shall be at least 391 mm.
+MRS-0157: The spoiler angle shall be at least 9.3 deg.
+MRS-0158: The aerodynamic drag coefficient of the vehicle shall be no more than 0.569.
+MRS-0159: The frontal area of the vehicle shall not exceed 2.36 m².
+MRS-0160: The lift coefficient of the vehicle shall not exceed 0.199.
+MRS-0161: The downforce at speed of the vehicle shall not exceed 438 N.
+MRS-0162: The chassis torsional stiffness shall be at least 18191 N·m/deg.
+MRS-0163: The bending stiffness of the body shall not exceed 12870 N/mm.
+MRS-0164: The body panel thickness shall not exceed 0.888 mm.
+MRS-0165: The paint layer thickness shall not exceed 104.3 µm.
+MRS-0166: The undercarriage clearance shall not exceed 189 mm.
+MRS-0167: The skid plate thickness shall be greater than 3.44 mm.
+MRS-0168: The cargo load floor height shall not exceed 777 mm.
+MRS-0169: The tailgate opening angle shall be no more than 103.5 deg.
+MRS-0170: The hinge torque shall be no more than 30.4 N·m.
+MRS-0171: The seatbelt webbing strength shall be at least 23.2 kN.
+MRS-0172: The airbag deployment time shall be greater than 29.3 ms.
+MRS-0173: The crumple zone length shall be less than 617 mm.
+MRS-0174: The side impact beam thickness shall be at least 0.24 mm.
+MRS-0175: The roll cage diameter shall not exceed 47.9 mm.
+MRS-0176: The roof crush resistance shall be greater than 30.9 kN.
+MRS-0177: The door intrusion resistance shall be at least 3.23 kN.
+MRS-0178: The pedal force limit shall be greater than 293 N.
+MRS-0179: The steering column collapse distance shall be no more than 104 mm.
+MRS-0180: The gearshift knob mass shall be greater than 42 g.
+MRS-0181: The handbrake lever travel shall be no more than 103 mm.
+MRS-0182: The clutch disc diameter shall be at least 124 mm.
+MRS-0183: The flywheel thickness shall be greater than 26.5 mm.
+MRS-0184: The gear tooth width shall be greater than 10.1 mm.
+MRS-0185: The bearing preload shall be at least 429 N.
+MRS-0186: The spline length shall be at least 37 mm.
+MRS-0187: The wheel diameter shall be greater than 430 mm.
+MRS-0188: The tire pressure shall be greater than 236 kPa.
+MRS-0189: The brake disc thickness shall be less than 31.3 mm.
+MRS-0190: The clutch pedal force shall be less than 126.7 N.
+MRS-0191: The steering wheel rotation angle shall be less than 1107 deg.
+MRS-0192: The front axle load shall be no more than 970 kg.
+MRS-0193: The rear axle load shall be less than 1376 kg.
+MRS-0194: The hood opening angle shall be less than 68.8 deg.
+MRS-0195: The trunk volume shall be at least 432 L.
+MRS-0196: The door closing force shall not exceed 62 N.
+MRS-0197: The windshield thickness shall be greater than 4.69 mm.
+MRS-0198: The bumper height shall be at least 82 mm.
+MRS-0199: The ground clearance of the vehicle shall be no more than 165 mm.
+MRS-0200: The roof load capacity shall be less than 103.7 kg.
+MRS-0201: The seat recline angle shall be less than 45.2 deg.
+MRS-0202: The seat slide travel shall be at least 225 mm.
+MRS-0203: The fuel tank volume shall be no more than 90.1 L.
+MRS-0204: The radiator thickness shall be less than 37.9 mm.
+MRS-0205: The exhaust pipe outer diameter shall not exceed 65.7 mm.
+MRS-0206: The suspension spring rate shall be greater than 27.8 N/mm.
+MRS-0207: The brake pedal travel shall be less than 144.1 mm.
+MRS-0208: The gear lever throw shall be greater than 57.2 mm.
+MRS-0209: The shock absorber stroke shall be greater than 3 mm.
+MRS-0210: The engine mount stiffness shall be at least 294 N/mm.
+MRS-0211: The crankshaft mass shall be no more than 38.5 kg.
+MRS-0212: The flywheel inertia shall be at least 0.108 kg·m².
+MRS-0213: The camshaft lift shall be at least 8.63 mm.
+MRS-0214: The piston stroke shall be greater than 76 mm.
+MRS-0215: The connecting rod length shall be less than 156.5 mm.
+MRS-0216: The valve diameter shall be greater than 11.6 mm.
+MRS-0217: The timing chain tension shall be less than 459 N.
+MRS-0218: The oil pump capacity shall be less than 41.5 L/min.
+MRS-0219: The water pump flow rate shall not exceed 131 L/min.
+MRS-0220: The turbocharger boost pressure shall be at least 77 kPa.
+MRS-0221: The intercooler efficiency shall not exceed 76.9 %.
+MRS-0222: The air filter restriction shall be less than 8.5 kPa.
+MRS-0223: The cylinder bore shall be at least 4.5 mm.
+MRS-0224: The compression ratio of the engine shall be no more than 12.
+MRS-0225: The engine displacement shall be less than 2.61 L.
+MRS-0226: The fuel injector flow rate shall not exceed 267.8 mL/min.
+MRS-0227: The exhaust gas temperature shall not exceed 828 °C.
+MRS-0228: The catalyst light-off temperature shall be at least 288 °C.
+MRS-0229: The muffler length shall be at least 92 mm.
+MRS-0230: The driveshaft torque capacity shall be no more than 3872 N·m.
+MRS-0231: The differential gear ratio shall be at least 3.35.
+MRS-0232: The universal joint angle shall be less than 25.6 deg.
+MRS-0233: The propeller shaft diameter shall be greater than 59.7 mm.
+MRS-0234: The wheel bearing clearance shall not exceed 0.0529 mm.
+MRS-0235: The hub bolt torque shall be at least 26 N·m.
+MRS-0236: The rim width shall be less than 201 mm.
+MRS-0237: The tread depth of the tire shall be at least 6.09 mm.
+MRS-0238: The spare wheel weight shall be less than 27.6 kg.
+MRS-0239: The jack lifting capacity shall be no more than 1106 kg.
+MRS-0240: The tow hook strength shall be at least 27.9 kN.
+MRS-0241: The roof rail load shall be greater than 72.5 kg.
+MRS-0242: The side mirror area shall not exceed 543 cm².
+MRS-0243: The wiper blade length shall be greater than 553 mm.
+MRS-0244: The washer fluid tank volume shall be no more than 7.67 L.
+MRS-0245: The door handle force shall be no more than 94.8 N.
+MRS-0246: The window glass thickness shall be no more than 5.31 mm.
+MRS-0247: The sunroof area shall be no more than 1 m².
+MRS-0248: The antenna length shall not exceed 542 mm.
+MRS-0249: The spoiler angle shall be no more than 11.3 deg.
+MRS-0250: The aerodynamic drag coefficient of the vehicle shall be less than 0.453.
+MRS-0251: The frontal area of the vehicle shall not exceed 3.21 m².
+MRS-0252: The lift coefficient of the vehicle shall be no more than 0.329.
+MRS-0253: The downforce at speed of the vehicle shall be no more than 547 N.
+MRS-0254: The chassis torsional stiffness shall be at least 17983 N·m/deg.
+MRS-0255: The bending stiffness of the body shall be at least 7840 N/mm.
+MRS-0256: The body panel thickness shall not exceed 1.759 mm.
+MRS-0257: The paint layer thickness shall be no more than 102.4 µm.
+MRS-0258: The undercarriage clearance shall not exceed 251 mm.
+MRS-0259: The skid plate thickness shall be less than 4.39 mm.
+MRS-0260: The cargo load floor height shall be no more than 840 mm.
+MRS-0261: When the front seat is occupied, the mass of the front seat, including the occupant, shall not exceed 121 kg.
+MRS-0262: The tailgate opening angle shall be at least 27.4 deg.
+MRS-0263: The hinge torque shall be no more than 67.6 N·m.
+MRS-0264: The seatbelt webbing strength shall be less than 25.6 kN.
+MRS-0265: The airbag deployment time shall be at least 28.6 ms.
+MRS-0266: The crumple zone length shall be less than 990 mm.
+MRS-0267: The side impact beam thickness shall be greater than 1.44 mm.
+MRS-0268: The roll cage diameter shall be greater than 32.8 mm.
+MRS-0269: The roof crush resistance shall be at least 20.4 kN.
+MRS-0270: The door intrusion resistance shall be less than 10.94 kN.
+MRS-0271: The pedal force limit shall be greater than 110 N.
+MRS-0272: The steering column collapse distance shall be less than 197 mm.
+MRS-0273: The gearshift knob mass shall be at least 24 g.
+MRS-0274: The handbrake lever travel shall not exceed 122 mm.
+MRS-0275: The clutch disc diameter shall be less than 246 mm.
+MRS-0276: The flywheel thickness shall be greater than 17.9 mm.
+MRS-0277: The gear tooth width shall be at least 18.8 mm.
+MRS-0278: The bearing preload shall be greater than 462 N.
+MRS-0279: The spline length shall be less than 43.5 mm.
+MRS-0280: The wheel diameter shall not exceed 724 mm.
+MRS-0281: The tire pressure shall be greater than 1 kPa.
+MRS-0282: The brake disc thickness shall be greater than 25.2 mm.
+MRS-0283: The clutch pedal force shall be no more than 140.7 N.
+MRS-0284: The steering wheel rotation angle shall not exceed 1120 deg.
+MRS-0285: The front axle load shall be less than 949 kg.
+MRS-0286: The rear axle load shall be less than 1277 kg.
+MRS-0287: The hood opening angle shall be at least 53.1 deg.
+MRS-0288: The trunk volume shall be less than 738 L.
+MRS-0289: The door closing force shall be less than 104 N.
+MRS-0290: The windshield thickness shall not exceed 6.83 mm.
+MRS-0291: The bumper height shall not exceed 466 mm.
+MRS-0292: The ground clearance of the vehicle shall be less than 214 mm.
+MRS-0293: The roof load capacity shall be no more than 113.6 kg.
+MRS-0294: The seat recline angle shall not exceed 43.4 deg.
+MRS-0295: The seat slide travel shall not exceed 272 mm.
+MRS-0296: The fuel tank volume shall be no more than 69.4 L.
+MRS-0297: The radiator thickness shall be greater than 27.5 mm.
+MRS-0298: The exhaust pipe outer diameter shall not exceed 61.7 mm.
+MRS-0299: The suspension spring rate shall be at least 28.2 N/mm.
+MRS-0300: The brake pedal travel shall be less than 133.3 mm.
+MRS-0301: The gear lever throw shall not exceed 62.2 mm.
+MRS-0302: The shock absorber stroke shall be greater than 128 mm.
+MRS-0303: The engine mount stiffness shall be less than 622 N/mm.
+MRS-0304: The crankshaft mass shall not exceed 19.1 kg.
+MRS-0305: The flywheel inertia shall be no more than 0.181 kg·m².
+MRS-0306: The camshaft lift shall not exceed 10.08 mm.
+MRS-0307: The piston stroke shall be no more than 94.6 mm.
+MRS-0308: The connecting rod length shall be at least 131.9 mm.
+MRS-0309: The valve diameter shall be greater than 11.6 mm.
+MRS-0310: The timing chain tension shall be greater than 381 N.
+MRS-0311: The oil pump capacity shall be at least 34.4 L/min.
+MRS-0312: The water pump flow rate shall be no more than 168 L/min.
+MRS-0313: The turbocharger boost pressure shall be less than 207 kPa.
+MRS-0314: The intercooler efficiency shall be no more than 80.3 %.
+MRS-0315: The air filter restriction shall be at least 1.51 kPa.
+MRS-0316: The cylinder bore shall be no more than 93.4 mm.
+MRS-0317: The compression ratio of the engine shall be greater than 9.74.
+MRS-0318: The engine displacement shall be at least 1.76 L.
+MRS-0319: The fuel injector flow rate shall not exceed 265.6 mL/min.
+MRS-0320: The exhaust gas temperature shall be greater than 698 °C.
+MRS-0321: The catalyst light-off temperature shall not exceed 310 °C.
+MRS-0322: The muffler length shall not exceed 462 mm.
+MRS-0323: The driveshaft torque capacity shall be no more than 2857 N·m.
+MRS-0324: The differential gear ratio shall be at least 3.58.
+MRS-0325: The universal joint angle shall be at least 6.8 deg.
+MRS-0326: The propeller shaft diameter shall not exceed 79.8 mm.
+MRS-0327: The wheel bearing clearance shall be no more than 0.0533 mm.
+MRS-0328: The hub bolt torque shall be greater than 111 N·m.
+MRS-0329: The rim width shall be at least 142.8 mm.
+MRS-0330: The tread depth of the tire shall be no more than 7.94 mm.
+MRS-0331: The spare wheel weight shall be at least 14.3 kg.
+MRS-0332: The jack lifting capacity shall be no more than 1134 kg.
+MRS-0333: The tow hook strength shall not exceed 82.1 kN.
+MRS-0334: The roof rail load shall be greater than 65.6 kg.
+MRS-0335: The side mirror area shall be greater than 184 cm².
+MRS-0336: The wiper blade length shall not exceed 642 mm.
+MRS-0337: The washer fluid tank volume shall be greater than 3.9 L.
+MRS-0338: The door handle force shall be greater than 38.5 N.
+MRS-0339: The window glass thickness shall be no more than 4.52 mm.
+MRS-0340: The sunroof area shall not exceed 0.762 m².
+MRS-0341: The antenna length shall be less than 435 mm.
+MRS-0342: The spoiler angle shall be no more than 23.1 deg.
+MRS-0343: The aerodynamic drag coefficient of the vehicle shall be less than 0.516.
+MRS-0344: The frontal area of the vehicle shall be greater than 2.12 m².
+MRS-0345: The lift coefficient of the vehicle shall be no more than 0.199.
+MRS-0346: The downforce at speed of the vehicle shall not exceed 563 N.
+MRS-0347: The chassis torsional stiffness shall be less than 20727 N·m/deg.
+MRS-0348: The bending stiffness of the body shall be less than 13233 N/mm.
+MRS-0349: The body panel thickness shall be less than 0.896 mm.
+MRS-0350: The paint layer thickness shall be greater than 88.9 µm.
+MRS-0351: The undercarriage clearance shall be no more than 179 mm.
+MRS-0352: The skid plate thickness shall be no more than 4.51 mm.
+MRS-0353: The cargo load floor height shall be no more than 726 mm.
+MRS-0354: The tailgate opening angle shall be no more than 95 deg.
+MRS-0355: The hinge torque shall not exceed 21.8 N·m.
+MRS-0356: The seatbelt webbing strength shall be less than 27.6 kN.
+MRS-0357: The airbag deployment time shall not exceed 55.6 ms.
+MRS-0358: The crumple zone length shall be at least 426 mm.
+MRS-0359: The side impact beam thickness shall not exceed 2.08 mm.
+MRS-0360: The roll cage diameter shall be greater than 31.9 mm.
+MRS-0361: The roof crush resistance shall be at least 36.3 kN.
+MRS-0362: The door intrusion resistance shall be greater than 9.7 kN.
+MRS-0363: The pedal force limit shall not exceed 321 N.
+MRS-0364: The steering column collapse distance shall be less than 114 mm.
+MRS-0365: The gearshift knob mass shall not exceed 267 g.
+MRS-0366: The handbrake lever travel shall not exceed 175 mm.
+MRS-0367: The clutch disc diameter shall be greater than 165 mm.
+MRS-0368: The flywheel thickness shall be greater than 29.3 mm.
+MRS-0369: The gear tooth width shall be no more than 36.8 mm.
+MRS-0370: The bearing preload shall be no more than 1000 N.
+MRS-0371: The spline length shall not exceed 43.4 mm.
+MRS-0372: The wheel diameter shall be at least 498 mm.
+MRS-0373: The tire pressure shall be less than 268 kPa.
+MRS-0374: The brake disc thickness shall not exceed 29.4 mm.
+MRS-0375: The clutch pedal force shall be no more than 148.4 N.
+MRS-0376: The steering wheel rotation angle shall not exceed 1722 deg.
+MRS-0377: The front axle load shall be no more than 1884 kg.
+MRS-0378: The rear axle load shall be greater than 701 kg.
+MRS-0379: The hood opening angle shall not exceed 67.9 deg.
+MRS-0380: The trunk volume shall be greater than 411 L.
+MRS-0381: The door closing force shall be at least 53 N.
+MRS-0382: The windshield thickness shall not exceed 4.91 mm.
+MRS-0383: The bumper height shall not exceed 517 mm.
+MRS-0384: The ground clearance of the vehicle shall be at least 56 mm.
+MRS-0385: The roof load capacity shall not exceed 86.2 kg.
+MRS-0386: The seat recline angle shall be no more than 45.9 deg.
+MRS-0387: The seat slide travel shall be less than 246 mm.
+MRS-0388: The fuel tank volume shall not exceed 59.7 L.
+MRS-0389: The radiator thickness shall not exceed 33.5 mm.
+MRS-0390: The exhaust pipe outer diameter shall be at least 51.7 mm.
+MRS-0391: The suspension spring rate shall be at least 27.5 N/mm.
+MRS-0392: The brake pedal travel shall be greater than 107.2 mm.
+MRS-0393: The gear lever throw shall be less than 63.2 mm.
+MRS-0394: The shock absorber stroke shall be at least 69 mm.
+MRS-0395: The engine mount stiffness shall be at least 272 N/mm.
+MRS-0396: The crankshaft mass shall be at least 14.1 kg.
+MRS-0397: The flywheel inertia shall be no more than 0.389 kg·m².
+MRS-0398: The camshaft lift shall be at least 2.45 mm.
+MRS-0399: The piston stroke shall be no more than 89.3 mm.
+MRS-0400: The connecting rod length shall be no more than 159.5 mm.
+MRS-0401: The valve diameter shall be at least 19.4 mm.
+MRS-0402: The timing chain tension shall be no more than 578 N.
+MRS-0403: The oil pump capacity shall be less than 47.7 L/min.
+MRS-0404: The water pump flow rate shall be less than 157 L/min.
+MRS-0405: The turbocharger boost pressure shall be greater than 52 kPa.
+MRS-0406: The intercooler efficiency shall be at least 62.2 %.
+MRS-0407: The air filter restriction shall be no more than 7.96 kPa.
+MRS-0408: The cylinder bore shall be less than 98.8 mm.
+MRS-0409: The compression ratio of the engine shall be greater than 2.22.
+MRS-0410: The engine displacement shall be less than 1.93 L.
+MRS-0411: The fuel injector flow rate shall not exceed 262.9 mL/min.
+MRS-0412: The exhaust gas temperature shall be no more than 799 °C.
+MRS-0413: The catalyst light-off temperature shall be greater than 47 °C.
+MRS-0414: The muffler length shall be no more than 566 mm.
+MRS-0415: The driveshaft torque capacity shall be less than 2637 N·m.
+MRS-0416: The differential gear ratio shall be greater than 3.51.
+MRS-0417: The universal joint angle shall be at least 7.2 deg.
+MRS-0418: The propeller shaft diameter shall be greater than 64.1 mm.
+MRS-0419: The wheel bearing clearance shall be at least 0.0471 mm.
+MRS-0420: The hub bolt torque shall be greater than 71 N·m.
+MRS-0421: The rim width shall be less than 190.2 mm.
+MRS-0422: The tread depth of the tire shall be greater than 0.71 mm.
+MRS-0423: The spare wheel weight shall be less than 19.9 kg.
+MRS-0424: The jack lifting capacity shall not exceed 1099 kg.
+MRS-0425: The tow hook strength shall not exceed 84.2 kN.
+MRS-0426: The roof rail load shall not exceed 77.2 kg.
+MRS-0427: The side mirror area shall be less than 590 cm².
+MRS-0428: The wiper blade length shall not exceed 627 mm.
+MRS-0429: The washer fluid tank volume shall be no more than 7.25 L.
+MRS-0430: The door handle force shall be no more than 44.6 N.
+MRS-0431: The window glass thickness shall be greater than 3.87 mm.
+MRS-0432: The sunroof area shall be less than 0.989 m².
+MRS-0433: The antenna length shall be greater than 379 mm.
+MRS-0434: The spoiler angle shall not exceed 23.8 deg.
+MRS-0435: The aerodynamic drag coefficient of the vehicle shall not exceed 0.312.
+MRS-0436: The frontal area of the vehicle shall be greater than 1.87 m².
+MRS-0437: The lift coefficient of the vehicle shall be less than 0.17.
+MRS-0438: The downforce at speed of the vehicle shall be no more than 1745 N.
+MRS-0439: The chassis torsional stiffness shall be at least 17390 N·m/deg.
+MRS-0440: The bending stiffness of the body shall not exceed 13601 N/mm.
+MRS-0441: The body panel thickness shall not exceed 0.85 mm.
+MRS-0442: The paint layer thickness shall be greater than 95.1 µm.
+MRS-0443: The undercarriage clearance shall not exceed 205 mm.
+MRS-0444: The skid plate thickness shall be at least 3.45 mm.
+MRS-0445: The cargo load floor height shall be less than 768 mm.
+MRS-0446: The tailgate opening angle shall not exceed 95.1 deg.
+MRS-0447: The hinge torque shall be less than 21.8 N·m.
+MRS-0448: The seatbelt webbing strength shall be less than 27.3 kN.
+MRS-0449: The airbag deployment time shall be less than 34.9 ms.
+MRS-0450: The crumple zone length shall be greater than 528 mm.
+MRS-0451: The side impact beam thickness shall be less than 2.87 mm.
+MRS-0452: The roll cage diameter shall be at least 44 mm.
+MRS-0453: The roof crush resistance shall be no more than 44.5 kN.
+MRS-0454: The door intrusion resistance shall be no more than 10.5 kN.
+MRS-0455: The pedal force limit shall not exceed 442 N.
+MRS-0456: The steering column collapse distance shall be greater than 91 mm.
+MRS-0457: The gearshift knob mass shall be no more than 466 g.
+MRS-0458: The handbrake lever travel shall not exceed 142 mm.
+MRS-0459: The clutch disc diameter shall not exceed 235 mm.
+MRS-0460: The flywheel thickness shall be at least 18.4 mm.
+MRS-0461: The gear tooth width shall be less than 22.8 mm.
+MRS-0462: The bearing preload shall not exceed 569 N.
+MRS-0463: The spline length shall be no more than 70.9 mm.
+MRS-0464: The wheel diameter shall be greater than 314 mm.
+MRS-0465: The tire pressure shall not exceed 262 kPa.
+MRS-0466: The brake disc thickness shall be greater than 22.7 mm.
+MRS-0467: The clutch pedal force shall not exceed 134.9 N.
+MRS-0468: The steering wheel rotation angle shall be greater than 878 deg.
+MRS-0469: The front axle load shall be less than 973 kg.
+MRS-0470: The rear axle load shall not exceed 1440 kg.
+MRS-0471: The hood opening angle shall be less than 66.4 deg.
+MRS-0472: The trunk volume shall be no more than 479 L.
+MRS-0473: The door closing force shall be no more than 65 N.
+MRS-0474: The windshield thickness shall be at least 3.23 mm.
+MRS-0475: The backrest has a mass of 4.1 kg.
+MRS-0476: The bumper height shall be greater than 434 mm.
+MRS-0477: The ground clearance of the vehicle shall be no more than 292 mm.
+MRS-0478: The roof load capacity shall be no more than 83.1 kg.
+MRS-0479: The seat recline angle shall not exceed 75.7 deg.
+MRS-0480: The seat slide travel shall be greater than 113 mm.
+MRS-0481: The fuel tank volume shall be greater than 50.8 L.
+MRS-0482: The radiator thickness shall be less than 61.2 mm.
+MRS-0483: The exhaust pipe outer diameter shall be no more than 63.8 mm.
+MRS-0484: The suspension spring rate shall be no more than 30.4 N/mm.
+MRS-0485: The brake pedal travel shall be no more than 126.9 mm.
+MRS-0486: The gear lever throw shall be at least 54.7 mm.
+MRS-0487: The shock absorber stroke shall be greater than 133 mm.
+MRS-0488: The engine mount stiffness shall be less than 314 N/mm.
+MRS-0489: The crankshaft mass shall be at least 1.9 kg.
+MRS-0490: The flywheel inertia shall be less than 0.227 kg·m².
+MRS-0491: The camshaft lift shall be no more than 9.77 mm.
+MRS-0492: The piston stroke shall not exceed 93.5 mm.
+MRS-0493: The connecting rod length shall be at least 25.3 mm.
+MRS-0494: The valve diameter shall be less than 34.9 mm.
+MRS-0495: The timing chain tension shall not exceed 481 N.
+MRS-0496: The oil pump capacity shall be less than 45.2 L/min.
+MRS-0497: The water pump flow rate shall be at least 38 L/min.
+MRS-0498: The turbocharger boost pressure shall not exceed 112 kPa.
+MRS-0499: The intercooler efficiency shall be at least 11.7 %.
+MRS-0500: The air filter restriction shall not exceed 4.11 kPa.
+MRS-0501: The cylinder bore shall be greater than 7.6 mm.
+MRS-0502: The compression ratio of the engine shall be at least 10.2.
+MRS-0503: The engine displacement shall be no more than 1.97 L.
+MRS-0504: The fuel injector flow rate shall be greater than 236.6 mL/min.
+MRS-0505: The exhaust gas temperature shall be less than 972 °C.
+MRS-0506: The catalyst light-off temperature shall be no more than 329 °C.
+MRS-0507: The muffler length shall be greater than 97 mm.
+MRS-0508: The driveshaft torque capacity shall not exceed 3132 N·m.
+MRS-0509: The differential gear ratio shall be greater than 3.73.
+MRS-0510: The universal joint angle shall be greater than 7.8 deg.
+MRS-0511: The propeller shaft diameter shall be greater than 23.2 mm.
+MRS-0512: The wheel bearing clearance shall not exceed 0.078 mm.
+MRS-0513: The hub bolt torque shall not exceed 186 N·m.
+MRS-0514: The rim width shall be greater than 91.3 mm.
+MRS-0515: The tread depth of the tire shall be less than 7.18 mm.
+MRS-0516: The spare wheel weight shall be greater than 13.3 kg.
+MRS-0517: The jack lifting capacity shall be greater than 124 kg.
+MRS-0518: The tow hook strength shall be at least 26.9 kN.
+MRS-0519: The roof rail load shall be no more than 194.1 kg.
+MRS-0520: The side mirror area shall be no more than 385 cm².
+MRS-0521: The wiper blade length shall be at least 217 mm.
+MRS-0522: The washer fluid tank volume shall be no more than 4.54 L.
+MRS-0523: The door handle force shall be greater than 17.8 N.
+MRS-0524: The window glass thickness shall be no more than 4.36 mm.
+MRS-0525: The sunroof area shall not exceed 0.41 m².
+MRS-0526: The antenna length shall be greater than 277 mm.
+MRS-0527: The spoiler angle shall be less than 14.4 deg.
+MRS-0528: The aerodynamic drag coefficient of the vehicle shall be no more than 0.313.
+MRS-0529: The frontal area of the vehicle shall be less than 2.39 m².
+MRS-0530: The lift coefficient of the vehicle shall not exceed 0.288.
+MRS-0531: The downforce at speed of the vehicle shall be no more than 413 N.
+MRS-0532: The chassis torsional stiffness shall be less than 37860 N·m/deg.
+MRS-0533: The bending stiffness of the body shall be greater than 11380 N/mm.
+MRS-0534: The body panel thickness shall be no more than 1.355 mm.
+MRS-0535: The paint layer thickness shall be at least 87.1 µm.
+MRS-0536: The undercarriage clearance shall be no more than 188 mm.
+MRS-0537: The skid plate thickness shall be no more than 6.63 mm.
+MRS-0538: The cargo load floor height shall be less than 930 mm.
+MRS-0539: The tailgate opening angle shall be no more than 101.6 deg.
+MRS-0540: The hinge torque shall be at least 7.4 N·m.
+MRS-0541: The seatbelt webbing strength shall be less than 27.1 kN.
+MRS-0542: The airbag deployment time shall be greater than 28 ms.
+MRS-0543: The crumple zone length shall be less than 944 mm.
+MRS-0544: The side impact beam thickness shall be at least 1.8 mm.
+MRS-0545: The mass of the seat heater shall be at least 400 g.
+MRS-0546: The roll cage diameter shall be less than 46.2 mm.
+MRS-0547: The roof crush resistance shall not exceed 43 kN.
+MRS-0548: The door intrusion resistance shall be less than 19.31 kN.
+MRS-0549: The pedal force limit shall be greater than 262 N.
+MRS-0550: The steering column collapse distance shall not exceed 101 mm.
+MRS-0551: The gearshift knob mass shall be greater than 50 g.
+MRS-0552: The handbrake lever travel shall not exceed 111 mm.
+MRS-0553: The clutch disc diameter shall be less than 239 mm.
+MRS-0554: The flywheel thickness shall be less than 31.8 mm.
+MRS-0555: The gear tooth width shall be at least 1.1 mm.
+MRS-0556: The bearing preload shall be greater than 469 N.
+MRS-0557: The spline length shall be at least 37.8 mm.
+MRS-0558: The wheel diameter shall be less than 784 mm.
+MRS-0559: The tire pressure shall be at least 237 kPa.
+MRS-0560: The brake disc thickness shall be no more than 31.3 mm.
+MRS-0561: The clutch pedal force shall be greater than 96.4 N.
+MRS-0562: The steering wheel rotation angle shall not exceed 1335 deg.
+MRS-0563: The front axle load shall be less than 1877 kg.
+MRS-0564: The rear axle load shall be greater than 372 kg.
+MRS-0565: The hood opening angle shall not exceed 64.6 deg.
+MRS-0566: The trunk volume shall be at least 428 L.
+MRS-0567: The door closing force shall be less than 96 N.
+MRS-0568: The windshield thickness shall be less than 5.19 mm.
+MRS-0569: The bumper height shall be at least 263 mm.
+MRS-0570: The ground clearance of the vehicle shall be no more than 264 mm.
+MRS-0571: The roof load capacity shall not exceed 81.9 kg.
+MRS-0572: The seat recline angle shall not exceed 71 deg.
+MRS-0573: The seat slide travel shall not exceed 269 mm.
+MRS-0574: The fuel tank volume shall be greater than 53.8 L.
+MRS-0575: The radiator thickness shall not exceed 32 mm.
+MRS-0576: The exhaust pipe outer diameter shall be less than 67.6 mm.
+MRS-0577: The suspension spring rate shall be less than 33 N/mm.
+MRS-0578: The brake pedal travel shall not exceed 131 mm.
+MRS-0579: The gear lever throw shall be greater than 56.2 mm.
+MRS-0580: The shock absorber stroke shall be at least 139 mm.
+MRS-0581: The engine mount stiffness shall be greater than 278 N/mm.
+MRS-0582: The crankshaft mass shall not exceed 18.9 kg.
+MRS-0583: The flywheel inertia shall be no more than 0.167 kg·m².
+MRS-0584: The camshaft lift shall be less than 10.3 mm.
+MRS-0585: The piston stroke shall not exceed 92.3 mm.
+MRS-0586: The connecting rod length shall not exceed 153.7 mm.
+MRS-0587: The valve diameter shall be at least 31.1 mm.
+MRS-0588: The timing chain tension shall be less than 438 N.
+MRS-0589: The oil pump capacity shall be no more than 56.2 L/min.
+MRS-0590: The water pump flow rate shall be less than 190 L/min.
+MRS-0591: The turbocharger boost pressure shall not exceed 135 kPa.
+MRS-0592: The intercooler efficiency shall be at least 12.5 %.
+MRS-0593: The air filter restriction shall be greater than 2.35 kPa.
+MRS-0594: Each adjustment motor has a mass of 1.2 kg.
+MRS-0595: The cylinder bore shall be no more than 90.8 mm.
+MRS-0596: The compression ratio of the engine shall be no more than 14.54.
+MRS-0597: The engine displacement shall be greater than 1.27 L.
+MRS-0598: The fuel injector flow rate shall be greater than 5.8 mL/min.
+MRS-0599: The exhaust gas temperature shall be at least 418 °C.
+MRS-0600: The catalyst light-off temperature shall be at least 138 °C.
+MRS-0601: The muffler length shall be at least 378 mm.
+MRS-0602: The driveshaft torque capacity shall be no more than 2654 N·m.
+MRS-0603: The differential gear ratio shall be less than 4.09.
+MRS-0604: The universal joint angle shall be less than 15.6 deg.
+MRS-0605: The propeller shaft diameter shall not exceed 78.4 mm.
+MRS-0606: The wheel bearing clearance shall be no more than 0.0968 mm.
+MRS-0607: The hub bolt torque shall be greater than 94 N·m.
+MRS-0608: The rim width shall not exceed 206.1 mm.
+MRS-0609: The tread depth of the tire shall be greater than 1.96 mm.
+MRS-0610: The spare wheel weight shall be no more than 15.6 kg.
+MRS-0611: The jack lifting capacity shall be at least 871 kg.
+MRS-0612: The tow hook strength shall not exceed 32.7 kN.
+MRS-0613: The roof rail load shall be greater than 69.7 kg.
+MRS-0614: The side mirror area shall be at least 164 cm².
+MRS-0615: The wiper blade length shall be less than 621 mm.
+MRS-0616: The washer fluid tank volume shall be greater than 3.9 L.
+MRS-0617: The door handle force shall not exceed 59.4 N.
+MRS-0618: The window glass thickness shall be no more than 5.32 mm.
+MRS-0619: The sunroof area shall be greater than 0.372 m².
+MRS-0620: The antenna length shall be less than 443 mm.
+MRS-0621: The spoiler angle shall be greater than 9 deg.
+MRS-0622: The aerodynamic drag coefficient of the vehicle shall be greater than 0.286.
+MRS-0623: The frontal area of the vehicle shall not exceed 2.5 m².
+MRS-0624: The seat frame has a mass of 9.4 kg.
+MRS-0625: The lift coefficient of the vehicle shall be less than 0.382.
+MRS-0626: The downforce at speed of the vehicle shall be no more than 1781 N.
+MRS-0627: The chassis torsional stiffness shall be no more than 28580 N·m/deg.
+MRS-0628: The bending stiffness of the body shall not exceed 13676 N/mm.
+MRS-0629: The body panel thickness shall not exceed 0.85 mm.
+MRS-0630: The paint layer thickness shall be less than 103.7 µm.
+MRS-0631: The undercarriage clearance shall not exceed 229 mm.
+MRS-0632: The skid plate thickness shall not exceed 7.23 mm.
+MRS-0633: The cargo load floor height shall be no more than 800 mm.
+MRS-0634: The tailgate opening angle shall be at least 60.9 deg.
+MRS-0635: The hinge torque shall be greater than 13 N·m.
+MRS-0636: The seatbelt webbing strength shall be greater than 22.1 kN.
+MRS-0637: The airbag deployment time shall be at least 28.1 ms.
+MRS-0638: The crumple zone length shall not exceed 896 mm.
+MRS-0639: The side impact beam thickness shall be greater than 0.41 mm.
+MRS-0640: The roll cage diameter shall not exceed 74.6 mm.
+MRS-0641: The roof crush resistance shall be no more than 43.1 kN.
+MRS-0642: The door intrusion resistance shall be no more than 11.25 kN.
+MRS-0643: The pedal force limit shall not exceed 333 N.
+MRS-0644: The steering column collapse distance shall be less than 160 mm.
+MRS-0645: The gearshift knob mass shall be greater than 208 g.
+MRS-0646: The handbrake lever travel shall not exceed 142 mm.
+MRS-0647: The clutch disc diameter shall be at least 200 mm.
+MRS-0648: The flywheel thickness shall be less than 34.9 mm.
+MRS-0649: The gear tooth width shall be greater than 18.7 mm.
+MRS-0650: The bearing preload shall be less than 779 N.
+MRS-0651: The spline length shall not exceed 64.2 mm.
+MRS-0652: The wheel diameter shall be greater than 597 mm.
+MRS-0653: The tire pressure shall be greater than 18 kPa.
+MRS-0654: The brake disc thickness shall be no more than 31.1 mm.
+MRS-0655: The clutch pedal force shall be less than 129.3 N.
+MRS-0656: The steering wheel rotation angle shall be at least 466 deg.
+MRS-0657: The front axle load shall be at least 808 kg.
+MRS-0658: The rear axle load shall be at least 690 kg.
+MRS-0659: The hood opening angle shall be no more than 68 deg.
+MRS-0660: The trunk volume shall be less than 711 L.
+MRS-0661: The door closing force shall be at least 51 N.
+MRS-0662: The windshield thickness shall be less than 5.36 mm.
+MRS-0663: The bumper height shall be at least 394 mm.
+MRS-0664: The ground clearance of the vehicle shall be less than 154 mm.
+MRS-0665: The roof load capacity shall not exceed 76.8 kg.
+MRS-0666: The seat recline angle shall be no more than 41.6 deg.
+MRS-0667: The seat slide travel shall not exceed 261 mm.
+MRS-0668: The fuel tank volume shall be no more than 58 L.
+MRS-0669: The radiator thickness shall be no more than 31.3 mm.
+MRS-0670: The exhaust pipe outer diameter shall be greater than 16.2 mm.
+MRS-0671: The suspension spring rate shall not exceed 89.2 N/mm.
+MRS-0672: The brake pedal travel shall be no more than 127 mm.
+MRS-0673: The gear lever throw shall be greater than 56.7 mm.
+MRS-0674: The shock absorber stroke shall be no more than 158 mm.
+MRS-0675: The engine mount stiffness shall be less than 472 N/mm.
+MRS-0676: The crankshaft mass shall be less than 18.8 kg.
+MRS-0677: The flywheel inertia shall be at least 0.135 kg·m².
+MRS-0678: The camshaft lift shall not exceed 11.05 mm.
+MRS-0679: The piston stroke shall be less than 92.3 mm.
+MRS-0680: The connecting rod length shall be greater than 136.7 mm.
+MRS-0681: The valve diameter shall be at least 6.5 mm.
+MRS-0682: The timing chain tension shall be less than 452 N.
+MRS-0683: The oil pump capacity shall be less than 60.2 L/min.
+MRS-0684: The water pump flow rate shall not exceed 131 L/min.
+MRS-0685: The turbocharger boost pressure shall be less than 212 kPa.
+MRS-0686: The intercooler efficiency shall be less than 82.6 %.
+MRS-0687: The air filter restriction shall not exceed 2.75 kPa.
+MRS-0688: The cylinder bore shall not exceed 87.4 mm.
+MRS-0689: The compression ratio of the engine shall be no more than 11.72.
+MRS-0690: The engine displacement shall be greater than 1.56 L.
+MRS-0691: The fuel injector flow rate shall be greater than 147.2 mL/min.
+MRS-0692: The exhaust gas temperature shall be less than 846 °C.
+MRS-0693: The catalyst light-off temperature shall not exceed 322 °C.
+MRS-0694: The muffler length shall be at least 225 mm.
+MRS-0695: The driveshaft torque capacity shall be at least 2320 N·m.
+MRS-0696: The differential gear ratio shall be greater than 3.76.
+MRS-0697: The universal joint angle shall not exceed 22.9 deg.
+MRS-0698: The propeller shaft diameter shall be less than 85.3 mm.
+MRS-0699: The wheel bearing clearance shall be no more than 0.1589 mm.
+MRS-0700: The hub bolt torque shall be less than 124 N·m.
+MRS-0701: The rim width shall be no more than 200 mm.
+MRS-0702: The tread depth of the tire shall be less than 7.88 mm.
+MRS-0703: The spare wheel weight shall be no more than 20.8 kg.
+MRS-0704: The jack lifting capacity shall be at least 864 kg.
+MRS-0705: The tow hook strength shall be at least 25.9 kN.
+MRS-0706: The roof rail load shall not exceed 79.5 kg.
+MRS-0707: The side mirror area shall be greater than 21 cm².
+MRS-0708: The wiper blade length shall be no more than 644 mm.
+MRS-0709: The washer fluid tank volume shall be less than 4.5 L.
+MRS-0710: The door handle force shall not exceed 45.8 N.
+MRS-0711: The window glass thickness shall be no more than 4.11 mm.
+MRS-0712: The sunroof area shall be greater than 0.136 m².
+MRS-0713: The antenna length shall be less than 538 mm.
+MRS-0714: The spoiler angle shall be greater than 8.8 deg.
+MRS-0715: The aerodynamic drag coefficient of the vehicle shall be less than 0.561.
+MRS-0716: The frontal area of the vehicle shall be no more than 3.4 m².
+MRS-0717: The lift coefficient of the vehicle shall not exceed 0.165.
+MRS-0718: The downforce at speed of the vehicle shall be less than 1982 N.
+MRS-0719: The chassis torsional stiffness shall be less than 30580 N·m/deg.
+MRS-0720: The bending stiffness of the body shall be at least 10708 N/mm.
+MRS-0721: The body panel thickness shall be at least 0.748 mm.
+MRS-0722: The paint layer thickness shall be no more than 109.7 µm.
+MRS-0723: The undercarriage clearance shall not exceed 264 mm.
+MRS-0724: The skid plate thickness shall be greater than 3.7 mm.
+MRS-0725: The cargo load floor height shall be at least 375 mm.
+MRS-0726: The tailgate opening angle shall not exceed 97.2 deg.
+MRS-0727: The hinge torque shall be less than 20.8 N·m.
+MRS-0728: The seatbelt webbing strength shall be at least 16.5 kN.
+MRS-0729: The airbag deployment time shall be less than 46.6 ms.
+MRS-0730: The crumple zone length shall be less than 689 mm.
+MRS-0731: The side impact beam thickness shall not exceed 2.4 mm.
+MRS-0732: The roll cage diameter shall be less than 67.4 mm.
+MRS-0733: The roof crush resistance shall be no more than 45.2 kN.
+MRS-0734: The door intrusion resistance shall be at least 9.66 kN.
+MRS-0735: The pedal force limit shall be greater than 284 N.
+MRS-0736: The steering column collapse distance shall be greater than 67 mm.
+MRS-0737: The gearshift knob mass shall be at least 136 g.
+MRS-0738: The handbrake lever travel shall not exceed 130 mm.
+MRS-0739: The clutch disc diameter shall be less than 279 mm.
+MRS-0740: The flywheel thickness shall not exceed 33.9 mm.
+MRS-0741: The gear tooth width shall be no more than 22.6 mm.
+MRS-0742: The bearing preload shall be at least 93 N.
+MRS-0743: The spline length shall not exceed 42.9 mm.
+MRS-0744: The wheel diameter shall be at least 119 mm.
+MRS-0745: The tire pressure shall be greater than 120 kPa.
+MRS-0746: The brake disc thickness shall not exceed 31 mm.
+MRS-0747: The mass of the seat cushion shall not exceed 3 kg.
+MRS-0748: The clutch pedal force shall be less than 134.6 N.
+MRS-0749: The steering wheel rotation angle shall be greater than 975 deg.
+MRS-0750: The front axle load shall be greater than 743 kg.
+MRS-0751: The rear axle load shall be no more than 1521 kg.
+MRS-0752: The hood opening angle shall not exceed 90.7 deg.
+MRS-0753: The trunk volume shall be at least 422 L.
+MRS-0754: The door closing force shall not exceed 171 N.
+MRS-0755: The windshield thickness shall not exceed 6.3 mm.
+MRS-0756: The bumper height shall be less than 770 mm.
+MRS-0757: The ground clearance of the vehicle shall be less than 165 mm.
+MRS-0758: The roof load capacity shall not exceed 77.4 kg.
+MRS-0759: The seat recline angle shall be no more than 45.6 deg.
+MRS-0760: The seat slide travel shall be less than 350 mm.
+MRS-0761: The fuel tank volume shall be less than 59.3 L.
+MRS-0762: The radiator thickness shall be less than 55.8 mm.
+MRS-0763: The exhaust pipe outer diameter shall not exceed 63.6 mm.
+MRS-0764: The suspension spring rate shall be no more than 33.5 N/mm.
+MRS-0765: The brake pedal travel shall be at least 112.3 mm.
+MRS-0766: The gear lever throw shall not exceed 194.4 mm.
+MRS-0767: The shock absorber stroke shall be no more than 163 mm.
+MRS-0768: The engine mount stiffness shall be greater than 260 N/mm.
+MRS-0769: The crankshaft mass shall be at least 13.7 kg.
+MRS-0770: The flywheel inertia shall be less than 0.162 kg·m².
+MRS-0771: The camshaft lift shall be no more than 9.75 mm.
+MRS-0772: The piston stroke shall be greater than 80.6 mm.
+MRS-0773: The connecting rod length shall be at least 50.5 mm.
+MRS-0774: The valve diameter shall be greater than 28.8 mm.
+MRS-0775: The timing chain tension shall be greater than 212 N.
+MRS-0776: The oil pump capacity shall be no more than 44.6 L/min.
+MRS-0777: The water pump flow rate shall be no more than 123 L/min.
+MRS-0778: The turbocharger boost pressure shall be greater than 86 kPa.
+MRS-0779: The intercooler efficiency shall be less than 83.1 %.
+MRS-0780: The air filter restriction shall be no more than 8.79 kPa.
+MRS-0781: The cylinder bore shall be greater than 13.4 mm.
+MRS-0782: The compression ratio of the engine shall be no more than 12.06.
+MRS-0783: The engine displacement shall be at least 0.45 L.
+MRS-0784: The fuel injector flow rate shall be at least 54 mL/min.
+MRS-0785: The exhaust gas temperature shall be no more than 769 °C.
+MRS-0786: The catalyst light-off temperature shall be less than 362 °C.
+MRS-0787: The muffler length shall be no more than 517 mm.
+MRS-0788: The driveshaft torque capacity shall be at least 1088 N·m.
+MRS-0789: The differential gear ratio shall not exceed 4.01.
+MRS-0790: The universal joint angle shall be at least 6.8 deg.
+MRS-0791: The propeller shaft diameter shall be at least 64.4 mm.
+MRS-0792: The wheel bearing clearance shall not exceed 0.0976 mm.
+MRS-0793: The hub bolt torque shall be less than 159 N·m.
+MRS-0794: The rim width shall be greater than 157.8 mm.
+MRS-0795: The tread depth of the tire shall not exceed 7.93 mm.
+MRS-0796: The spare wheel weight shall be no more than 15.5 kg.
+MRS-0797: The jack lifting capacity shall be greater than 866 kg.
+MRS-0798: The tow hook strength shall be greater than 4.5 kN.
+MRS-0799: The roof rail load shall not exceed 76.6 kg.
+MRS-0800: The side mirror area shall be at least 182 cm².
+MRS-0801: The wiper blade length shall not exceed 666 mm.
+MRS-0802: The washer fluid tank volume shall not exceed 8.68 L.
+MRS-0803: The door handle force shall be at least 34.4 N.
+MRS-0804: The window glass thickness shall not exceed 4.37 mm.
+MRS-0805: The sunroof area shall be at least 0.075 m².
+MRS-0806: The antenna length shall be greater than 198 mm.
+MRS-0807: The spoiler angle shall be at least 4.6 deg.
+MRS-0808: The aerodynamic drag coefficient of the vehicle shall be less than 0.312.
+MRS-0809: The frontal area of the vehicle shall be greater than 1.92 m².
+MRS-0810: The lift coefficient of the vehicle shall be less than 0.225.
+MRS-0811: The downforce at speed of the vehicle shall be greater than 380 N.
+MRS-0812: The chassis torsional stiffness shall be less than 21740 N·m/deg.
+MRS-0813: The bending stiffness of the body shall be greater than 9300 N/mm.
+MRS-0814: The body panel thickness shall not exceed 1.24 mm.
+MRS-0815: The paint layer thickness shall be at least 20.4 µm.
+MRS-0816: The undercarriage clearance shall be greater than 146 mm.
+MRS-0817: The skid plate thickness shall be no more than 7.38 mm.
+MRS-0818: The cargo load floor height shall not exceed 758 mm.
+MRS-0819: The tailgate opening angle shall be no more than 109.1 deg.
+MRS-0820: The hinge torque shall be less than 42.4 N·m.
+MRS-0821: The seatbelt webbing strength shall not exceed 25.4 kN.
+MRS-0822: The airbag deployment time shall not exceed 40.9 ms.
+MRS-0823: The crumple zone length shall be at least 525 mm.
+MRS-0824: The side impact beam thickness shall not exceed 2.06 mm.
+MRS-0825: The roll cage diameter shall be less than 47.2 mm.
+MRS-0826: The roof crush resistance shall be no more than 41.7 kN.
+MRS-0827: The door intrusion resistance shall not exceed 14.07 kN.
+MRS-0828: The pedal force limit shall be at least 41 N.
+MRS-0829: The steering column collapse distance shall be at least 97 mm.
+MRS-0830: The gearshift knob mass shall not exceed 257 g.
+MRS-0831: The handbrake lever travel shall be less than 113 mm.
+MRS-0832: The clutch disc diameter shall be no more than 249 mm.
+MRS-0833: The flywheel thickness shall be at least 22.8 mm.
+MRS-0834: The gear tooth width shall be greater than 19.3 mm.
+MRS-0835: The bearing preload shall be less than 1151 N.
+MRS-0836: The spline length shall be at least 37.6 mm.
+MRS-0837: The wheel diameter shall be less than 674 mm.
+MRS-0838: The tire pressure shall not exceed 448 kPa.
+MRS-0839: The brake disc thickness shall be at least 26.4 mm.
+MRS-0840: The clutch pedal force shall be less than 198.4 N.
+MRS-0841: The steering wheel rotation angle shall be less than 1230 deg.
+MRS-0842: The front axle load shall be at least 721 kg.
+MRS-0843: The rear axle load shall be greater than 715 kg.
+MRS-0844: The hood opening angle shall be no more than 64 deg.
+MRS-0845: The trunk volume shall not exceed 672 L.
+MRS-0846: The door closing force shall be at least 46 N.
+MRS-0847: The windshield thickness shall be greater than 3.59 mm.
+MRS-0848: The bumper height shall be at least 301 mm.
+MRS-0849: The ground clearance of the vehicle shall be less than 234 mm.
+MRS-0850: The roof load capacity shall be no more than 117.6 kg.
+MRS-0851: The seat recline angle shall not exceed 82.7 deg.
+MRS-0852: The seat slide travel shall be greater than 220 mm.
+MRS-0853: The fuel tank volume shall be greater than 53.4 L.
+MRS-0854: The radiator thickness shall be greater than 29.4 mm.
+MRS-0855: The exhaust pipe outer diameter shall be greater than 5.4 mm.
+MRS-0856: The suspension spring rate shall be less than 95.2 N/mm.
+MRS-0857: The brake pedal travel shall be no more than 129.3 mm.
+MRS-0858: The gear lever throw shall be less than 63.8 mm.
+MRS-0859: The shock absorber stroke shall be less than 283 mm.
+MRS-0860: The engine mount stiffness shall be at least 270 N/mm.
+MRS-0861: The crankshaft mass shall be no more than 17 kg.
+MRS-0862: The flywheel inertia shall not exceed 0.232 kg·m².
+MRS-0863: The camshaft lift shall be no more than 9.65 mm.
+MRS-0864: The piston stroke shall be at least 75.9 mm.
+MRS-0865: The connecting rod length shall be greater than 22.6 mm.
+MRS-0866: The valve diameter shall not exceed 33.7 mm.
+MRS-0867: The timing chain tension shall not exceed 430 N.
+MRS-0868: The oil pump capacity shall be no more than 43.9 L/min.
+MRS-0869: The water pump flow rate shall be less than 131 L/min.
+MRS-0870: The turbocharger boost pressure shall be less than 222 kPa.
+MRS-0871: The intercooler efficiency shall be greater than 70.9 %.
+MRS-0872: The air filter restriction shall be at least 2.27 kPa.
+MRS-0873: The cylinder bore shall be at least 78.8 mm.
+MRS-0874: The compression ratio of the engine shall be no more than 11.18.
+MRS-0875: The engine displacement shall be greater than 1.64 L.
+MRS-0876: The fuel injector flow rate shall be at least 20.4 mL/min.
+MRS-0877: The exhaust gas temperature shall not exceed 860 °C.
+MRS-0878: The catalyst light-off temperature shall not exceed 407 °C.
+MRS-0879: The muffler length shall be greater than 398 mm.
+MRS-0880: The driveshaft torque capacity shall not exceed 2858 N·m.
+MRS-0881: The differential gear ratio shall be no more than 4.38.
+MRS-0882: The universal joint angle shall be greater than 7.2 deg.
+MRS-0883: The propeller shaft diameter shall be less than 73 mm.
+MRS-0884: The wheel bearing clearance shall be at least 0.043 mm.
+MRS-0885: The hub bolt torque shall be greater than 58 N·m.
+MRS-0886: The rim width shall be greater than 149.5 mm.
+MRS-0887: The tread depth of the tire shall be less than 7.77 mm.
+MRS-0888: The spare wheel weight shall be no more than 16.8 kg.
+MRS-0889: The jack lifting capacity shall be greater than 810 kg.
+MRS-0890: The tow hook strength shall be at least 5.7 kN.
+MRS-0891: The roof rail load shall be less than 77.3 kg.
+MRS-0892: The side mirror area shall be no more than 581 cm².
+MRS-0893: The wiper blade length shall be no more than 629 mm.
+MRS-0894: The washer fluid tank volume shall be less than 7.83 L.
+MRS-0895: The door handle force shall be less than 44.9 N.
+MRS-0896: The window glass thickness shall be at least 0.74 mm.
+MRS-0897: The sunroof area shall not exceed 0.51 m².
+MRS-0898: The antenna length shall be no more than 458 mm.
+MRS-0899: The spoiler angle shall be greater than 8.7 deg.
+MRS-0900: The aerodynamic drag coefficient of the vehicle shall be no more than 0.433.
+MRS-0901: The frontal area of the vehicle shall be greater than 2.05 m².
+MRS-0902: The lift coefficient of the vehicle shall be less than 0.341.
+MRS-0903: The downforce at speed of the vehicle shall not exceed 408 N.
+MRS-0904: The chassis torsional stiffness shall be at least 18958 N·m/deg.
+MRS-0905: The bending stiffness of the body shall be at least 8940 N/mm.
+MRS-0906: The body panel thickness shall be at least 0.701 mm.
+MRS-0907: The paint layer thickness shall be less than 176.6 µm.
+MRS-0908: The undercarriage clearance shall not exceed 177 mm.
+MRS-0909: The skid plate thickness shall not exceed 5.88 mm.
+MRS-0910: The cargo load floor height shall not exceed 727 mm.
+MRS-0911: The tailgate opening angle shall be at least 35.6 deg.
+MRS-0912: The hinge torque shall be at least 18.1 N·m.
+MRS-0913: The seatbelt webbing strength shall be less than 29.7 kN.
+MRS-0914: The airbag deployment time shall be greater than 17.6 ms.
+MRS-0915: The crumple zone length shall be less than 653 mm.
+MRS-0916: The side impact beam thickness shall not exceed 2.24 mm.
+MRS-0917: The roll cage diameter shall be at least 42.8 mm.
+MRS-0918: The roof crush resistance shall not exceed 44.3 kN.
+MRS-0919: The door intrusion resistance shall not exceed 12.07 kN.
+MRS-0920: The pedal force limit shall be at least 270 N.
+MRS-0921: The steering column collapse distance shall be less than 114 mm.
+MRS-0922: The gearshift knob mass shall be less than 458 g.
+MRS-0923: The handbrake lever travel shall be less than 107 mm.
+MRS-0924: The clutch disc diameter shall be no more than 239 mm.
+MRS-0925: The flywheel thickness shall be greater than 3.1 mm.
+MRS-0926: The gear tooth width shall be at least 18.5 mm.
+MRS-0927: The bearing preload shall be greater than 481 N.
+MRS-0928: The spline length shall be less than 42.9 mm.
+MRS-0929: The wheel diameter shall be no more than 726 mm.
+MRS-0930: The tire pressure shall be at least 121 kPa.
+MRS-0931: The brake disc thickness shall be less than 30.1 mm.
+MRS-0932: The clutch pedal force shall be no more than 135 N.
+MRS-0933: The steering wheel rotation angle shall be no more than 1234 deg.
+MRS-0934: The front axle load shall be at least 787 kg.
+MRS-0935: The rear axle load shall not exceed 780 kg.
+MRS-0936: The hood opening angle shall be greater than 47.6 deg.
+MRS-0937: The trunk volume shall be greater than 383 L.
+MRS-0938: The door closing force shall be greater than 51 N.
+MRS-0939: The windshield thickness shall be greater than 4.15 mm.
+MRS-0940: The bumper height shall be less than 501 mm.
+MRS-0941: The ground clearance of the vehicle shall not exceed 161 mm.
+MRS-0942: The roof load capacity shall not exceed 84.7 kg.
+MRS-0943: The seat recline angle shall be less than 45.3 deg.
+MRS-0944: The seat slide travel shall be less than 326 mm.
+MRS-0945: The fuel tank volume shall be at least 47.3 L.
+MRS-0946: The radiator thickness shall be greater than 29.4 mm.
+MRS-0947: The exhaust pipe outer diameter shall be less than 62.5 mm.
+MRS-0948: The suspension spring rate shall not exceed 47.3 N/mm.
+MRS-0949: The brake pedal travel shall be at least 7.8 mm.
+MRS-0950: The gear lever throw shall be less than 75.6 mm.
+MRS-0951: The shock absorber stroke shall be at least 24 mm.
+MRS-0952: The engine mount stiffness shall be greater than 286 N/mm.
+MRS-0953: The crankshaft mass shall not exceed 20.8 kg.
+MRS-0954: The flywheel inertia shall be greater than 0.141 kg·m².
+MRS-0955: The camshaft lift shall be at least 6.82 mm.
+MRS-0956: The piston stroke shall be greater than 46.1 mm.
+MRS-0957: The connecting rod length shall be no more than 160.2 mm.
+MRS-0958: The valve diameter shall be greater than 13.2 mm.
+MRS-0959: The timing chain tension shall be greater than 382 N.
+MRS-0960: The oil pump capacity shall be at least 15.5 L/min.
+MRS-0961: The water pump flow rate shall be at least 92 L/min.
+MRS-0962: The turbocharger boost pressure shall be less than 249 kPa.
+MRS-0963: The intercooler efficiency shall be at least 73.2 %.
+MRS-0964: The air filter restriction shall be no more than 5.17 kPa.
+MRS-0965: The cylinder bore shall be no more than 91.8 mm.
+MRS-0966: The compression ratio of the engine shall not exceed 14.5.
+MRS-0967: The engine displacement shall be greater than 1.76 L.
+MRS-0968: The fuel injector flow rate shall be greater than 214.2 mL/min.
+MRS-0969: The exhaust gas temperature shall be less than 768 °C.
+MRS-0970: The catalyst light-off temperature shall be less than 341 °C.
+MRS-0971: The muffler length shall not exceed 466 mm.
+MRS-0972: The driveshaft torque capacity shall be less than 3174 N·m.
+MRS-0973: The differential gear ratio shall be greater than 3.45.
+MRS-0974: The universal joint angle shall be less than 8.9 deg.
+MRS-0975: The propeller shaft diameter shall be less than 78.8 mm.
+MRS-0976: The wheel bearing clearance shall be greater than 0.0194 mm.
+MRS-0977: The hub bolt torque shall not exceed 139 N·m.
+MRS-0978: The rim width shall be less than 199.9 mm.
+MRS-0979: The tread depth of the tire shall be greater than 6.48 mm.
+MRS-0980: The spare wheel weight shall be no more than 26.8 kg.
+MRS-0981: The jack lifting capacity shall be at least 683 kg.
+MRS-0982: The tow hook strength shall be no more than 59.7 kN.
+MRS-0983: The roof rail load shall be less than 187.8 kg.
+MRS-0984: The side mirror area shall not exceed 209 cm².
+MRS-0985: The wiper blade length shall be greater than 106 mm.
+MRS-0986: The washer fluid tank volume shall be at least 3.55 L.
+MRS-0987: The door handle force shall be greater than 31.8 N.
+MRS-0988: The window glass thickness shall be less than 4.5 mm.
+MRS-0989: The sunroof area shall be no more than 0.833 m².
+MRS-0990: The antenna length shall be greater than 368 mm.
+MRS-0991: The spoiler angle shall not exceed 10.9 deg.
+MRS-0992: The aerodynamic drag coefficient of the vehicle shall be less than 0.313.
+MRS-0993: The frontal area of the vehicle shall be less than 2.41 m².
+MRS-0994: The lift coefficient of the vehicle shall be no more than 0.153.
+MRS-0995: The downforce at speed of the vehicle shall be no more than 1948 N.
+MRS-0996: The chassis torsional stiffness shall not exceed 21537 N·m/deg.
+MRS-0997: The bending stiffness of the body shall be no more than 13510 N/mm.
+MRS-0998: The body panel thickness shall be no more than 0.831 mm.
+MRS-0999: The paint layer thickness shall be less than 105 µm.
+MRS-1000: The undercarriage clearance shall be at least 155 mm.
+MRS-1001: The skid plate thickness shall be greater than 3.7 mm.
+MRS-1002: The cargo load floor height shall be greater than 627 mm.
+MRS-1003: The tailgate opening angle shall be less than 100.7 deg.
+MRS-1004: The hinge torque shall be greater than 18.9 N·m.
+MRS-1005: The seatbelt webbing strength shall be greater than 4 kN.
+MRS-1006: The airbag deployment time shall be no more than 38.6 ms.
+MRS-1007: The crumple zone length shall be no more than 678 mm.
+MRS-1008: The side impact beam thickness shall be greater than 1.78 mm.

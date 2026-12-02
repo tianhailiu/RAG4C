@@ -1,0 +1,19 @@
+=== Glossary (GLS) ===
+Hospital bed: an electrically adjustable bed for patients in hospitals, a medical device.
+Bed frame: the base structure of the hospital bed with its castors.
+Mattress platform: the adjustable surface on which the mattress lies.
+Control box: the electronic unit that powers and controls the lifting actuators.
+Battery: the rechargeable battery that powers the hospital bed when it is not connected to the mains.
+Lifting actuator: an electric linear drive that raises and lowers the mattress platform.
+Motor: the electric motor of a lifting actuator.
+Spindle drive: the spindle and nut that convert the rotation of the motor into linear motion.
+Mattress: the mattress that lies on the mattress platform.
+Patient: the person who lies in the hospital bed.
+Maximum lifting force: the largest force that a lifting actuator can exert.
+Total maximum lifting force: the sum of the maximum lifting forces of all lifting actuators of the hospital bed.
+Lifting speed: the speed at which the mattress platform moves upwards.
+Lowering speed: the speed at which the mattress platform moves downwards.
+Travel: the distance that the mattress platform moves in a test.
+Bariatric variant: the variant of the hospital bed for patients with a high body mass.
+Lifting test: a test in which the mattress platform is moved upwards.
+Lowering test: a test in which the mattress platform is moved downwards.

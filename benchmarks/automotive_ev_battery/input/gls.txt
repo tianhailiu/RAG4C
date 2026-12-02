@@ -1,0 +1,16 @@
+=== Glossary (GLS) ===
+Battery pack: the traction battery of an electric vehicle.
+Pack housing: the enclosure of the battery pack.
+Battery management system (BMS): the electronic unit that monitors and controls the battery pack.
+Cooling plate: the plate through which the coolant flows to remove heat from the battery modules.
+Battery module: an assembly of cells held in a module frame.
+Module frame: the frame that holds the cells of a battery module.
+Cell: a lithium-ion cell, the smallest electrochemical unit of the battery pack.
+Coolant: the liquid that removes heat from the battery modules.
+Nominal energy: the electrical energy that a cell stores at nominal conditions.
+Charging current: the electric current that flows into the battery pack during charging.
+Electric charge taken up: the electric charge that flows into the battery pack during a charging test.
+Operating state: the state in which the battery pack is installed in the vehicle and filled with coolant.
+Long-range variant: the vehicle variant with the largest battery pack energy.
+Fast-charging test: a charging test at the highest charging power.
+Standard charging test: a charging test at an ordinary charging station.

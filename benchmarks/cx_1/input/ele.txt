@@ -1,0 +1,4 @@
+=== Electrical (ELE) ===
+ELE-01: The power taken up by each server shall not exceed 800 W.
+ELE-02: The power taken up by the server rack shall not exceed 9.2 kW.
+ELE-03: In the load test, the power taken up by the server rack amounted to an energy of 19 kWh in 2 h.

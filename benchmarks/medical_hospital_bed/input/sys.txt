@@ -1,0 +1,5 @@
+=== System (SYS) ===
+SYS-01: The mattress has a mass of 12 kg.
+SYS-02: The hospital bed shall support a patient with a mass of 185 kg.
+SYS-03: When the patient is in the bed, the mass of the hospital bed, including the mattress and the patient, shall not exceed 290 kg.
+SYS-04: For the bariatric variant, the total maximum lifting force of all lifting actuators of the hospital bed shall be at least 3.5 kN.

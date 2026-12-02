@@ -1,0 +1,4 @@
+=== Mechanical (MCS) ===
+MCS-01: The pack housing has a mass of 34 kg.
+MCS-02: The mass of each module frame shall not exceed 900 g.
+MCS-03: The mass of the cooling plate shall be at least 4.5 kg.

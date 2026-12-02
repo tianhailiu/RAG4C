@@ -1,0 +1,333 @@
+=== Glossary (GLS) ===
+Acknowledgment delay: the time before the network acknowledges a message.
+ADC: the analog-to-digital converter of the ECU.
+ADC resolution: the number of bits of the ADC.
+Adjustment motor: an electric motor that moves the front seat.
+Aerodynamic drag coefficient: the dimensionless drag coefficient of the vehicle.
+Air filter restriction: the pressure drop across the air filter.
+Airbag deployment time: the time from the crash signal to the fully inflated airbag.
+Ambient temperature: the temperature of the air around the ECU.
+Amplifier: the signal amplifier of the ECU.
+Amplitude error: the deviation of the amplitude of the output signal from its nominal value.
+Antenna gain: the gain of the antenna.
+Antenna impedance: the impedance of the antenna.
+Antenna length: the length of the antenna.
+API response time: the time between a request to the API and its answer.
+Backrest: the part of the front seat against which the occupant leans.
+Bandwidth of filter: the bandwidth of the filter.
+Bandwidth utilization: the share of the bandwidth of the network in use.
+Battery: the traction battery of the vehicle.
+Battery voltage: the voltage of the battery.
+Bearing preload: the axial force applied to a bearing at assembly.
+Bending stiffness: the force per deflection of the body in bending.
+Body: the body in white of the vehicle.
+Body panel thickness: the sheet thickness of a body panel.
+Boot time: the time the software needs to start.
+Brake disc thickness: the thickness of a brake disc.
+Brake pedal travel: the distance the brake pedal moves.
+Branch misprediction rate: the share of branches that the CPU mispredicts.
+Brown-out voltage: the supply voltage below which the microcontroller resets.
+Buffer size: the size of the receive buffer of the communication stack.
+Bumper height: the height of the bumper above the road.
+Bytecode length: the size of the bytecode of one method.
+Cache hit rate: the share of memory accesses served by the cache.
+Cache miss rate: the share of memory accesses not served by the cache.
+Camshaft lift: the largest valve lift that the camshaft produces.
+CAN bus speed: the bit rate of the CAN bus.
+Capacitance of filter: the capacitance of the filter.
+Cargo load floor height: the height of the cargo load floor above the road.
+Carrier frequency: the carrier frequency of the radio transmitter.
+Catalyst light-off temperature: the temperature at which the catalyst starts to convert.
+Cell balancing voltage: the voltage of a cell at which cell balancing starts.
+Certificate chain length: the number of certificates in the certificate chain.
+Certificate validity: the time the certificate is valid.
+Charging current: the electric current into the battery during charging.
+Chassis torsional stiffness: the torque per twist angle of the chassis.
+Checkpoint interval: the time between two checkpoints of the database.
+Class file size: the size of the class file.
+Clock jitter: the deviation of the edges of the clock from their ideal times.
+Clutch disc diameter: the outer diameter of the clutch disc.
+Clutch pedal force: the force needed to press the clutch pedal.
+Coil temperature rise: the temperature increase of the coil in operation.
+Communication stack: the communication software of the vehicle.
+Comparator response time: the time the comparator needs to switch.
+Compression ratio: the ratio of the largest to the smallest cylinder volume of the engine.
+Connecting rod length: the distance between the bore centres of the connecting rod.
+Connector: a connector of the wiring harness.
+Connector pin count: the number of pins of the connector.
+Contact resistance: the resistance of the closed relay contact.
+Context switch time: the time the operating system needs to switch between tasks.
+Control pulse: a pulse that the ECU sends to an actuator.
+CPU: the central processing unit of the vehicle computer.
+CPU cycle count: the number of cycles of the CPU for the main loop.
+CPU utilization: the share of time the CPU is busy.
+Crankshaft mass: the mass of the crankshaft.
+Crumple zone length: the length of the front crumple zone.
+Current draw: the electric current the ECU draws in operation.
+Cylinder bore: the diameter of the cylinder.
+DAC: the digital-to-analog converter of the ECU.
+DAC resolution: the number of bits of the DAC.
+Data throughput: the data rate the software processes.
+Database: the onboard database.
+Database connection time: the time needed to connect to the database.
+Deadline miss count: the number of deadlines the main task misses per hour.
+Decryption time: the time the security module needs to decrypt a message.
+Deserialization time: the time the communication stack needs to deserialise a message.
+Differential gear ratio: the ratio of the input to the output speed of the differential.
+Diode forward voltage: the forward voltage of a diode.
+Discharging current: the electric current out of the battery during driving.
+Disk I/O rate: the data rate of reads and writes of the disk.
+Display: the central display of the vehicle.
+Door closing force: the force needed to close a door.
+Door handle force: the force needed to pull a door handle.
+Door intrusion resistance: the force a door withstands before it intrudes into the cabin.
+Downforce at speed: the aerodynamic downforce on the vehicle at top speed.
+Downtime: the time per month in which the service is unavailable.
+Driver current capacity: the largest electric current the driver supplies.
+Driveshaft torque capacity: the largest torque the driveshaft transmits.
+Duty cycle: the share of a period in which the PWM signal is high.
+ECU: an electronic control unit of the vehicle.
+ECU pin: a pin of the ECU connector.
+EMI emission level: the level of electromagnetic emissions of the ECU.
+Encryption time: the time the security module needs to encrypt a message.
+Energy taken up: the electrical energy that the seat heater takes up during a test.
+Engine: the combustion engine of the vehicle.
+Engine displacement: the swept volume of all cylinders of the engine.
+Engine mount stiffness: the force per deflection of an engine mount.
+Error rate: the share of requests of the communication stack that fail.
+ESD withstand voltage: the electrostatic discharge voltage that an ECU pin withstands.
+Ethernet latency: the time a frame needs to cross the vehicle Ethernet.
+Event queue: the queue of software events.
+Event queue length: the number of events the event queue holds.
+Execution time: the time the main task needs for one run.
+Exhaust gas temperature: the temperature of the exhaust gas at the manifold.
+Exhaust pipe outer diameter: the outer diameter of the exhaust pipe.
+Fall time: the time an edge of the output signal needs to fall.
+Fan speed: the rotational speed of the cooling fan.
+File descriptor count: the number of open file descriptors of the operating system.
+Flywheel inertia: the moment of inertia of the flywheel.
+Flywheel thickness: the thickness of the flywheel.
+Frame rate: the number of frames the display shows per second.
+Frame size: the size of one frame of the network.
+Front axle load: the load on the front axle.
+Front seat: the adjustable seat of the driver.
+Frontal area: the projected front area of the vehicle.
+Fuel injector flow rate: the fuel flow of one fuel injector.
+Fuel tank volume: the volume of fuel the fuel tank holds.
+Fuse rating: the rated current of a fuse.
+Gain of amplifier: the voltage gain of the amplifier.
+Garbage collection pause: the time the software stops for garbage collection.
+Garbage object count: the number of unreachable objects of the software before collection.
+Gear lever throw: the distance the gear lever moves between two gears.
+Gear tooth width: the face width of a gear tooth.
+Gearshift knob mass: the mass of the gearshift knob.
+GPU utilization: the share of time the GPU is busy.
+Ground clearance: the distance between the road and the lowest point of the vehicle.
+Ground connection: the connection of the ECU to vehicle ground.
+Ground impedance: the impedance of the ground connection.
+Hall sensor threshold: the magnetic flux density at which the Hall sensor switches.
+Handbrake lever travel: the distance the handbrake lever moves.
+Harmonic distortion: the share of harmonics in the output signal.
+Hash computation time: the time the security module needs to compute a hash.
+HDMI voltage swing: the voltage swing of the HDMI signal.
+Heap fragmentation: the share of free memory of the heap that cannot be used.
+Heap size: the size of the heap.
+Heartbeat interval: the time between two heartbeat messages of the communication stack.
+Heating test: a test of the seat heater at full heating power.
+Heatsink resistance: the temperature rise per power of the heatsink.
+Hinge torque: the torque needed to turn a door hinge.
+Hood opening angle: the angle by which the hood opens.
+HTTP request timeout: the time after which the HTTP request is abandoned.
+Hub bolt torque: the tightening torque of a hub bolt.
+I2C pull-up resistance: the resistance of the pull-up resistors of the I2C.
+IGBT saturation voltage: the voltage across the conducting IGBT.
+Inductance of coil: the inductance of the coil.
+Input impedance: the impedance at the input of the amplifier.
+Inrush current: the peak electric current of the ECU when the supply is switched on.
+Instruction cache size: the size of the instruction cache.
+Intercooler efficiency: the share of the possible temperature drop that the intercooler achieves.
+Interrupt latency: the time the operating system needs from an interrupt to the start of its handler.
+Jack lifting capacity: the largest mass the jack lifts.
+Jitter: the variation of the period of the main task.
+Junction temperature: the temperature of the junction of the semiconductor package.
+JWT size: the size of the JWT.
+Key rotation period: the time after which the key is replaced.
+Latency threshold: the delay of the network above which a message is reported as late.
+Lift coefficient: the dimensionless aerodynamic lift coefficient of the vehicle.
+Light intensity of LED: the luminous intensity of the LED.
+Light sensor sensitivity: the output voltage of the light sensor per illuminance.
+LIN bus voltage: the supply voltage of the LIN bus.
+Line regulation: the change of the output voltage of the voltage regulator with the input voltage.
+Load regulation: the change of the output voltage of the voltage regulator with the load.
+Log file size: the size of the log file.
+Logic gate: a logic gate of the ECU.
+Logic high voltage: the voltage that the logic input reads as high.
+Logic input: a digital input of the ECU.
+Logic low voltage: the voltage that the logic input reads as low.
+Login attempt count: the number of failed login attempts allowed before lock-out.
+LVDS differential voltage: the differential voltage of the LVDS signal.
+Main task: the periodic main task of the software.
+Max parallel connections: the largest number of open connections of the server.
+Memory bus voltage: the supply voltage of the memory bus.
+Memory leak threshold: the growth of memory usage of the software that is reported as a leak.
+Memory usage: the amount of working memory the software uses.
+Message authentication delay: the time the security module needs to authenticate a message.
+Message delay: the time a message waits in the communication stack before it is sent.
+Method call depth: the depth of nested method calls of the software.
+Microcontroller: the microcontroller of the ECU.
+Modulation index: the modulation index of the radio transmitter.
+MOSFET threshold voltage: the gate voltage at which the MOSFET starts to conduct.
+Muffler length: the length of the muffler.
+Network: the in-vehicle network.
+Network jitter: the variation of the delay of the network.
+Object count: the number of objects of the software in memory.
+Occupant: the person who sits in the front seat.
+Oil pump capacity: the oil flow the oil pump delivers.
+Op-amp offset voltage: the input offset voltage of the op-amp.
+Operating system: the operating system of the vehicle computer.
+Oscillator: the clock oscillator of the ECU.
+Oscillator accuracy: the frequency deviation of the oscillator.
+Oscilloscope probe capacitance: the input capacitance of the measurement probe.
+Output impedance: the impedance at the output of the amplifier.
+Output signal: the analog output signal of the ECU.
+Packet loss rate: the share of packets that the network loses.
+Page fault count: the number of page faults of the operating system per second.
+Paint layer thickness: the thickness of the paint layer.
+Password length: the number of characters of the password.
+PCB copper thickness: the thickness of the copper layer of the PCB.
+PCB trace width: the width of a copper trace on the PCB.
+Pedal force limit: the largest force the pedal withstands.
+Phase noise: the noise power of the oscillator below the carrier.
+Pin spacing: the distance between neighbouring pins of the connector.
+Pipeline flush count: the number of pipeline flushes of the CPU per second.
+Piston stroke: the distance the piston travels in its cylinder.
+Pointer offset: the largest offset of the pointer into a buffer.
+Power-on delay: the time from switching on the supply of the ECU to the start of operation.
+Premium variant: the vehicle variant with the most comfort functions.
+Priority level: the scheduling priority of the main task.
+Process ID limit: the largest number of processes of the operating system.
+Propagation delay: the delay of a signal through the logic gate.
+Propeller shaft diameter: the outer diameter of the propeller shaft.
+Pulse width: the duration of the control pulse.
+PWM frequency: the frequency of the PWM signal.
+PWM signal: a pulse-width modulated output of the ECU.
+Queue processing time: the time needed to process the event queue.
+Quiescent current: the electric current the ECU draws when the vehicle is parked.
+Radiator thickness: the thickness of the radiator.
+Radio receiver: the receiver of the radio.
+Radio transmitter: the transmitter of the radio.
+Rear axle load: the load on the rear axle.
+Rectifier voltage drop: the voltage drop across the rectifier.
+Recursion depth: the depth of recursive calls of the software.
+Reference voltage: the reference voltage of the ADC.
+Refresh interval: the time between two refreshes of the display.
+Register file size: the number of registers of the CPU.
+Relay coil resistance: the resistance of a relay coil.
+Relay contact: the contact of a relay.
+Relay switching time: the time the relay needs to switch.
+Reset pulse width: the duration of the reset pulse of the microcontroller.
+Resistance of wiring: the electric resistance of the wiring.
+Response latency: the time between an input and the reaction of the user interface.
+Response time of sensor: the time the sensor needs to follow a step of its input.
+Retransmission count: the number of times the network sends a lost message again.
+Retry count: the number of times the communication stack repeats a failed request.
+Rim width: the width of a wheel rim.
+Rise time: the time an edge of the output signal needs to rise.
+Roll cage diameter: the tube diameter of the roll cage.
+Rollback time: the time the update manager needs to roll back a software update.
+Roof crush resistance: the largest force the roof withstands in the crush test.
+Roof load capacity: the largest mass the roof may carry.
+Roof rail load: the largest mass the roof rails carry.
+Round trip time: the time a message needs across the network to the server and back.
+Sampling rate: the number of samples the ADC takes per second.
+Scheduling latency: the time the operating system needs from a task becoming ready to its start.
+SCR holding current: the smallest electric current that keeps the SCR conducting.
+Seat cushion: the padded part of the front seat on which the occupant sits.
+Seat frame: the load-bearing structure of the front seat.
+Seat heater: the electric heating element of the front seat.
+Seat recline angle: the angle by which the seat reclines.
+Seat slide travel: the distance a seat slides forward and backward.
+Seatbelt webbing strength: the breaking force of the seatbelt webbing.
+Security module: the hardware security module of the vehicle computer.
+Semiconductor package: the package of a power semiconductor.
+Sensor accuracy: the largest deviation of a reading of the sensor from the true value.
+Sensor drift: the change of the output of the sensor over its lifetime.
+Sensor voltage output: the output voltage of the sensor.
+Serialization time: the time the communication stack needs to serialise a message.
+Server: the backend server that the vehicle connects to.
+Service: a cloud service of the vehicle.
+Service availability: the share of time the service is available.
+Session timeout: the idle time after which the session ends.
+Shield: the electromagnetic shield of the ECU housing.
+Shielding effectiveness: the attenuation of electromagnetic fields by the shield.
+Shock absorber stroke: the travel of a shock absorber.
+Shutdown time: the time the software needs to shut down.
+Side impact beam thickness: the wall thickness of a side impact beam.
+Side mirror area: the reflecting area of a side mirror.
+Signal frequency: the frequency of the signal of a sensor.
+Signal-to-noise ratio: the ratio of signal to noise power of the radio receiver.
+Signature verification time: the time the security module needs to verify a signature.
+Skid plate thickness: the thickness of the skid plate.
+Socket backlog length: the number of pending connections the socket queues.
+Software: the application software of the vehicle.
+Solder joint resistance: the electric resistance of a solder joint.
+Spare wheel weight: the mass of the spare wheel.
+SPI clock frequency: the clock frequency of the SPI bus.
+Spline length: the length of a shaft spline.
+Spoiler angle: the angle of attack of the spoiler.
+SQL query execution time: the time the database needs for an SQL query.
+Stack size: the size of the stack of the main task.
+Standby power consumption: the power the ECU takes up in standby.
+Standby test: a test of the seat heater in standby.
+Steering column collapse distance: the distance the steering column collapses in a crash.
+Steering wheel rotation angle: the angle the steering wheel turns from one end stop to the other.
+Sunroof area: the opening area of the sunroof.
+Supply voltage: the voltage supplied to the ECU.
+Suspension spring rate: the force per compression of a suspension spring.
+Swap space usage: the amount of the swap space in use.
+Switch debounce time: the time a switch input is filtered after a change.
+Tailgate opening angle: the angle by which the tailgate opens.
+Thermal resistance: the temperature rise per power of the semiconductor package.
+Thermistor resistance: the resistance of the thermistor at 25 °C.
+Thread count: the number of threads of the software.
+Thread pool size: the number of threads in the thread pool.
+Thyristor breakover voltage: the voltage at which the thyristor starts to conduct.
+Timing chain tension: the tensile force in the timing chain.
+Tire: a pneumatic tire of the vehicle.
+Tire pressure: the inflation pressure of a tire.
+TLS handshake time: the time the TLS handshake needs.
+Token expiration time: the time after which the token expires.
+Tow hook strength: the largest tensile force the tow hook withstands.
+Transaction rate: the number of transactions of the database per second.
+Transaction rollback depth: the number of transactions the database can roll back.
+Transformer efficiency: the ratio of output to input power of the transformer.
+Transistor gain: the power gain of the transistor.
+Tread depth: the depth of the tread of the tire.
+Triac on-state voltage: the voltage across the conducting triac.
+Trunk volume: the volume of the trunk.
+Turbocharger boost pressure: the pressure the turbocharger adds to the intake air.
+UART baud rate: the data rate of the UART.
+Undercarriage clearance: the distance between the road and the undercarriage.
+Universal joint angle: the bending angle of a universal joint.
+Update manager: the software that installs software updates.
+Uptime: the time the vehicle computer runs without restart.
+USB current: the electric current that the USB supplies.
+User interface: the user interface of the infotainment system.
+Valve diameter: the head diameter of the valve.
+Vehicle: the passenger car that this specification describes.
+Vehicle computer: the central computer of the vehicle.
+Virtual memory size: the size of the virtual memory in use.
+Voltage regulator: the voltage regulator of the ECU.
+Voltage regulator efficiency: the ratio of output to input power of the voltage regulator.
+Washer fluid tank volume: the volume of the washer fluid tank.
+Watchdog timeout: the time after which the hardware watchdog resets the microcontroller.
+Watchdog trigger time: the time between two triggers of the watchdog by the software.
+Water pump flow rate: the coolant flow the water pump delivers.
+Wheel bearing clearance: the axial play of a wheel bearing.
+Wheel diameter: the outer diameter of a wheel.
+Window glass thickness: the thickness of the window glass.
+Window size: the size of the transmission window of the communication stack.
+Windshield thickness: the thickness of the windshield glass.
+Wiper blade length: the length of a wiper blade.
+Zener: a Zener diode.
+Zener voltage: the breakdown voltage of the zener.

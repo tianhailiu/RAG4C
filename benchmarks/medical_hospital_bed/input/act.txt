@@ -1,0 +1,6 @@
+=== Actuation (ACT) ===
+ACT-01: The maximum lifting force of each lifting actuator shall not exceed 0.8 kN.
+ACT-02: The lifting speed of the mattress platform shall not exceed 15 mm/s.
+ACT-03: The lowering speed of the mattress platform shall not exceed 15 mm/s.
+ACT-04: In the lifting test, the lifting speed of the mattress platform moved it 360 mm upwards in 20 s.
+ACT-05: In the lowering test, the lowering speed of the mattress platform moved it 240 mm downwards in 0.5 min.

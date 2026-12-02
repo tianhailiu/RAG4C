@@ -1,0 +1,12 @@
+=== Mechanical (MEC) ===
+MEC-01: The rack frame has a mass of 142 kg.
+MEC-02: Each power distribution unit has a mass of 9500 g.
+MEC-03: The mass of the top-of-rack switch shall be at least 8.2 lb.
+MEC-04: Each chassis frame has a mass of 38 kg.
+MEC-05: Each power supply unit has a mass of 2900 g.
+MEC-06: Each management module has a mass of 1.1 kg.
+MEC-07: Each server board has a mass of 3.2 lb.
+MEC-08: Each processor has a mass of 450 g.
+MEC-09: Each memory module has a mass of 1.2 oz.
+MEC-10: Each solid-state drive has a mass of 80 g.
+MEC-11: The cabling has a mass of 18 kg.

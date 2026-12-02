@@ -1,0 +1,18 @@
+=== Glossary (GLS) ===
+Cabling: the power and network cables routed in the server rack.
+Energy taken up: the electrical energy that a component takes up during a test.
+High-memory variant: the variant of the server rack with the most working memory.
+Load test: a test of the server rack at full computing load.
+Memory module: a module of working memory of a server.
+Network switch: the switch that connects the servers of the server rack to the network.
+Operating state: the state in which the server rack is installed, cabled and in operation.
+Power: of a component, the electrical power that it takes up.
+Power distribution unit: a unit that distributes electrical power to the equipment of the server rack.
+Processor: a central processing unit of a server.
+Rack frame: the steel frame of the server rack.
+Server: a computer mounted in the server rack.
+Server chassis: the housing and main board of a server.
+Server rack: the cabinet that holds the servers of a data centre row, with its equipment.
+Solid-state drive: a flash storage device of a server.
+Standard variant: the variant of the server rack with the standard equipment.
+Transport state: the state in which the server rack is shipped, without cabling.

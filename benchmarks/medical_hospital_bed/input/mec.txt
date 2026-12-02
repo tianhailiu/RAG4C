@@ -1,0 +1,4 @@
+=== Mechanical (MEC) ===
+MEC-01: The bed frame has a mass of 61 kg.
+MEC-02: The mattress platform has a mass of 18500 g.
+MEC-03: Each lifting actuator has a mass of 2.4 kg.
