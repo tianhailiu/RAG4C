@@ -1,0 +1,2 @@
+=== Flight Control (FCS) ===
+FCS-01: With the payload on board, the thrust-to-weight ratio of the drone, TWR = T/(m*g), shall be at least 2, where T is the total maximum static thrust of all propulsion units of the drone, m is the all-up weight (AUW) of the drone, and g = 9.81 m/s^2.

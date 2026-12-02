@@ -92,25 +92,25 @@ quantities:
     owner: mattress platform
     kind: length
     occurrences:
-      - {file: tst.txt, statement: TST-01, text: "the mattress platform travelled 360 mm upwards"}
+      - {file: act.txt, statement: ACT-04, text: "moved it 360 mm upwards"}
   q_dt_up:
     name: duration of the upward travel
     owner: mattress platform
     kind: duration
     occurrences:
-      - {file: tst.txt, statement: TST-01, text: "in 20 s"}
+      - {file: act.txt, statement: ACT-04, text: "in 20 s"}
   q_s_down:
     name: downward travel of the mattress platform in the lowering test
     owner: mattress platform
     kind: length
     occurrences:
-      - {file: tst.txt, statement: TST-02, text: "the mattress platform travelled 240 mm downwards"}
+      - {file: act.txt, statement: ACT-05, text: "moved it 240 mm downwards"}
   q_dt_down:
     name: duration of the downward travel
     owner: mattress platform
     kind: duration
     occurrences:
-      - {file: tst.txt, statement: TST-02, text: "in 0.5 min"}
+      - {file: act.txt, statement: ACT-05, text: "in 0.5 min"}
 
 units:
   - {statement: MEC-01, as_written: "61 kg", si: "61 kg"}
@@ -126,18 +126,18 @@ units:
   - {statement: SYS-02, as_written: "185 kg", si: "185 kg"}
   - {statement: SYS-03, as_written: "290 kg", si: "290 kg"}
   - {statement: SYS-04, as_written: "3.5 kN", si: "3500 N"}
-  - {statement: TST-01, as_written: "360 mm", si: "0.36 m"}
-  - {statement: TST-01, as_written: "20 s", si: "20 s"}
-  - {statement: TST-02, as_written: "240 mm", si: "0.24 m"}
-  - {statement: TST-02, as_written: "0.5 min", si: "30 s"}
+  - {statement: ACT-04, as_written: "360 mm", si: "0.36 m"}
+  - {statement: ACT-04, as_written: "20 s", si: "20 s"}
+  - {statement: ACT-05, as_written: "240 mm", si: "0.24 m"}
+  - {statement: ACT-05, as_written: "0.5 min", si: "30 s"}
 
 # ---------------------------------------------------------------- RQ1: conditions, relations, bindings
 
 conditions:
   SYS-03: "When the patient is in the bed"
   SYS-04: "For the bariatric variant"
-  TST-01: "In the lifting test"
-  TST-02: "In the lowering test"
+  ACT-04: "In the lifting test"
+  ACT-05: "In the lowering test"
 
 requirements:
   MEC-01: "q_m_frame = 61"
@@ -153,8 +153,8 @@ requirements:
   SYS-02: "q_m_patient = 185"
   SYS-03: "q_m_bed <= 290"
   SYS-04: "q_F_total >= 3500"
-  TST-01: "q_s_up = 0.36 AND q_dt_up = 20"
-  TST-02: "q_s_down = 0.24 AND q_dt_down = 30"
+  ACT-04: "q_s_up = 0.36 AND q_dt_up = 20"
+  ACT-05: "q_s_down = 0.24 AND q_dt_down = 30"
 
 relations:
   stated: []             # no document states a formula
@@ -173,25 +173,25 @@ relations:
       formula: "q_F_total = 4 * q_F_act"
       evidence: [sys.txt, des.txt]
   definitional:      # stretch: the rate must be chosen by direction (lifting / lowering)
-    - statement: TST-01
+    - statement: ACT-04
       rate: q_v_lift
       amount: q_s_up
       interval: q_dt_up
       formula: "mean(q_v_lift) * q_dt_up = q_s_up"
       source: "ISO 80000-3, v = ds/dt"
       stretch: true
-    - statement: TST-01
+    - statement: ACT-04
       bound_from: ACT-02
       formula: "mean(q_v_lift) <= 0.015"
       stretch: true
-    - statement: TST-02
+    - statement: ACT-05
       rate: q_v_low
       amount: q_s_down
       interval: q_dt_down
       formula: "mean(q_v_low) * q_dt_down = q_s_down"
       source: "ISO 80000-3, v = ds/dt"
       stretch: true
-    - statement: TST-02
+    - statement: ACT-05
       bound_from: ACT-03
       formula: "mean(q_v_low) <= 0.015"
       stretch: true

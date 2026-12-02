@@ -38,9 +38,11 @@ graphrag:
 
 # Stage 05: clustering of systems and of the observables of one system
 alignment:
-  # Cosine distance below which records that the structure, the dimensions and
-  # the relations do not keep apart are joined (marked as uncertain).
-  distance_threshold: 0.35
+  # Cosine distance up to which records that the structure, the dimensions and
+  # the relations do not keep apart are joined. Strict: a wrong join costs more
+  # than a missing one.
+  system_distance: 0.10
+  observable_distance: 0.10
   # Embedding cache; default: 05_embeddings.json in the output directory.
   # embedding_cache: embeddings.json
 

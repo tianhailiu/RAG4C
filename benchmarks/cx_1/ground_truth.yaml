@@ -52,7 +52,7 @@ conflicts:
   in_scope: true
   cores:
   - statements:
-    - TST-01
+    - ELE-03
     - ELE-02
     implicit:
     - DEF-power-load
@@ -90,7 +90,7 @@ oracle:
     SYS-03:
       formula: P_server_total >= 8500
       scenario: high_performance_variant
-    TST-01:
+    ELE-03:
       formula: And(E1 == 19 * 3600000, t1 == 2 * 3600)
       scenario: load_test
   implicit:

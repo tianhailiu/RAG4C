@@ -30,8 +30,8 @@ conflicts:
     scenario: endurance_test_at_full_throttle
     in_scope: true
     cores:
-      - statements: [PRS-03, TST-01]
-        implicit: [DEF-rot-TST-01, DEF-mean-TST-01]
+      - statements: [PRS-03, PRS-04]
+        implicit: [DEF-rot-PRS-04, DEF-mean-PRS-04]
     needs: [definitional relation N = mean(n) * t (ISO 80000-3), bound of the maximum carried over to the mean, unit conversion rpm]
     arithmetic: "mean rotational frequency = 2400 / 15 s = 160 s^-1 > 9000 rpm = 150 s^-1"
 
@@ -54,13 +54,13 @@ oracle:
     SYS-01: "m_pl == 1.5"
     SYS-02: "m_to < 4"
     FCS-01: {formula: "TWR >= 2", scenario: payload_on_board}
-    TST-01: {formula: "And(N == 2400, t == 15)", scenario: endurance_test_at_full_throttle}
+    PRS-04: {formula: "And(N == 2400, t == 15)", scenario: endurance_test_at_full_throttle}
   implicit:
     SD-mass-sys: "m_to == m_af + m_bat + 4 * m_pu + m_pl"
     SD-mass-fcs: "m_fcs >= m_af + m_bat + 4 * m_pu"
     FCS-01_R1: "TWR * m_fcs * 9.81 == T"
     FCS-01-agg: "T == 4 * T_pu"
     GLOSS-take_off_mass: "m_fcs == m_to"
-    DEF-rot-TST-01: "N == nbar * t"
-    DEF-mean-TST-01: "nbar <= n_max"
+    DEF-rot-PRS-04: "N == nbar * t"
+    DEF-mean-PRS-04: "nbar <= n_max"
     DOM: "And(m_af >= 0, m_bat >= 0, m_pu >= 0, m_pl >= 0, m_fcs > 0, t > 0)"

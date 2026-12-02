@@ -14,7 +14,7 @@ test), with growing complexity:
 
 Every relation is of a kind the method infers (units, parts lists,
 multiplicities, ISO 80000 rates). Output per level: input/ (des, gls, mec,
-ele, sys, tst) and ground_truth.yaml (format: benchmarks/README.md), checked by
+ele, sys) and ground_truth.yaml (format: benchmarks/README.md), checked by
 scripts/check_benchmarks.py.
 """
 
@@ -31,7 +31,7 @@ LB = "0.45359237"           # kg per pound (exact)
 OZ = "0.45359237 / 16"      # kg per ounce (exact)
 
 FILES = {"MEC": ("mec.txt", "Mechanical (MEC)"), "ELE": ("ele.txt", "Electrical (ELE)"),
-         "SYS": ("sys.txt", "System (SYS)"), "TST": ("tst.txt", "Test Report (TST)")}
+         "SYS": ("sys.txt", "System (SYS)")}
 
 COMMON_GLOSSARY = {
     "Server rack": "the cabinet that holds the servers of a data centre row, with its equipment.",
@@ -70,7 +70,7 @@ def level_1() -> Dict[str, object]:
              "m_rack <= 311", "transport_state"),
             ("SYS-03", "For the high-performance variant, the total power taken up by all servers of the server rack "
                        "shall be at least 8.5 kW.", "P_server_total >= 8500", "high_performance_variant"),
-            ("TST-01", "In the load test, the server rack took up an energy of 19 kWh in 2 h.",
+            ("TST-01", "In the load test, the power taken up by the server rack amounted to an energy of 19 kWh in 2 h.",
              "And(E1 == 19 * 3600000, t1 == 2 * 3600)", "load_test"),
         ],
         "scenarios": {"operating_state": "In the operating state", "transport_state": "In the transport state",
@@ -142,7 +142,7 @@ def level_2() -> Dict[str, object]:
                        "be at least 0.81 kW.", "P_dimm_total >= 810", "high_memory_variant"),
             ("SYS-04", "For the standard variant, the total power taken up by all processors of the server rack shall be at "
                        "least 5.9 kW.", "P_cpu_total >= 5900", "standard_variant"),
-            ("TST-01", "In the load test, the server rack took up an energy of 30.9 kWh in 200 min.",
+            ("TST-01", "In the load test, the power taken up by the server rack amounted to an energy of 30.9 kWh in 200 min.",
              "And(E1 == 30.9 * 3600000, t1 == 200 * 60)", "load_test"),
         ],
         "scenarios": {"operating_state": "In the operating state", "transport_state": "In the transport state",
@@ -241,11 +241,11 @@ def level_3() -> Dict[str, object]:
                        "be at least 6.16 kW.", "P_dimm_total >= 6160", "high_memory_variant"),
             ("SYS-04", "For the standard variant, the total power taken up by all processors of the server rack shall be at "
                        "least 22.35 kW.", "P_cpu_total >= 22350", "standard_variant"),
-            ("TST-01", "In the load test, the server rack took up an energy of 95.4 kWh in 204 min.",
+            ("TST-01", "In the load test, the power taken up by the server rack amounted to an energy of 95.4 kWh in 204 min.",
              "And(E1 == 95.4 * 3600000, t1 == 204 * 60)", "load_test"),
-            ("TST-02", "In the endurance test, the server rack took up an energy of 333 kWh in 11.9 h.",
+            ("TST-02", "In the endurance test, the power taken up by the server rack amounted to an energy of 333 kWh in 11.9 h.",
              "And(E2 == 333 * 3600000, t2 == 11.9 * 3600)", "endurance_test"),
-            ("TST-03", "In the stress test, all processors of the server rack together took up an energy of "
+            ("TST-03", "In the stress test, the total power taken up by all processors of the server rack amounted to an energy of "
                        "15.75 kWh in 42 min.", "And(E3 == 15.75 * 3600000, t3 == 42 * 60)", "stress_test"),
         ],
         "scenarios": {"operating_state": "In the operating state", "transport_state": "In the transport state",
@@ -312,7 +312,9 @@ def level_3() -> Dict[str, object]:
 
 def build(name: str, spec: Dict[str, object]) -> Path:
     out = ROOT / "benchmarks" / name
+    spec = move_tests(spec)
     (out / "input").mkdir(parents=True, exist_ok=True)
+    (out / "input" / "tst.txt").unlink(missing_ok=True)
     (out / "input" / "des.txt").write_text(f"=== System Description (SD) ===\n{spec['des']}\n", encoding="utf-8")
     gls = {k: v for k, v in COMMON_GLOSSARY.items() if k not in spec["drop_glossary"]}
     scen = set(spec["scenarios"])
@@ -340,6 +342,21 @@ def build(name: str, spec: Dict[str, object]) -> Path:
     (out / "ground_truth.yaml").write_text(header + yaml.safe_dump(gt, sort_keys=False, allow_unicode=True, width=120),
                                            encoding="utf-8")
     return out
+
+
+def move_tests(spec: Dict[str, object]) -> Dict[str, object]:
+    """Test results (TST-n, with their condition) go into ele.txt, after the requirements they meet."""
+    import json
+    import re
+
+    n = max(int(s.split("-")[1]) for s, *_ in spec["statements"] if s.startswith("ELE-"))
+    new = {}
+    for sid, *_ in spec["statements"]:
+        if sid.startswith("TST-"):
+            n += 1
+            new[sid] = f"ELE-{n:02d}"
+    text = re.sub(r"\bTST-\d+\b", lambda m: new[m.group()], json.dumps(spec))
+    return json.loads(text, object_hook=None) | {"statements": [tuple(s) for s in json.loads(text)["statements"]]}
 
 
 def main() -> int:

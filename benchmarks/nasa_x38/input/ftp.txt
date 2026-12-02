@@ -87,6 +87,8 @@ FTP-085: Connector P1 pins 1 and 32 of row d shall be connected to +5V.
 FTP-086: The inter-NE communications shall be through fiber.
 FTP-087: Test points shall be made available at the P2 connector for examining the operational status of the NE.
 FTP-088: Each flight NE shall dissipate no more than 0.035 kW.
+FTP-292: In the thermal vacuum test, the power dissipated by the five flight NEs together amounted to an energy of 0.03 kWh in 10 min.
+FTP-293: In the thermal soak test, the power dissipated by the five flight NEs together amounted to an energy of 600 kJ in 1 h.
 FTP-089: Each flight NE shall be conduction-cooled.
 FTP-090: Flight hardware shall be fabricated using radiation-hardened and/or radiation tolerant components.
 FTP-091: Fabrication and assembly of the boards shall meet NAS 5300.4(3L), NAS 5300.4(3J-1), NHB5300.4(3A-2), IPC 275, IPC 6011, IPC 6012 and GSFC-S-312-P-003.

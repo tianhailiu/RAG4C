@@ -2,7 +2,7 @@
 
     python build.py <raw.json> <document.txt> <out_dir>
 
-raw.json comes from extract.py. Writes out_dir/input/{des,srs,ftp,tst}.txt,
+raw.json comes from extract.py. Writes out_dir/input/{des,srs,ftp}.txt,
 ground_truth.yaml and mapping.csv. Deterministic; edit this script, not the outputs.
 
 Changes to the original, all listed in mapping.csv:
@@ -107,25 +107,21 @@ INJECTED = [
      "In the engineering load, the VxWorks operating system utilizes 5,800 kB of DRAM code and data space.", "D3"),
     ("srs.txt", "SRS-279", "SRS-273",
      "In the engineering load, the FTSS software utilizes 3 MB of DRAM code and data space.", "D3"),
-    ("tst.txt", "TST-01", None,
-     "In the thermal vacuum test, the five flight NEs together dissipated an energy "
-     "of 0.03 kWh in 10 min.", "C1"),
-    ("tst.txt", "TST-02", None,
-     "In the thermal soak test, the five flight NEs together dissipated an energy "
-     "of 600 kJ in 1 h.", "D1"),
-    ("tst.txt", "TST-03", None,
-     "In the scheduler timing test, the Scheduler executed 3,060 minor frames in 1 min.", "C2"),
-    ("tst.txt", "TST-04", None,
-     "In the endurance run, the Scheduler executed 2,160,000 minor frames in 12 h.", "D2"),
+    ("ftp.txt", "FTP-292", FTP_OF["3.2.3.1.2.11"],
+     "In the thermal vacuum test, the power dissipated by the five flight NEs together amounted to "
+     "an energy of 0.03 kWh in 10 min.", "C1"),
+    ("ftp.txt", "FTP-293", "FTP-292",
+     "In the thermal soak test, the power dissipated by the five flight NEs together amounted to "
+     "an energy of 600 kJ in 1 h.", "D1"),
+    ("srs.txt", "SRS-305", "SRS-035",
+     "In the scheduler timing test, the minor frame rate group of the Scheduler executed 3,060 minor frames in 1 min.", "C2"),
+    ("srs.txt", "SRS-306", "SRS-305",
+     "In the endurance run, the minor frame rate group of the Scheduler executed 2,160,000 minor frames in 12 h.", "D2"),
 ]
-tst = []
 for f, sid, after, text, item in INJECTED:
-    row = [sid, "injected", "", text]
-    if f == "srs.txt":
-        i = next(i for i, r in enumerate(srs) if r[0] == after)
-        srs.insert(i + 1, row)
-    else:
-        tst.append(row)
+    rows = srs if f == "srs.txt" else ftp
+    i = next(i for i, r in enumerate(rows) if r[0] == after)
+    rows.insert(i + 1, [sid, "injected", "", text])
     mapping.append({"id": sid, "file": f, "origin": "injected", "section": "", "kind": f"injected ({item})",
                     "original": "", "adapted": text})
 
@@ -140,7 +136,7 @@ def write(name, header, rows):
 (out / "input" / "des.txt").write_text(f"=== System Description (SD) ===\n{des}\n", encoding="utf-8")
 write("srs.txt", "Software Requirements Specification (SRS)", srs)
 write("ftp.txt", "FTPP System Requirements (FTP)", ftp)
-write("tst.txt", "Test Report (TST)", tst)
+(out / "input" / "tst.txt").unlink(missing_ok=True)  # test results are in the requirement documents
 
 with open(out / "mapping.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, fieldnames=["id", "file", "origin", "section", "kind", "original", "adapted"],
@@ -239,12 +235,12 @@ ORACLE = {
     F["3.4.2.9"]: "r_tlm <= 5000",
     F["3.4.2.11"]: "d_startup <= 600",
     F["3.4.2.10"]: "t_tlm_move <= 0.0052",
-    "TST-01": {"formula": "And(E1 == 0.03 * 3600000, t1 == 600)", "scenario": "thermal_vacuum_test"},
-    "TST-02": {"formula": "And(E2 == 600000, t2 == 3600)", "scenario": "thermal_soak_test"},
-    "TST-03": {"formula": "And(N3 == 3060, t3 == 60)", "scenario": "scheduler_timing_test"},
-    "TST-04": {"formula": "And(N4 == 2160000, t4 == 43200)", "scenario": "endurance_run"},
+    "FTP-292": {"formula": "And(E1 == 0.03 * 3600000, t1 == 600)", "scenario": "thermal_vacuum_test"},
+    "FTP-293": {"formula": "And(E2 == 600000, t2 == 3600)", "scenario": "thermal_soak_test"},
+    "SRS-305": {"formula": "And(N3 == 3060, t3 == 60)", "scenario": "scheduler_timing_test"},
+    "SRS-306": {"formula": "And(N4 == 2160000, t4 == 43200)", "scenario": "endurance_run"},
 }
-ids = [r[0] for r in srs + ftp + tst]
+ids = [r[0] for r in srs + ftp]
 assert set(ORACLE) <= set(ids), set(ORACLE) - set(ids)
 statements = {sid: ORACLE.get(sid, "And()") for sid in ids}
 
@@ -288,9 +284,9 @@ gt = {
                  "flight_load": "unsat", "engineering_load": "sat"},
     "conflicts": [
         {"id": "C1", "scenario": "thermal_vacuum_test", "in_scope": True,
-         "cores": [{"statements": ["TST-01", F["3.2.3.1.2.11"]],
+         "cores": [{"statements": ["FTP-292", F["3.2.3.1.2.11"]],
                     "implicit": ["DEF-energy-tvac", "DEF-mean-tvac", "AGG-ne-flight"]}],
-         "needs": ["aggregation of a total over identical parts (five NEs, count in TST-01, the system "
+         "needs": ["aggregation of a total over identical parts (five NEs, count in FTP-292, the system "
                    "description and FTP-001)",
                    "definitional relation E = mean(P) * t (ISO 80000-5)",
                    "unit conversion kWh/min/kW (the limit is written 0.035 kW, a unit mutation)",
@@ -298,10 +294,10 @@ gt = {
          "arithmetic": "0.03 kWh / 10 min = 108000 J / 600 s = 180 W > 5 * 35 W = 175 W (2.9 %)"},
         {"id": "C2", "scenario": "scheduler_timing_test", "in_scope": True,
          "cores": [
-             {"statements": ["TST-03", "SRS-035"], "implicit": E_timing},
-             {"statements": ["TST-03", F["3.3.4.1"]], "implicit": E_timing},
-             {"statements": ["TST-03", "SRS-181"], "implicit": E_timing + ["DEF-period-minor"]},
-             {"statements": ["TST-03", F["3.3.4.3"]], "implicit": E_timing + ["DEF-period-minor"]},
+             {"statements": ["SRS-305", "SRS-035"], "implicit": E_timing},
+             {"statements": ["SRS-305", F["3.3.4.1"]], "implicit": E_timing},
+             {"statements": ["SRS-305", "SRS-181"], "implicit": E_timing + ["DEF-period-minor"]},
+             {"statements": ["SRS-305", F["3.3.4.3"]], "implicit": E_timing + ["DEF-period-minor"]},
          ],
          "needs": ["definitional relation f = N / t in mean-value form (ISO 80000-3)",
                    "synonym from the original: minor frame = 50 Hz rate group / 50 Hz frame",
@@ -319,11 +315,11 @@ gt = {
                        "mixed prefixes (9.094, 9.558 > 9), so the conflict does not depend on the convention"},
     ],
     "decoys": [
-        {"id": "D1", "scenario": "thermal_soak_test", "statements": ["TST-02", F["3.2.3.1.2.11"]],
+        {"id": "D1", "scenario": "thermal_soak_test", "statements": ["FTP-293", F["3.2.3.1.2.11"]],
          "implicit": ["DEF-energy-soak", "DEF-mean-soak", "AGG-ne-flight"], "trap": "unit-unaware",
          "arithmetic": "600 kJ / 1 h = 166.7 W <= 175 W (fits by 4.8 %); unit-unaware 600 / 1 > 5 * 0.035",
          "naive": ["e == 600", "t == 1", "e == p * t", "p <= 5 * pn", "pn <= 0.035"]},
-        {"id": "D2", "scenario": "endurance_run", "statements": ["TST-04", "SRS-035"],
+        {"id": "D2", "scenario": "endurance_run", "statements": ["SRS-306", "SRS-035"],
          "implicit": ["DEF-count-endurance", "DEF-mean-endurance"], "trap": "unit-unaware",
          "arithmetic": "2160000 / 43200 s = 50 Hz exactly; unit-unaware 2160000 / 12 = 180000",
          "naive": ["n == 2160000", "t == 12", "n == f * t", "f >= 50 * (1 - 0.00005)", "f <= 50 * (1 + 0.00005)"]},
@@ -349,5 +345,5 @@ header = ("# Ground truth of benchmarks/nasa_x38, generated by build.py; do not 
           "# beyond the oracle: an unsat check outside C1-C3 needs a manual review.\n")
 (out / "ground_truth.yaml").write_text(
     header + yaml.safe_dump(gt, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
-print(f"{len(srs)} SRS, {len(ftp)} FTP, {len(tst)} TST statements; "
+print(f"{len(srs)} SRS, {len(ftp)} FTP statements; "
       f"{sum(1 for v in statements.values() if v != 'And()')} formalized")

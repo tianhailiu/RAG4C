@@ -1,0 +1,2 @@
+=== Electrical (ERS) ===
+ERS-01: The selected battery pack has a mass of 0.85 kg.

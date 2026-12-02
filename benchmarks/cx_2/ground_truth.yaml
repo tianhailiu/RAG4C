@@ -61,7 +61,7 @@ conflicts:
   in_scope: true
   cores:
   - statements:
-    - TST-01
+    - ELE-05
     - ELE-03
     implicit:
     - DEF-power-load
@@ -129,7 +129,7 @@ oracle:
     SYS-04:
       formula: P_cpu_total >= 5900
       scenario: standard_variant
-    TST-01:
+    ELE-05:
       formula: And(E1 == 30.9 * 3600000, t1 == 200 * 60)
       scenario: load_test
   implicit:

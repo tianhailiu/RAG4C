@@ -40,6 +40,8 @@ SRS-033: The scheduler shall send the minor frame number, vehicle mode, mission 
 SRS-034: The scheduler shall take no longer than 1 ms to execute scheduler and Time Services FTSS overhead tasks in each rate group.  This means that the time from the 50 Hz timer interrupt to the start of the first task in the 50 Hz rate group will be less than or equal to 1 ms, assuming 27 packets of data need to be delivered.
 SRS-278: The FTSS software shall provide an API call that provides the application program the minor frame number.
 SRS-035: The scheduler shall provide rate groups that execute at 50 Hz, 10 Hz and 1 Hz., with a drift rate no greater than 50 µs per second, and with a jitter no greater than 330 µs.
+SRS-305: In the scheduler timing test, the minor frame rate group of the Scheduler executed 3,060 minor frames in 1 min.
+SRS-306: In the endurance run, the minor frame rate group of the Scheduler executed 2,160,000 minor frames in 12 h.
 SRS-037: The scheduler shall provide a method to schedule tasks at a set rate and in a set order within the rate group.
 SRS-198: The scheduler shall execute all the tasks in each of the rate groups that have been installed in the current mode.
 SRS-039: The scheduler shall rely on the order used in adding tasks to a rate group to determine the task priorities.

@@ -128,7 +128,7 @@ class PipelineConfig:
     api: Dict[str, Any] = field(default_factory=dict)  # raw api config from YAML
     workflow: Dict[str, Any] = field(default_factory=dict)  # workflow config from YAML
     graphrag: Dict[str, Any] = field(default_factory=dict)  # merge_inputs, chunk_size
-    alignment: Dict[str, Any] = field(default_factory=dict)  # distance_threshold, embedding_cache
+    alignment: Dict[str, Any] = field(default_factory=dict)  # system_distance, observable_distance, embedding_cache
     smt: Dict[str, Any] = field(default_factory=dict)  # timeout_ms
 
 
@@ -338,11 +338,11 @@ def run_pipeline(
         embedder = EmbeddingCache(
             Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json"), model, openai_backend(
                 model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
-        threshold = float(cfg.alignment.get("distance_threshold", 0.35))
-        systems = align_systems(reading, embedder, threshold)
+        systems = align_systems(reading, embedder, float(cfg.alignment.get("system_distance", 0.10)))
         relation_checks = check_relations(reading, dims, systems)
         observables = align_observables(reading, dims, systems,
-                                        [c.relation.bindings for c in relation_checks.accepted], embedder, threshold)
+                                        [c.relation.bindings for c in relation_checks.accepted], embedder,
+                                        float(cfg.alignment.get("observable_distance", 0.10)))
         path = output_dir / "05_alignment.json"
         _write_json(path, {"systems": systems.to_dict(), "relations": relation_checks.to_dict(),
                            "observables": observables.to_dict()})
@@ -352,15 +352,13 @@ def run_pipeline(
                 systems.issues + relation_checks.issues, {"output": str(path), "joined": joined})
 
     def run_smt():
-        problem = build(reading, dims, systems, relation_checks, observables)
-        checker = Checker(problem, int(cfg.smt.get("timeout_ms", 60000)))
-        checks = checker.run()
-        path = write_smt_report(problem, checks, output_dir, checker.withdrawn)
+        problem = build(reading, dims, relation_checks, observables)
+        checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
+        path = write_smt_report(problem, checks, output_dir)
         summary.update({(c.scenario or "all"): c.summary for c in checks})
         issues = problem.issues + [f"not checked: {k}: {v}" for k, v in problem.not_checked.items()]
         return ", ".join(f"{k}: {v}" for k, v in summary.items()), issues, {
             "output": str(path), "checks": dict(summary),
-            "withdrawn_merges": sorted(checker.dropped),
             "cores": {(c.scenario or "all"): c.core for c in checks if c.result == "unsat"}}
 
     stage("03_graph_reading", "Graph reading", "graph_reading", (), run_reading)

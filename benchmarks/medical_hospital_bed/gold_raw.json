@@ -154,7 +154,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "MATTRESS_PLATFORM",
     "type": "SYSTEM",
@@ -1445,7 +1445,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "TEST_TYPE",
     "type": "ENUMTYPE",
@@ -1461,7 +1461,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "TEST",
     "type": "OBSERVABLE",
@@ -1487,7 +1487,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
     "type": "OBSERVABLE",
@@ -1503,7 +1503,7 @@
       "unit_as_written": "mm",
       "enum_type": "none",
       "definition": "Distance the mattress platform travelled upwards",
-      "evidence": "the mattress platform travelled 360 mm upwards"
+      "evidence": "moved it 360 mm upwards"
     },
     "evidence_span": [
       55,
@@ -1513,7 +1513,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
     "type": "OBSERVABLE",
@@ -1529,7 +1529,7 @@
       "unit_as_written": "s",
       "enum_type": "none",
       "definition": "Duration of the mattress platform's upwards travel",
-      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+      "evidence": "moved it 360 mm upwards in 20 s."
     },
     "evidence_span": [
       55,
@@ -1539,7 +1539,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
     "type": "OBSERVABLE",
@@ -1555,7 +1555,7 @@
       "unit_as_written": "mm",
       "enum_type": "none",
       "definition": "Distance the mattress platform travelled downwards",
-      "evidence": "the mattress platform travelled 240 mm downwards"
+      "evidence": "moved it 240 mm downwards"
     },
     "evidence_span": [
       141,
@@ -1565,7 +1565,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "name": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
     "type": "OBSERVABLE",
@@ -1581,7 +1581,7 @@
       "unit_as_written": "min",
       "enum_type": "none",
       "definition": "Duration of the mattress platform's downwards travel",
-      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+      "evidence": "moved it 240 mm downwards in 0.5 min."
     },
     "evidence_span": [
       141,
@@ -1591,16 +1591,16 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "name": "TST-01",
+    "name": "ACT-04",
     "type": "REQUIREMENT",
     "attributes": {
       "modality": "test",
       "when": "test = LIFTING",
       "when_text": "In the lifting test",
       "then": "mattress_platform_upwards_travel = 360[mm] AND mattress_platform_upwards_travel_duration = 20[s]",
-      "evidence": "TST-01: In the lifting test, the mattress platform travelled 360 mm upwards in 20 s."
+      "evidence": "ACT-04: In the lifting test, the lifting speed of the mattress platform moved it 360 mm upwards in 20 s."
     },
     "evidence_span": [
       26,
@@ -1610,16 +1610,16 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "name": "TST-02",
+    "name": "ACT-05",
     "type": "REQUIREMENT",
     "attributes": {
       "modality": "test",
       "when": "test = LOWERING",
       "when_text": "In the lowering test",
       "then": "mattress_platform_downwards_travel = 240[mm] AND mattress_platform_downwards_travel_duration = 0.5[min]",
-      "evidence": "TST-02: In the lowering test, the mattress platform travelled 240 mm downwards in 0.5 min."
+      "evidence": "ACT-05: In the lowering test, the lowering speed of the mattress platform moved it 240 mm downwards in 0.5 min."
     },
     "evidence_span": [
       111,
@@ -2541,14 +2541,14 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "source": "MATTRESS_PLATFORM",
     "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
     "type": "HAS_OBSERVABLE",
     "attributes": {
       "stated": "yes",
-      "evidence": "the mattress platform travelled 360 mm upwards"
+      "evidence": "moved it 360 mm upwards"
     },
     "evidence_span": [
       55,
@@ -2558,14 +2558,14 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "source": "MATTRESS_PLATFORM",
     "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
     "type": "HAS_OBSERVABLE",
     "attributes": {
       "stated": "yes",
-      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+      "evidence": "moved it 360 mm upwards in 20 s."
     },
     "evidence_span": [
       55,
@@ -2575,14 +2575,14 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "source": "MATTRESS_PLATFORM",
     "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
     "type": "HAS_OBSERVABLE",
     "attributes": {
       "stated": "yes",
-      "evidence": "the mattress platform travelled 240 mm downwards"
+      "evidence": "moved it 240 mm downwards"
     },
     "evidence_span": [
       141,
@@ -2592,14 +2592,14 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
     "source": "MATTRESS_PLATFORM",
     "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
     "type": "HAS_OBSERVABLE",
     "attributes": {
       "stated": "yes",
-      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+      "evidence": "moved it 240 mm downwards in 0.5 min."
     },
     "evidence_span": [
       141,
@@ -2609,13 +2609,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-01",
+    "source": "ACT-04",
     "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the mattress platform travelled 360 mm upwards"
+      "evidence": "moved it 360 mm upwards"
     },
     "evidence_span": [
       55,
@@ -2625,13 +2625,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-01",
+    "source": "ACT-04",
     "target": "MATTRESS_PLATFORM_UPWARDS_TRAVEL_DURATION",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the mattress platform travelled 360 mm upwards in 20 s."
+      "evidence": "moved it 360 mm upwards in 20 s."
     },
     "evidence_span": [
       55,
@@ -2641,9 +2641,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-01",
+    "source": "ACT-04",
     "target": "TEST",
     "type": "COVERS",
     "attributes": {
@@ -2657,13 +2657,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-02",
+    "source": "ACT-05",
     "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the mattress platform travelled 240 mm downwards"
+      "evidence": "moved it 240 mm downwards"
     },
     "evidence_span": [
       141,
@@ -2673,13 +2673,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-02",
+    "source": "ACT-05",
     "target": "MATTRESS_PLATFORM_DOWNWARDS_TRAVEL_DURATION",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the mattress platform travelled 240 mm downwards in 0.5 min."
+      "evidence": "moved it 240 mm downwards in 0.5 min."
     },
     "evidence_span": [
       141,
@@ -2689,9 +2689,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "act.txt",
     "text_unit_id": "5037c901e52a943e95a7f70b8454182496505408d7f615d9917570c89535b76a8737203da52397852273a06780c05da39ad1de9bdc9332d367233b4bc9b861b3",
-    "source": "TST-02",
+    "source": "ACT-05",
     "target": "TEST",
     "type": "COVERS",
     "attributes": {

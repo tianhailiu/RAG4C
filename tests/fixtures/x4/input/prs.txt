@@ -1,0 +1,4 @@
+=== Propulsion (PRS) ===
+PRS-01: Each propulsion unit has a mass of 120 g.
+PRS-02: The maximum static thrust of each propulsion unit shall not exceed 1.8 kgf.
+PRS-03: The rotational speed of each propeller shall not exceed 9000 rpm.

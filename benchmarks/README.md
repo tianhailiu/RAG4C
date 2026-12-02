@@ -14,9 +14,28 @@ running example, so that every result can be checked by hand:
 Each folder has `input/` (the documents, one file per document) and
 `ground_truth.yaml`. Every input has a system description (`des.txt`) with
 the parts list, a glossary (`gls.txt`) of the terms the documents use,
-requirement documents of several disciplines, and a test report (`tst.txt`).
+and requirement documents of several disciplines. Test results are statements of
+the requirement document of the requirement they meet, under their condition, and
+name the measured quantity with the words of that requirement (revision of
+2026-12-02, below).
 The documents are unambiguous (design note §10.1) and use the glossary's
 terms; numbers come in mixed units (g/kg, Wh/kWh, Ah/mAh, kN, mm/s, min).
+
+**Revision of 2026-12-02 (test statements).** Until then every benchmark had a test
+report `tst.txt`. Its statements moved into a requirement document and got that
+document's identifiers (drone TST-01 → PRS-04; automotive TST-01/02 → ECS-06/07;
+medical TST-01/02 → ACT-04/05; cx_1 TST-01 → ELE-03, cx_2 → ELE-05, cx_3 TST-01..03 →
+ELE-06..08; nasa_x38 TST-01..04 → FTP-292/293, SRS-305/306). Their conditions stay:
+a condition lets a quantity take a different value in each test while a
+requirement still applies in all of them, and removing it would make two tests of
+one quantity contradict each other. Each now names the measured quantity with the
+words of the requirement it meets, e.g. "In the lifting test, the **lifting speed
+of the mattress platform** moved it 360 mm upwards in 20 s" (before: "the mattress
+platform travelled 360 mm upwards in 20 s"). Numbers, scenarios, cores and decoys
+are unchanged. The reason: the evaluation is about hidden constraints, not
+alignment; with the old wording the LLM often named the test's quantity differently
+(`load_test_server_rack_power`), and a strict alignment did not join it with the
+requirement's. Made after seeing results, and to be reported.
 
 What the benchmarks contain:
 

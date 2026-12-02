@@ -32,14 +32,14 @@ conflicts:
   in_scope: true
   cores:
   - statements:
-    - TST-01
+    - FTP-292
     - FTP-088
     implicit:
     - DEF-energy-tvac
     - DEF-mean-tvac
     - AGG-ne-flight
   needs:
-  - aggregation of a total over identical parts (five NEs, count in TST-01, the system description and FTP-001)
+  - aggregation of a total over identical parts (five NEs, count in FTP-292, the system description and FTP-001)
   - definitional relation E = mean(P) * t (ISO 80000-5)
   - unit conversion kWh/min/kW (the limit is written 0.035 kW, a unit mutation)
   - 'flight NE versus prototype NE: same limit, different parts; three spare NEs are not in the set'
@@ -49,24 +49,24 @@ conflicts:
   in_scope: true
   cores:
   - statements:
-    - TST-03
+    - SRS-305
     - SRS-035
     implicit: &id001
     - DEF-count-timing
     - DEF-mean-timing
   - statements:
-    - TST-03
+    - SRS-305
     - FTP-164
     implicit: *id001
   - statements:
-    - TST-03
+    - SRS-305
     - SRS-181
     implicit:
     - DEF-count-timing
     - DEF-mean-timing
     - DEF-period-minor
   - statements:
-    - TST-03
+    - SRS-305
     - FTP-166
     implicit:
     - DEF-count-timing
@@ -104,7 +104,7 @@ decoys:
 - id: D1
   scenario: thermal_soak_test
   statements:
-  - TST-02
+  - FTP-293
   - FTP-088
   implicit:
   - DEF-energy-soak
@@ -121,7 +121,7 @@ decoys:
 - id: D2
   scenario: endurance_run
   statements:
-  - TST-04
+  - SRS-306
   - SRS-035
   implicit:
   - DEF-count-endurance
@@ -205,6 +205,12 @@ oracle:
     SRS-278: And()
     SRS-035: And(f_minor >= 50 * (1 - 0.00005), f_minor <= 50 * (1 + 0.00005), f_medium >= 10 * (1 - 0.00005), f_medium
       <= 10 * (1 + 0.00005), f_major >= 1 - 0.00005, f_major <= 1 + 0.00005, jitter_rg <= 0.00033)
+    SRS-305:
+      formula: And(N3 == 3060, t3 == 60)
+      scenario: scheduler_timing_test
+    SRS-306:
+      formula: And(N4 == 2160000, t4 == 43200)
+      scenario: endurance_run
     SRS-037: And()
     SRS-198: And()
     SRS-039: And()
@@ -460,6 +466,12 @@ oracle:
     FTP-086: And()
     FTP-087: And()
     FTP-088: P_ne_flight <= 35
+    FTP-292:
+      formula: And(E1 == 0.03 * 3600000, t1 == 600)
+      scenario: thermal_vacuum_test
+    FTP-293:
+      formula: And(E2 == 600000, t2 == 3600)
+      scenario: thermal_soak_test
     FTP-089: And()
     FTP-090: And()
     FTP-091: And()
@@ -663,18 +675,6 @@ oracle:
     FTP-289: And()
     FTP-290: And()
     FTP-291: And()
-    TST-01:
-      formula: And(E1 == 0.03 * 3600000, t1 == 600)
-      scenario: thermal_vacuum_test
-    TST-02:
-      formula: And(E2 == 600000, t2 == 3600)
-      scenario: thermal_soak_test
-    TST-03:
-      formula: And(N3 == 3060, t3 == 60)
-      scenario: scheduler_timing_test
-    TST-04:
-      formula: And(N4 == 2160000, t4 == 43200)
-      scenario: endurance_run
   implicit:
     AGG-ne-flight: P_nes_flight == 5 * P_ne_flight
     DEF-energy-tvac: E1 == P1 * t1

@@ -1,0 +1,2 @@
+=== System Description (SD) ===
+The X4 delivery quadcopter consists of an airframe with an integrated payload bay, a battery pack, and four identical propulsion units. The quadcopter has no other components. Each propulsion unit consists of a motor, a propeller, and a speed controller. The payload is carried in the payload bay; it is not a component of the quadcopter.

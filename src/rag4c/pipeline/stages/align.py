@@ -17,8 +17,7 @@ never share a cluster if
 - one is measured in turns and the other in angles.
 
 Systems with the same name have distance 0, and so have observables with the same
-name and a common system. A cluster joined by embedding alone
-is uncertain: the names differ, and only their meaning is similar.
+name and a common system.
 """
 
 from __future__ import annotations
@@ -68,7 +67,6 @@ class Entity:
 
     id: str
     members: List[str]  # ids of the system records
-    uncertain: bool  # joined by embedding, not by name
     max_distance: float
 
 
@@ -129,7 +127,7 @@ def text(name: str, definition: Optional[str]) -> str:
     return f"{_phrase(name)}: {definition}" if definition else _phrase(name)
 
 
-def align_systems(r: Reading, embedder: EmbeddingCache, threshold: float = 0.35) -> Systems:
+def align_systems(r: Reading, embedder: EmbeddingCache, threshold: float = 0.10) -> Systems:
     out = Systems()
     s: List[System] = r.systems
     if not s:
@@ -195,7 +193,7 @@ def align_systems(r: Reading, embedder: EmbeddingCache, threshold: float = 0.35)
         eid, k = name, 2
         while eid in taken:
             eid, k = f"{name}_{k}", k + 1
-        out.entities.append(Entity(eid, [m.id for m in members], len(set(names)) > 1, round(max(
+        out.entities.append(Entity(eid, [m.id for m in members], round(max(
             (float(similarity[i, j]) for i, j in combinations(g, 2)), default=0.0), 4)))
         out.of.update({m.id: eid for m in members})
 
@@ -229,7 +227,6 @@ class Variable:
 
     id: str
     members: List[str]  # observable ids
-    uncertain: bool  # joined by embedding, not by name
     max_distance: float
     owners: List[str]  # systems
 
@@ -251,7 +248,7 @@ def _together(r: Reading, accepted: Iterable[Dict[str, str]]) -> Set[frozenset]:
 
 
 def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[Dict[str, str]],
-                      embedder: EmbeddingCache, threshold: float = 0.35) -> Observables:
+                      embedder: EmbeddingCache, threshold: float = 0.10) -> Observables:
     """``accepted``: the bindings of the accepted relations (names -> observables)."""
     out = Observables()
     o = r.observables
@@ -294,7 +291,7 @@ def align_observables(r: Reading, d: Dimensions, s: Systems, accepted: Iterable[
         while vid in taken:
             vid, k = f"{base}_{k}", k + 1
         taken.add(vid)
-        out.variables.append(Variable(vid, [m.id for m in members], len(set(phrases)) > 1, round(max(
+        out.variables.append(Variable(vid, [m.id for m in members], round(max(
             (float(similarity[i, j]) for i, j in combinations(g, 2)), default=0.0), 4), own))
         out.of.update({m.id: vid for m in members})
     for (i, j), why in reason.items():

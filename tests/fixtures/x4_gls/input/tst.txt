@@ -1,0 +1,2 @@
+=== Test Report (TST) ===
+TST-01: In the endurance test at full throttle, each propeller completed 2400 revolutions in 15 s.

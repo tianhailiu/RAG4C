@@ -1,15 +1,12 @@
 """Stage 06: SMT check of the aligned requirements and relations, in SI.
 
 Every statement is asserted under a label: a requirement under its identifier, a
-relation as ``R_<n>``, an uncertain merge (alignment by embedding) as ``MERGE:``.
+relation as ``R_<n>``. Observables that the alignment joined are one variable; the
+report lists the joined records of every conflict.
 
 - The unconditional statements are checked alone, and then together with each
   scenario. A condition that is a formula is a scenario in which it holds; its
   statements are otherwise implications.
-- If a check is unsatisfiable, it is repeated without the uncertain merges:
-  still unsatisfiable means the conflict is certain, otherwise conditional.
-- If the unconditional statements conflict only because of uncertain merges, those
-  merges are withdrawn and reported, so they do not repeat in every scenario.
 - One minimal core is reported; minimality is verified by leaving out each label.
 
 Every observable has one value per check, also a rate: ``amount = rate * duration``
@@ -28,7 +25,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 import z3
 
 from ..utils.expr_parser import Arith, Compare, Expr, Logic, Name, Neg, Not, Num, names, walk
-from .align import Observables, Systems, _phrase
+from .align import Observables
 from .dimensions import Dimensions, parse_unit, to_si
 from .reading import Reading
 from .relation_checks import ADDITIVE, RelationChecks, canonical
@@ -51,7 +48,7 @@ def scenario_name(when: str) -> str:
 class Assertion:
     label: str
     formula: Expr
-    kind: str  # requirement | relation | merge
+    kind: str  # requirement | relation
     scenario: Optional[str] = None
     condition: Optional[Expr] = None
     source: str = ""
@@ -72,35 +69,18 @@ class Problem:
     assertions: List[Assertion] = field(default_factory=list)
     scenarios: Dict[str, Tuple[str, Optional[Expr]]] = field(default_factory=dict)  # name -> (text, formula)
     nonnegative: Set[str] = field(default_factory=set)
+    joined: Dict[str, List[str]] = field(default_factory=dict)  # variable -> observables, if several
     not_checked: Dict[str, str] = field(default_factory=dict)  # requirement or relation -> reason
     # What a "sat" does not cover: (scenario or None for every check, statement)
     gaps: List[Tuple[Optional[str], str]] = field(default_factory=list)
     issues: List[str] = field(default_factory=list)
 
 
-def build(r: Reading, d: Dimensions, s: Systems, checks: RelationChecks, obs: Observables) -> Problem:
+def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables) -> Problem:
     out = Problem()
 
-    # Records of one variable that share their name and their system's name are
-    # one solver variable; the other joins of the alignment are MERGE assertions.
-    system_name = {x.id: _phrase(x.name) for x in r.systems}
-    records = {o.id: o for o in r.observables}
-    solver_var: Dict[str, str] = {}
-    for v in obs.variables:
-        groups: Dict[Tuple[str, frozenset], List[str]] = {}
-        for m in v.members:
-            o = records[m]
-            groups.setdefault((_phrase(o.name), frozenset(system_name[x] for x in o.owners)), []).append(m)
-        for k, (_, members) in enumerate(sorted(groups.items(), key=lambda g: (g[0][0], sorted(g[0][1])))):
-            name = v.id if len(groups) == 1 else f"{v.id}.{_phrase(records[members[0]].name).replace(' ', '_')}"
-            while name in solver_var.values():
-                name += "_"
-            solver_var.update({m: name for m in members})
-            if k:
-                out.assertions.append(Assertion(f"MERGE:{first}={name}", Compare("=", Name(first), Name(name)),
-                                                "merge", source="similar names and definitions"))
-            else:
-                first = name
+    solver_var = obs.of  # every aligned observable is one variable
+    out.joined = {v.id: v.members for v in obs.variables if len(v.members) > 1}
     var_dim = {solver_var[o]: dim for o, dim in d.of.items()}
     out.nonnegative |= {v for v, dim in var_dim.items() if dim in NONNEGATIVE}
 
@@ -177,21 +157,18 @@ class Check:
     result: str  # sat | unsat | unknown | unreachable (the condition cannot occur)
     core: List[str] = field(default_factory=list)
     minimal: Optional[bool] = None  # verified
-    certain: Optional[bool] = None  # False: depends on an uncertain merge
     witness: Dict[str, str] = field(default_factory=dict)
     gaps: List[str] = field(default_factory=list)  # statements that could not be checked
 
     @property
     def summary(self) -> str:
-        if self.result == "unsat" and self.certain is not True:
-            return "unsat (conditional)"
         return f"{self.result} (not fully checked)" if self.result == "sat" and self.gaps else self.result
 
     def to_dict(self) -> Dict[str, object]:
         d = {"scenario": self.scenario, "scenario_text": self.scenario_text, "result": self.result,
              "fully_checked": not self.gaps, "gaps": self.gaps}
         if self.result == "unsat":
-            d |= {"certain": self.certain, "cores": [{"labels": self.core, "minimal": self.minimal}]}
+            d |= {"cores": [{"labels": self.core, "minimal": self.minimal}]}
         if self.result == "sat":
             d["witness"] = self.witness
         return d
@@ -200,8 +177,6 @@ class Check:
 class Checker:
     def __init__(self, p: Problem, timeout_ms: int = 60000):
         self.p, self.timeout_ms = p, timeout_ms
-        self.withdrawn: List[Check] = []  # conditional conflicts of the unconditional statements
-        self.dropped: Set[str] = set()  # labels of the merges in them
 
     def _solver(self, assertions: List[Assertion], given: Optional[Expr]) -> z3.Solver:
         s = z3.SolverFor("QF_NRA")
@@ -247,7 +222,7 @@ class Checker:
 
     def _check(self, scenario: Optional[str]) -> Check:
         text, given = self.p.scenarios[scenario] if scenario is not None else (None, None)
-        active = [a for a in self.p.assertions if a.scenario in (None, scenario) and a.label not in self.dropped]
+        active = [a for a in self.p.assertions if a.scenario in (None, scenario)]
         if given is not None:
             others = [a for a in active if a.condition != given]
             if self._solver(others, given).check() == z3.unsat:
@@ -260,27 +235,11 @@ class Checker:
                 model.decls(), key=str) if v.range() == z3.RealSort()})
         if result == z3.unknown:
             return Check(scenario, text, "unknown")
-        sure = [a for a in active if a.kind != "merge"]
-        if len(sure) == len(active):
-            certain = True
-        else:
-            t = self._solver(sure, given)
-            again = t.check()
-            certain = {"unsat": True, "sat": False}.get(str(again))
-            if certain:
-                active, s = sure, t
         core, minimal = self._core(active, given, s)
-        return Check(scenario, text, "unsat", core, minimal, certain)
+        return Check(scenario, text, "unsat", core, minimal)
 
     def run(self) -> List[Check]:
-        while True:
-            c = self.check(None)
-            merges = {x for x in c.core if x.startswith("MERGE:")}
-            if c.result != "unsat" or c.certain is not False or not merges:
-                break
-            self.withdrawn.append(c)
-            self.dropped |= merges
-        return [c] + [self.check(n) for n in self.p.scenarios]
+        return [self.check(n) for n in (None, *self.p.scenarios)]
 
 
 def _value(v) -> str:
@@ -292,31 +251,38 @@ def _value(v) -> str:
 
 # ---------------------------------------------------------------- report
 
-def report(p: Problem, checks: List[Check], withdrawn: Iterable[Check] = ()) -> Dict[str, object]:
-    return {"checks": [c.to_dict() for c in checks],
-            "withdrawn_merges": [{"core": c.core, "merges": [x for x in c.core if x.startswith("MERGE:")]}
-                                 for c in withdrawn],
+def joined_in(p: Problem, core: Iterable[str]) -> Dict[str, List[str]]:
+    """The joined records of the variables in a core."""
+    used = {n for a in p.assertions if a.label in set(core)
+            for e in (a.formula, a.condition) if e is not None for n in names(e)}
+    return {v: p.joined[v] for v in sorted(used) if v in p.joined}
+
+
+def report(p: Problem, checks: List[Check]) -> Dict[str, object]:
+    out = []
+    for c in checks:
+        d = c.to_dict()
+        for core in d.get("cores", []):
+            core["joined"] = joined_in(p, core["labels"])
+        out.append(d)
+    return {"checks": out,
             "labels": {a.label: {"kind": a.kind, "formula": str(a.formula), "source": a.source}
                        for a in p.assertions},
             "not_checked": p.not_checked, "issues": p.issues}
 
 
-def render(p: Problem, checks: List[Check], withdrawn: Iterable[Check] = ()) -> str:
+def render(p: Problem, checks: List[Check]) -> str:
     by_label = {a.label: a for a in p.assertions}
     lines = []
     for c in checks:
-        where = c.scenario_text or "all unconditional statements"
-        lines.append(f"{where}: {c.result if c.result == 'unsat' else c.summary}" + ("" if c.result != "unsat" else {
-            True: " (certain)", False: " (conditional: depends on an uncertain merge)",
-            None: " (not decided whether it depends on an uncertain merge)"}[c.certain]))
+        lines.append(f"{c.scenario_text or 'all unconditional statements'}: {c.summary}")
         if c.minimal is False:
             lines.append("  core not verified minimal")
         for label in c.core:
             a = by_label[label]
             lines.append(f"  {label}: {a.formula}   [{a.source}]")
-    for c in withdrawn:
-        lines.append("withdrawn, because it contradicts unconditional statements:")
-        lines += [f"  {label}: {by_label[label].formula}   [{by_label[label].source}]" for label in c.core]
+        for v, members in joined_in(p, c.core).items():
+            lines.append(f"  {v} joins {', '.join(members)}")
     missing = [i for where, i in p.gaps if where is None and i not in p.not_checked]
     if missing:
         lines.append(f"not extracted, with a number in the text: {', '.join(missing)}")
@@ -325,10 +291,10 @@ def render(p: Problem, checks: List[Check], withdrawn: Iterable[Check] = ()) -> 
     return "\n".join(lines) + "\n"
 
 
-def write_report(p: Problem, checks: List[Check], out_dir: Path, withdrawn: Iterable[Check] = ()) -> Path:
+def write_report(p: Problem, checks: List[Check], out_dir: Path) -> Path:
     out = Path(out_dir) / "08_smt"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "report.txt").write_text(render(p, checks, withdrawn), encoding="utf-8")
+    (out / "report.txt").write_text(render(p, checks), encoding="utf-8")
     path = out / "report.json"
-    path.write_text(json.dumps(report(p, checks, withdrawn), indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(report(p, checks), indent=2, ensure_ascii=False), encoding="utf-8")
     return path

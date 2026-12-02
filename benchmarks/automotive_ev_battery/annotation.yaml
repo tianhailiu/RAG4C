@@ -86,15 +86,15 @@ quantities:
     owner: battery pack
     kind: electric charge
     occurrences:     # one quantity (glossary term "Electric charge taken up"), one value per test
-      - {file: tst.txt, statement: TST-01, text: "the battery pack took up an electric charge of 52 Ah"}
-      - {file: tst.txt, statement: TST-02, text: "the battery pack took up an electric charge of 16000 mAh"}
+      - {file: ecs.txt, statement: ECS-06, text: "delivered an electric charge of 52 Ah"}
+      - {file: ecs.txt, statement: ECS-07, text: "delivered an electric charge of 16000 mAh"}
   q_dt:
     name: duration of the charging test interval
     owner: battery pack
     kind: duration
     occurrences:
-      - {file: tst.txt, statement: TST-01, text: "in 12 min"}
-      - {file: tst.txt, statement: TST-02, text: "in 8 min"}
+      - {file: ecs.txt, statement: ECS-06, text: "in 12 min"}
+      - {file: ecs.txt, statement: ECS-07, text: "in 8 min"}
 
 units:
   - {statement: MCS-01, as_written: "34 kg", si: "34 kg"}
@@ -109,18 +109,18 @@ units:
   - {statement: VIS-02, as_written: "2.8 kg", si: "2.8 kg"}
   - {statement: VIS-03, as_written: "127 kg", si: "127 kg"}
   - {statement: VIS-04, as_written: "21 kWh", si: "75600000 J"}
-  - {statement: TST-01, as_written: "52 Ah", si: "187200 C"}
-  - {statement: TST-01, as_written: "12 min", si: "720 s"}
-  - {statement: TST-02, as_written: "16000 mAh", si: "57600 C"}
-  - {statement: TST-02, as_written: "8 min", si: "480 s"}
+  - {statement: ECS-06, as_written: "52 Ah", si: "187200 C"}
+  - {statement: ECS-06, as_written: "12 min", si: "720 s"}
+  - {statement: ECS-07, as_written: "16000 mAh", si: "57600 C"}
+  - {statement: ECS-07, as_written: "8 min", si: "480 s"}
 
 # ---------------------------------------------------------------- RQ1: conditions, relations, bindings
 
 conditions:
   VIS-03: "In the operating state"
   VIS-04: "For the long-range variant"
-  TST-01: "In the fast-charging test"
-  TST-02: "In the standard charging test"
+  ECS-06: "In the fast-charging test"
+  ECS-07: "In the standard charging test"
 
 requirements:
   MCS-01: "q_m_housing = 34"
@@ -135,8 +135,8 @@ requirements:
   VIS-02: "q_m_coolant = 2.8"
   VIS-03: "q_m_pack < 127"
   VIS-04: "q_E_total >= 75600000"
-  TST-01: "q_Q = 187200 AND q_dt = 720"
-  TST-02: "q_Q = 57600 AND q_dt = 480"
+  ECS-06: "q_Q = 187200 AND q_dt = 720"
+  ECS-07: "q_Q = 57600 AND q_dt = 480"
 
 relations:
   stated: []             # no document states a formula
@@ -161,22 +161,22 @@ relations:
       formula: "q_E_total = 72 * q_E_cell"
       evidence: [vis.txt, des.txt]
   definitional:
-    - statement: TST-01
+    - statement: ECS-06
       rate: q_I
       amount: q_Q
       interval: q_dt
       formula: "mean(q_I) * q_dt = q_Q"
       source: "ISO 80000-6, I = dQ/dt"
-    - statement: TST-01
+    - statement: ECS-06
       bound_from: ECS-05
       formula: "mean(q_I) <= 250"
-    - statement: TST-02
+    - statement: ECS-07
       rate: q_I
       amount: q_Q
       interval: q_dt
       formula: "mean(q_I) * q_dt = q_Q"
       source: "ISO 80000-6, I = dQ/dt"
-    - statement: TST-02
+    - statement: ECS-07
       bound_from: ECS-05
       formula: "mean(q_I) <= 250"
 

@@ -1,7 +1,7 @@
 # Design note: implicit relations proposed by the LLM, checked by code and solver
 
 Status: describes the implementation on branch `redesign-implicit-relations`,
-2026-12-01. It replaces the rule-based approach of
+2026-12-02. It replaces the rule-based approach of
 `units-and-implicit-relations.md` (tag `rules-v1`), whose modules are still in
 the repository but are no longer called by the pipeline. It is written as a
 source for the approach section of the paper; section 13 lists what the paper
@@ -39,7 +39,7 @@ input files ──► merged document ──► text units (system description i
  08  SMT                exact SI, one check per scenario, one minimal core
                                         │
                                         ▼
-     consistent (+ model) | conflict: certain or conditional (+ minimal core)
+     consistent (+ model) | conflict (+ minimal core, with the records it joins)
 ```
 
 Only step 02 calls a chat model; 05a and 05c use text embeddings. Given the
@@ -58,9 +58,15 @@ description is not part of the merged text: it is put in front of **every** text
 unit (GraphRAG's `prepend_metadata`), so each unit knows the parts and their
 numbers. A small specification is a single text unit.
 
-Assumptions: one file is the system description with the parts and their
-numbers; statements start with an identifier (`SYS-01:`); units are written as
-unit symbols. Names need **not** be unique: aliases are handled (section 7).
+Assumptions:
+- one file is the system description with the parts and their numbers;
+- statements start with an identifier (`SYS-01:`), in requirement documents only:
+  a test result is a statement of the requirement document of the requirement it
+  meets, under its condition ("In the lifting test, ...");
+- units are written as unit symbols;
+- the focus is on hidden constraints, not on alignment: a statement names a quantity
+  with the words of the requirement it meets ("the lifting speed of the mattress
+  platform"). Aliases are still handled (section 7), but conservatively.
 
 ## 4. Extraction
 
@@ -138,10 +144,11 @@ A dimension is a vector of rational exponents over the seven SI base dimensions.
 
 ## 7. Alignment
 
-Both levels use average-linkage clustering of embeddings of "name: text" with
-distance threshold 0.35. Two systems with the same name have distance 0, and so have
-two observables with the same name and a common system. Pairs that may never share a
-cluster are vetoed, and a veto holds for whole clusters.
+Both levels use average-linkage clustering of embeddings of "name: text" with a
+strict distance threshold, **0.10** for systems and for observables. Two systems
+with the same name have distance 0, and so have two observables with the same name
+and a common system. Pairs that may never share a cluster are vetoed, and a veto
+holds for whole clusters.
 
 **Systems.** Never in one cluster:
 - a whole and its part, over any number of levels and clusters;
@@ -162,9 +169,18 @@ The third rule is the link between the two techniques: a relation shows that its
 observables differ. Merging the two sides of `T_total = 4 * T` would give
 `T = 4 * T` and force `T = 0`.
 
-A cluster is **certain** where the names (of the observable and of its system)
-are the same, and **uncertain** where only the embedding joined it. Uncertain
-joins are not substituted, but asserted as labelled equalities (section 9).
+All joins are treated alike, whether by name or by embedding: a same name can mean
+different things as well. A join makes its records one solver variable; the report
+lists the joined records of every conflict.
+
+**Why strict.** A wrong join costs more than a missing one: a join that contradicts
+the unconditional statements (`minor_frame_interval = major_frame_interval`, so 50 Hz
+= 1 Hz) makes every check unsatisfiable with the same core and hides all other
+conflicts; a missing join loses one conflict. Embeddings cannot separate the two
+cases: on the X-38 copy, the right join of the timing test's frame rate with the
+minor frame frequency and the wrong join of minor and major frame interval are both
+about 0.35 apart. The threshold was chosen on the recorded runs (paper benchmarks,
+X-38 copies) and confirmed on cx_1-cx_3, where 0.20 already gives 9 false alarms.
 
 ## 8. Checking the proposed relations
 
@@ -195,11 +211,10 @@ not propose.
 
 ## 9. Constraints
 
-Let the **variables** be the certain groups of observables. In SI:
+Let the **variables** be the groups of observables that the alignment formed. In SI:
 
 - each requirement: `[id] condition ⇒ then`;
 - each accepted relation: `[R_n] expression` (duplicates once);
-- each uncertain join: `[MERGE:a=b] a = b`;
 - background facts without a label: mass, volume and duration are `>= 0`, and so
   are the terms of an accepted sum of mass, volume, charge or energy; divisors
   are not 0.
@@ -214,25 +229,22 @@ rate in two different ways, at single moments and on average (section 14).
 
 ## 10. Checks and verdicts
 
-Let Φ be the unconditional statements, the relations and the joins.
+Let Φ be the unconditional statements and the accepted relations.
 
 1. Φ is checked alone.
 2. Φ is checked with each **scenario**: the statements of that scenario are added.
    A condition formula is a scenario in which the condition is asserted; if it
    cannot hold at all, the result is `unreachable`, not a conflict.
-3. If a check is unsatisfiable, it is repeated **without the uncertain joins**:
-   - still unsatisfiable: the conflict is **certain**, reported with the core of
-     the second check;
-   - satisfiable: the conflict is **conditional**, it depends on a join.
-4. If Φ alone has a conditional conflict, the joins in its core contradict the
-   unconditional statements. They are **withdrawn** and reported, and Φ is checked
-   again, so that the same conflict does not hide the others in every scenario.
-5. One **minimal core** per unsatisfiable check: Z3's core, reduced by leaving out
+3. One **minimal core** per unsatisfiable check: Z3's core, reduced by leaving out
    each label in turn. If the solver cannot decide one of these checks (QF_NRA is
    decidable, but there is a time limit), the core is marked as not verified minimal.
-6. A satisfiable check is marked **not fully checked** if a requirement or
+4. A satisfiable check is marked **not fully checked** if a requirement or
    relation could not be judged, or if a statement with a number was not
    extracted. A relation that the checks refute is no gap.
+
+One core per check means: a conflict among the unconditional statements is
+reported in every scenario and hides the conflicts of the scenarios. The benchmarks
+therefore put every conflict under a condition.
 
 ## 11. Output
 
@@ -240,29 +252,85 @@ Let Φ be the unconditional statements, the relations and the joins.
 and rejected relations with reasons, observables, similar pairs that were kept
 apart and why), `08_smt/report.json` and `report.txt`. Each label of a core is
 shown with its formula in SI and its source: requirement and file, relation with
-origin and quote, or join.
+origin and quote. For each core, the report lists the records that the
+variables in it join.
 
-## 12. Running example (drone_x4, recorded extraction)
+## 12. Running example (drone_x4)
 
-The relations that the conflicts need, from one run (`out/new_luna_drone_x4`);
-all six that the LLM proposed were accepted:
+**Input.** The system description, a glossary, and six requirement documents; there
+is no test report. The test result is a requirement of `prs.txt`, under its
+condition, and names the measured quantity with the words of the requirement it
+meets (PRS-03):
 
 ```
-[R_1] stated    thrust_to_weight_ratio = total_maximum_static_thrust / (take_off_mass * 9.81[m/s^2])
-[R_2] implicit  total_maximum_static_thrust = 4 * maximum_static_thrust
-[R_3] implicit  take_off_mass = airframe_mass + battery_pack_mass + 4 * propulsion_unit_mass + payload_mass
-[R_6] implicit  rotational_speed = revolutions_completed / revolution_duration
+des.txt  The drone consists of an airframe with an integrated payload bay, a battery
+         pack, and four identical propulsion units. The drone has no other components.
+         Each propulsion unit consists of a motor, a propeller, and a speed controller.
+         The payload is carried in the payload bay; it is not a component of the drone.
+mrs.txt  MRS-01: The airframe mass shall be at least 1000 g to withstand the specified
+         landing loads.
+ers.txt  ERS-01: The battery pack has a mass of 0.85 kg.
+prs.txt  PRS-01: Each propulsion unit has a mass of 120 g.
+         PRS-02: The maximum static thrust of each propulsion unit shall not exceed 1.8 kgf.
+         PRS-03: The rotational speed of each propeller shall not exceed 9000 rpm.
+         PRS-04: In the endurance test at full throttle, the rotational speed of each
+         propeller gave 2400 revolutions in 15 s.
+sys.txt  SYS-01: The drone shall carry a payload with a mass of 1.5 kg.
+         SYS-02: The take-off mass of the drone, including the payload, shall be less
+         than 4 kg.
+fcs.txt  FCS-01: With the payload on board, the thrust-to-weight ratio of the drone,
+         TWR = T/(m*g), shall be at least 2, where T is the total maximum static thrust
+         of all propulsion units of the drone, m is the take-off mass of the drone, and
+         g = 9.81 m/s^2.
+gls.txt  definitions of 18 terms (drone, airframe, ..., take-off mass, total maximum
+         static thrust, rotational speed, endurance test, full throttle, ...)
 ```
 
-- *With the payload on board*: conflict, certain; core ERS-01, FCS-01, MRS-01,
-  PRS-01, PRS-02, SYS-01, R_1, R_2, R_3. The take-off mass is at least 3.83 kg,
-  so a ratio of 2 needs 75.1 N, but four units give at most 70.6 N.
-- *In the endurance test at full throttle*: conflict, certain; core PRS-03, TST-01,
-  R_6. 2400 revolutions in 15 s are 160 s^-1 on average, above 9000 rpm =
-  150 s^-1.
-- In another run the LLM wrote a separate speed for the test. The embedding joined
-  it with the rotational speed, and the same conflict was reported as
-  conditional.
+**Extraction** (GPT-6 Luna, one run, `out/samename_luna/drone_x4`): one text unit;
+9 systems, 17 observables, 9 requirements, 7 relations. The requirements as read
+(numbers and units as written):
+
+```
+ERS-01                      battery_pack_mass = 0.85[kg]
+FCS-01  payload on board    thrust_to_weight_ratio >= 2
+MRS-01                      airframe_mass >= 1000[g]
+PRS-01                      propulsion_unit_mass = 120[g]
+PRS-02                      maximum_static_thrust_per_propulsion_unit <= 1.8[kgf]
+PRS-03                      propeller_rotational_speed <= 9000[rpm]
+PRS-04  endurance test      propeller_revolutions = 2400 AND rotational_speed_measurement_duration = 15[s]
+SYS-01                      payload_mass = 1.5[kg]
+SYS-02                      take_off_mass < 4[kg]
+```
+
+The relations proposed by the LLM, all accepted:
+
+```
+R_1 stated    law    thrust_to_weight_ratio = total_maximum_static_thrust / (take_off_mass * gravitational_acceleration)
+R_2 stated           gravitational_acceleration = 9.81[m/s^2]
+R_3 implicit  sum    take_off_mass = airframe_mass + battery_pack_mass + 4 * propulsion_unit_mass + payload_mass
+R_4 implicit  sum    propulsion_unit_mass = motor_mass + propeller_mass + speed_controller_mass
+R_5 implicit  total  total_maximum_static_thrust = 4 * maximum_static_thrust_per_propulsion_unit
+R_6 implicit  law    propeller_rotational_speed = propeller_revolutions / rotational_speed_measurement_duration
+R_7 implicit  law    drone_weight = take_off_mass * gravitational_acceleration
+```
+
+PRS-04 uses the observable of PRS-03, so no record had to be joined; the alignment
+joined none. The factors 4 in R_3 and R_5 match the four propulsion units of the
+system description. `drone_weight` had no record; it was created, with its dimension
+inferred from R_7.
+
+**Output.**
+
+| Check | Result | Minimal core |
+|---|---|---|
+| unconditional statements | consistent | – |
+| With the payload on board | conflict | ERS-01, FCS-01, MRS-01, PRS-01, PRS-02, SYS-01, R_1, R_2, R_3, R_5 |
+| In the endurance test at full throttle | conflict | PRS-03, PRS-04, R_6 |
+
+- *Payload on board:* the take-off mass is at least 1 + 0.85 + 4 * 0.12 + 1.5 =
+  3.83 kg, so a ratio of 2 needs 2 * 3.83 kg * 9.81 m/s^2 = 75.1 N, but the four
+  units give at most 4 * 1.8 kgf = 70.6 N. SYS-02 (< 4 kg) is not involved.
+- *Endurance test:* 2400 revolutions in 15 s are 160 s^-1, above 9000 rpm = 150 s^-1.
 
 ## 13. What the paper can and cannot say
 
@@ -273,8 +341,8 @@ Can:
   the numbers of parts, wherever the part tree gives them.
 - Accepted relations restrict the alignment, and the structure and dimensions
   restrict what embeddings may join.
-- Every conflict traces back to requirements, relations (with origin and quote)
-  and joins; conflicts that depend on an embedding join are marked.
+- Every conflict traces back to requirements and relations (with origin and quote),
+  and the report lists the joins it relies on.
 - A consistent result says if it is not complete.
 
 Cannot:
@@ -282,15 +350,17 @@ Cannot:
   correct: the checks are necessary only, and weak for laws;
 - that extraction is complete or repeatable: results differ between runs;
 - that one term per thing is assumed (it is not any more);
-- that "certain" means a real conflict: it does not depend on an embedding join,
-  but it does depend on the extraction and on the accepted relations.
+- that alignment is a contribution: it is strict on purpose, and the benchmarks name
+  each quantity with the words of its requirement;
+- that a reported conflict is real: it depends on the extraction, the accepted
+  relations and the joins.
 
 To change in the approach section: relations are no longer built by rules
 (aggregation, composition, the definition library of ISO 80000); kinds of
 quantity, statistic, scope and state, the CL/ML rules, the enumeration types and
 the separate glossary handling are gone; text units, the system description in
-front of each, the relation checks, conditional conflicts, withdrawn joins and the
-non-linear encoding are new. There is no separate variable for the mean of a rate
+front of each, the relation checks, the created records with inferred dimensions
+and the non-linear encoding are new. There is no separate variable for the mean of a rate
 and no transfer of bounds any more.
 
 ## 14. Limits
@@ -299,12 +369,20 @@ and no transfer of bounds any more.
   description). Relations across units are the open problem on the large
   benchmark.
 - The LLM can forget a relation; nothing replaces it.
-- A wrong law with consistent dimensions is accepted and can cause a certain false
+- A wrong law with consistent dimensions is accepted and can cause a false
   alarm. The same holds for a sum or total of a quantity that does not add up, and
   for a summand of an unrelated system.
-- A name that the LLM reuses wrongly is a join that nobody sees as uncertain.
+- A name that the LLM reuses wrongly is a wrong join.
 - Embeddings do not separate opposites (lifting and lowering speed are closer than
-  many true aliases); only the rules and the conditional verdict limit the harm.
+  many true aliases); the strict threshold leaves most such pairs apart, and so
+  misses some real aliases.
+- One core per check: an unconditional conflict hides the others.
+- The LLM sometimes puts a condition into an observable's name
+  (`flight_load_vxworks_dram_usage`), against the prompt; the record is then not
+  joined with the requirement's. Removing the condition from names was tried and
+  dropped: the names also keep relations between test quantities inside their test
+  (`lowering_speed = lowering_test_travel / lowering_test_duration` would otherwise
+  also hold in the lifting test).
 - The same condition in different words gives two scenarios.
 - One value per observable and check: a scenario that gives a rate both at single
   moments and on average, with different values, is reported as a conflict.
@@ -313,48 +391,8 @@ and no transfer of bounds any more.
 
 ## 15. Evidence so far
 
-Development runs with GPT-6 Luna, **one run per cell**; to be repeated before any
-number goes into the paper. The chat answers are from three rounds with slightly
-different prompts; the later stages were run again with the current code.
-
-| Round | drone_x4 | automotive_ev_battery | medical_hospital_bed | False alarms |
-|---|---|---|---|---|
-| 1 | 2 of 2 (all SI units lost by a format slip; 0 of 2 before dimensions were inferred) | 3 of 3 | 3 of 3 | 0 |
-| 2 | 2 of 2 | 3 of 3 | 3 of 3 | 0 |
-| 3 | 2 of 2 (one conditional) | 3 of 3 | 3 of 3 | 0 |
-
-The planted conflicts include one stretch conflict each in the automotive and the
-medical benchmark. The rounds were checked again after the change to QF_NRA and to
-comparing observables across systems (no result changed), and after missing records
-are created and dimensions inferred (round 1, drone: from 0 to 2 of 2).
-
-nasa_x38 (494 statements, 16 text units, about $0.11 and 12 min), one run per
-wording of the injected statements. *First wording:* all statements extracted, 79 of 88 quantitative ones with a formula; the stretch conflict C3
-found (certain, expected core), C1 and C2 missed because observables of different
-units were not joined; 4 joins withdrawn, 2 conditional conflicts that are not
-planted, no certain false alarm. *Revised wording* (the document's own terms, see the
-benchmark's README; revised after the first run): all statements extracted, 82 of
-88 with a formula; C1, C2 and C3 missed; 5 withdrawals, 2 conditional conflicts
-that are not planted, no certain false alarm. C1 was missed because the systems
-"flight NE" and "network element" were not joined and observables were compared only
-within one system, C2 because a limit given over `interval = 1 / frequency` did not
-reach the separate mean of the rate that was used then; C3 is
-missed because the LLM wrote the sum without records for its observables. After the change to
-QF_NRA and to comparing observables across systems, on the same extractions: first
-wording C3 found; second wording C1 found (conditional); conditional conflicts that
-are not planted 2 and 5; no certain false alarm. *Second
-revision* (same noun and verb as the requirement), one run with the current code: 83 of
-88 with a formula, 28 relations accepted; no certain conflict; C3 found (conditional);
-C1 reported with the expected statements, but because the power of all NEs was joined
-with the limit of one, so its decoy D1 is reported too; C2 missed (a relation names an
-observable without a record); 4 conditional conflicts that are not planted. With missing records created and dimensions
-inferred, on the same extractions: first wording as before; first revision C1 and C3
-found (conditional); second revision C2 found (conditional, right reason), C3 reported
-with another core because DRAM and ROM usage were joined, C1 as before; 3, 6 and 4
-conditional conflicts that are not planted; no certain false alarm. The scorer
-compares statement identifiers only and counts C1 as found; a reader has to look at
-the joins. The numbers were reached after the checks had
-been adapted on this benchmark, so it is a development benchmark so far.
+See `docs/evaluation/2026-12-02-results.md`: one run per benchmark with the current
+prompt, code and benchmark texts, and the history of the development runs.
 
 ## 16. Modules
 
@@ -370,5 +408,5 @@ been adapted on this benchmark, so it is a development benchmark so far.
 | order, outputs | `runner.py` |
 
 Parameters: `graphrag.system_description` (`des.txt`), `graphrag.chunk_size` and
-`graphrag.max_gleanings` (GraphRAG's defaults), `alignment.distance_threshold`
-(0.35, not tuned for the new approach), `smt.timeout_ms` (60000).
+`graphrag.max_gleanings` (GraphRAG's defaults), `alignment.system_distance` and
+`alignment.observable_distance` (0.10), `smt.timeout_ms` (60000).

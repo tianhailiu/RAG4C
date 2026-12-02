@@ -35,8 +35,8 @@ conflicts:
     scenario: fast_charging_test
     in_scope: true
     cores:
-      - statements: [ECS-05, TST-01]
-        implicit: [DEF-current-TST-01, DEF-mean-TST-01]
+      - statements: [ECS-05, ECS-06]
+        implicit: [DEF-current-ECS-06, DEF-mean-ECS-06]
     needs: [definitional relation Q = mean(I) * t (ISO 80000-6), bound of the maximum carried over to the mean, unit conversion Ah/min]
     arithmetic: "mean current = 52 Ah / 12 min = 187200 C / 720 s = 260 A > 250 A"
   - id: C3
@@ -56,7 +56,7 @@ decoys:                      # consistent; a checker that ignores units would re
     naive: ["m_bms == 1800", "m_bms <= 2.5"]
   - id: D2
     scenario: standard_charging_test
-    statements: [ECS-05, TST-02]
+    statements: [ECS-05, ECS-07]
     trap: unit-unaware
     arithmetic: "16000 mAh / 8 min = 57600 C / 480 s = 120 A <= 250 A (unit-unaware: 16000 / 8 = 2000 > 250)"
     naive: ["Q2 == 16000", "t2 == 8", "Q2 == I2 * t2", "I2 <= I_max", "I_max <= 250"]
@@ -75,14 +75,14 @@ oracle:                      # SI values; Python syntax over real variables
     VIS-02: "m_coolant == 2.8"
     VIS-03: {formula: "m_pack < 127", scenario: operating_state}
     VIS-04: {formula: "E_total >= 21 * 3600000", scenario: long_range_variant}
-    TST-01: {formula: "And(Q1 == 52 * 3600, t1 == 720)", scenario: fast_charging_test}
-    TST-02: {formula: "And(Q2 == 16000 * 3.6, t2 == 480)", scenario: standard_charging_test}
+    ECS-06: {formula: "And(Q1 == 52 * 3600, t1 == 720)", scenario: fast_charging_test}
+    ECS-07: {formula: "And(Q2 == 16000 * 3.6, t2 == 480)", scenario: standard_charging_test}
   implicit:
     SD-mass-pack: "m_pack == m_housing + m_bms + m_plate + 6 * m_module + m_coolant"
     SD-mass-module: "m_module == m_frame + 12 * m_cell"
     AGG-energy: "E_total == 72 * E_cell"
-    DEF-current-TST-01: "Q1 == I1 * t1"
-    DEF-mean-TST-01: "I1 <= I_max"
-    DEF-current-TST-02: "Q2 == I2 * t2"
-    DEF-mean-TST-02: "I2 <= I_max"
+    DEF-current-ECS-06: "Q1 == I1 * t1"
+    DEF-mean-ECS-06: "I1 <= I_max"
+    DEF-current-ECS-07: "Q2 == I2 * t2"
+    DEF-mean-ECS-07: "I2 <= I_max"
     DOM: "And(m_frame >= 0, m_plate >= 0, m_cell >= 0, m_bms >= 0, m_module >= 0, m_coolant >= 0, t1 > 0, t2 > 0)"

@@ -403,7 +403,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "PROPELLER",
     "type": "SYSTEM",
@@ -1184,7 +1184,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "TEST_TYPE",
     "type": "ENUMTYPE",
@@ -1306,7 +1306,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "TEST",
     "type": "OBSERVABLE",
@@ -1332,7 +1332,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "THROTTLE",
     "type": "OBSERVABLE",
@@ -1358,7 +1358,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "THROTTLE_SETTING",
     "type": "ENUMTYPE",
@@ -1374,7 +1374,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "PROPELLER_REVOLUTIONS",
     "type": "OBSERVABLE",
@@ -1400,7 +1400,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "name": "PROPELLER_COMPLETION_DURATION",
     "type": "OBSERVABLE",
@@ -1426,16 +1426,16 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
-    "name": "TST-01",
+    "name": "PRS-04",
     "type": "REQUIREMENT",
     "attributes": {
       "modality": "test",
       "when": "test = ENDURANCE AND throttle = FULL",
       "when_text": "In the endurance test at full throttle",
       "then": "propeller_revolutions = 2400 AND propeller_completion_duration = 15[s]",
-      "evidence": "TST-01: In the endurance test at full throttle, each propeller completed 2400 revolutions in 15 s."
+      "evidence": "PRS-04: In the endurance test at full throttle, the rotational speed of each propeller gave 2400 revolutions in 15 s."
     },
     "evidence_span": [
       26,
@@ -2245,7 +2245,7 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "source": "PROPELLER",
     "target": "PROPELLER_REVOLUTIONS",
@@ -2262,7 +2262,7 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
     "source": "PROPELLER",
     "target": "PROPELLER_COMPLETION_DURATION",
@@ -2279,9 +2279,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
-    "source": "TST-01",
+    "source": "PRS-04",
     "target": "PROPELLER_REVOLUTIONS",
     "type": "COVERS",
     "attributes": {
@@ -2295,9 +2295,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
-    "source": "TST-01",
+    "source": "PRS-04",
     "target": "PROPELLER_COMPLETION_DURATION",
     "type": "COVERS",
     "attributes": {
@@ -2311,9 +2311,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
-    "source": "TST-01",
+    "source": "PRS-04",
     "target": "TEST",
     "type": "COVERS",
     "attributes": {
@@ -2327,9 +2327,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "prs.txt",
     "text_unit_id": "6f116ba2c9b6c88a956ac37907e78347b385c53dc6f6ff88e84243f2ef508afc3a836cd57dedad0b290f01f58584cd6bec6a8aa8b793db088650fbe7324094e8",
-    "source": "TST-01",
+    "source": "PRS-04",
     "target": "THROTTLE",
     "type": "COVERS",
     "attributes": {

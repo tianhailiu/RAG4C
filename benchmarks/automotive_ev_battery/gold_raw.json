@@ -69,7 +69,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "name": "BATTERY_PACK",
     "type": "SYSTEM",
@@ -1042,7 +1042,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "name": "CHARGING_TEST",
     "type": "OBSERVABLE",
@@ -1084,13 +1084,13 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "name": "CHARGING_TEST_TYPE",
     "type": "ENUMTYPE",
     "attributes": {
       "values": "FAST_CHARGING, STANDARD_CHARGING",
-      "evidence": "TST-01: In the fast-charging test, the battery pack took up an electric charge of 52 Ah in 12 min."
+      "evidence": "ECS-06: In the fast-charging test, the charging current of the battery pack delivered an electric charge of 52 Ah in 12 min."
     },
     "evidence_span": [
       26,
@@ -1390,7 +1390,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "name": "BATTERY_PACK_ELECTRIC_CHARGE",
     "type": "OBSERVABLE",
@@ -1416,7 +1416,7 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "name": "BATTERY_PACK_CHARGING_DURATION",
     "type": "OBSERVABLE",
@@ -1432,7 +1432,7 @@
       "unit_as_written": "min",
       "enum_type": "none",
       "definition": "Time over which the battery pack took up the reported electric charge",
-      "evidence": "the battery pack took up an electric charge of 52 Ah in 12 min."
+      "evidence": "delivered an electric charge of 52 Ah in 12 min."
     },
     "evidence_span": [
       61,
@@ -1442,16 +1442,16 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "name": "TST-01",
+    "name": "ECS-06",
     "type": "REQUIREMENT",
     "attributes": {
       "modality": "test",
       "when": "charging_test = FAST_CHARGING",
       "when_text": "In the fast-charging test",
       "then": "battery_pack_electric_charge = 52[Ah] AND battery_pack_charging_duration = 12[min]",
-      "evidence": "TST-01: In the fast-charging test, the battery pack took up an electric charge of 52 Ah in 12 min."
+      "evidence": "ECS-06: In the fast-charging test, the charging current of the battery pack delivered an electric charge of 52 Ah in 12 min."
     },
     "evidence_span": [
       26,
@@ -1461,16 +1461,16 @@
   },
   {
     "kind": "entity",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "name": "TST-02",
+    "name": "ECS-07",
     "type": "REQUIREMENT",
     "attributes": {
       "modality": "test",
       "when": "charging_test = STANDARD_CHARGING",
       "when_text": "In the standard charging test",
       "then": "battery_pack_electric_charge = 16000[mAh] AND battery_pack_charging_duration = 8[min]",
-      "evidence": "TST-02: In the standard charging test, the battery pack took up an electric charge of 16000 mAh in 8 min."
+      "evidence": "ECS-07: In the standard charging test, the charging current of the battery pack delivered an electric charge of 16000 mAh in 8 min."
     },
     "evidence_span": [
       125,
@@ -2306,7 +2306,7 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "source": "BATTERY_PACK",
     "target": "BATTERY_PACK_ELECTRIC_CHARGE",
@@ -2323,14 +2323,14 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
     "source": "BATTERY_PACK",
     "target": "BATTERY_PACK_CHARGING_DURATION",
     "type": "HAS_OBSERVABLE",
     "attributes": {
       "stated": "yes",
-      "evidence": "the battery pack took up an electric charge of 52 Ah in 12 min."
+      "evidence": "delivered an electric charge of 52 Ah in 12 min."
     },
     "evidence_span": [
       61,
@@ -2340,13 +2340,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-01",
+    "source": "ECS-06",
     "target": "BATTERY_PACK_ELECTRIC_CHARGE",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the battery pack took up an electric charge of 52 Ah"
+      "evidence": "delivered an electric charge of 52 Ah"
     },
     "evidence_span": [
       61,
@@ -2356,9 +2356,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-01",
+    "source": "ECS-06",
     "target": "BATTERY_PACK_CHARGING_DURATION",
     "type": "COVERS",
     "attributes": {
@@ -2372,9 +2372,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-01",
+    "source": "ECS-06",
     "target": "CHARGING_TEST",
     "type": "COVERS",
     "attributes": {
@@ -2388,13 +2388,13 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-02",
+    "source": "ECS-07",
     "target": "BATTERY_PACK_ELECTRIC_CHARGE",
     "type": "COVERS",
     "attributes": {
-      "evidence": "the battery pack took up an electric charge of 16000 mAh"
+      "evidence": "delivered an electric charge of 16000 mAh"
     },
     "evidence_span": [
       164,
@@ -2404,9 +2404,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-02",
+    "source": "ECS-07",
     "target": "BATTERY_PACK_CHARGING_DURATION",
     "type": "COVERS",
     "attributes": {
@@ -2420,9 +2420,9 @@
   },
   {
     "kind": "relationship",
-    "file": "tst.txt",
+    "file": "ecs.txt",
     "text_unit_id": "3301c5155fd7266aab5aac2f4e0c7c4ba6b6f50eaae84514afffe1cebe0805bac0de4e3b3271ecc2f3a48aaea0db08f0d567adf1d4c6f742d1154aa5577f42dd",
-    "source": "TST-02",
+    "source": "ECS-07",
     "target": "CHARGING_TEST",
     "type": "COVERS",
     "attributes": {

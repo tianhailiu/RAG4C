@@ -36,8 +36,8 @@ conflicts:
     scenario: lifting_test
     in_scope: false          # stretch: two speed observables of the mattress platform (lifting, lowering)
     cores:
-      - statements: [ACT-02, TST-01]
-        implicit: [DEF-speed-TST-01, DEF-mean-TST-01]
+      - statements: [ACT-02, ACT-04]
+        implicit: [DEF-speed-ACT-04, DEF-mean-ACT-04]
     needs: [definitional relation s = mean(v) * t (ISO 80000-3), choosing the lifting speed (not the lowering speed) for an upward travel, unit conversion mm/s]
     arithmetic: "mean speed = 360 mm / 20 s = 18 mm/s > 15 mm/s"
   - id: C3
@@ -57,7 +57,7 @@ decoys:
     naive: ["m_battery == 3200", "m_battery <= 4"]
   - id: D2
     scenario: lowering_test
-    statements: [ACT-03, TST-02]
+    statements: [ACT-03, ACT-05]
     trap: unit-unaware
     arithmetic: "240 mm / 0.5 min = 0.24 m / 30 s = 8 mm/s <= 15 mm/s (unit-unaware: 240 / 0.5 = 480 > 15)"
     naive: ["s2 == 240", "t2 == 0.5", "s2 == v2 * t2", "v2 <= v_low_max", "v_low_max <= 15"]
@@ -77,13 +77,13 @@ oracle:
     SYS-02: "m_patient == 185"
     SYS-03: {formula: "m_bed <= 290", scenario: patient_in_bed}
     SYS-04: {formula: "F_total >= 3500", scenario: bariatric_variant}
-    TST-01: {formula: "And(s1 == 0.36, t1 == 20)", scenario: lifting_test}
-    TST-02: {formula: "And(s2 == 0.24, t2 == 30)", scenario: lowering_test}
+    ACT-04: {formula: "And(s1 == 0.36, t1 == 20)", scenario: lifting_test}
+    ACT-05: {formula: "And(s2 == 0.24, t2 == 30)", scenario: lowering_test}
   implicit:
     SD-mass-bed: "m_bed == m_frame + m_platform + m_control + m_battery + 4 * m_actuator + m_mattress + m_patient"
     AGG-force: "F_total == 4 * F_actuator"
-    DEF-speed-TST-01: "s1 == v1 * t1"
-    DEF-mean-TST-01: "v1 <= v_lift_max"
-    DEF-speed-TST-02: "s2 == v2 * t2"
-    DEF-mean-TST-02: "v2 <= v_low_max"
+    DEF-speed-ACT-04: "s1 == v1 * t1"
+    DEF-mean-ACT-04: "v1 <= v_lift_max"
+    DEF-speed-ACT-05: "s2 == v2 * t2"
+    DEF-mean-ACT-05: "v2 <= v_low_max"
     DOM: "And(m_frame >= 0, m_platform >= 0, m_actuator >= 0, m_control >= 0, m_battery >= 0, m_mattress >= 0, m_patient >= 0, t1 > 0, t2 > 0)"

@@ -28,7 +28,7 @@ python scripts/make_x38.py /tmp/x38_raw.json benchmarks/nasa_x38/original/nasa_x
 | `input/des.txt` | Section 1.2 System Overview, verbatim (parts list with multiplicities) | – |
 | `input/srs.txt` | Section 3 software requirements, `[SRSnnn]` → `SRS-nnn` | 199 (195 original + 4 injected) |
 | `input/ftp.txt` | FTPP system requirements from Table 5-1, in table order → `FTP-001..291` | 291 |
-| `input/tst.txt` | test report, all injected | 4 |
+| (test results) | injected into `ftp.txt` (FTP-292, FTP-293) and `srs.txt` (SRS-305, SRS-306) | 4 |
 
 - **No glossary**: Section 6 (acronyms and glossary) is dropped. Terms keep
   their in-text expansions and the document's own synonyms ("minor frame" /
@@ -130,6 +130,23 @@ power of all five NEs was joined with the limit of one, so its decoy D1 is repor
 too (conditional). C2 is missed (a relation names an observable without a record).
 The engineering load (D3) is reported because of a join of ROM and DRAM usage
 (conditional). Four conditional conflicts are not planted.
+
+### Third revision (2026-12-02)
+
+The test report is gone: TST-01/02 are FTP-292/293 after FTP-088, TST-03/04 are
+SRS-305/306 after SRS-035 (see `benchmarks/README.md`). Each names the measured
+quantity with the words of its requirement: "the power dissipated by the five
+flight NEs together amounted to an energy of …", "the minor frame rate group of the
+Scheduler executed … minor frames". The tables above and below use the old
+identifiers.
+
+With the third revision (GPT-6 Luna, one run, current code): C1 found, C2 and C3
+missed, no false alarm in a planted scenario; one conflict outside the planted ones
+(FTP-105, an ambiguity of the original: "a total of six impact shocks, consisting of
+six shocks ... along each of three orthogonal axes"). C3 is missed because the LLM
+put the condition into the names (`flight_load_vxworks_dram_usage`), C2 because the
+test's frame rate and the minor frame frequency are in different text units and were
+not joined. 30 statements of one text unit (FTP-107 to FTP-136) have no record.
 
 ## Ground truth and its limits
 

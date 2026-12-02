@@ -1,7 +1,7 @@
 """Re-run the stages after extraction on finished runs, reusing their GraphRAG output (no LLM calls).
 
     python scripts/rerun_stages.py <run_dir> [<run_dir> ...] --out <dir> [--config config.yaml]
-                                   [--set alignment.distance_threshold=0.2 ...]
+                                   [--set alignment.observable_distance=0.2 ...]
 
 Each run dir must contain 02_vector_space.json (its GraphRAG output directory
 must still exist). Embeddings are taken from the run's 05_embeddings.json;

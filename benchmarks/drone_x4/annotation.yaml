@@ -91,13 +91,13 @@ quantities:
     kind: number of revolutions
     per_instance: true
     occurrences:
-      - {file: tst.txt, statement: TST-01, text: "each propeller completed 2400 revolutions"}
+      - {file: prs.txt, statement: PRS-04, text: "gave 2400 revolutions"}
   q_dt:
     name: duration of the test interval
     owner: propeller
     kind: duration
     occurrences:
-      - {file: tst.txt, statement: TST-01, text: "in 15 s"}
+      - {file: prs.txt, statement: PRS-04, text: "in 15 s"}
 
 # Literals as written and in coherent SI (exact).
 units:
@@ -110,14 +110,14 @@ units:
   - {statement: SYS-02, as_written: "4 kg", si: "4 kg"}
   - {statement: FCS-01, as_written: "2", si: "2"}
   - {statement: FCS-01, as_written: "9.81 m/s^2", si: "9.81 m/s^2", note: "constant g"}
-  - {statement: TST-01, as_written: "2400 revolutions", si: "2400"}
-  - {statement: TST-01, as_written: "15 s", si: "15 s"}
+  - {statement: PRS-04, as_written: "2400 revolutions", si: "2400"}
+  - {statement: PRS-04, as_written: "15 s", si: "15 s"}
 
 # ---------------------------------------------------------------- RQ1: conditions, relations, bindings
 
 conditions:              # statements that hold only under a condition (all others: unconditional)
   FCS-01: "With the payload on board"
-  TST-01: "In the endurance test at full throttle"
+  PRS-04: "In the endurance test at full throttle"
 
 requirements:            # the constraint of each statement, over quantity ids, SI
   MRS-01: "q_m_af >= 1"
@@ -128,7 +128,7 @@ requirements:            # the constraint of each statement, over quantity ids, 
   SYS-01: "q_m_pl = 1.5"
   SYS-02: "q_m_to < 4"
   FCS-01: "q_TWR >= 2"
-  TST-01: "q_N = 2400 AND q_dt = 15"
+  PRS-04: "q_N = 2400 AND q_dt = 15"
 
 relations:
   stated:
@@ -152,13 +152,13 @@ relations:
       formula: "q_T = 4 * q_T_pu"
       evidence: [fcs.txt, des.txt]
   definitional:
-    - statement: TST-01
+    - statement: PRS-04
       rate: q_n
       amount: q_N
       interval: q_dt
       formula: "mean(q_n) * q_dt = q_N"
       source: "ISO 80000-3, n = dN/dt"
-    - statement: TST-01
+    - statement: PRS-04
       bound_from: PRS-03
       formula: "mean(q_n) <= 150"
       note: "an unconditional maximum also bounds the mean over any interval"
