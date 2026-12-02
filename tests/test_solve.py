@@ -217,3 +217,13 @@ def test_relation_forms_can_be_left_out():
     obs = align_observables(r, d, s, [x.relation.bindings for x in c.accepted], Fake(), 0.35)
     assert {x.result for x in Checker(build(r, d, c, obs)).run()} == {"unsat"}
     assert {x.result for x in Checker(build(r, d, c, obs, exclude_forms=["sum", "total"])).run()} == {"sat"}
+
+
+def test_units_can_be_ignored():
+    r = reading({"A": "m <= 1[lb]", "B": "m >= 453.59237[g]"})
+    d = analyse(r)
+    s = align_systems(r, Fake())
+    c = check_relations(r, d, s)
+    obs = align_observables(r, d, s, [], Fake(), 0.35)
+    assert Checker(build(r, d, c, obs)).run()[0].result == "sat"
+    assert Checker(build(r, d, c, obs, convert_units=False)).run()[0].result == "unsat"  # 453.6 > 1

@@ -40,6 +40,8 @@ alignment:
   # than a missing one.
   system_distance: 0.10
   observable_distance: 0.10
+  # Ablation: false accepts every proposed relation that can be read.
+  check_relations: true
   # Embedding cache; default: 05_embeddings.json in the output directory.
   # embedding_cache: embeddings.json
 
@@ -48,3 +50,5 @@ smt:
   timeout_ms: 60000     # per solver call
   # Ablation: forms of relations that are left out (sum, total, law, stated).
   exclude_relation_forms: []
+  # Ablation: false takes every number as written and ignores its unit.
+  convert_units: true

@@ -112,3 +112,11 @@ def test_drone():
     c = check_relations(r, analyse(r), align_systems(r, Fake()))
     assert c.rejected == {} and c.issues == []
     assert sorted(x.form for x in c.accepted) == ["law", "law", "sum", "sum", "sum", "total"]
+
+
+def test_checks_can_be_switched_off():
+    r = Reading(systems=[System(n, n, None, []) for n in SYSTEMS], parts=[Part(*p) for p in PARTS],
+                observables=[Observable(n, n, None, u, [o] if o else []) for n, (o, u) in OBS.items()],
+                relations=[Relation("R", "a", parse_formula("m_cart = m_frame + 3 * m_wheel"), "implicit",
+                                    {n: n for n in OBS}, "q", "a.txt", True)])
+    assert check_relations(r, analyse(r), align_systems(r, Fake()), check=False).accepted[0].form == "unchecked"

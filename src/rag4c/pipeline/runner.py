@@ -339,7 +339,7 @@ def run_pipeline(
             Path(cfg.alignment.get("embedding_cache") or output_dir / "05_embeddings.json"), model, openai_backend(
                 model, api.get("embedding_model_api_base"), api.get("embedding_model_api_key"), token_costs))
         systems = align_systems(reading, embedder, float(cfg.alignment.get("system_distance", 0.10)))
-        relation_checks = check_relations(reading, dims, systems)
+        relation_checks = check_relations(reading, dims, systems, bool(cfg.alignment.get("check_relations", True)))
         observables = align_observables(reading, dims, systems,
                                         [c.relation.bindings for c in relation_checks.accepted], embedder,
                                         float(cfg.alignment.get("observable_distance", 0.10)))
@@ -352,7 +352,8 @@ def run_pipeline(
                 systems.issues + relation_checks.issues, {"output": str(path), "joined": joined})
 
     def run_smt():
-        problem = build(reading, dims, relation_checks, observables, cfg.smt.get("exclude_relation_forms") or ())
+        problem = build(reading, dims, relation_checks, observables, cfg.smt.get("exclude_relation_forms") or (),
+                        bool(cfg.smt.get("convert_units", True)))
         checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
         path = write_smt_report(problem, checks, output_dir)
         summary.update({(c.scenario or "all"): c.summary for c in checks})

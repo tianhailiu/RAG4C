@@ -220,7 +220,8 @@ class _Checker:
         return Checked(rel, "law", rel.expression)
 
 
-def check_relations(r: Reading, d: Dimensions, s: Systems) -> RelationChecks:
+def check_relations(r: Reading, d: Dimensions, s: Systems, check: bool = True) -> RelationChecks:
+    """``check=False`` (ablation): every readable relation whose observables have records is accepted."""
     out = RelationChecks()
     c = _Checker(r, d, s)
     for rel in r.relations:
@@ -231,6 +232,9 @@ def check_relations(r: Reading, d: Dimensions, s: Systems) -> RelationChecks:
             missing = sorted(names(rel.expression) - set(rel.bindings))
             if missing:
                 raise Rejected(f"{', '.join(missing)} has no OBSERVABLE record")
+            if not check:
+                out.accepted.append(Checked(rel, "unchecked", rel.expression))
+                continue
             try:
                 checked = c.check(rel)
                 out.accepted.append(checked)

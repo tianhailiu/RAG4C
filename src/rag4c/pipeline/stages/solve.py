@@ -77,8 +77,9 @@ class Problem:
 
 
 def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables,
-          exclude_forms: Iterable[str] = ()) -> Problem:
-    """``exclude_forms``: forms of accepted relations that are left out (ablation: sum, total, law, stated)."""
+          exclude_forms: Iterable[str] = (), convert_units: bool = True) -> Problem:
+    """Ablations: ``exclude_forms`` leaves out accepted relations of these forms (sum, total, law,
+    stated); ``convert_units=False`` takes every number as written and ignores its unit."""
     out = Problem()
 
     solver_var = obs.of  # every aligned observable is one variable
@@ -87,7 +88,7 @@ def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables,
     out.nonnegative |= {v for v, dim in var_dim.items() if dim in NONNEGATIVE}
 
     def solver(e: Expr, bindings: Dict[str, str]) -> Expr:
-        return rename(to_si(e), lambda n: solver_var[bindings[n]])
+        return rename(to_si(e) if convert_units else as_written(e), lambda n: solver_var[bindings[n]])
 
     for q in r.requirements:
         if q.then is None and not q.unreadable:
@@ -130,6 +131,17 @@ def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables,
         out.assertions.append(Assertion(label, e, "relation", source=f"{rel.origin}, {rel.file}: {rel.evidence or ''}"))
 
     return out
+
+
+def as_written(e: Expr) -> Expr:
+    """Every number as written, without its unit (ablation)."""
+    if isinstance(e, Num):
+        return Num(e.value)
+    if isinstance(e, (Neg, Not)):
+        return type(e)(as_written(e.operand))
+    if isinstance(e, (Arith, Compare, Logic)):
+        return type(e)(e.op, as_written(e.left), as_written(e.right))
+    return e
 
 
 # ---------------------------------------------------------------- Z3
