@@ -207,3 +207,13 @@ def test_drone_end_to_end(tmp_path):
     score = score_run(gt, json.loads((tmp_path / "08_smt" / "report.json").read_text(encoding="utf-8")))
     assert {k: v["status"] for k, v in score["conflicts"].items()} == {"C1": "found", "C2": "found"}
     assert score["false_positives"] == [] and score["decoys"] == {"D1": "passed"}
+
+
+def test_relation_forms_can_be_left_out():
+    r = reading({"A": "m <= 10[kg]", "B": "m_pump = 6[kg]"}, ["m >= 2 * m_pump"])
+    d = analyse(r)
+    s = align_systems(r, Fake())
+    c = check_relations(r, d, s)
+    obs = align_observables(r, d, s, [x.relation.bindings for x in c.accepted], Fake(), 0.35)
+    assert {x.result for x in Checker(build(r, d, c, obs)).run()} == {"unsat"}
+    assert {x.result for x in Checker(build(r, d, c, obs, exclude_forms=["sum", "total"])).run()} == {"sat"}

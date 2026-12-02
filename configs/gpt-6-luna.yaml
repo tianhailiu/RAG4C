@@ -46,3 +46,5 @@ alignment:
 # Stage 08: SMT check
 smt:
   timeout_ms: 60000     # per solver call
+  # Ablation: forms of relations that are left out (sum, total, law, stated).
+  exclude_relation_forms: []

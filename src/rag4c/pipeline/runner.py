@@ -352,7 +352,7 @@ def run_pipeline(
                 systems.issues + relation_checks.issues, {"output": str(path), "joined": joined})
 
     def run_smt():
-        problem = build(reading, dims, relation_checks, observables)
+        problem = build(reading, dims, relation_checks, observables, cfg.smt.get("exclude_relation_forms") or ())
         checks = Checker(problem, int(cfg.smt.get("timeout_ms", 60000))).run()
         path = write_smt_report(problem, checks, output_dir)
         summary.update({(c.scenario or "all"): c.summary for c in checks})

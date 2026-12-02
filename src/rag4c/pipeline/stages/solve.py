@@ -76,7 +76,9 @@ class Problem:
     issues: List[str] = field(default_factory=list)
 
 
-def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables) -> Problem:
+def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables,
+          exclude_forms: Iterable[str] = ()) -> Problem:
+    """``exclude_forms``: forms of accepted relations that are left out (ablation: sum, total, law, stated)."""
     out = Problem()
 
     solver_var = obs.of  # every aligned observable is one variable
@@ -113,6 +115,8 @@ def build(r: Reading, d: Dimensions, checks: RelationChecks, obs: Observables) -
     seen: Dict[str, str] = {}
     single_unit = len({x.unit_id for x in r.relations}) <= 1
     for c in checks.accepted:
+        if c.form in exclude_forms:
+            continue
         rel = c.relation
         label = rel.id.split(":", 1)[1] if single_unit else rel.id
         e = solver(c.expression, rel.bindings)
