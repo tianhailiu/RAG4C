@@ -6,8 +6,8 @@ proposes the relations that the text does not write down but that must hold
 (whole and parts, totals, physical laws). RAG4C checks these relations against
 dimensions and the system structure, joins records that denote the same thing,
 converts all values to SI exactly, and checks the result with Z3. A conflict is
-reported with one minimal unsatisfiable core: the requirements, the relations
-and the uncertain merges that cause it.
+reported with one minimal unsatisfiable core: the requirements and the
+relations that cause it, and the records it joins.
 
 The input files are merged into one document with a section per file; the system
 description is put in front of every text unit. The approach is described in
@@ -28,11 +28,11 @@ Each stage writes its output under the output directory:
 4. **units** (`04_dimensions.json`): the dimension of every observable;
    statements with inconsistent dimensions are rejected.
 5. **alignment** (`05_alignment.json`): joins systems by the embedding of name
-   and definition, limited by the part-of structure; checks the relations; joins
-   observables of one system, unless their dimensions differ or a relation keeps
-   them apart.
-6. **smt_check** (`08_smt/`): Z3 checks per scenario with one minimal core. A
-   conflict that depends on an uncertain merge is reported as conditional.
+   and definition, limited by the part-of structure; checks the proposed
+   relations against dimensions and the part tree; joins observables unless their
+   dimensions, the structure or a relation keep them apart (strict threshold).
+6. **smt_check** (`08_smt/`): Z3 (non-linear real arithmetic) checks the
+   unconditional statements and each scenario, with one minimal core per conflict.
 
 ## Installation
 
@@ -110,16 +110,23 @@ every response. [OpenAI API pricing](https://developers.openai.com/api/docs/pric
 
 The ENASE evaluation archive includes the benchmark datasets, intermediate outputs, final metrics, and the scripts used for the published tables and figures. Use the data and scripts from the same archive when reproducing those results. [RAG4C evaluation archive on Zenodo](https://doi.org/10.5281/zenodo.18351040)
 
-To run the current pipeline on the included synthetic datasets:
+To run the current pipeline on a benchmark and score it:
 
 ```bash
-rag4c run -i evaluation/datasets/synthetic -o output_synthetic -c config.yaml
+python scripts/run_extraction.py out/drone_x4 --input benchmarks/drone_x4/input --config configs/gpt-6-luna.yaml
+python scripts/score_benchmark.py benchmarks/drone_x4 out/drone_x4
 ```
+
+`scripts/rerun_stages.py` re-runs the stages after extraction on a finished run
+(no LLM calls), e.g. for ablations; `scripts/llm_only.py` is the LLM-alone
+comparison.
 
 ## Project Structure
 
 - `src/rag4c/pipeline/stages/`: Implementation of each pipeline stage.
 - `src/rag4c/rag4c_cli.py`: CLI entry point and command definitions.
 - `config.example.yaml`: Template for the local pipeline configuration.
-- `evaluation/datasets/synthetic/`: Synthetic requirements used in the evaluation.
-- `scripts/`: Supporting scripts for validation and benchmarking.
+- `prompts/extract_graph_implicit.txt`: The extraction prompt.
+- `benchmarks/`: Benchmarks with machine-checked ground truth (`scripts/check_benchmarks.py`).
+- `configs/`: Configurations used in the evaluation.
+- `scripts/`: Running, scoring, benchmark generation and checking.
