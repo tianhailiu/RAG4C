@@ -225,7 +225,9 @@ def _create_custom_extract_graph_prompt() -> str:
 
 
 def fill_prompt(prompt: str) -> str:
-    """Fill RAG4C's own placeholders: ``{kind_list}`` from the kind table."""
+    """Fill RAG4C's own placeholders: ``{kind_list}`` (old prompt only) from the kind table."""
+    if "{kind_list}" not in prompt:
+        return prompt
     from .units import prompt_kind_list
 
     return prompt.replace("{kind_list}", prompt_kind_list())

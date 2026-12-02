@@ -1,6 +1,6 @@
 """Parser for the formulas written by the extraction prompt.
 
-Syntax (see ``prompts/extract_graph.txt``, section "Formulas"):
+Syntax (see ``prompts/extract_graph_implicit.txt``, section "Formulas"):
 
 - operands: names (``airframe_mass``, ``TWR``, ``ENDURANCE``), numbers
   (``2``, ``0.85``, ``1e3``, ``3,060``) and numbers with a unit as written

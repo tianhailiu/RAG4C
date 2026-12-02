@@ -118,6 +118,8 @@ def filled_prompt(path: Path) -> str:
 def yaml_targets() -> Dict[str, str]:
     """Texts of the YAML data that an LLM run could have shaped: one entry per value."""
     out: Dict[str, str] = {}
+    if not (DATA / "quantity_kinds.yaml").exists():  # the data of the rule-based stages
+        return out
     qk = yaml.safe_load((DATA / "quantity_kinds.yaml").read_text(encoding="utf-8"))
     for kind, spec in (qk.get("kinds") or {}).items():
         for a in (spec or {}).get("aliases") or []:
